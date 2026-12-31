@@ -2,6 +2,14 @@ import{run as $run}from"../../../spawn/core/run.mjs";import{module as $module}fr
 
 import { FI as F, MATTERS } from "./person.js";
 import { SPARED } from "./spared.js";
+import { avatarWordShares, avatarWordLight } from "./prints.js";
+import { avatarDye } from "./glimpse.js";
+
+export const colors = `${avatarWordShares.wgsl}
+${avatarWordLight.wgsl}
+${avatarDye.wgsl}`;
+export const dyed = `let ws9 = avatarWordShares(pic); word9 = vec2f(ws9.w * (1.0 - ws9.z), avatarWordLight(pic, ws9.xyz));
+      tone = mat4x3f(pic, first, avatarUnpack(c.what.y), avatarTone(f32(c.what.w))) * avatarDye(ws9, word9.y); if ((flag & 2u) != 0u) { tone *= 0.3; }`;
 
 const part = `let head9 = isWord && (flag & 1u) != 0u; let worn9 = select(select(0.0, select(1.0, 1.25, m == ${MATTERS.indexOf("hair")}u), (flag & 1u) == 0u), 2.0, head9);`;
 export const asked = `${part} let coat = avatarCoat(k, worn9);`;

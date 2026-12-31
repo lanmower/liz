@@ -1867,11 +1867,12 @@ fn roofShare_(at: vec3f) -> f32 {
     let i = ((c.y & 56u) << 6u) | ((c.x & 56u) << 3u) | ((c.y & 7u) << 3u) | (c.x & 7u);
     let h = unpack4x8unorm(roofGrid[i >> 2u][i & 3u]);
     let w = fract(uv);
-    let q = mix(h.xz, h.yw, w.x);
     let d = at - roofAt.xyz;
     let edge = 64.0 - max(max(abs(d.x), abs(d.z)), abs(d.y) * 2.0);
-    let above = 63.75 * mix(q.x, q.y, w.y) - 32.0 - d.y;
-    return 1.0 - smoothstep(0.25, 1.0, above) * saturate(edge / 8.0);
+    // Mix the four covered fractions. A cliff one sample away cannot put a roof over this place.
+    let shut = smoothstep(vec4f(0.25), vec4f(1.0), 63.75 * h - (32.0 + d.y));
+    let q = mix(shut.xz, shut.yw, w.x);
+    return 1.0 - mix(q.x, q.y, w.y) * saturate(edge / 8.0);
   }
   return 1.0;
 }

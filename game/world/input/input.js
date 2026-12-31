@@ -1,4 +1,4 @@
-import{addEventListener,canvas,document,haptic,keys,pad,page,pointer,pointers,storage}from"../../../spawn/device/device.mjs";import{me}from"../../../spawn/net/players.mjs";import{destroy,drop as $drop,groupOf,havingAt as $havingAt,later as $later,module as $module,on,time,typedAt as $typedAt,worldPosition}from"../../../spawn/core/world.mjs";import{mainCamera}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./input.js";$run.rule=3;const $s0=$site("input/input.js",49,0),$s1=$site("input/input.js",50,1),$s2=$site("input/input.js",156,2),$s3=$site("input/input.js",177,3),$s4=$site("input/input.js",206,4),$s5=$site("input/input.js",263,5),$s6=$site("input/input.js",265,6),$s7=$site("input/input.js",266,7),$s8=$site("input/input.js",267,8),$s9=$site("input/input.js",313,9),$s10=$site("input/input.js",379,10),$s11=$site("input/input.js",444,11),$s12=$site("input/input.js",531,12);
+import{addEventListener,canvas,document,haptic,keys,pad,page,pointer,pointers,storage}from"../../../spawn/device/device.mjs";import{me}from"../../../spawn/net/players.mjs";import{destroy,drop as $drop,groupOf,havingAt as $havingAt,later as $later,module as $module,on,time,typedAt as $typedAt,worldPosition}from"../../../spawn/core/world.mjs";import{mainCamera}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./input.js";$run.rule=3;const $s0=$site("input/input.js",49,0),$s1=$site("input/input.js",50,1),$s2=$site("input/input.js",156,2),$s3=$site("input/input.js",177,3),$s4=$site("input/input.js",206,4),$s5=$site("input/input.js",263,5),$s6=$site("input/input.js",265,6),$s7=$site("input/input.js",266,7),$s8=$site("input/input.js",267,8),$s9=$site("input/input.js",313,9),$s10=$site("input/input.js",379,10),$s11=$site("input/input.js",410,11),$s12=$site("input/input.js",444,12),$s13=$site("input/input.js",531,13);
 
 
 
@@ -171,7 +171,7 @@ function places(drawn) {const $r=$run.rule,$t=$run.thing;try{
 }finally{$run.rule=$r;$run.thing=$t}}
 
 
-const PADS = [], NTH = [], HELD = [], BT = [];
+const PADS = [], NTH = [], HELD = [];
 function names() {
   let n = 0, multi = false; last = -1;
   for (const f of $typedAt($s3, "button")) {
@@ -179,7 +179,7 @@ function names() {
     if (gave !== null) { if (BN[n] !== f.name) { BN[n] = f.name; BG[n] = (gave[f.name] ?? -1) | 0; } if (BG[n] !== -1) { own = BG[n]; given = padsIn(own); } }
     if (HELD[n] !== own) { named = true; reads(HELD[n] = own); }
     if (f.held !== (own && any(own))) last = n;
-    PADS[n] = (hers === 0 ? 0 : padsIn(hers)) | (given << 16); NTH[n] = f.index; if (f.index !== 0) multi = true; BT[n++] = f;
+    PADS[n] = (hers === 0 ? 0 : padsIn(hers)) | (given << 16); NTH[n++] = f.index; if (f.index !== 0) multi = true;
   }
   bn = n;
   if (multi) for (let v = 0; v < n; ) {
@@ -406,10 +406,10 @@ function worked(first, on) {const $r=$run.rule,$t=$run.thing;try{
     
     echo = 0; reader = 16; names();
     const only = (stirred & 2) === 0 && !named; if (!only) boundB = 0;
-    const end = only ? Math.min(bn, last + 1) : bn; grip = (gripped & ~waits) | tapped;
-    for (let v = 0; v < end; v++) {
-      const f = BT[v], nth = f.index;
-      if (only && f.held === any(HELD[v])) continue;
+    let v = -1; grip = (gripped & ~waits) | tapped;
+    for (const f of $typedAt($s11, "button")) {
+      const nth = f.index; v++;
+      if (only) { if (v > last) break; if (f.held === any(HELD[v])) continue; }
       
       if (f.name === "press" && me && me.god && BOXES.from !== null && BOXES.from(f.thing)) continue;
       if (notMine(f)) continue;
@@ -430,7 +430,7 @@ function worked(first, on) {const $r=$run.rule,$t=$run.thing;try{
       if (!(goes && was) && (f.released !== 0) !== was) { f.released = was ? 1 : 0; did = 1; }
       if (was ? hit : goes && (fresh(own) || struck || (given && fresh(PAD0 + nth)))) { f.pressed = was ? 0 : 1; did = 1; if (!was && f.name === "press") if (laid.keyed === t) laid.told = t; else if (laid.told === t) laid.told = null; if (thumbed && !was && f.quiet === 0) haptic("selection"); } echo += did;
     }
-    BT.length = 0; clicks = kept = 0;
+    clicks = kept = 0;
   };$run.rule=$r;}
   const bound = boundS | boundB, count = (sn << 16) + (bn << 5) + bound;
   $run.rule=2;if (named || count !== saidN) { named = false; saidN = count; stops(bound); }
@@ -441,7 +441,7 @@ function worked(first, on) {const $r=$run.rule,$t=$run.thing;try{
   if (value.aim) {$run.rule=2;if ((stirred & 4) !== 0) {
     lockAsked = lockFree = looks = false; reader = 4;
     let nth = 0, hers = false; const had = aimed, stood = faced; aimed = 0;
-    for (const f of $typedAt($s11, "aim")) {
+    for (const f of $typedAt($s12, "aim")) {
       if (notMine(f)) continue;
       const own = f.pad, hand = own === 0;
       if (AK[aimed] !== own) { AK[aimed] = own; named = true; } aimed++;
@@ -528,6 +528,6 @@ export const value = {
 
 { let aims = false; if (value.aim) aims = true; if (!aims) { wanted = wantedWas = lockFree = rides = claimed = ours = false; $run.rule=2;if (doc?.pointerLockElement) doc.exitPointerLock();;$run.rule=3; } }
 
-if (value.stick) on("end", () => {const $r=$run.rule,$t=$run.thing;try{ takes = 0; ringed = false; for (const c of $havingAt($s12, "input/control")) {let $g2=$run.rule=$runs($run.thing=c);destroy(c);;};$run.rule=$r;$run.thing=$t; }finally{$run.rule=$r;$run.thing=$t}});
+if (value.stick) on("end", () => {const $r=$run.rule,$t=$run.thing;try{ takes = 0; ringed = false; for (const c of $havingAt($s13, "input/control")) {let $g2=$run.rule=$runs($run.thing=c);destroy(c);;};$run.rule=$r;$run.thing=$t; }finally{$run.rule=$r;$run.thing=$t}});
 
 ;$run.rule=2;$module("input/input.js",$m,{"step":"tool"});

@@ -1,6 +1,6 @@
 
 import { PRINT, smooth, clamp, mix8 } from "./person.js";
-import { PRINTS, shared } from "./glimpse.js";
+import { PRINTS, shared, avatarDye } from "./glimpse.js";
 
 const SQUARE = 1.6, SPOT = 1.9, BACK = 1.25, BLOT = 4.1, ZEBRAX = 0.8, ZEBRAY = 1.4, BONEX = 2, BONEY = 4, ROW = 2, RING = 2;
 
@@ -16,8 +16,11 @@ export function avatarWordLight(p, s) { return clamp(Math.max(p[0], Math.max(p[1
 
 
 export function avatarWorded(p, a, b, c) {
-  const s = avatarWordShares(p), by = avatarWordLight(p, s) * s[3];
-  return [p[0] * (1 - s[3]) + (a[0] * s[0] + b[0] * s[1] + c[0] * s[2]) * by, p[1] * (1 - s[3]) + (a[1] * s[0] + b[1] * s[1] + c[1] * s[2]) * by, p[2] * (1 - s[3]) + (a[2] * s[0] + b[2] * s[1] + c[2] * s[2]) * by];
+  const s = avatarWordShares(p);
+  const t = avatarDye(s, avatarWordLight(p, s));
+  return [p[0] * t[0] + a[0] * t[1] + b[0] * t[2] + c[0] * t[3],
+          p[1] * t[0] + a[1] * t[1] + b[1] * t[2] + c[1] * t[3],
+          p[2] * t[0] + a[2] * t[1] + b[2] * t[2] + c[2] * t[3]];
 }
 
 export function avatarBlot(x, y) { const gx = Math.floor(x), gy = Math.floor(y), u = x - gx, v = y - gy, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), p = avatarHash([gx, gy]), q = avatarHash([gx + 1, gy]), r = avatarHash([gx, gy + 1]), s = avatarHash([gx + 1, gy + 1]); return (p * (1 - a) + q * a) * (1 - b) + (r * (1 - a) + s * a) * b; }
@@ -28,15 +31,15 @@ export function avatarFlower(x, y) { const a = Math.atan2(x, y); const c = Math.
 
 export function avatarPlain(kind, x, y, w) {
   if (kind === PRINT.fade) return Math.min(1, Math.max(0, 1 - y));
-  const fx = x - Math.floor(x), fy = y - Math.floor(y), su = smooth(0.5 - w, 0.5 + w, Math.abs(fx - 0.5) * 2), sv = smooth(0.5 - w, 0.5 + w, Math.abs(fy - 0.5) * 2);
-  let said = 0; if (kind === PRINT.stripes) said = sv;
-  if (kind === PRINT.pins) said = su;
-  if (kind === PRINT.checks) said = Math.abs(su - sv);
-  if (kind === PRINT.dots) said = 1 - smooth(0.3 - w, 0.3 + w, Math.hypot(fx - 0.5, fy - 0.5));
+  if (kind === PRINT.dots) return 1 - smooth(0.3 - w, 0.3 + w, Math.hypot(x - Math.floor(x) - 0.5, y - Math.floor(y) - 0.5));
+  if (kind === PRINT.speckle) { const gx = Math.floor(x * SQUARE), gy = Math.floor(y * SQUARE), ox = avatarHash([gx, gy]), oy = avatarHash([gx + 3.7, gy + 3.7]); return (1 - smooth(0.16 - w, 0.16 + w, Math.hypot(x * SQUARE - gx - 0.25 - 0.5 * ox, y * SQUARE - gy - 0.25 - 0.5 * oy))) * (avatarHash([gx + 9.1, gy + 9.1]) >= 0.35 ? 1 : 0); }
+  if (kind < PRINT.stripes || kind > PRINT.plaid) return 0;
   
-  if (kind === PRINT.plaid) said = (9 - (1 + 2 * smooth(0.25 - w, 0.25 + w, fx)) * (1 + 2 * smooth(0.25 - w, 0.25 + w, fy))) / 8;
-  if (kind === PRINT.speckle) { const gx = Math.floor(x * SQUARE), gy = Math.floor(y * SQUARE), ox = avatarHash([gx, gy]), oy = avatarHash([gx + 3.7, gy + 3.7]); said = (1 - smooth(0.16 - w, 0.16 + w, Math.hypot(x * SQUARE - gx - 0.25 - 0.5 * ox, y * SQUARE - gy - 0.25 - 0.5 * oy))) * (avatarHash([gx + 9.1, gy + 9.1]) >= 0.35 ? 1 : 0); }
-  return said;
+  const plaid = kind === PRINT.plaid, h = plaid ? 0.125 : 0.25, o = plaid ? 0.375 : 0;
+  const u = x + o, v = y + o, lo = h - 0.5 * w, hi = h + 0.5 * w;
+  const a = smooth(lo, hi, Math.abs(u - Math.floor(u) - 0.5)), b = smooth(lo, hi, Math.abs(v - Math.floor(v) - 0.5));
+  if (plaid) return (9 - (1 + 2 * a) * (1 + 2 * b)) / 8;
+  return kind === PRINT.stripes ? b : kind === PRINT.pins ? a : a + b - 2 * a * b;
 }
 
 export function avatarLaid(x, y, z, nx, ny, nz) { let p = [x, y]; if (nx > nz) p = [z, y]; if (ny > Math.max(nx, nz)) p = [x, z]; return p; }
@@ -60,18 +63,21 @@ export function avatarBlotted(kind, i, x, y) {
 const FAR = PRINTS.map(shared);
 export const printFar = (kind) => FAR[kind];
 
-const OFTEN = [1, 1, 1, 1, 1, 1, SQUARE, BLOT / 2, SQUARE, SPOT, Math.hypot(ZEBRAX, ZEBRAY), SQUARE, SQUARE, 1, Math.SQRT2, 1, 1, ROW, Math.hypot(BONEX, BONEY), 1, 1, RING, 1, Math.SQRT2, 1, BACK, 1];
 
-const halfPrints = FAR.reduce((bits, share, i) => bits | (share * 2 << i), 0) >>> 0;
-const list9 = (of) => `array<f32, ${of.length}>(${of.map((v) => v.toFixed(3)).join(", ")})`;
-export const PRINTFAR = `const avatarHalf = ${halfPrints}u; const avatarOften = ${list9(OFTEN)};`;
+export const PRINTFAR = `const avatarFar = vec4f(${FAR.slice(PRINTS.indexOf("checks"), PRINTS.indexOf("speckle") + 1).join(", ")});`;
 
 
 export const printNear = () => `struct AvatarNear { what: vec4u, strip: vec2f }
 fn avatarNear(what: vec4u, strip: vec2f) -> AvatarNear { return AvatarNear(what, strip); }`;
 
-export const printShare = () => `let often = avatarOften[print]; let far9 = 0.5 * f32((avatarHalf >> print) & 1u); let qx9 = vec2f(dpdx(q.x), dpdy(q.x)); let qy9 = vec2f(dpdx(q.y), dpdy(q.y)); let wide = sqrt(max(dot(qx9, qx9), dot(qy9, qy9))); let six = 6.0 * px / max(psize, 0.004) * often; let large = exp2(ceil(log2(max(six, 1.0)))); let half9 = select(0.0, 1.0 - smoothstep(1.0, 1.5, 2.0 * six / large), large > 1.0); let away9 = six * six * dot(l9, l9) / (px * px * px * px);
-    var share9 = 0.0; for (var k9 = 0u; k9 < 2u; k9++) { let part = select(1.0 - half9, half9, k9 == 1u); if (part > 0.0) { let by = select(large, 0.5 * large, k9 == 1u); let w = clamp(wide / by, 0.001, 0.5); share9 += part * mix(avatarPrinted(f32(print), q.x / by, q.y / by, w), far9, smoothstep(1.0, 4.0, away9 / (by * by))); } }`;
+
+
+export const printShare = () => `let grad9 = fwidth(q); let w9 = max(grad9.x, grad9.y);
+  var share9 = avatarPrinted(f32(print), q.x, q.y, max(w9, 0.001));
+  if (print <= ${PRINT.speckle}u) {
+    let span9 = w9 * select(1.0, ${SQUARE}, print == ${PRINT.speckle}u);
+    share9 = mix(share9, avatarFar[max(print, ${PRINT.checks}u) - ${PRINT.checks}u], smoothstep(0.25, 0.5, span9));
+  }`;
 
 export function avatarWeb(x, y, w) {
   const a = Math.atan2(x, 0 - y) * 2.8648, f = 2 * Math.abs(a - Math.floor(a + 0.5)), r = Math.hypot(x, y), t = (r * (1 + 0.22 * f * (2 - f))) / 0.16, d = Math.min(0.1745 * f * r, 0.16 * Math.abs(t - Math.floor(t + 0.5)));

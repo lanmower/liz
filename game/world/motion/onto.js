@@ -5,7 +5,8 @@ import { bodies } from "../lib/bodies.mjs";
 
 const rows = (p) => {
   if (counts.posed?.[2] > 0 && bodies.posed?.() === false) return 0;
-  if (p.spared && !counts.onto) return +(counts.reaches && !p.ran);
+  
+  if (p.spared && !counts.onto) return +(counts.reaches === true && !p.ran);
   return (p.rows?.() ?? counts.said) || +!p.ran;
 };
 

@@ -1,10 +1,11 @@
 import { desk, broken, newId, dropId, tell, isView, numberOf } from "./desk.mjs";
 import { bufferOf, previousOf, listOf, buffers, zerosOf } from "./buffers.mjs";
-import { textures, textureOf, copyOf, formatOf, surfacesNeeded, isFiltered } from "./textures.mjs";
+import { pictureState, textures, textureOf, copyOf, formatOf, surfacesNeeded, isFiltered } from "./textures.mjs";
 import { standingIn } from "./stand.mjs";
 import { stateOf, makeProgram, pendingPrograms, allPrograms, makeGroup, bufferRow, viewRow, OVER, blendOf } from "./programs.mjs";
 import { sampledAs } from "./link.mjs";
 import { isBackdrop } from "./parts.mjs";
+import { modelState } from "./models.mjs";
 import * as memory from "../core/memory.mjs";
 import { world } from "../core/world.mjs";
 
@@ -25,12 +26,13 @@ export const work = { owed: 0, faults: 0 };
 export function drawing() {
   let standIns = 0; const lost = [];
   for (const unit of units) {
+    if (unit.lost !== "" && unit.fault !== null) continue;
     if (unit.lost !== "") lost.push((unit.part?.path ?? unit.p.file) + " in the pass '" + unit.p.label + "'");
     else if (unit.now?.isStandIn && !unit.next?.program.isReady) standIns++;
   }
   for (const program of allPrograms().values()) if (program.isLost && !lost.includes(program.where)) lost.push(program.where);
   for (const [error, frame] of untold) if (frame < desk.frame - 2) untold.delete(error);
-  return { standIns, building: pendingPrograms(), lost, waiting: untold.size + world.coming, faults: [...broken] };
+  return { standIns, building: pendingPrograms(), lost, waiting: untold.size + world.coming, textures: pictureState(), models: modelState(), faults: [...broken] };
 }
 globalThis.__spawnDrawing = drawing;
 
@@ -88,7 +90,7 @@ export function settleUnit(unit, budget) {
 const PLAIN_AFTER_MS = 500;
 function fallBack(unit) {
   const next = unit.next;
-  if (next.plain === null || (unit.now !== null && (!unit.now.isStandIn || unit.now === next.standIn)) || performance.now() - next.since < PLAIN_AFTER_MS) return;
+  if (unit.isWarm || next.plain === null || (unit.now !== null && (!unit.now.isStandIn || unit.now === next.standIn)) || performance.now() - next.since < PLAIN_AFTER_MS) return;
   next.standIn ??= next.plain();
   if (next.standIn === null) { next.plain = null; return; }
   if (unit.now) letGo(unit.now);

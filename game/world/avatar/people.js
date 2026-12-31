@@ -1,4 +1,4 @@
-import{me,room}from"../../../spawn/net/players.mjs";import{canvas,files,page}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt,time,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{gpu,mainCamera,parts}from"../../../spawn/draw/gpu.mjs";import{hasAuthority,runs as $runs}from"../../../spawn/net/authority.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./people.js";$run.rule=3;const $s0=$site("avatar/people.js",101,0),$s1=$site("avatar/people.js",101,1),$s2=$site("avatar/people.js",130,2),$s3=$site("avatar/people.js",132,3),$s4=$site("avatar/people.js",178,4),$s5=$site("avatar/people.js",179,5),$s6=$site("avatar/people.js",180,6),$s7=$site("avatar/people.js",181,7),$s8=$site("avatar/people.js",182,8),$s9=$site("avatar/people.js",183,9),$s10=$site("avatar/people.js",279,10),$s11=$site("avatar/people.js",289,11),$s12=$site("avatar/people.js",356,12),$s13=$site("avatar/people.js",435,13),$s14=$site("avatar/people.js",489,14),$s15=$site("avatar/people.js",586,15),$s16=$site("avatar/people.js",609,16),$s17=$site("avatar/people.js",611,17),$s18=$site("avatar/people.js",613,18),$s19=$site("avatar/people.js",613,19),$s20=$site("avatar/people.js",615,20),$s21=$site("avatar/people.js",617,21),$s22=$site("avatar/people.js",634,22),$s23=$site("avatar/people.js",639,23),$s24=$site("avatar/people.js",639,24),$s25=$site("avatar/people.js",643,25),$s26=$site("avatar/people.js",644,26),$s27=$site("avatar/people.js",680,27);
+import{me,room}from"../../../spawn/net/players.mjs";import{canvas,files,page}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt,time,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{gpu,mainCamera,parts}from"../../../spawn/draw/gpu.mjs";import{hasAuthority,runs as $runs}from"../../../spawn/net/authority.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./people.js";$run.rule=3;const $s0=$site("avatar/people.js",101,0),$s1=$site("avatar/people.js",101,1),$s2=$site("avatar/people.js",130,2),$s3=$site("avatar/people.js",132,3),$s4=$site("avatar/people.js",178,4),$s5=$site("avatar/people.js",179,5),$s6=$site("avatar/people.js",180,6),$s7=$site("avatar/people.js",181,7),$s8=$site("avatar/people.js",182,8),$s9=$site("avatar/people.js",183,9),$s10=$site("avatar/people.js",295,10),$s11=$site("avatar/people.js",327,11),$s12=$site("avatar/people.js",418,12),$s13=$site("avatar/people.js",503,13),$s14=$site("avatar/people.js",557,14),$s15=$site("avatar/people.js",654,15),$s16=$site("avatar/people.js",677,16),$s17=$site("avatar/people.js",679,17),$s18=$site("avatar/people.js",681,18),$s19=$site("avatar/people.js",681,19),$s20=$site("avatar/people.js",683,20),$s21=$site("avatar/people.js",685,21),$s22=$site("avatar/people.js",702,22),$s23=$site("avatar/people.js",707,23),$s24=$site("avatar/people.js",707,24),$s25=$site("avatar/people.js",711,25),$s26=$site("avatar/people.js",712,26),$s27=$site("avatar/people.js",748,27);
 
 
 import "./somebody.js";
@@ -212,11 +212,6 @@ const ART = 1 << PARTS.length, bitsOf = (t) => { let b = t["avatar/art"] !== und
 
 
 
-
-
-
-
-
 const firstWorn = [], ownAt = [page.elapsed, null, null, null, null], comes1 = (t, k) => { if (t?.player === me) ownAt[k] ??= page.elapsed; }, standing = (hid) => {const $r=$run.rule,$t=$run.thing;try{
   const now = page.elapsed; let first = now, up = 0, n = 0, who = null, since = now, near = Infinity; const fov = mainCamera?.camera, on = plain.size !== 0 && fov >= 0 && worldPosition(mainCamera, EYE), [space, x0, y0, z0, turn, tilt] = EYE, ct = Math.cos(turn), st = Math.sin(turn), cp = Math.cos(tilt), sp = Math.sin(tilt), half = fov > 0 ? Math.tan(fov / 2) : (mainCamera?.size?.y ?? 0) / 2;
   for (const [t, at] of plain) {$run.rule=$r; if (t["avatar/stead"] !== true) continue; up++; first = Math.min(first, at); $run.rule=2;if (!on || t["camera/inside"] || hid?.(t) || !worldPosition(t, PLACE) || PLACE[0] !== space) continue; const x = PLACE[1] - x0, y = PLACE[2] - y0, z = PLACE[3] - z0, flat = -x * st - z * ct, ahead = flat * cp + y * sp, far = (fov > 0 ? ahead : 1) * half, s = (t.size?.y ?? 0) / 2; if (ahead > 0 && Math.abs(x * ct - z * st) < (far * canvas.width) / canvas.height + s && Math.abs(y * cp - flat * sp) < far + s) { n++; if (who === null || at < since) { since = at; who = t; } near = Math.min(near, ahead); };$run.rule=$r; };$run.rule=$r;
@@ -227,7 +222,21 @@ const firstWorn = [], ownAt = [page.elapsed, null, null, null, null], comes1 = (
 
 
 
-const whole = art.head === true && art.whole === true, crowned = Object.assign(new Map(), { add: (t) => (draws1(t, crownOf(t)), crowned.set(t, crownOf(t))) }), drawnAs = new Map(), ended = new Set(), draws1 = (t, part) => (ended.forEach((w) => { if (w.at === undefined) drawnAs.delete(w); else if (w.avatar === undefined) return; ended.delete(w); }), comes1(t, part.startsWith("avatar/head") ? 4 : 3), drawnAs.get(t) ?? drawnAs.set(t, new Set()).get(t)).add(part), isDrawn = (t, part) => drawnAs.get(t)?.has(part) === true, trunks = new Set(), recast = new Set(), crownOf = (t) => (t.avatar.paint && t["avatar/headcoat"] !== undefined ? "avatar/headcoat" : "avatar/head"), headOf = (t) => parts(t).find((p) => p.property === crownOf(t))?.mesh;
+const whole = art.head === true && art.whole === true, crowned = Object.assign(new Map(), { add: (t) => (draws1(t, crownOf(t)), crowned.set(t, crownOf(t))) });
+const drawnAs = new Map(), ended = new Set();
+const draws1 = (t, part, lod = 0) => {
+  for (const w of ended) {
+    if (w.at === undefined) drawnAs.delete(w);
+    else if (w.avatar === undefined) continue;
+    ended.delete(w);
+  }
+  comes1(t, isHead(part) ? 4 : 3);
+  let seen = drawnAs.get(t);
+  if (!seen) drawnAs.set(t, seen = new Map());
+  seen.set(part, lod);
+};
+const isDrawn = (t, part) => drawnAs.get(t)?.has(part) === true;
+const trunks = new Set(), recast = new Set(), crownOf = (t) => (t.avatar.paint && t["avatar/headcoat"] !== undefined ? "avatar/headcoat" : "avatar/head"), headOf = (t) => parts(t).find((p) => p.property === crownOf(t))?.mesh;
 
 
 const held = new Map(), stale = (t) => { const is = laid.get(t); return asking.has(t) || nexts.has(t) || behind.has(t) || (!!is && is !== t.avatar.drawn); }, bodyOf = (t) => laid.get(t) || t.avatar.drawn, selfs = (t) => bodyOf(t) === asCard?.drawn && told.get(t)?.[0] === "", comesOut = (t) => {const $r=$run.rule,$t=$run.thing;try{ if (far.has(t) && looms(t, eyed())) return; const was = held.get(t); $run.rule=2;if (t.avatar === undefined || !stale(t) || selfs(t) || (was !== undefined && was !== bodyOf(t))) return leaves(t); trunks.delete(t); if (was === undefined) { held.set(t, bodyOf(t)); wakes(); };$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}};
@@ -270,7 +279,14 @@ const limited = (t, part, lods, lod) => {
   if (part === "body" && limit && t.avatar.home && t["avatar/stead"]) glimpsed(t, asRead(t), broad);
   near?.wake?.(); nears(t);
 };
-const BODIES = ["avatar/coat", "avatar/lookcoat"];
+
+
+const bodyPart = (t) => {
+  const by = t.avatar.lies % 16;
+  if (by >= 8 && t["avatar/lookcoat"] !== undefined) return "avatar/lookcoat";
+  if (by && t["avatar/coat"] !== undefined) return "avatar/coat";
+  return t["avatar/turning"]?.all ? "avatar/turning" : "avatar/art";
+};
 
 
 const isHead = (part) => part === "avatar/head" || part === "avatar/headcoat";
@@ -278,20 +294,66 @@ const falls = (t, part) => {const $r=$run.rule,$t=$run.thing;try{
   const crown = isHead(part);
   if (part in WAYS && !halted.has(part)) { halted.add(part); ran.delete(part); for (const u of $havingAt($s10, part)) {let $g2=$run.rule=$runs($run.thing=u);one(relies, u);;};$run.rule=$r;$run.thing=$t; }
   drawnAs.get(t)?.delete(part);
-  if (t.avatar === undefined || (part === "avatar/turning" && !t[part]?.all)) return;
+  if (t.avatar === undefined || part !== (crown ? crownOf(t) : bodyPart(t))) return;
   if (crown) { crowned.delete(t); if (bodied.has(t)) trunks.add(t); } else { bodied.delete(t); trunks.delete(t); }
   held.delete(t); if (t["avatar/stead"] === false) rises(t);
 }finally{$run.rule=$r;$run.thing=$t}};
 
 const plain = new Map(),  onCards = art.stead === "avatar/seat"; const figures = !blank && (art.stead === true || onCards); const broad = broadAs(body()), drops = (t) => { plain.delete(t); held.delete(t); trunks.delete(t); recast.delete(t); }, leaves = (t) => {
   if (!firstWorn.length && t.player === me && t.avatar?.home && bodied.has(t)) { const at = plain.get(t); if (at !== undefined) firstWorn.push(at, page.elapsed - at); }
-  drops(t); if (t["avatar/stead"]) t["avatar/stead"] = false; bodies.smooths?.(t); },  seated = (t) => !onCards || t["avatar/seat"] > 0,  bodied = new Map(), bodies1 = (t) => bodied.has(t) || bodied.set(t, page.elapsed), goes = (t) => {const $r=$run.rule,$t=$run.thing;try{ if (!seated(t)) bodies1(t); else if (!whole || t["avatar/stead"] !== true) leaves(t); else {$run.rule=2;if (looms(t, eyed())) return; else if (crowned.has(t) || far.get(t)?.body > 0) comesOut(t); else if (!trunks.has(t)) { trunks.add(t); asksHead(t); };$run.rule=$r;} }finally{$run.rule=$r;$run.thing=$t}}, drawnOwn = (t, lod, part) => {const $r=$run.rule,$t=$run.thing;try{ draws1(t, part); bodies1(t);  if (!t.avatar) return letGo(t); if (whole && !onCards) limited(t, "body", art.lods, lod); if (t.avatar.home) {$run.rule=2;goes(t);;$run.rule=$r;} }finally{$run.rule=$r;$run.thing=$t}},  steads = (t, text, list, worn, grips, dries) => {const $r=$run.rule,$t=$run.thing;try{ if (!figures || ((!whole || t["avatar/stead"] !== true) && (t.avatar.drawn !== "" || (bodied.has(t) && everDrawn.has(t))))) return; $run.rule=2;const look = list ? dressed(text, list, worn, grips, dries) : text; glimpsed(t, look, broad); if (t["avatar/stead"] === false) t["avatar/stead"] = true; if (t["avatar/stead"] === true && !plain.has(t)) plain.set(t, page.elapsed);;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}};
-$run.rule=2;if (figures) { for (const part of ["avatar/art", ...BODIES, "avatar/turning"]) on("drawn", (mesh, of, lod) => {const $r=$run.rule,$t=$run.thing;try{ if (lod < 0) {$run.rule=2;falls(of, part);;$run.rule=$r;} else {$run.rule=2;if (part !== "avatar/turning" || of["avatar/turning"]?.all) drawnOwn(of, lod, part);;$run.rule=$r;} }finally{$run.rule=$r;$run.thing=$t}}, part); if (whole) for (const part of ["avatar/head", "avatar/headcoat"]) on("drawn", (mesh, of, lod) => {const $r=$run.rule,$t=$run.thing;try{ if (lod < 0) {$run.rule=2;return falls(of, part);} $run.rule=2;draws1(of, part); crowned.set(of, part); if (!of.avatar) return letGo(of); limited(of, "head", HEAD_LODS, lod); if (bodied.has(of) && of.avatar.home) goes(of);;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}}, part); page.counts?.("standins", standing); } else if (!blank) {for (const t of $havingAt($s11, "avatar")) {$run.thing=t;leaves(t);;};$run.thing=null;}
+  drops(t); if (t["avatar/stead"]) t["avatar/stead"] = false; bodies.smooths?.(t); },  seated = (t) => !onCards || t["avatar/seat"] > 0,  bodied = new Map(), bodies1 = (t) => bodied.has(t) || bodied.set(t, page.elapsed), goes = (t) => {const $r=$run.rule,$t=$run.thing;try{ if (!seated(t)) bodies1(t); else if (!whole || t["avatar/stead"] !== true) leaves(t); else {$run.rule=2;if (looms(t, eyed())) return; else if (crowned.get(t) === crownOf(t) || far.get(t)?.body > 0) comesOut(t); else if (!trunks.has(t)) { trunks.add(t); asksHead(t); };$run.rule=$r;} }finally{$run.rule=$r;$run.thing=$t}},  steads = (t, text, list, worn, grips, dries) => {const $r=$run.rule,$t=$run.thing;try{ if (!figures || ((!whole || t["avatar/stead"] !== true) && (t.avatar.drawn !== "" || (bodied.has(t) && everDrawn.has(t))))) return; $run.rule=2;const look = list ? dressed(text, list, worn, grips, dries) : text; glimpsed(t, look, broad); if (t["avatar/stead"] === false) t["avatar/stead"] = true; if (t["avatar/stead"] === true && !plain.has(t)) plain.set(t, page.elapsed);;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}};
+const shownPart = (t, part, lod) => {const $r=$run.rule,$t=$run.thing;try{
+  if (!t.avatar) return letGo(t);
+  if (isHead(part)) {
+    if (part !== crownOf(t)) return;
+    crowned.set(t, part);
+    limited(t, "head", HEAD_LODS, lod);
+  } else {
+    if (part !== bodyPart(t)) return;
+    bodies1(t);
+    if (whole && !onCards) limited(t, "body", art.lods, lod);
+  }
+  if (bodied.has(t) && t.avatar.home) {$run.rule=2;goes(t);;$run.rule=$r;}
+}finally{$run.rule=$r;$run.thing=$t}};
+$run.rule=2;if (figures) {
+  const names = ["avatar/art", "avatar/coat", "avatar/lookcoat", "avatar/turning"];
+  if (whole) names.push("avatar/head", "avatar/headcoat");
+  for (const part of names) on("drawn", (_, t, lod) => {const $r=$run.rule,$t=$run.thing;try{
+    if (lod < 0) {$run.rule=2;return falls(t, part);}
+    $run.rule=2;draws1(t, part, lod);
+    shownPart(t, part, lod);;$run.rule=$r;
+  }finally{$run.rule=$r;$run.thing=$t}}, part);
+  page.counts?.("standins", standing);
+} else if (!blank) {for (const t of $havingAt($s11, "avatar")) {$run.thing=t;leaves(t);;};$run.thing=null;}
 const dirty = new Set(), drawnOnce = (t) => { if (!everDrawn.has(t)) { everDrawn.add(t); owe(dirty, t); ahead = false; } };
 
 
-const firsts = new Map(), parting = new Set(), asksFirst = (t, part = "avatar/art") => {const $r=$run.rule,$t=$run.thing;try{ if ((everDrawn.has(t) && t["avatar/stead"] !== true) || firsts.has(t)) return; $run.rule=2;const was = homes(t); if (!firstMade(firsts, t, part, (n, art1) => {const $r=$run.rule,$t=$run.thing;try{ if (t.avatar === undefined) return; if (n !== 0) { comes1(t, 2); $run.rule=2;if (t.player === me) letsEarly();;$run.rule=$r; } $run.rule=2;if (n === 0 && art1.third === true && homes(t)) { if (!was) return asksFirst(t, part); if (part === "avatar/art") return owe(parting, t); leaves(t); } else if (art1.third !== true) goes(t); else if (n !== 0 && isDrawn(t, part)) { bodies1(t); goes(t); } drawnOnce(t);;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}})) { goes(t); drawnOnce(t); };$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}};
-const drawnBy = (t) => {const $r=$run.rule,$t=$run.thing;try{ const by = t["avatar/turning"]?.all ? "avatar/turning" : t.avatar.lies % 16 !== 0 && (BODIES.find((p) => t[p] !== undefined) ?? landing.has(t)); if (by === true) return dues(); parting.delete(t); if (by) asksFirst(t, by); else {$run.rule=2;goes(t);;$run.rule=$r;} drawnOnce(t); }finally{$run.rule=$r;$run.thing=$t}};
+
+
+const firsts = new Map(), parting = new Set();
+const asksFirst = (t, part = "avatar/art") => {const $r=$run.rule,$t=$run.thing;try{
+  if ((everDrawn.has(t) && t["avatar/stead"] !== true) || firsts.has(t)) return;
+  $run.rule=2;const was = homes(t);
+  const made = firstMade(firsts, t, part, (n, art1) => {const $r=$run.rule,$t=$run.thing;try{
+    if (t.avatar === undefined) return;
+    if (n !== 0) { comes1(t, 2); $run.rule=2;if (t.player === me) letsEarly();;$run.rule=$r; }
+    if (art1.third !== true) {$run.rule=2;goes(t);;$run.rule=$r;}
+    else {$run.rule=2;if (n === 0 && homes(t)) {
+      if (!was) return asksFirst(t, part);
+      if (part === "avatar/art" || part !== bodyPart(t)) return owe(parting, t);
+      leaves(t);
+    } else if (n !== 0 && isDrawn(t, part)) shownPart(t, part, drawnAs.get(t).get(part));;$run.rule=$r;}
+    $run.rule=2;drawnOnce(t);;$run.rule=$r;
+  }finally{$run.rule=$r;$run.thing=$t}});
+  if (!made) { goes(t); drawnOnce(t); };$run.rule=$r;
+}finally{$run.rule=$r;$run.thing=$t}};
+const drawnBy = (t) => {const $r=$run.rule,$t=$run.thing;try{
+  const part = bodyPart(t);
+  if (part === "avatar/art" && t.avatar.lies % 16 && landing.has(t)) return dues();
+  parting.delete(t);
+  if (part === "avatar/art") {$run.rule=2;goes(t);;$run.rule=$r;} else asksFirst(t, part);
+  drawnOnce(t);
+}finally{$run.rule=$r;$run.thing=$t}};
 const watch = (t) => { if (t.avatar === undefined || !laid.get(t)) return; const b = bitsOf(t), s = stands.get(t); if (s !== b && (everDrawn.has(t) || (s & ~b) !== 0 || (b & ~s & ART) !== 0)) one(relies, t); };;$run.rule=3;
 
 on("kind", watch);
@@ -370,9 +432,15 @@ const faced = (t, { P, who }) => { t.avatar.face = Float32Array.from(FACE, (_, i
 const coats = (t, k, first) => {const $r=$run.rule,$t=$run.thing;try{
   $run.rule=2;const all = parted(t, k), own = hasAuthority(t), { coat, ink } = first && own && !as(k.drawn) && all.has.every((part) => ran.has(part)) ? all : parted(t, k, true); stands.set(t, bitsOf(t));
   if (!own || coat === all.coat) soon.delete(t); else { soon.add(t); if (first) { late.set(t, false); waits.add(t); gpu.readBuffer(bones, 0, 4).then(() =>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return  late.delete(t) && turned(t, false);}finally{$run.rule=$r;$run.thing=$t}}); } }
+  const seen = drawnAs.get(t), was = seen && bodyPart(t), crown = seen && crownOf(t);
   const given = all.has.some((part) => t[part] === undefined); gives(t, all.has); lain(t.avatar, coat % 32, coat >> 5, ink);;$run.rule=$r;
   
   if (t["avatar/turning"]?.all) t["avatar/turning"].all = 0;
+  if (seen) {
+    const body = bodyPart(t), head = crownOf(t);
+    if (crown !== head && seen.has(head)) shownPart(t, head, seen.get(head));
+    if (was !== body && seen.has(body)) shownPart(t, body, seen.get(body));
+  }
   
   
   $run.rule=2;if (first && own && coat === all.coat && all.has.length !== 0) { landing.set(t, k.drawn); dues(); } else if (given && !own) owe(dirty, t);;$run.rule=$r;
@@ -465,7 +533,7 @@ on("meshed", (mesh, of) => {const $r=$run.rule,$t=$run.thing;try{ if (recast.siz
 
 
 const filed = new Map(), by = new Map(), names = new Map(), came = [], letters = new TextDecoder();
-const nofile = (name) => void Promise.reject(sentence("person-nofile", new Error(room.build ? `avatar: "${name.slice(0, 80)}" is no file of yours and no JSON text of a person: the head of lib/avatar/person.js says how one is written` : `avatar: ${[...(by.get(name) ?? [])].filter((t) => t.avatar !== undefined).map((t) => { const at = fieldOf(t, name); return `${at === "person" ? "the person" : at} of ${kindOf(t)}`; }).join(", ") || "a field of a person"} is no file of the game's and no JSON text of a person. ${BUILT}; the head of lib/avatar/person.js says how one is written`)));
+const nofile = (name) => { const who = [...(by.get(name) ?? [])].filter((t) => t.avatar !== undefined).map((t) => { const at = fieldOf(t, name); return `${at === "person" ? "the person" : at} of ${kindOf(t)}`; }).join(", ") || "a field of a person"; Promise.reject(sentence("person-nofile", new Error(room.build ? `avatar: "${name.slice(0, 80)}" is no file of yours and no JSON text of a person, and ${who} says it: the head of lib/avatar/person.js says how one is written` : `avatar: ${who} is no file of the game's and no JSON text of a person. ${BUILT}; the head of lib/avatar/person.js says how one is written`))); };
 const asks = (name) => {
   let saved = false;
   const comes = (b) => { said.delete(name); dues(); came.push(name, b ? letters.decode(b) : null); };

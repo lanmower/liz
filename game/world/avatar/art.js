@@ -30,7 +30,7 @@ import { DYEASKED, DYELAID } from "./hairdye.js";
 import { PIECED } from "./pieced.js";
 import { RIGGED } from "./rigged.js";
 import "./spinning.js";
-import { avatarWordShares, avatarWordLight, avatarWorded, avatarHash, avatarBlot, avatarFlower, avatarLaid, avatarWebbed, PRINTFAR, printShare } from "./prints.js";
+import { avatarHash, avatarBlot, avatarFlower, avatarLaid, avatarWebbed, PRINTFAR, printShare } from "./prints.js";
 import { noise3 } from "../noise/noise.js";
 import * as LIES from "./lies.js";
 import { HANDED, avatarHand, handPainted } from "./handpaint.js";
@@ -422,9 +422,7 @@ ${PRINTFAR}
 ${avatarHash.wgsl}
 ${avatarLaid.wgsl}
 ${avatarWebbed.wgsl}
-${avatarWordShares.wgsl}
-${avatarWordLight.wgsl}
-${avatarWorded.wgsl}
+${LIES.colors}
 ${through ? "" : drape("avatarRelief()")}
 ${avatarLine}
 ${through ? avatarGrain.wgsl : ""}
@@ -483,12 +481,10 @@ ${EASED(F.elbow, F.knee)}fn vertex(v: VertexInput, k: Thing) -> VertexOutput {
   // Without surface relief, cotton and denim read only the last third of
   // the drape. Resolve the layer and UV bounds here, once per vertex.
   ${through ? "" : `let pattern_ = c.what.y >> 24u;
-  let cached_ = pattern_ > ${PR.speckle}u && pattern_ < ${PRINTS.length}u && pattern_ != ${PR.fade}u && pattern_ != 22u && pattern_ != ${PR.web}u;
-  if (!avatarRelief() && cell_ >= 100u && cell_ < 107u && (matter_ == ${M.cloth}u || matter_ == ${M.denim}u) && (pattern_ == 0u || cached_) && (c.what.z & ${(8 << 8) | (3 << 17)}u) == 0u) {
+  if (!avatarRelief() && cell_ >= 100u && cell_ < 107u && (matter_ == ${M.cloth}u || matter_ == ${M.denim}u) && pattern_ < ${PRINTS.length}u && pattern_ != 22u && (c.what.z & ${(8 << 8) | (3 << 17)}u) == 0u) {
     c.what.z |= ${PLAIN}u;
     let dn_ = cell_ - 100u; let di_ = avatarDrapes[dn_ >> 2u][dn_ & 3u];
     c.what.w |= select(255u, di_, dn_ < 6u && di_ < textureNumLayers(drapeWay)) << 24u;
-    c.strip /= max(f32(c.what.z >> 24u) / 500.0, 0.004);
     let e_ = 1.5 / f32(textureDimensions(drapeWay).y);
     c.uv.y = (clamp(c.uv.y, e_, 1.0 - e_) + 2.0) / 3.0;
     c.shade.z = f32(avatarDrapes[1].w == 1u);
@@ -520,17 +516,23 @@ ${SENDS}fn fragment(c: VertexOutput) -> ${through ? "vec4f" : "Painted_"} {
   if (!isWord && m == ${M.skin}u) { let says9 = avatarSkinSaid(-c.shade.z); rough = says9.x; soft = says9.y; sheen = 0.2; tone *= ${BLOODED("c.shade.w")}; }
   // Skin, cotton and denim without coatings have no other layers to read at this scale.
   // All materials share the rim, emission and final color below.
+  var ink9 = 0.0;
+  if (print > 0u && print < ${PRINTS.length}u && print != 22u && psize > 0.0) {
+    let l9 = abs(cross(dpdx(c.rest), dpdy(c.rest)));
+    var q = c.strip;
+    if (isWord) { q = avatarLaid(c.rest.x, c.rest.y, c.rest.z, l9.x, l9.y, l9.z); }
+    if (print == ${PR.web}u) { q = avatarWebbed(c.rest.x, c.rest.y - c.strip.y, c.rest.z); }
+    q /= max(psize, 0.004);
+    ${printShare()}
+    ink9 = share9;
+  }
   ${through ? "" : `if (!avatarRelief() && (c.what.z & ${PLAIN}u) != 0u) {
     if (back) { tone = avatarLining(c.what, tone); }
     else if (isCloth) {
       var f = vec2f(1.0, 0.5);
       let layer = c.what.w >> 24u;
       if (layer < 255u) { f = textureSampleLevel(drapeWay, linearSampler, c.uv, i32(layer), 0.0).ba; }
-      if (print > 0u && psize > 0.0) {
-        let w = fwidth(c.strip);
-        let share = avatarPrintInk(print, c.strip, max(w.x, w.y));
-        tone = mix(tone, select(vec3f(0.5), avatarUnpack(c.what.y), share > 0.0), abs(share));
-      }
+      if (ink9 != 0.0) { tone = mix(tone, select(vec3f(0.5), avatarUnpack(c.what.y), ink9 > 0.0), abs(ink9)); }
       let lay = select(0.5, f.y, c.shade.z > 0.5);
       if (m == ${M.denim}u) {
         tone = avatarDouble(tone, px, edge) * avatarWash(c, edge, ao, first.g);
@@ -561,21 +563,22 @@ ${SENDS}fn fragment(c: VertexOutput) -> ${through ? "vec4f" : "Painted_"} {
       let li = cell - 1u; var pic = vec3f(0.6, 0.0, 0.0); if (li < textureNumLayers(wordPaint)) { pic = wordPaint(c.uv, li).rgb; } if (pic.r < max(pic.g, pic.b)) { fab = 0u; }
       ${through ? "way = vec3f(0.5, 0.5, 0.0);" : `if (li < textureNumLayers(wordWay)) { let e = 1.5 / f32(textureDimensions(wordWay).y); let y = clamp(c.uv.y, e, 1.0 - e); way.z = wordWay(vec2f(c.uv.x, (y + 2.0) / 3.0), li).r;
         if (avatarRelief()) { way.x = wordWay(vec2f(c.uv.x, y / 3.0), li).r; way.y = wordWay(vec2f(c.uv.x, (y + 1.0) / 3.0), li).r; } }`}
-      tone = avatarWorded(pic, first, avatarUnpack(c.what.y), avatarTone(f32(c.what.w))); let ws9 = avatarWordShares(pic); word9 = vec2f(ws9.w * (1.0 - ws9.z), avatarWordLight(pic, ws9.xyz)); if ((flag & 2u) != 0u) { tone *= 0.3; }
+      ${LIES.dyed}
       // (4 on a word's corner: its third tone is their own skin, a foot in a sandal, and takes light as their skin does: as leather it was gray in its shade, where the leg over it is warm)
       if ((flag & 4u) != 0u) { soft = max(soft, smoothstep(0.2, 0.4, (pic.b - max(pic.r, pic.g)) / max(pic.b, 0.001))); }
       // (A SHOE IS AS SMOOTH AS ITS PICTURE SAYS, so leather has one clear light on its toe, and what of it is near black sends half of the sky's light that a paler one does: all of it lay over black shoes as a gray, beside trousers as black as they. A thigh boot is one up to its rim: 16 on a word's corner)
       let steel = step(0.5, way.z); metal = steel; rough = max(select(way.z * 2.0, way.z * 2.0 - 1.0, steel > 0.5), 0.35); sheen = 0.3; if (steel < 0.5) { if (c.rest.y < 0.6 || (flag & 16u) != 0u) { sheen = 0.0; metal = 1.0 - smoothstep(0.02, 0.07, max(tone.r, max(tone.g, tone.b))); } else { let r = max(1.0 - rough, 0.1); rough = 1.0 - r * r; } }
       // (a shoe is of its matter where it is of its first tone, its upper: its sole and its laces, the other two, are as they are painted. It is so up a thigh boot's whole shaft. And where a place is of it but for a hair, it is all of it: a store's picture holds a trace of another tone in squares of four by four texels, and where leather was mixed to a hair under a roughness of 1 the lights gave it the sky's mirror, in small gray squares on a black boot. A head, a hat and a thing in the hand are as they are painted all over)
-      ${through ? "" : `if (isWord && responds && c.rest.y < 0.9 && abs(c.rest.x) < 0.3 && !(laid == ${M.glass}u && fab == ${FB.vinyl}u)) { let w9 = avatarWordShares(pic); response = saturate(1.15 - 1.3 * w9.w * (w9.y + w9.z)) * (1.0 - steel); }`}
+      ${through ? "" : `if (isWord && responds && c.rest.y < 0.9 && abs(c.rest.x) < 0.3 && !(laid == ${M.glass}u && fab == ${FB.vinyl}u)) { response = saturate(1.15 - 1.3 * ws9.w * (ws9.y + ws9.z)) * (1.0 - steel); }`}
     }
     ${through ? "" : `if (avatarRelief()) { let d = vec2f(way.x * 2.0 - 1.0, 1.0 - way.y * 2.0);
     n = avatarFrame_(n, dpdx(rel_), dpdy(rel_), dpdx(c.uv), dpdy(c.uv), d, sqrt(max(1.0 - dot(d, d), 0.05))); }`}
   }
-  // PRINTS, by the way round the limb or the trunk; a word's, on the plane its face lies nearest (prints.js avatarLaid: l9, the face's way, by how the place changes over the glass)
-  if (print > 0u && print < ${PRINTS.length}u && print != 22u && psize > 0.0) { let l9 = abs(cross(dpdx(c.rest), dpdy(c.rest))); var q = c.strip; if (isWord) { q = avatarLaid(c.rest.x, c.rest.y, c.rest.z, l9.x, l9.y, l9.z); } if (print == ${PR.web}u) { q = avatarWebbed(c.rest.x, c.rest.y - c.strip.y, c.rest.z); } q /= max(psize, 0.004); let two = avatarUnpack(c.what.y); let lum = vec3f(0.3, 0.6, 0.1);
-    ${printShare()}
-    tone = mix(tone, select(two, two * dot(tone, lum) / max(dot(first, lum), 0.02), isWord), max(share9, 0.0)); tone = mix(tone, vec3f(0.5), max(-share9, 0.0)); }
+  if (ink9 != 0.0) {
+    let two = avatarUnpack(c.what.y); let lum = vec3f(0.3, 0.6, 0.1);
+    let second = select(two, two * dot(tone, lum) / max(dot(first, lum), 0.02), isWord);
+    tone = mix(tone, select(vec3f(0.5), second, ink9 > 0.0), abs(ink9));
+  }
   if ((isCloth || print == 22u) && edge < 0.038 + px) {
     // A HEM: turned under and sewn, as wide as its cloth asks; a knit's is a rib.
     let hemW = select(select(0.016, 0.034, m == ${M.knit}u), 0.012, m == ${M.leather}u);

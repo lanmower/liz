@@ -1,7 +1,7 @@
 import { newId, desk, dropId, tell, Budget, numberOf, isView } from "./desk.mjs";
 import { buffers, bufferOf, settleBuffers, settleListed, sentAt, remakeBuffers } from "./buffers.mjs";
 import { textures, textureOf, ownTexture, settleTextures, addTextures, dropLoose, buildMips, blit, widen, pack, heightAsked, pendingPictures, isComing, comings, orderComings, pressTextures, remakeTextures } from "./textures.mjs";
-import { drawPass, drawList, drawCorners, wipe, makeGroup, settlePrograms, sweepPrograms, pendingPrograms } from "./programs.mjs";
+import { drawPass, drawList, drawCorners, wipe, makeGroup, settlePrograms, sweepPrograms, pendingPrograms, isStuck, shelve } from "./programs.mjs";
 import { Unit, units, work, isTold, settleUnit, unitKey, isCalm, entryOf, hasLiveCount, counterOf, formatsNow, depthOf, isBackdrop } from "./units.mjs";
 import { parts, settleMeshes, afterSee, partsOf, relieve } from "./meshes.mjs";
 import { settleShort } from "./short.mjs";
@@ -12,6 +12,7 @@ import * as memory from "../core/memory.mjs";
 import * as world from "../core/world.mjs";
 import * as players from "../net/players.mjs";
 import { canvas, glass, picks } from "../device/device.mjs";
+import { own } from "../device/me.mjs";
 
 const SLOTS = 512, SLOT_WORDS = 64, MOST_EYES = 4, FIRST_WAIT_MS = 20000, CLEAR = [0, 0, 0, 0];
 const slotBytes = new ArrayBuffer(SLOTS * SLOT_WORDS * 4), slotU = new Uint32Array(slotBytes), slotF = new Float32Array(slotBytes), slotAll = new Uint8Array(slotBytes);
@@ -91,8 +92,8 @@ export const live = { main: mains[0], mainCamera: null, cameras: [], covered: fa
 
 function lookOut(n, thing, css, rect) {
   const view = mains[n], size = heightAsked(), wide = desk.screenWide * rect[2], high = desk.screenHigh * rect[3];
-  if (size === null) { desk.wide = Math.max(1, Math.round(wide)); desk.high = Math.max(1, Math.round(high)); desk.squares = false; }
-  else { const [w, h] = size; desk.high = Math.max(1, Math.round(h)); desk.wide = Math.max(1, Math.round(w > 0 ? w : (h * wide) / high)); desk.squares = true; }
+  if (size === null) { const scale = own.renderScale; desk.wide = Math.max(1, Math.round(wide * scale)); desk.high = Math.max(1, Math.round(high * scale)); desk.squares = false; desk.isScaled = scale < 1; }
+  else { desk.isScaled = false; const [w, h] = size; desk.high = Math.max(1, Math.round(h)); desk.wide = Math.max(1, Math.round(w > 0 ? w : (h * wide) / high)); desk.squares = true; }
   desk.glassWide = css[0] * rect[2]; desk.glassHigh = css[1] * rect[3];
   if (thing) readThing(view, thing); else view.isShut = true;
   view.resolution = { x: desk.wide, y: desk.high }; if (view.isShut) { view.fov = view.fov > 0 ? view.fov : 1; view.at.space = 1; }
@@ -113,7 +114,56 @@ function hasNoCamera(asked) {
   return typeof things?.[Symbol.iterator] === "function" && things[Symbol.iterator]().next().done === true;
 }
 
-function chosen(p) {
+let held = new Map();
+const WARMING = 0, READY = 1, STUCK = 2, refused = new Set();
+const warming = new Map(), chosen = (p) => held.get(p) ?? wants(p);
+function settleChoice(budget) {
+  const wanted = new Map(desk.registry.passes.map((p) => [p, wants(p)]));
+  const isSwitch = glass.drawn && [...wanted].some(([p, is]) => held.has(p) && held.get(p) !== is);
+  if (isSwitch) {
+    const asked = [...wanted].filter(([, is]) => is).map(([p]) => p.label).join();
+    if (refused.has(asked)) return;
+    const warmth = isWarm(wanted, budget);
+    if (warmth === STUCK) { refused.add(asked); shelve([...warming.values()].flatMap((unit) => [unit.now?.program, unit.next?.program].filter(Boolean))); stopWarming(); }
+    if (warmth !== READY) return;
+  }
+  held = wanted;
+  stopWarming();
+}
+function stopWarming() {
+  for (const unit of warming.values()) unit.drop();
+  warming.clear();
+}
+const isSubbed = (part) => part.model !== null && !desk.registry.world.files.get(part.path)?.items.has("fragment") && !part.isLoose || part.isLoose;
+function isWarm(wanted, budget) {
+  const storing = storedBy((p) => wanted.get(p));
+  let isReady = true, hasStuck = false;
+  const warm = (p, part, look, each, name) => {
+    let unit = warming.get(p.label + " " + name);
+    if (!unit) { warming.set(p.label + " " + name, (unit = new Unit(p, part, look, each, false))); unit.isWarm = true; }
+    settleUnit(unit, budget);
+    const program = (unit.next ?? unit.now)?.program;
+    if (program && isStuck(program)) hasStuck = true;
+    if (!(unit.now?.program.isReady && unit.next === null) && unit.lost === "" && unit.fault === null) isReady = false;
+  };
+  for (const [p, is] of wanted) {
+    if (!is) continue;
+    const s = states.get(p.pass);
+    try {
+      if (desk.registry.kindOf(p) !== "draw") { if (!s?.one) warm(p, null, null, false, ""); continue; }
+      for (const part of parts.values()) {
+        if (s?.units.has(part.path) || !isDrawnBy(p, part, storing)) continue;
+        const subbed = isSubbed(part);
+        if (!subbed) warm(p, part, null, false, part.path);
+        for (const [k, sub] of part.subs) warm(p, part, sub.look, false, part.path + "|" + k);
+        if (!subbed && (part.isCopied || part.isLoose) && part.e.instances === undefined) warm(p, part, null, true, part.path + "|each");
+      }
+    } catch { continue; }
+  }
+  return hasStuck ? STUCK : isReady ? READY : WARMING;
+}
+
+function wants(p) {
   const { pass } = p, { benchmark } = desk;
   if (pass.quicker !== undefined && benchmark > numberOf(pass.quicker, desk.detail)) return false;
   if (pass.slower !== undefined && !(benchmark > numberOf(pass.slower, desk.detail))) return false;
@@ -122,8 +172,11 @@ function chosen(p) {
   if (canvas.antialias && pass.antialias === undefined && desk.registry.passes.some((q) => q !== p && q.pass.antialias === true && q.file === p.file && q.targets.join() === p.targets.join())) return false;
   return true;
 }
+function storedBy(isChosen) {
+  const out = new Set(); for (const p of desk.registry.passes) if (p.pass.surfaces === true && desk.registry.kindOf(p) !== "compute" && isChosen(p)) { try { out.add(desk.registry.storedBy(p).pass); } catch (error) { tell(error, p.file); } } return out;
+}
 function stores() {
-  const out = new Set(); for (const p of desk.registry.passes) if (p.pass.surfaces === true && desk.registry.kindOf(p) !== "compute" && chosen(p)) { try { out.add(desk.registry.storedBy(p).pass); } catch (error) { tell(error, p.file); } } drawnKey = unitKey() + " " + partsSeen + " " + [...out].map((q) => q.label).join(); return out;
+  const out = storedBy(chosen); drawnKey = unitKey() + " " + partsSeen + " " + [...out].map((q) => q.label).join(); return out;
 }
 let drawnKey = "";
 function rests(p) {
@@ -149,11 +202,11 @@ function drawingOf(p, storing, budget) {
     const isOver = p.entry === "overlay", colours = p.targets.length > (depthOf(p) ? 1 : 0), used = new Set();
     for (const part of parts.values()) {
       let takes; try { takes = isDrawnBy(p, part, storing); } catch (error) { tell(error, part.path); continue; } if (!takes) continue;
-      const subbed = part.model !== null && !desk.registry.world.files.get(part.path)?.items.has("fragment") && !part.isLoose || part.isLoose;
+      const subbed = isSubbed(part);
       const add = (id, look, name) => { used.add(name); let u = s.units.get(name); if (!u) s.units.set(name, (u = new Unit(p, part, look, false, false))); u.look = look; const each = part.isCopied || part.isLoose ? name + "|each" : null; let alone = null; if (each && part.e.instances === undefined) { used.add(each); alone = s.units.get(each); if (!alone) s.units.set(each, (alone = new Unit(p, part, look, true, false))); alone.look = look; } s.entries.push({ id, unit: u, alone, part }); };
       if (!subbed) add(part.id, null, part.path); for (const [k, sub] of part.subs) add(sub.id, sub.look, part.path + "|" + k);
       const blend = { ...(part.e.pipeline ?? {}), ...(p.pass.pipeline ?? {}) };
-      if (isOver) s.overs.push(part.id); else if (isBackdrop(blend)) s.backs.push(part.id); else { if (!part.blend) s.solids.push(part.id); if (colours && (part.blend || part.mixes)) s.overs.push(part.id); }
+      if (isOver) s.overs.push(part.id); else if (isBackdrop(blend)) { if (colours || blend.stencilFront || blend.stencilBack) s.backs.push(part.id); } else { if (!part.blend) s.solids.push(part.id); if (colours && (part.blend || part.mixes)) s.overs.push(part.id); }
     }
     for (const [name, u] of s.units) if (!used.has(name)) { u.drop(); s.units.delete(name); }
     s.solids = new Uint32Array(s.solids); s.overs = new Uint32Array(s.overs); s.backs = new Uint32Array(s.backs); s.live = s.entries.filter((e) => hasLiveCount(e.part.e));
@@ -446,12 +499,12 @@ export function draw(seconds, dt) {
   if (desk.engine.draw_fields()) desk.gen++;
   desk.engine.draw_submit(); dropLoose(); desk.engine.draw_begin(true); drawsBegun = 0; looked.length = 0; written.clear(); live.kept = live.held = 0;
   const display = ownTexture("the display", desk.screenWide, desk.screenHigh, 1, "rgba8unorm"), apart = alike || desk.wide !== desk.screenWide || desk.high !== desk.screenHigh || desk.capturing === "bare", surface = apart ? ownTexture("the surface", desk.wide, desk.high, 1, "rgba8unorm") : display, screen = { display, surface };
-  running.clear(); making.clear(); order(); noteWrites(); const storing = stores(), linking = new Budget(glass.drawn ? 8 : Math.max(40, Math.min(500, desk.meshMs))); let shown = false, whole = true;
+  settleChoice(new Budget(glass.drawn ? 4 : 30)); running.clear(); making.clear(); order(); noteWrites(); const storing = stores(), linking = new Budget(glass.drawn ? 8 : Math.max(40, Math.min(500, desk.meshMs))); let shown = false, whole = true;
   for (let i = 0; i < count; i++) {
     const main = mains[i], steps = []; if (i > 0) written.clear(), written.add(display.id + ":0"); desk.glassWide = css[0] * rects[i][2]; desk.glassHigh = css[1] * rects[i][3];
     for (const p of passOrder) { let step = null; try { step = plan(p, main, i, screen, storing, linking); } catch (error) { tell(error, p.file + " in the pass '" + p.label + "'"); } if (step) { steps.push(step); if (p.targets.includes("surface") || p.targets.includes("display")) shown = true; } }
     desk.engine.draw_rows(); camera(FIXED.main, main); for (const step of steps) encode(step, screen);
-    if (apart) { const [x, y, w, h] = placeOf(rects[i], surface); if (i === 0) { written.add(display.id + ":0"); drawPass({ colours: [{ id: display.id }], items: [] }); } blit(surface, display, x, y, w, h); } if (alike) flush();
+    if (apart) { const [x, y, w, h] = placeOf(rects[i], surface); if (i === 0) { written.add(display.id + ":0"); drawPass({ colours: [{ id: display.id }], items: [] }); } blit(surface, display, x, y, w, h, desk.isScaled ? "grow" : "lay"); } if (alike) flush();
   }
   desk.glassWide = css[0]; desk.glassHigh = css[1]; glassView(overGlass); { const steps = []; for (const p of passOrder) { let step = null; try { step = plan(p, mains[0], null, screen, storing, linking); } catch (error) { tell(error, p.file + " in the pass '" + p.label + "'"); } if (step) { steps.push(step); shown = true; } } desk.engine.draw_rows(); camera(FIXED.glass, overGlass); for (const step of steps) encode(step, screen); }
   for (const p of desk.registry.passes) { const s = states.get(p.pass); if (s && s.isWhole === false && p.pass.spared !== true) whole = false; }

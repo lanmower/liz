@@ -1112,11 +1112,11 @@ export function read(text, how, tabled = null) {
     if (toBe?.own && !beastly && !kin && eyes.count > 1) {
       P.face.own = whichHead(P.face.shape, { skin: P.skin.tone, full: heavyOf(P), age: P.face.age, old: toBe.old, east: toBe.east, number: hashOf(P.face.shape ?? '') >>> 3 });
       const own = HEADS[P.face.own - 1];
-      for (const k in PLAINEYES) if (!some(e.got(k))) eyes[k] = PLAINEYES[k];
-      eyes.lash = own.lash * (some(e.got('lash')) ? eyes.lash : 1);
-      if (!some(e.got('lid'))) eyes.lid = own.lid;
-      own.line?.forEach((v, i) => { const k = ['liner', 'wing'][i]; if (!some(up.got(k))) P.face.makeup[k] = v; });
-      if (!some(m.got('curve'))) P.face.mouth.curve = SMILES;
+      for (const k in PLAINEYES) if (e.got(k) === undefined) eyes[k] = PLAINEYES[k];
+      eyes.lash = own.lash * (e.got('lash') !== undefined ? eyes.lash : 1);
+      if (e.got('lid') === undefined) eyes.lid = own.lid;
+      own.line?.forEach((v, i) => { const k = ['liner', 'wing'][i]; if (up.got(k) === undefined) P.face.makeup[k] = v; });
+      if (m.got('curve') === undefined) P.face.mouth.curve = SMILES;
     }
     else if (P.face.shape) say('face.shape', 'that sculpt needs an adult human woman with two eyes'); delete P.face.shape;   
     

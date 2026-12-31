@@ -13,7 +13,7 @@ export const listed = ["tonemap", "exposure", "eyeSeconds", "bloom", "pixelArt",
 export const textures = {
   
   bloom8: { format: "rgba16float", size: 0.125, onRead: () => $later("tone/bloom.js", () => import("./bloom.js")) },
-  squared: { format: "rgba16float", size: [SQUARES, SQUARES], onRead: () => $later("tone/grid.js", () => import("./grid.js")) },
+  squared: { format: "rgba16float", size: [SQUARES, SQUARES], onRead: () => $later("tone/grid.js", () => Promise.all([import("./grid.js"), import("./squares.js")]).then((m) => m[0])) },
   
   surface: { size: "asked" },
 };

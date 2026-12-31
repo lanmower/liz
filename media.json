@@ -527,6 +527,8 @@
    "game/world/lib/voice.js",
    "game/world/lib/worn.js",
    "game/world/liftcar.js",
+   "game/world/light/brings-base.js",
+   "game/world/light/brings-sub.js",
    "game/world/light/budget.mjs",
    "game/world/light/cascade.js",
    "game/world/light/ease.js",
@@ -737,6 +739,7 @@
    "game/world/salvagebay.js",
    "game/world/sashglass.js",
    "game/world/script83.js",
+   "game/world/sdf/ground.js",
    "game/world/sdf/levels.js",
    "game/world/sdf/out.js",
    "game/world/sdf/paint.js",
@@ -891,6 +894,7 @@
    "spawn/device/natives.mjs",
    "spawn/device/page.css",
    "spawn/device/page.mjs",
+   "spawn/device/parcel.mjs",
    "spawn/device/progress.mjs",
    "spawn/device/reader.mjs",
    "spawn/device/shell.mjs",
@@ -899,6 +903,8 @@
    "spawn/device/store.mjs",
    "spawn/device/travel.mjs",
    "spawn/device/typing.mjs",
+   "spawn/device/vector.mjs",
+   "spawn/device/whole.mjs",
    "spawn/draw/buffers.mjs",
    "spawn/draw/cameras.mjs",
    "spawn/draw/ceiling.mjs",
@@ -924,6 +930,7 @@
    "spawn/draw/textures.mjs",
    "spawn/draw/track.mjs",
    "spawn/draw/units.mjs",
+   "spawn/draw/unmixed.mjs",
    "spawn/draw/unpack.mjs",
    "spawn/draw/unpacking.mjs",
    "spawn/draw/writer.mjs",
@@ -1106,7 +1113,20 @@
    "media/fd5dc8337a58a3b1c1e28946.png",
    "media/fda3f5dc57a0f371d386dec7.json",
    "media/fe2601a86cb22f06cd264228.png"
-  ]
+  ],
+  "pack": {
+   "id": "36a9e019b0f3545f",
+   "parts": [
+    {
+     "at": "spawn-pack/engine-0b80bf4b5838.br",
+     "packed": 1250249
+    },
+    {
+     "at": "spawn-pack/code-41499624839d.br",
+     "packed": 2716029
+    }
+   ]
+  }
  },
  "standIns": [],
  "files": [
@@ -1118,7 +1138,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.7290ddd3bf38eb601e76c0e8d51f76fddec2eca6d8cdd95a24b003fda65dda15.png",
    "bytes": 2417242,
    "sha256": "02b613c21fb08643e7bf8e22824bfb235902432697f8fa7e5fefbd80bf3dc284",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1130,8 +1150,8 @@
    "from": "https://www.spawn.co/core/_/cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png",
    "bytes": 3129457,
    "sha256": "02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5",
-   "kind": "data",
-   "halve": false,
+   "kind": "colour",
+   "halve": true,
    "normal": false
   },
   {
@@ -1166,7 +1186,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.d120cbc1e17339b9952c4e3f04c16f4ae05561f91f16156eb9da93c9e97c60e2.png",
    "bytes": 1732431,
    "sha256": "0debddfaa6304277462a46003bf7fcbffd41b18a0829bf97b06701e93a22dfc4",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1178,7 +1198,7 @@
    "from": "https://www.spawn.co/core/_/cdn/image-u1hxot8he.webp",
    "bytes": 428174,
    "sha256": "0f0ba18c6d371e08f5925eae881db32cd660816c7226fa09466de4717dacd764",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1238,7 +1258,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.f0d3188915e8ecc9e33f023eb9144afb59faa6147c16e1b5d1380452551e2b85.png",
    "bytes": 3107773,
    "sha256": "1edb050dd377e58ea68b2a2438d995e3ac5e543081810a858cbf1f0970d64a27",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1274,7 +1294,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.00a57fd324fdf76dd59226c853d80594c9cce5449e550b7a05ad65f8c9f96274.png",
    "bytes": 1922756,
    "sha256": "20b6fe3cc607f51451b1c6186577bebba15a67846484999d8df639ca61f20fbb",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1346,8 +1366,8 @@
    "from": "https://www.spawn.co/core/_/cdn/value.785ea1edf9f1d806d03e9c69d3d49db1f24d786f12c26a4f369ba929a7a02786.png",
    "bytes": 5386197,
    "sha256": "28d84fabee38d44f04f112603b7c5cce095a00b4d052be43d9a04e4395341d15",
-   "kind": "data",
-   "halve": false,
+   "kind": "colour",
+   "halve": true,
    "normal": false
   },
   {
@@ -1370,7 +1390,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.9de5fc376a1caae2b3419d44ccefcee94d2c79136dbd27cb00cef9aa88a54a45.png",
    "bytes": 2201284,
    "sha256": "2c3dcbafae759f9fcd2409fd9fc9bd8e3ce9b9b53fa95d7f2ac77ec091569829",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1382,7 +1402,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.6f24de3ea093d30a7e50b03b1bf950460605da3a133d9b570a121964497828b5.png",
    "bytes": 1966383,
    "sha256": "2c722490ec85f28c09879616d5bc7a113b5c7f32161ff887cc3b14a6eb82460d",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1394,7 +1414,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.5361fd4e3855a323b5f0be5981211e9fdba70772dc222d52c926909fee8e00b7.png",
    "bytes": 1239048,
    "sha256": "2d3684d894554c6015b1ceb391f5c033e638d179c963a7fb7ecc10328df44297",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1418,7 +1438,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.d243bd9171e946759e61d4d88c965af06e03d4adb101dfdb47b96f32ae117d6f.png",
    "bytes": 3773204,
    "sha256": "325480b01eaa4fcb2f7c9a9e865a8d391fd5e26a00aacf33db0eed279855cfc8",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1562,7 +1582,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.8ac8258e35a321a9bd2e7a163ae904f967f255b9adf83e172f01a6aaf58937e2.png",
    "bytes": 4179843,
    "sha256": "47cea8359f226c07f74d25761ce5bca8023c779c441915e9b582fcf8e76b50d3",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1574,7 +1594,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287.png",
    "bytes": 4985472,
    "sha256": "4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1610,7 +1630,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.fb9a5f44197137981cd8a64cfbeb5d01fd2f62e74aab03932959cd472dfc2d6b.png",
    "bytes": 2173226,
    "sha256": "50f66602e34bb2a205e972f0d8155b3a9c004d1d4da346a3c3dd393da9f5cee2",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1634,7 +1654,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.2b6f0fa430cc9773f2a88c0b71807df9d22af6d12c3827d50beb19efa03a8cbe.png",
    "bytes": 2641080,
    "sha256": "5788438a90edc60a1511ef72cfa28aed71e35f741d20b418f96d5397a11bf087",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1658,7 +1678,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.bc18917fe298af4e4985dd3e4948a4a90dd0b0d61315487c117097bbbfbf855e.png",
    "bytes": 3110317,
    "sha256": "601c65f4d3e2b111e74566f19fb3c3908e31e530b0a5907bde8fb42aa291a924",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1754,7 +1774,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.deb8de5fb46c1ec3d6a6197d859316ace81571457f64818471eea09d3dd00e29.png",
    "bytes": 4203807,
    "sha256": "770120a0e646ddac359fe5881747ca7d03769bf0e1af041451ccb258d1b5c730",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1766,7 +1786,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.e0b9c960309a2ae5a72f1be5eed3ab53255875e3cdaa4802584f7b06a36fed13.png",
    "bytes": 4328010,
    "sha256": "775113e1619ed95b3637a26e91e59176770b89aabd38769f934a6f0dcf39ad63",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1802,7 +1822,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457.png",
    "bytes": 1949907,
    "sha256": "80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1814,7 +1834,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.c3fca2424b3772de64ef3a957ac44bea4ce346c9fa9bb75d813100f1613d4ec3.png",
    "bytes": 4885115,
    "sha256": "81f3b1059f1383ea8c0f8a93a13e769e202c4d8b0279b329787aee6dba0ca5cf",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1862,7 +1882,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.80347663dededf9b1676ce80743da96630bee89e18af1fe52c06553527c23800.png",
    "bytes": 1556606,
    "sha256": "8e85409554fb7af19c2be1982725af730a441ced084eb5df3700d850ef2bf135",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1874,7 +1894,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30.png",
    "bytes": 4298025,
    "sha256": "903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1934,7 +1954,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.bbcbe90a28d0420ba6576f8224cf2ffe24a91080d4e249319ea0167f9a048d38.png",
    "bytes": 2632445,
    "sha256": "9cdd99efdc86d0f95097c84175b0744f3659a59dc4606b2cdf67cda6de041870",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -1946,7 +1966,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.0060dcad7ff4ba4b1de631569c6a02643bc07ede74e32ab0d0eaa901727d5169.png",
    "bytes": 2183349,
    "sha256": "a6561d053b1f03abba894964068be43d054ef5fed3222ca13f1f14c186934345",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -2006,8 +2026,8 @@
    "from": "https://www.spawn.co/core/_/cdn/value.95f3e1f30e883479a243db6e22deb787549b94304a37ed92df4bc6a124dee3b7.png",
    "bytes": 2737537,
    "sha256": "b3bfd2d5137c5a3b569079c66d21991b2c008265c29e0f60ae044383aa3a72ae",
-   "kind": "data",
-   "halve": false,
+   "kind": "colour",
+   "halve": true,
    "normal": false
   },
   {
@@ -2066,8 +2086,8 @@
    "from": "https://www.spawn.co/core/_/cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png",
    "bytes": 2298224,
    "sha256": "be1e3785e5a84cfb40f1807606b7a3ac65527009b779a41ebd64f57ea85a1124",
-   "kind": "data",
-   "halve": false,
+   "kind": "colour",
+   "halve": true,
    "normal": false
   },
   {
@@ -2138,7 +2158,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.360c67e2ebbef9cf821974c71a13d93df87294816fa13d728de80c1e5f035567.png",
    "bytes": 3042112,
    "sha256": "d15d966e5bf9cbc68caddbf08a72f8cbf983b681116d75f08eee2bb5fecdacfb",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -2186,7 +2206,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.76a774dddc3c89df15c135d8f2fdc2fdac3a7ba05857301659921d21f4b3cf3e.png",
    "bytes": 2209675,
    "sha256": "e0ea591ac5f56f9356964a2352911609daa4807c582180f27f8400db53d0abc4",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -2258,7 +2278,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.7519271992722e4a63778b41c4860237a7378865a41d1f79dea900a2b97b6c1d.png",
    "bytes": 2901921,
    "sha256": "ef4eddcde58b8de1fdf14b6eb2a951cf4f2dafaf5d2c0111cb34ce6dfb902d0a",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -2282,7 +2302,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.8f191f600de006dcd2c6ad5ad27fbd31d47972a1b5a5efdc6bd5b97a3852088f.png",
    "bytes": 2807074,
    "sha256": "f5387a8575ceba5e88b6b7bd5812b12fc6fb2da9eb3fdc7088744074f2416c4d",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },
@@ -2306,7 +2326,7 @@
    "from": "https://www.spawn.co/core/_/cdn/value.58816f526d0973275c7cc4154e45ee48b21ee6cb1116091713a95ed52e70c539.png",
    "bytes": 4873729,
    "sha256": "f9202c7cb2ca0e0d94426e74d8b473994f228a56b6a6a29a3942cf6d0d9480ad",
-   "kind": "data",
+   "kind": "colour",
    "halve": false,
    "normal": false
   },

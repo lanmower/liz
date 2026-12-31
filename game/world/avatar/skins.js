@@ -1007,6 +1007,7 @@ import { avatarHash, avatarPrint, avatarPlain, avatarWeb, avatarFlower } from ".
 import { STUFF, listed as stuffs } from "./stuffs.js";
 import { noise2 } from "../noise/noise.js";
 import { dear } from "../light/budget.mjs";
+export const headInk = "(((u32(avatar_ink(k)) >> 2u) | u32(avatar_paint(k))) & 3u)";
 
 export const glints = `fn avatarGlints() -> bool { return (gpuBenchmark <= ${Math.min(dear.benchmark, 3.4028234e38)}); }
 fn avatarGlints_plainer() -> bool { return false; }`;
@@ -1329,10 +1330,7 @@ fn avatarPrinted(kind: f32, x: f32, y: f32, w: f32) -> f32 {
   let id = u32(kind);
   if (id <= ${PRINT.speckle}u || id == ${PRINT.fade}u) { return avatarPlain(kind, x, y, w); }
   if (id == ${PRINT.web}u) { return avatarWeb(x, y, w); }
-  return avatarPrintInk(id, vec2f(x, y), w);
-}
-fn avatarPrintInk(id: u32, uv: vec2f, w: f32) -> f32 {
-  let q = vec2f(uv.x, select(uv.y, clamp(uv.y, 0.0, 3.0), id == ${PRINT.flames}u));
+  let q = vec2f(x, select(y, clamp(y, 0.0, 3.0), id == ${PRINT.flames}u));
   let tone = inkPattern_(${CLOTH}u + id, q, w);
   return tone.x - tone.y;
 }
@@ -1410,7 +1408,7 @@ const own = (b) => (b > 0 ? [b, b + 1] : []), named = (like) => BONES.flatMap((b
 const HEADB = [`q == ${BI.head}u`, ...SOFTS.flatMap((x, i) => (x.on === BI.head ? [`q == ${BONES.length + i}u`] : [])), `(q >= ${CHAINS}u && q < ${RINGS}u)`].join(" || ");
 const LIMBWGSL = `fn avatarLimbs(b: vec4u, w: vec4f) -> vec3f { var o = vec3f(0.0); for (var i = 0u; i < 4u; i++) { let q = b[i]; if (${any(ARMB, "q")}) { o.x += w[i]; } else if (${any(LEGB, "q")}) { o.y += w[i]; } else if (${HEADB}) { o.z += w[i]; } } return o; }`;
 
-export const listed = ["avatarSkinned", "avatarCoat", "avatarCoatOf", "avatarTurns", "avatarLies_", "avatarPainted", "avatarPrinted", "avatarPrintInk", "avatarWeave", "avatarPlace", "avatarOfHead", "avatarAsLimb", "avatarLimbs", "avatarHair"];
+export const listed = ["avatarSkinned", "avatarCoat", "avatarCoatOf", "avatarTurns", "avatarLies_", "avatarPainted", "avatarPrinted", "avatarWeave", "avatarPlace", "avatarOfHead", "avatarAsLimb", "avatarLimbs", "avatarHair"];
 export const shader = `${avatarFbm.wgsl}
 ${avatarCover.wgsl}
 ${avatarFlakes.wgsl}

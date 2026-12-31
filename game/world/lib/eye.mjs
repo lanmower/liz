@@ -49,7 +49,7 @@ $run.rule=2;on("draw", (now) => {const $r=$run.rule,$t=$run.thing;try{
   const off = eye.space !== near[4] || eye.x !== near[5] || eye.y !== near[6] || eye.z !== near[7]; if (off) eye.moves = (eye.moves | 0) + 1;
   if (went || off) { god = !!me?.god; near[0] = Infinity; near[4] = eye.space; near[5] = eye.x; near[6] = eye.y; near[7] = eye.z; if (!god) own.forEach(weighs); }
   const l = near[0], had = eye.ahead, on = near[1] * eye.fx + near[2] * fy + near[3] * eye.fz;
-  eye.own = l; eye.ahead = l === Infinity ? 0 : Math.max(0, Math.min(on, 2 * on - Math.sqrt(Math.max(0, l * l - on * on)) / (fov > 0 ? Math.tan(fov / 2) * Math.hypot(1, w / h) : Infinity)));
+  eye.own = l; eye.ahead = l === Infinity ? 0 : Math.max(0, Math.min(on, 2 * on - Math.sqrt(Math.max(0, l * l - on * on)) / (fov > 0 && h > 0 ? Math.tan(fov / 2) * Math.hypot(1, w / h) : Infinity)));
   
   if (me && !god && fov > 0 && own.size === 0 && LAND.depth !== null) { const over = -LAND.depth(eye.space, eye.x, eye.y, eye.z); if (over > 0 && over < 1e9) eye.ahead = over; }
   if (far) eye.ahead = far;

@@ -52,7 +52,7 @@ import { rounded } from "./skull.js";
 import { paired, lensPaint } from "./glasses.js";
 import { hangsOn, softens, softOf, softRow } from "./soft.js";
 import { posing } from "./plans.js";
-import { listed as skinned, glints } from "./skins.js";
+import { listed as skinned, glints, headInk } from "./skins.js";
 import { listed as made_, stuffMatters } from "./stuffs.js";
 void made_;
 void skinned;
@@ -91,9 +91,8 @@ const headPaint = art.heads ? art.headPaint : null;
 
 const cellOf = (P, f) => 1 + (headPaint && f >= FIRST ? art.heads.easel(f) : 0) + (P.hair ? 64 : 0);
 
-faceSaid.common = !headPaint;
 faceSaid.of = (t, text, P, W = worn(P, art.lacks), two = W && facesOf(P, W, art.heads)) => { if (!art.head) return; const a = t.avatar, own = W && cellOf(P, two[0]), cells = W && (a.home || !tableHome(specs(P), two[0], two[1])) ? own : 128; if (a.cells !== cells) a.cells = cells; };
-for (const [t, all] of known) { const text = t.avatar?.drawn, k = text && all.find((k) => k.drawn === text); if (k) faceSaid.of(t, text, k.P); }
+
 
 export const pipeline = { depthWriteEnabled: true, cullMode: "back" };
 
@@ -323,7 +322,7 @@ export function headed(m, lod, text, home, come, cells, whole) {
   if (!painted) for (let e = 0; e < 2; e++) eyeball(R, NC + e * EY, balls[e], irises[e], RG, SG, wide, Math.min(1, reach[e]), overs[e], fc * 2 + e, sees);
   
   
-  skinned9(R, { ...skin9, sees, spot, tones: headPaint ? tones : headLipTint(tones), lipY, teeth, skin: painted ? 5 : 1, fc, dots: dotted + (W.own >= 0 ? 4 : 0) + (headPaint ? 8 : 0), scalp: (cells >> 6) * combed, nb, eyes: lip && !q9 && !painted ? { balls, mid: hc[0], times: 1000 / hs, lines: P.face.own > 0 && rimLines(p, balls, H, hc[0], 1000 / hs) } : null, over });
+  skinned9(R, { ...skin9, sees, spot, tones: painted ? tones : headLipTint(tones), lipY, teeth, skin: painted ? 5 : 1, fc, dots: dotted + (W.own >= 0 ? 4 : 0) + (headPaint ? 8 : 0), scalp: (cells >> 6) * combed, nb, eyes: lip && !q9 && !painted ? { balls, mid: hc[0], times: 1000 / hs, lines: P.face.own > 0 && rimLines(p, balls, H, hc[0], 1000 / hs) } : null, over });
   
   if (P.hide.includes("neck") && !q9) {
     const { faces, C, p, goes, low, lit } = skin9, edges = new Map(), next = new Map(), from = new Map(), at = (v) => [p[v * 3], p[v * 3 + 1], p[v * 3 + 2]];
@@ -692,7 +691,7 @@ fn headScalp(hh: vec3f, uv: vec2f, how: u32, ear: f32) -> f32 {
 const handed = (says, more) => corners(says, `c.lid = shut; if (v.more.x == 2u) { c.tone = vec4f(gaze, shut); } if (v.more.x == 1u || v.more.x == 5u) { c.tint = vec4f(max(select(avatarSaid(avatar_face(k, select(${HAIR}u, ${BEARD}u, v.way.w > 0.5))), vec3f(), v.way.w < -0.5), vec3f(1.0 / 255.0)), v.tint.a); } ${more}`);
 
 
-const paint = (coat) => (headPaint ? headPaint(handed, SCALP(EAR_OUT), coat) + SCALPED : `${overWgsl}${handed(", form: vec4f, hers: f32, under: f32", `if (v.more.x == 4u) { c.hers = ${hersIn(F.hers)}; } if (v.more.x == 1u) { c.what.x |= u32(avatar_face(k, ${F.skinTone}) + 0.25) << 8u; c.what.y = (u32(avatar_face(k, ${F.bits}) + 0.5) << 2u) | (((u32(avatar_ink(k)) >> 2u) | u32(avatar_paint(k))) & 3u); c.under = max(select(-v.move.w, (1.0 - v.way.w) / 0.49, v.move.w > 0.0), ${overWgsl ? "headUnder(k, c.rest)" : "0.0"}); let hers = ${hersIn(F.hers)}; c.hers = hers; let own = avatarTone(avatar_face(k, ${F.skinTone})); c.form = vec4f(vec3f(1.0), avatarSkinSays(own, (u32(avatar_face(k, ${F.bits}) + 0.5) & ${FACE_BIT.grown}u) != 0u, hers)); c.form = vec4f(herBlood(v.uv, own, hers), c.form.w - 0.1 * headSpot((v.uv.y - 0.4484) * 14.8, (v.uv.x * 347.0 - 168.0) / 18.0)); if (avatarGlints() && hers > 0.0) { c.form.w += (0.05 - 0.2 * herGlow(v.uv)) * hers; } } if (v.more.x == 2u) { c.form = vec4f(1.0); } ${tinted}`)}
+const paint = (coat) => (headPaint ? headPaint(handed, SCALP(EAR_OUT), coat) + SCALPED : `${overWgsl}${handed(", form: vec4f, hers: f32, under: f32", `if (v.more.x == 4u) { c.hers = ${hersIn(F.hers)}; } if (v.more.x == 1u) { c.what.x |= u32(avatar_face(k, ${F.skinTone}) + 0.25) << 8u; c.what.y = (u32(avatar_face(k, ${F.bits}) + 0.5) << 2u) | ${headInk}; c.under = max(select(-v.move.w, (1.0 - v.way.w) / 0.49, v.move.w > 0.0), ${overWgsl ? "headUnder(k, c.rest)" : "0.0"}); let hers = ${hersIn(F.hers)}; c.hers = hers; let own = avatarTone(avatar_face(k, ${F.skinTone})); c.form = vec4f(vec3f(1.0), avatarSkinSays(own, (u32(avatar_face(k, ${F.bits}) + 0.5) & ${FACE_BIT.grown}u) != 0u, hers)); c.form = vec4f(herBlood(v.uv, own, hers), c.form.w - 0.1 * headSpot((v.uv.y - 0.4484) * 14.8, (v.uv.x * 347.0 - 168.0) / 18.0)); if (avatarGlints() && hers > 0.0) { c.form.w += (0.05 - 0.2 * herGlow(v.uv)) * hers; } } if (v.more.x == 2u) { c.form = vec4f(1.0); } ${tinted}`)}
 ${SCALPED}
 ${eyes}${mouth}${lensPaint}${FACEPAINT}${HERSKIN}${FOLDS}${AGED}// THE PAINT SAYS WHAT A PIXEL OF A HEAD IS, AND LIGHTS NOTHING: the world's one light falls on what shows. A kind is its triangle's, so each reads its own and no more.
 ${SENDS}fn fragment(c: VertexOutput) -> Painted_ {
@@ -760,8 +759,11 @@ ${SENDS}fn fragment(c: VertexOutput) -> Painted_ {
 }
 `);
 
-export const listed = headPaint ? undefined : [];
+
 export const shader = paint(false);
 export const coat = headPaint ? paint(true) : shader;
+faceSaid.common = shader === coat;
+export const listed = faceSaid.common ? [] : undefined;
+for (const [t, all] of known) { const text = t.avatar?.drawn, k = text && all.find((k) => k.drawn === text); if (k) faceSaid.of(t, text, k.P); }
 
 ;$run.rule=2;$module("avatar/head.js",$m,{});
