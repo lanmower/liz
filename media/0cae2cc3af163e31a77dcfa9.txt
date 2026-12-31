@@ -1,0 +1,2 @@
+export function frames(){return 'tick'}
+export function ticks(){}

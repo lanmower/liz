@@ -1,0 +1,5 @@
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const schema='u8'
+export const shader=material({}, {},0)
+export function mesh(m,l,t){build(m,g=>{let k=t.axes,c=['#ff445b','#63ea8b','#499aff'][k],a=[0,0,0],b=[0,0,0],d=[0,0,0];b[k]=.79;d[k]=1;g.color(c).emissive(c,.95).cylinder(a,b,.023,.023,10);g.cylinder(b,d,.08,.001,12);g.color('#fff').sphere(a,.04,12)})}

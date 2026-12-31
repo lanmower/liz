@@ -1,0 +1,5 @@
+// This exact public read contract travels in every Godmode workspace.
+// Only release numbers are shared. No player or project fields.
+export const open=true
+export const schema={serial:'u32',done:'bool',error:'text'}
+export const job={sql:{'@lanmower/game-88':'SELECT COALESCE(MAX(serial),0) AS serial FROM godmode_release'}}

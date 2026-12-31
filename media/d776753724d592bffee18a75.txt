@@ -1,0 +1,2 @@
+// Local projects and a single durable outgoing envelope. A blank team means private.
+export const schema={title353:'text',format:'u8',find:'text',canvas:'text',page:'text',team:'u8',focus:'u32',serial:'u32',letter:'text',resume:'text',channel:'text',point:'vec2f',aiming:'bool'}

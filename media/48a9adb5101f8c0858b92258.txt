@@ -1,0 +1,10 @@
+export const installed=1033001
+const label=n=>`${Math.floor(n/1000000)}.${Math.floor(n/1000)%1000}.${n%1000}`
+let source,checked=-1000
+export function offer(t,project){
+ if(!me.builds||!room.build||!t.modPage)return ''
+ source=t;let s=t.modPage
+ if(project&&time.now-checked>300&&!s.pending){checked=time.now;s.check=true}
+ return s.state===1?'Requesting…':s.state===2?'Requested · see chat':s.state===3?'Retry update':s.latest>installed?'Update Godmode · '+label(s.latest):s.pending?'Checking version…':s.latest?'Godmode '+label(installed)+' · Check again':'Check for updates · '+label(installed)
+}
+export function pressOffer(){if(!source?.modPage||!me.builds)return;let s=source.modPage;if(s.state===1||s.pending)return;if(s.latest>=1&&s.latest<=installed)s.check=true;else s.send=true}

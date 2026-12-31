@@ -1,0 +1,7 @@
+import {cook352} from './recipe352.js'
+import {finishPass} from './finish.js'
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+import {capture} from './octSource.js'
+export const schema='u8',shader=capture(material({}, {},0,finishPass))
+export function mesh(m,l,t){build(m,g=>cook352(g,3,t.stair,false,false))}

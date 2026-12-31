@@ -1,0 +1,2 @@
+export const schema={to:'player',wake:'bool',shot:'text',done:'bool',error:'text'}
+export const job={savi:'/builder finish all work, fix any issues that arise. Start with the asset in this Fix camera record: {shot}. Load and execute the full installed mods/builder/commands/builder.md exactly as for a typed command. If already running when received, only merge a native looks naive pin at the hit with shot context and continue the existing command. No publication.'}

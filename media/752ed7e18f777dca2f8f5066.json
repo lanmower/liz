@@ -1,0 +1,636 @@
+{
+ "sourceModels": {
+  "bellhull": 1,
+  "bellfloor": 1,
+  "bellcinder": 1,
+  "belldetails": 1,
+  "belleast": 4,
+  "ablution": 1,
+  "bellcrest": 1,
+  "bellgrounds": 304,
+  "bellhall": 1,
+  "bellroad": 1,
+  "bellservice": 1,
+  "bellattic": 1,
+  "bellcellar": 1,
+  "belldoor": 16,
+  "bellarc": 1,
+  "bellstudy": 1,
+  "bellwest": 4,
+  "causeway": 1,
+  "chapter": 2,
+  "deathyard": 1,
+  "estate": 1,
+  "briar": 1,
+  "briarshade": 1,
+  "mailroad": 45,
+  "hollowpine": 78,
+  "ironspan": 3,
+  "wreckbody": 3,
+  "rally": 21,
+  "flags": 1,
+  "funeralfern": 1,
+  "gasworks": 4,
+  "hospicefront": 1,
+  "infirmary": 1,
+  "rainpane": 1,
+  "letterfall": 14,
+  "greatlustre": 1,
+  "motorcourt": 1,
+  "mourning": 1,
+  "orbloom": 1,
+  "pauperpark": 1,
+  "trainstop": 1,
+  "rook": 1,
+  "silk": 1,
+  "salvagebay": 1,
+  "sashglass": 1,
+  "sedgebank": 16,
+  "stillentry": 1,
+  "stillhall": 3,
+  "veil": 1,
+  "wardleaf": 1,
+  "ward": 1,
+  "weepingwell": 1
+ },
+ "groups": {
+  "Cellbellgrounds0": [
+   "pauper9",
+   "pauper10"
+  ],
+  "Cellbellgrounds1": [
+   "pauper0"
+  ],
+  "Cellbellgrounds2": [
+   "bellgrounds265",
+   "bellgrounds266"
+  ],
+  "Cellbellgrounds3": [
+   "bellgrounds279",
+   "bellgrounds304",
+   "bellgrounds305",
+   "bellgrounds306",
+   "bellgrounds307",
+   "bellgrounds308"
+  ],
+  "Cellbellgrounds4": [
+   "bellgrounds285",
+   "bellgrounds294"
+  ],
+  "Cellbellgrounds5": [
+   "pauper5",
+   "pauper6",
+   "pauper7",
+   "pauper8"
+  ],
+  "Cellbellgrounds6": [
+   "pauper1",
+   "pauper2",
+   "pauper3",
+   "pauper4"
+  ],
+  "Cellbellgrounds7": [
+   "bellgrounds18",
+   "bellgrounds250",
+   "bellgrounds251",
+   "bellgrounds255",
+   "bellgrounds268",
+   "bellgrounds269",
+   "bellgrounds270",
+   "bellgrounds280",
+   "bellgrounds281",
+   "bellgrounds309",
+   "bellgrounds310",
+   "bellgrounds311",
+   "bellgrounds312",
+   "bellgrounds315"
+  ],
+  "Cellbellgrounds8": [
+   "bellgrounds39",
+   "bellgrounds256",
+   "bellgrounds257",
+   "bellgrounds267",
+   "bellgrounds295",
+   "bellgrounds296",
+   "bellgrounds297",
+   "bellgrounds301",
+   "bellgrounds302"
+  ],
+  "Cellbellgrounds9": [
+   "bellgrounds27",
+   "bellgrounds252",
+   "bellgrounds258",
+   "bellgrounds261",
+   "bellgrounds277",
+   "bellgrounds278",
+   "bellgrounds282",
+   "bellgrounds288",
+   "bellgrounds291",
+   "bellgrounds319",
+   "bellgrounds320",
+   "bellgrounds322",
+   "bellgrounds323"
+  ],
+  "Cellbellgrounds10": [
+   "bellgrounds253",
+   "bellgrounds254",
+   "bellgrounds271",
+   "bellgrounds272",
+   "bellgrounds286",
+   "bellgrounds287",
+   "bellgrounds300",
+   "bellgrounds318",
+   "bellgrounds345",
+   "bellgrounds347",
+   "bellgrounds348",
+   "bellgrounds350",
+   "bellgrounds351",
+   "bellgrounds353",
+   "bellgrounds354",
+   "bellgrounds356"
+  ],
+  "Cellbellgrounds11": [
+   "bellgrounds249",
+   "bellgrounds289",
+   "bellgrounds290"
+  ],
+  "Cellbellgrounds12": [
+   "bellgrounds243",
+   "bellgrounds244"
+  ],
+  "Cellbellgrounds13": [
+   "bellgrounds6",
+   "bellgrounds237",
+   "bellgrounds238",
+   "bellgrounds239",
+   "bellgrounds240",
+   "bellgrounds241",
+   "bellgrounds242",
+   "bellgrounds264",
+   "bellgrounds292",
+   "bellgrounds293",
+   "bellgrounds298",
+   "bellgrounds299",
+   "bellgrounds303",
+   "bellgrounds313",
+   "bellgrounds314",
+   "bellgrounds316",
+   "bellgrounds317"
+  ],
+  "Cellbellgrounds14": [
+   "bellgrounds9",
+   "bellgrounds231",
+   "bellgrounds232",
+   "bellgrounds233",
+   "bellgrounds234",
+   "bellgrounds235",
+   "bellgrounds236",
+   "bellgrounds262",
+   "bellgrounds263",
+   "bellgrounds274",
+   "bellgrounds275",
+   "bellgrounds276"
+  ],
+  "Cellbellgrounds15": [
+   "bellgrounds36",
+   "bellgrounds283",
+   "bellgrounds284"
+  ],
+  "Cellbellgrounds16": [
+   "bellgrounds259",
+   "bellgrounds260",
+   "bellgrounds321"
+  ],
+  "Cellbellgrounds17": [
+   "bellgrounds21",
+   "bellgrounds101",
+   "bellgrounds102"
+  ],
+  "Cellbellgrounds18": [
+   "bellgrounds3",
+   "bellgrounds95",
+   "bellgrounds96",
+   "bellgrounds97",
+   "bellgrounds98",
+   "bellgrounds99",
+   "bellgrounds100",
+   "bellgrounds111",
+   "bellgrounds112",
+   "bellgrounds158",
+   "bellgrounds342",
+   "bellgrounds344"
+  ],
+  "Cellbellgrounds19": [
+   "bellgrounds12",
+   "bellgrounds89",
+   "bellgrounds90",
+   "bellgrounds91",
+   "bellgrounds92",
+   "bellgrounds93",
+   "bellgrounds94",
+   "bellgrounds153",
+   "bellgrounds154",
+   "bellgrounds324",
+   "bellgrounds326",
+   "bellgrounds327",
+   "bellgrounds329",
+   "bellgrounds330",
+   "bellgrounds332",
+   "bellgrounds333",
+   "bellgrounds335",
+   "bellgrounds336",
+   "bellgrounds338"
+  ],
+  "Cellbellgrounds20": [
+   "bellgrounds147",
+   "bellgrounds148",
+   "bellgrounds174",
+   "bellgrounds175"
+  ],
+  "Cellbellgrounds21": [
+   "bellgrounds143",
+   "bellgrounds144",
+   "bellgrounds145"
+  ],
+  "Cellbellgrounds22": [
+   "bellgrounds15",
+   "bellgrounds110",
+   "bellgrounds120",
+   "bellgrounds121",
+   "bellgrounds123",
+   "bellgrounds124",
+   "bellgrounds132",
+   "bellgrounds133",
+   "bellgrounds152",
+   "bellgrounds156",
+   "bellgrounds157"
+  ],
+  "Cellbellgrounds23": [
+   "bellgrounds24",
+   "bellgrounds126",
+   "bellgrounds127",
+   "bellgrounds159",
+   "bellgrounds160",
+   "bellgrounds173",
+   "bellgrounds177",
+   "bellgrounds178",
+   "bellgrounds339",
+   "bellgrounds341"
+  ],
+  "Cellbellgrounds24": [
+   "bellgrounds119",
+   "bellgrounds122",
+   "bellgrounds149",
+   "bellgrounds155",
+   "bellgrounds168",
+   "bellgrounds169",
+   "bellgrounds170",
+   "bellgrounds171",
+   "bellgrounds172",
+   "bellgrounds179",
+   "bellgrounds180",
+   "bellgrounds181"
+  ],
+  "Cellbellgrounds25": [
+   "bellgrounds30",
+   "bellgrounds33",
+   "bellgrounds108",
+   "bellgrounds109",
+   "bellgrounds113",
+   "bellgrounds131",
+   "bellgrounds135",
+   "bellgrounds136",
+   "bellgrounds137",
+   "bellgrounds140",
+   "bellgrounds150",
+   "bellgrounds151",
+   "bellgrounds162",
+   "bellgrounds163",
+   "bellgrounds164",
+   "bellgrounds165",
+   "bellgrounds166",
+   "bellgrounds167"
+  ],
+  "Cellbellgrounds26": [
+   "bellgrounds134"
+  ],
+  "Cellbellgrounds27": [
+   "bellgrounds116",
+   "bellgrounds138",
+   "bellgrounds139"
+  ],
+  "Cellbellgrounds28": [
+   "bellgrounds128",
+   "bellgrounds129",
+   "bellgrounds130",
+   "bellgrounds146",
+   "bellgrounds161"
+  ],
+  "Cellbellgrounds29": [
+   "bellgrounds107",
+   "bellgrounds125",
+   "bellgrounds176"
+  ],
+  "Cellbellgrounds30": [
+   "bellgrounds117",
+   "bellgrounds118"
+  ],
+  "Cellgasworks0": [
+   "gasworksWest"
+  ],
+  "Cellgasworks1": [
+   "gasworksEast"
+  ],
+  "Cellgasworks2": [
+   "gasworksWalk"
+  ],
+  "Cellgasworks3": [
+   "gasworksCourt"
+  ],
+  "Cellhollowpine0": [
+   "ridge2659"
+  ],
+  "Cellhollowpine1": [
+   "run2Windbreak22",
+   "run2Windbreak45"
+  ],
+  "Cellhollowpine2": [
+   "run2Windbreak68",
+   "run2Windbreak91"
+  ],
+  "Cellhollowpine3": [
+   "run2Windbreak114",
+   "run2Windbreak137"
+  ],
+  "Cellhollowpine4": [
+   "run2Windbreak160",
+   "run2Windbreak183"
+  ],
+  "Cellhollowpine5": [
+   "run2Windbreak206",
+   "run2Windbreak229"
+  ],
+  "Cellhollowpine6": [
+   "run2Windbreak345",
+   "run2Windbreak368"
+  ],
+  "Cellhollowpine7": [
+   "run2Windbreak391",
+   "run2Windbreak414"
+  ],
+  "Cellhollowpine8": [
+   "run2Windbreak437",
+   "run2Windbreak460"
+  ],
+  "Cellhollowpine9": [
+   "run2Windbreak483",
+   "run2Windbreak506"
+  ],
+  "Cellhollowpine10": [
+   "run2Windbreak529",
+   "run2Windbreak552",
+   "run2Windbreak575"
+  ],
+  "Cellhollowpine11": [
+   "ridge2584"
+  ],
+  "Cellhollowpine12": [
+   "ridge25"
+  ],
+  "Cellhollowpine13": [
+   "ridge1659"
+  ],
+  "Cellhollowpine14": [
+   "ridge1641"
+  ],
+  "Cellhollowpine15": [
+   "ridge1622"
+  ],
+  "Cellhollowpine16": [
+   "ridge1603"
+  ],
+  "Cellhollowpine17": [
+   "run1Windbreak22",
+   "run1Windbreak45"
+  ],
+  "Cellhollowpine18": [
+   "run1Windbreak68",
+   "run1Windbreak91"
+  ],
+  "Cellhollowpine19": [
+   "run1Windbreak114",
+   "run1Windbreak137"
+  ],
+  "Cellhollowpine20": [
+   "run1Windbreak160",
+   "run1Windbreak183"
+  ],
+  "Cellhollowpine21": [
+   "run1Windbreak206",
+   "run1Windbreak229"
+  ],
+  "Cellhollowpine22": [
+   "run1Windbreak345",
+   "run1Windbreak368"
+  ],
+  "Cellhollowpine23": [
+   "run1Windbreak391",
+   "run1Windbreak414"
+  ],
+  "Cellhollowpine24": [
+   "run1Windbreak437",
+   "run1Windbreak460"
+  ],
+  "Cellhollowpine25": [
+   "run1Windbreak483",
+   "run1Windbreak506"
+  ],
+  "Cellhollowpine26": [
+   "run1Windbreak529",
+   "run1Windbreak552",
+   "run1Windbreak575"
+  ],
+  "Cellhollowpine27": [
+   "ridge1584"
+  ],
+  "Cellhollowpine28": [
+   "ridge15"
+  ],
+  "Cellhollowpine29": [
+   "ridge0659"
+  ],
+  "Cellhollowpine30": [
+   "ridge0641"
+  ],
+  "Cellhollowpine31": [
+   "ridge0622"
+  ],
+  "Cellhollowpine32": [
+   "ridge0603"
+  ],
+  "Cellhollowpine33": [
+   "Windbreak22",
+   "Windbreak45"
+  ],
+  "Cellhollowpine34": [
+   "Windbreak68",
+   "Windbreak91"
+  ],
+  "Cellhollowpine35": [
+   "Windbreak114",
+   "Windbreak137"
+  ],
+  "Cellhollowpine36": [
+   "Windbreak160",
+   "Windbreak183"
+  ],
+  "Cellhollowpine37": [
+   "Windbreak206",
+   "Windbreak229"
+  ],
+  "Cellhollowpine38": [
+   "Windbreak345",
+   "Windbreak368"
+  ],
+  "Cellhollowpine39": [
+   "Windbreak391",
+   "Windbreak414"
+  ],
+  "Cellhollowpine40": [
+   "Windbreak437",
+   "Windbreak460"
+  ],
+  "Cellhollowpine41": [
+   "Windbreak483",
+   "Windbreak506"
+  ],
+  "Cellhollowpine42": [
+   "Windbreak529",
+   "Windbreak552",
+   "Windbreak575"
+  ],
+  "Cellhollowpine43": [
+   "ridge0584"
+  ],
+  "Cellhollowpine44": [
+   "ridge05"
+  ],
+  "Cellmailroad0": [
+   "run2avenue0",
+   "run2avenue1"
+  ],
+  "Cellmailroad1": [
+   "run2avenue2",
+   "run2avenue3"
+  ],
+  "Cellmailroad2": [
+   "run2avenue4",
+   "run2avenue5"
+  ],
+  "Cellmailroad3": [
+   "run2avenue6",
+   "run2avenue7"
+  ],
+  "Cellmailroad4": [
+   "run2avenue8",
+   "run2avenue9"
+  ],
+  "Cellmailroad5": [
+   "run2avenue10",
+   "run2avenue11"
+  ],
+  "Cellmailroad6": [
+   "run2avenue12",
+   "run2avenue13"
+  ],
+  "Cellmailroad7": [
+   "run2avenue14"
+  ],
+  "Cellmailroad8": [
+   "run1avenue0",
+   "run1avenue1"
+  ],
+  "Cellmailroad9": [
+   "run1avenue2",
+   "run1avenue3"
+  ],
+  "Cellmailroad10": [
+   "run1avenue4",
+   "run1avenue5"
+  ],
+  "Cellmailroad11": [
+   "run1avenue6",
+   "run1avenue7"
+  ],
+  "Cellmailroad12": [
+   "run1avenue8",
+   "run1avenue9"
+  ],
+  "Cellmailroad13": [
+   "run1avenue10",
+   "run1avenue11"
+  ],
+  "Cellmailroad14": [
+   "run1avenue12",
+   "run1avenue13"
+  ],
+  "Cellmailroad15": [
+   "run1avenue14"
+  ],
+  "Cellmailroad16": [
+   "avenue0",
+   "avenue1"
+  ],
+  "Cellmailroad17": [
+   "avenue2",
+   "avenue3"
+  ],
+  "Cellmailroad18": [
+   "avenue4",
+   "avenue5"
+  ],
+  "Cellmailroad19": [
+   "avenue6",
+   "avenue7"
+  ],
+  "Cellmailroad20": [
+   "avenue8",
+   "avenue9"
+  ],
+  "Cellmailroad21": [
+   "avenue10",
+   "avenue11"
+  ],
+  "Cellmailroad22": [
+   "avenue12",
+   "avenue13"
+  ],
+  "Cellmailroad23": [
+   "avenue14"
+  ],
+  "Cellsedgebank0": [
+   "wetBank0",
+   "wetBank1",
+   "wetBank4",
+   "wetBank5"
+  ],
+  "Cellsedgebank1": [
+   "wetBank8",
+   "wetBank9",
+   "wetBank12",
+   "wetBank13"
+  ],
+  "Cellsedgebank2": [
+   "wetBank2",
+   "wetBank3",
+   "wetBank6",
+   "wetBank7"
+  ],
+  "Cellsedgebank3": [
+   "wetBank10",
+   "wetBank11",
+   "wetBank14",
+   "wetBank15"
+  ]
+ }
+}

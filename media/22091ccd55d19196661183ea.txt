@@ -1,0 +1,2 @@
+export const schema={line:'text',done:'bool',error:'text',file:'text'}
+export const job={voice:{speaker:'Irina',line:'{line}'}}

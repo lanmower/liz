@@ -1,0 +1,9 @@
+export const schema={send:'bool',check:'bool',state:'u8',latest:'u32',pending:'bool'}
+export function step(t){
+ if(!t.player?.builds)return
+ let p=t.modPage
+ if(p.check){p.check=false;if(!p.pending){p.pending=true;spawn({player:t.player,godVersion:{}})}}
+ if(p.send){p.send=false;if(p.state!==1){p.state=1;spawn({player:t.player,modUpgrade:{to:t.player,wake:true}})}}
+ for(let q of having('godVersion'))if(q.player===t.player&&q.godVersion.done){p.latest=q.godVersion.error?0:q.godVersion.serial;p.pending=false;destroy(q)}
+ for(let q of having('modUpgrade'))if(q.player===t.player&&q.modUpgrade.done){p.state=q.modUpgrade.error?3:2;destroy(q)}
+}

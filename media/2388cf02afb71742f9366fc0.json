@@ -1,0 +1,12 @@
+{
+  "name": "gm7",
+  "displayName": "gm (Spawn 7)",
+  "description": "Tap the arrows to work through your Spawn Notes. GM groups compatible changes, tests them together and retries failed groups without replaying successful edits. Use /gm for a specific brief or /superagent for coordinated work. You decide what passes review.\n\nFor Spawn 7. Drag the builder-only button to move it. The amber Builder pairing shown requires Godmode studio setup; GM also works alone.",
+  "tags": [
+    "workflow",
+    "agent",
+    "build"
+  ],
+  "visibility": "public",
+  "version": "1.18.0"
+}

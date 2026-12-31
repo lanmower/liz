@@ -1,0 +1,17 @@
+// Creator-local, off until Builder starts a review on this device.
+export const local=true
+export const schema={running:'bool',active:'bool',page:'u32',count:'u32',data:'text'}
+const recorder=spawn({builderTrace:{}})
+let poses=[],last='',shown=-1
+on('frame',()=>{
+ const t=recorder.builderTrace,c=mainCamera
+ if(!me.builds||!t||!c)return
+ if(t.active){
+  const p=c.at,r=c.rotation
+  const point=JSON.stringify([p.space,p.x,p.y,p.z,r.x,r.y,r.z,c.camera,canvas.width,canvas.height])
+  if(point!==last){last=point;poses.push([time.now,...JSON.parse(point)]);t.count=poses.length}
+ }else last=''
+ if(shown!==t.page||(!t.active&&shown>=0&&t.count!==recorder.presented)){
+  shown=t.page;recorder.presented=t.count;t.data=JSON.stringify(poses.slice(shown*6,shown*6+6))
+ }
+})

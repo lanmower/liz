@@ -1,0 +1,1 @@
+export const schema={ink:'f32',metal:'f32',glow:'f32',tiles:'f32',bits:'u32',axis:'u8',scale:'f32',depth:'f32',u:'f32',v:'f32',mirror:'f32',plane:'f32',frost:'f32'}

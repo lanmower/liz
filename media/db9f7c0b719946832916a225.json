@@ -1,0 +1,12 @@
+{
+  "name": "hotmesh",
+  "displayName": "Hotmesh · Model Manager",
+  "description": "Generate from prompts and remix procedural scene designs. Pick imported models from a scene or version graph. Redraw from their own image, batch remesh and replace in place with undo. Clean unused materials, archive spare versions and restore them. By @lanmower with contributions from @wavebinder.",
+  "tags": [
+    "models",
+    "tools",
+    "building"
+  ],
+  "visibility": "public",
+  "version": "1.69.0"
+}

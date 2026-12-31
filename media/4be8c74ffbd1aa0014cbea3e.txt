@@ -1,0 +1,43 @@
+// Folio Live, @lanmower. Loaded exclusively in the God workspace.
+import {drawSource,sourceTick,projectFiles} from './reader.js'
+let root={work352:{nav353:{}},ui351:data=>spawn(data)},nodes=[],actions=[],tab=0,dir='',file='',page=0,selected,view,last='',down=false,hidden=false
+const mint='#75e4ca',gold='#ffcc83',dark='#111b27f5'
+function box(text,x,y,w,h,fn,css=''){
+ let b=spawn({text,style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:pre;color:#dce8f7;font:600 12px system-ui;z-index:4;border-radius:7px;${fn?'background:#273648;&:hover{background:#35485c}':'pointer-events:none;'}${css}`,...(fn?{press:{}}:{})});nodes.push(b);if(fn)actions.push([b,fn]);return b
+}
+function key(c){let i=keys.indexOf(c);return i>0&&keys.held(i)}
+function fly(dt){
+ if(!view?.at){let c=mainCamera;if(!c?.at)return;view=spawn({at:[c.at.space,c.at.x,c.at.y,c.at.z],rotation:[c.rotation.x,c.rotation.y,0],camera:c.camera||1.1})}
+ if(file)return
+ let a=view.at,r=view.rotation
+ if(pointer.down&&down){r.y-=pointer.dx*.004;r.x=Math.max(-1.54,Math.min(1.54,r.x-pointer.dy*.004))}
+ if(pointer.down&&!down&&pointer.thing?.at){selected=pointer.thing;tab=0;page=0;last=''}down=pointer.down
+ let d=Math.min(dt,.07)*(key('ShiftLeft')?16:5),f=d*(key('KeyW')-key('KeyS'))-pointer.wheel*.009,b=d*(key('KeyD')-key('KeyA'))
+ a.x+=Math.cos(r.y)*b-Math.sin(r.y)*Math.cos(r.x)*f;a.z-=Math.sin(r.y)*b+Math.cos(r.y)*Math.cos(r.x)*f;a.y+=d*(key('KeyE')-key('KeyQ'))+Math.sin(r.x)*f
+}
+export function step(dt){
+ if(!me?.builds||!room.build)return
+ root.io355??={read:path=>files.bytes(path),list:folder=>files.list(folder),save:(path,text,was)=>files.save([{path,text,was}],'Edited '+path+' in Folio')}
+ root.mouse351={wheel:pointer.wheel,x:pointer.x};sourceTick(root,!!file)
+ for(let [b,fn] of actions)if(b.press.pressed){fn();last='';break}
+ fly(dt)
+ let [l,t,w,h]=canvas.safeArea,x=l+12,y=t+12,W=Math.min(290,w-76),H=h-24,n=Math.max(1,Math.floor((H-186)/32)),nav=root.work352.nav353
+ let sig=[w,h,l,t,tab,dir,file,page,root.rev355,hidden].join('|');if(last===sig)return;last=sig
+ for(let b of nodes)destroy(b);nodes=[];actions=[]
+ if(file){nav.file=file;drawSource({root,elements:nodes},box,x,y,w-74,H,()=>{file=''});return}
+ box('',x,y,hidden?153:W,hidden?43:H,null,`background:${dark};border:1px solid #425365;border-radius:13px;box-shadow:0 8px 24px #0004;`)
+ box('◆   FOLIO    /    LIVE',x+6,y+6,141,31,()=>hidden=!hidden,`color:${gold};background:#233141;letter-spacing:1px;`);if(hidden)return
+ box('−',x+W-39,y+6,32,31,()=>hidden=true)
+ for(let i=0;i<3;i++)box(['Scene','Files','Assets'][i],x+8+i*(W-12)/3,y+46,(W-24)/3,33,()=>{tab=i;dir='';page=0},i===tab?`background:${mint};color:#0b2927;`:'')
+ let rows=[]
+ if(!tab){let a=selected?.at;box(a?'Selection   '+[a.x,a.y,a.z].map(v=>v.toFixed(2)).join('   '):'Click an object to inspect',x+6,y+84,W-12,30,null,`color:${mint};`)
+ if(a){for(let [name,v] of [['Position',a],['Rotation',selected.rotation],['Size',selected.size]])if(v)rows.push([name+'  '+[v.x,v.y,v.z].map(q=>q.toFixed(2)).join('  ')]);rows.push(['Clear selection',()=>selected=null])}else rows=[['W A S D    Fly'],['Q  /  E    Lower  /  Raise'],['Shift    Faster'],['Drag    Look around'],['Scroll    Dolly']]
+ }else{
+ let paths=projectFiles(root,[],dir),prefix=dir?dir+'/':'',items=new Set()
+ for(let p of paths)if(p.startsWith(prefix)&&(! (tab===2)||/\.(png|webp|glb|jpg|mp3|wav|svg|ogg|bin)$/i.test(p))){let name=p.slice(prefix.length),j=name.indexOf('/');items.add(j<0?name:name.slice(0,j+1))}
+ box(dir?'‹   '+dir:'Project    /',x+8,y+84,W-16,28,()=>{dir=dir.split('/').slice(0,-1).join('/');page=0},`color:${gold};background:transparent`)
+ for(let name of items)rows.push([name,()=>{if(name.endsWith('/')){dir=prefix+name.slice(0,-1);page=0}else file=prefix+name}])
+ }
+ rows.slice(page*n,page*n+n).forEach(([s,fn],i)=>box(s,x+9,y+116+32*i,W-18,29,fn,'justify-content:flex-start;padding-left:12px;font:12px monospace;'))
+ box('‹',x+9,y+H-46,42,35,()=>page=Math.max(0,page-1));box(`${page+1}  /  ${Math.max(1,Math.ceil(rows.length/n))}`,x+52,y+H-46,W-104,35);box('›',x+W-51,y+H-46,42,35,()=>{if((page+1)*n<rows.length)page++})
+}

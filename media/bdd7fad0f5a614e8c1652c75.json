@@ -1,0 +1,14 @@
+{
+  "name": "beautify",
+  "displayName": "Lighting and Material Checks",
+  "description": "Say /beautify to Savi for a test-first lighting and material pass in Spawn 7. 24 scene checks, from bounced light and contact shadows to wet stone, clearcoat and eye adaptation. Compares desktop and phone views, labels approximations and catches missing evidence. /beautify audit for review only. Instruction skill, not a runtime filter. Cover is concept art.",
+  "tags": [
+    "lighting",
+    "shaders",
+    "pbr",
+    "skill",
+    "spawn7"
+  ],
+  "visibility": "public",
+  "version": "1.1.0"
+}

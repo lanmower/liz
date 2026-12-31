@@ -1,0 +1,102 @@
+// The sky shows a hot bright day over pale sand and dry dune grass. lib/sky draws sky. lib/light samples environment without disc or wisps. Indoors, give it windows, walls and ceiling by direction.
+// diffuseFill keeps paint readable under roofs. For darkness, dim skyLow and skyUnder. Blend mist and light shafts with hazeOver after tonemap.
+// For auto exposure, bloom or pixel art with lib/tone, return scene light instead. That pass calls tonemap once.
+import "lib/tone/filmic";
+// Noise for the cloud wisps.
+const grain = new Uint8Array(128 * 128 * 4);
+for (let i = 0, h = 7; i < grain.length; i++) { h = (Math.imul(h, 1664525) + 1013904223) | 0; grain[i] = h >>> 24; }
+export const textures = { grain: { source: grain, size: [128, 128], format: "rgba8unorm" } };
+export const shader = `
+// The colors, each as light (1: the picture's white). The sky: overhead, a quarter of the way up, low, at its foot; round a low sun and near it; its wisps; under the horizon, where the ground sends its color up
+fn post(rgb:vec3f,uv:vec2f)->vec3f{
+ let k=camera.thing;var image=rgb;
+ if(sky30_blur(k)>0.){let f=sky30_focal(k);let z=depth(uv);let radius=sky30_blur(k)*smoothstep(.035,.42,abs(z-f)/max(.1,f));if(radius>.4){let n=select(5,12,camera.detail>.75);var total=1.;for(var j=0;j<n;j++){let a=f32(j)*2.39996;let p=clamp(uv+vec2f(cos(a),sin(a))*radius*sqrt(f32(j+1)/f32(n))/vec2f(camera.resolution),vec2f(.001),vec2f(.999));let w=select(.01,1.,depth(p)>=min(f,z)*.96);image+=scene(p).rgb*w;total+=w;}image/=total;}}
+ var col=glow140(image,uv)*exp2(sky30_ev(k));let t=sky30_warm(k);col*=vec3f(1.+t,1.,1.-t);col=(col-.18)*(1.+sky30_contrast(k))+.18;let y=dot(col,vec3f(.2126,.7152,.0722));col=mix(vec3f(y),col,1.+sky30_sat(k));let m=sky30_scope(k);
+ if(m==1.){return vec3f(y);}if(m==2.){return vec3f(col.x);}if(m==3.){return vec3f(col.y);}if(m==4.){return vec3f(col.z);}if(m==5.){if(max(col.x,max(col.y,col.z))>=1.){return vec3f(1.,.01,.05);}if(y<.01){return vec3f(.01,.2,1.);}return vec3f(y*.6);}let r321=uv-.5;
+ col=col*vec3f(1.+.17*sky30_tint321(k),1.-.16*sky30_tint321(k),1.+.12*sky30_tint321(k))+sky30_lift321(k);
+ col*=1.-sky30_edge321(k)*smoothstep(.04,.49,dot(r321,r321));
+ if(sky30_grain321(k)>0. && camera.detail>.25){let noise321=fract(52.982*fract(dot(floor(uv*vec2f(camera.resolution)),vec2f(.06711,.005837))));col+=vec3f((noise321-.5)*sky30_grain321(k)*.075*camera.detail);}
+ return max(col*(1.-sky30_fade321(k)),vec3f(0.));}
+fn glow140(rgb:vec3f,uv:vec2f)->vec3f{
+ let cutoff=sky30_bloom(camera.thing);if(cutoff<=0.){return rgb;}var sum=vec3f(0.);let count=select(4,8,camera.detail>.75);for(var i=0;i<count;i++){let a=f32(i)*2.39996;let v=scene(uv+vec2f(cos(a),sin(a))*(2.+f32(i))/vec2f(camera.resolution)).rgb;sum+=max(v-vec3f(cutoff),vec3f(0.));}return rgb+(.45+sky30_gain(camera.thing))*sum/f32(count);
+}
+const skyHigh = vec3f(0.007, 0.0802, 0.4793); const skyUp = vec3f(0.0497, 0.2542, 0.7454); const skyLow = vec3f(0.3916, 0.6308, 0.8714);
+const skyFoot = vec3f(0.8714, 0.7454, 0.5776); const skyWarm = vec3f(1.0, 0.7454, 0.4342); const skyGlow = vec3f(1.0, 0.8714, 0.5271);
+const skyWisp = vec3f(1.0, 1.0, 1.0); const skyUnder = vec3f(0.5271, 0.2789, 0.0976); const skyBand = vec2f(.1, .38);
+// the sun's disc, over white: an HDR screen shows it so
+const sunDisc = vec3f(6., 6., 5.13);
+// Haze colors. At airHalf meters the haze halves contrast.
+const airFar = vec3f(0.7758, 0.6038, 0.4125); const airWarm = vec3f(1.0, 0.7454, 0.4793); const airHalf = 1155.;
+fn grained(uv: vec2f) -> vec2f { return textureSampleLevel(grain, repeatSampler, uv, 0.).rg - .5; }
+// how far a unit direction is from the sun's, 0 at it, heights doubled: warm round a low sun, widest at the horizon
+fn sunOff(direction: vec3f) -> f32 { let sun = sunDirection(); return 1. - (dot(direction, sun) + 3. * direction.y * sun.y) * inverseSqrt((1. + 3. * direction.y * direction.y) * (1. + 3. * sun.y * sun.y)); }
+fn tint153(i:f32,c:vec3f)->vec3f{if(i==1.){return vec3f(.15,.55,.96);}if(i==2.){return vec3f(.95,.34,.18);}if(i==3.){return vec3f(.48,.24,.86);}if(i==4.){return vec3f(.17,.85,.62);}if(i==5.){return vec3f(.055,.075,.11);}if(i==6.){return vec3f(.92);}return c;}
+fn floor153()->vec3f{if(sky30_studio(camera.thing)>0.){return vec3f(.27);}return tint153(sky30_bounce(camera.thing),skyUnder);}
+fn environment(direction: vec3f) -> vec3f {
+ if(sky30_studio(camera.thing)>0.){return vec3f(.46+.2*direction.y);}
+  if (direction.y <= -.2) { return floor153(); } // well under the horizon: the ground alone
+  return skyLight(direction, sunOff(direction))*exp2(sky30_fill(camera.thing));
+}
+// off: its sunOff. skyFoot is mixed in under skyBand.x, skyHigh over skyBand.y
+fn skyLight(direction: vec3f, off: f32) -> vec3f {
+  let up = direction.y;
+  if (up < skyBand.x || up > skyBand.y) {
+    if (up > skyBand.y) { return glowed(mix(mix(skyLow, skyUp, smoothstep(.07, .42, up)), tint153(sky30_zen(camera.thing),skyHigh), skyEase((up - skyBand.y) / (1. - skyBand.y))), off); }
+    if (up < 0.) { return mix(floor153(), glowed(tint153(sky30_rim(camera.thing),skyFoot), off), smoothstep(-.2, -.01, up)); }
+    let foot = mix(tint153(sky30_rim(camera.thing),skyFoot), skyLow, skyEase(up / skyBand.x));
+    if (up < .07) { return glowed(foot, off); }
+    return glowed(mix(foot, skyUp, skyEase((up - .07) / .35)), off);
+  }
+  return glowed(mix(skyLow, skyUp, skyEase((up - .07) / .35)), off);
+}
+fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
+fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
+fn sky(direction: vec3f) -> vec3f {if(sky30_studio(camera.thing)>0.){return vec3f(.46+.2*direction.y);}
+  let off = sunOff(direction); let toSun = dot(direction, sunDirection()); let seen = skyLight(direction, off);
+  // The backdrop and haze tints are display colors. Only the disc and its glare exceed white.
+  if (toSun > .97) {
+    let near = 1. - toSun; let risen = step(-.02, direction.y);
+    let glow = max(.15 * exp(-near / .0014), 1. - smoothstep(.00032, .00046, near));
+    return min(wisped(mix(seen, sunDisc, risen * glow), direction, off), vec3f(camera.peak));
+  }
+  return wisped(seen, direction, off);
+}
+// wisps of high cloud, combed out along the wind
+fn wisped(light: vec3f, direction: vec3f, off: f32) -> vec3f {
+  let p = direction.xz / (direction.y + .16) - vec2f(sky30_sx281(camera.thing),sky30_sz281(camera.thing))*.06; let q = vec2f(p.x * .838 + p.y * .547, p.y * .838 - p.x * .547);
+  let drifts = grained(vec2f(q.x * .0055 + .31, q.y * .05));
+  if (drifts.x > .02) {
+    let thick = drifts.x + .5 * grained(vec2f(q.x * .011 + .1 * drifts.y, q.y * .13)).x;
+    if (thick > .27 && sky30_cloud(camera.thing)>0.) { return mix(light, mix(skyWisp, skyGlow, .7 * exp(-off / .08)), .7 * (smoothstep(.27, .45, thick+.09*(sky30_cloud(camera.thing)-1.)) * smoothstep(.03, .16, direction.y) * smoothstep(.7, .4, direction.y))); }
+  }
+  return light;
+}
+struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f }
+fn lit(s: Lit) -> vec4f {
+  // specular reflects lamps and environment by roughness and metalness. A rough nonmetal takes only matte light.
+  if (s.roughness < 1. || s.metalness != 0.) { return vec4f(hazed(specular(s.at, s.normal, s.roughness, mix(vec3f(.04), s.color, s.metalness)) + matteOf(s.color * (1. - s.metalness), s.at, s.normal) + s.emissive, s.at), 1.); }
+  return vec4f(hazed(matteOf(s.color, s.at, s.normal) + s.emissive, s.at), 1.);
+}
+// Diffuse daylight returned by the room. A cosine-weighted hemisphere sees
+// 1/2 + n.y/3 of a linear ground-to-sky gradient. Add less where bounce is already bright.
+fn diffuseFill(at: vec3f, normal: vec3f) -> vec3f {
+  let bounce = ambient(at, normal);
+  let fill = dot(mix(floor153(), skyLow, .5 + normal.y / 3.), vec3f(.2126, .7152, .0722));
+  return sqrt(bounce * bounce + vec3f(fill * fill));
+}
+fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { return color * (sunlight(at, normal) + lamplight(at, normal) + diffuseFill(at, normal)); }
+fn hazed(color: vec3f, at: vec3f) -> vec3f {
+  let way = at - camera.at; let d2 = dot(way, way); let to = max(dot(way, sunDirection()) * inverseSqrt(max(d2, 1e-6)), 0.);
+  let g30=sky30_grade(camera.thing);var rgb30=tonemap(color);if(g30==1.){rgb30*=vec3f(1.12,.96,.8);}if(g30==2.){rgb30*=vec3f(.8,.96,1.12);}if(g30==3.){rgb30=vec3f(dot(rgb30,vec3f(.21,.72,.07)));}
+  return hazeOver(rgb30, mix(airFar, airWarm, exp(-(1. - to) / .02)), 1. - exp2(-d2 * (1./(airHalf*airHalf)+sky30_mist(camera.thing)*.00025*exp2(clamp((sky30_layer(camera.thing)-at.y)*sky30_decay(camera.thing),-10.,10.)))));
+}
+fn pbr(color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f) -> vec3f { return lit(Lit(color, at, normal, roughness, metalness, emissive)).rgb; }
+// ACES display white on SDR. Keep the sun's headroom on HDR screens.
+fn tonemap(color: vec3f) -> vec3f {
+  let bent = aces(color); let peak = camera.peak; if (peak <= 1.) { return bent; }
+  let m = max(color.r, max(color.g, color.b));
+  let p = log2(peak); let s = log2(max(m / 1.25, 1.));
+  return bent * exp2(p * s * s / (s * s + p * p));
+}
+`;
+export const bloom31=true

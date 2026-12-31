@@ -1,0 +1,2 @@
+// Folio text assets
+export const textAssets355=[]

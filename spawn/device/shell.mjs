@@ -1,0 +1,183 @@
+import { site } from "./site.mjs";
+import { own, setOwn, isFixed, volumes, touches, canRoll, newLook, heard, saved } from "./me.mjs";
+import { setLevels } from "./sound.mjs";
+import { fault, faults } from "./faults.mjs";
+import { losses } from "./again.mjs";
+import { glass } from "./glass.mjs";
+import { makeMoments, shelfOf } from "./moments.mjs";
+
+export { fault, faults };
+
+const ID = "spawn-shell";
+export const inShell = (event) => typeof event.target?.closest === "function" && event.target.closest("#" + ID) !== null;
+const el = (tag, set = {}, ...children) => { const e = Object.assign(document.createElement(tag), set); e.append(...children); return e; };
+let root = null, button = null, notes = null, panel = null, onOpen = () => {};
+export const covers = () => (button === null || button.hidden ? [] : [button.getBoundingClientRect()]);
+
+export function toast(text, seconds = 5) {
+  if (notes === null) return;
+  const note = el("p", { textContent: text });
+  notes.append(note);
+  while (notes.children.length > 3) notes.firstChild.remove();
+  setTimeout(() => note.remove(), seconds * 1000);
+}
+
+const extras = [];
+export const menu = { add(label, fn) { const row = { label, fn }; extras.push(row); return () => { const at = extras.indexOf(row); if (at >= 0) extras.splice(at, 1); }; } };
+
+const action = (label, fn) => el("button", { type: "button", textContent: label, onclick: () => { panel.close(); fn(); } });
+const row = (label, input) => el("label", {}, el("span", { textContent: label }), input);
+function slider(label, value, least, most, step, set) {
+  const input = el("input", { type: "range", min: least, max: most, step });
+  input.value = value;
+  input.oninput = () => set(+input.value);
+  return row(label, input);
+}
+function tick(label, value, set) { const input = el("input", { type: "checkbox", checked: value }); input.onchange = () => set(input.checked); return row(label, input); }
+
+function show(title, ...content) {
+  if (document.pointerLockElement) document.exitPointerLock();
+  onOpen();
+  panel.replaceChildren(el("header", {}, el("h1", { textContent: title }), el("button", { type: "button", textContent: "Close", onclick: () => panel.close() })), ...content);
+  if (!panel.open) panel.showModal();
+}
+let moments = null;
+const clips = () => (moments ??= makeMoments({ source: () => glass.element, shelf: shelfOf(() => "spawn-moments:" + site.id) }));
+export const moment = (title, before, after) => clips().record(title, before, after);
+const fileOf = ({ title, clip }) => new File([clip], (title.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "moment") + (clip.type.includes("mp4") ? ".mp4" : ".webm"), { type: clip.type });
+async function shares(data) {
+  if (!navigator.canShare?.(data)) return false;
+  try { await navigator.share(data); return true; } catch (error) { return error.name === "AbortError"; }
+}
+const urls = [];
+function openMoments() {
+  for (const url of urls.splice(0)) URL.revokeObjectURL(url);
+  const rows = clips().list().reverse().map((kept) => {
+    const file = fileOf(kept), url = URL.createObjectURL(file);
+    urls.push(url);
+    const save = el("a", { href: url, download: file.name, textContent: "Save" });
+    const send = navigator.canShare?.({ files: [file] }) ? [action("Share", () => shares({ files: [file], title: kept.title }))] : [];
+    return el("figure", {}, el("video", { src: url, controls: true, playsInline: true, preload: "metadata" }), el("figcaption", {}, el("span", { textContent: kept.title }), save, ...send));
+  });
+  show("Moments", ...rows);
+}
+
+export function openMenu() {
+  const rows = [action("Settings", openSettings), ...(clips().list().length > 0 ? [action("Moments", openMoments)] : []), ...extras.map((x) => action(x.label, x.fn)), action("Share this game", () => share())];
+  if (document.documentElement.requestFullscreen) rows.push(action(document.fullscreenElement ? "Leave full screen" : "Full screen", fullscreen));
+  show(site.name || "Menu", el("nav", {}, ...rows));
+}
+export function fullscreen() { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: "hide" })).catch(() => toast("The browser did not allow full screen.")); }
+
+export async function openSettings() {
+  const v = volumes(), name = el("input", { type: "text", maxLength: 24, value: own.name, autocomplete: "off", spellcheck: false });
+  name.onchange = () => { setOwn({ name: name.value }); name.value = own.name; };
+  const face = el("img", { alt: "", width: 72, height: 72 });
+  const draws = () => own.picture(144).then((b) => { URL.revokeObjectURL(face.src); face.src = URL.createObjectURL(new Blob([b], { type: "image/webp" })); }, () => {});
+  draws();
+  const player = el("section", {}, face, row("Name", name)), rows = [];
+  const level = (key, slot, label) => slider(label, v[slot], 0, 1, 0.05, (to) => { setOwn({ [key]: to }); setLevels(volumes()); });
+  rows.push(level("volume", "all", "Volume"), level("music", "music", "Music"), level("voice", "voice", "Voices"));
+  if (!isFixed("lookSensitivity")) rows.push(slider("Look speed", own.lookSensitivity, 0.2, 3, 0.05, (to) => setOwn({ lookSensitivity: to })));
+  if (!isFixed("fov")) {
+    const choice = el("select"), degrees = [0, 50, 60, 70, 80, 90, 100];
+    for (const d of degrees) choice.append(new Option(d === 0 ? "As the game has it" : d + "°", d));
+    choice.value = degrees.find((d) => Math.abs((d * Math.PI) / 180 - own.fov) < 0.01) ?? 0;
+    choice.onchange = () => setOwn({ fov: (+choice.value * Math.PI) / 180 });
+    rows.push(row("Field of view", choice));
+  }
+  if (!isFixed("invertY")) rows.push(tick("Invert up and down", own.invertY, (is) => setOwn({ invertY: is })));
+  if (!isFixed("reduceMotion")) rows.push(tick("Reduce motion", own.reduceMotion, (is) => setOwn({ reduceMotion: is })));
+  if (!isFixed("reduceFlashing") && !isFixed("flashing")) rows.push(tick("Reduce flashes", own.reduceFlashing, (is) => setOwn({ reduceFlashing: is })));
+  if (typeof navigator.vibrate === "function") rows.push(tick("Vibration", touches(), (is) => setOwn({ haptics: is })));
+  show("Settings", player, ...rows, ...(saved ? [] : [el("p", { textContent: "This browser keeps nothing for this page, so these last until you leave." })]));
+  if ((await canRoll()) !== null && player.isConnected) player.append(el("button", { type: "button", textContent: "New look", onclick: async () => { await newLook(); draws(); } }));
+}
+
+export async function share(title = "") {
+  const kept = title ? moments?.find(title) : undefined;
+  if (kept && await shares({ files: [fileOf(kept)], title: kept.title, text: location.href })) return;
+  const url = location.href, data = { title: site.name, text: title || undefined, url };
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share(data); return; } catch (error) { if (error.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); toast("The link is copied."); } catch { toast("Copy the address of this page to share the game."); }
+}
+
+export const away = () => toast("This copy of the game runs without Spawn, so that is not here.");
+export const opens = new Map([
+  ["spawn:settings", openSettings],
+  ["spawn:avatar", async () => { if (await newLook()) toast("You have a new look."); else openSettings(); }],
+  ["spawn:share", (rest) => share(rest)],
+  ["spawn:game", openMenu],
+]);
+export function open(name, ...more) {
+  name = String(name);
+  if (/^https:\/\//i.test(name)) { globalThis.open?.(name, "_blank", "noopener,noreferrer"); return null; }
+  if (!name.startsWith("spawn:")) throw new Error('open("' + name + '"): it opens an https address or a page of Spawn');
+  const [head, ...rest] = name.split("/"), fn = opens.get(head);
+  if (typeof document === "undefined") return null;
+  if (fn === undefined) away(); else fn(decodeURIComponent(rest.join("/")), ...more);
+  return null;
+}
+
+const LOADING = "Loading the game", BUILDING = "Building the world";
+let coming = null, saying = LOADING;
+const says = (text) => { const at = document.getElementById("spawn-saying"); if (at && at.textContent !== text) at.textContent = text; };
+export const loading = {
+  say(text) { saying = text; if (coming === null) says(text); },
+  comes({ isWhole, share, line }) {
+    if (isWhole) {
+      if (coming === null) return;
+      coming.box.remove();
+      coming = null;
+      says(saying === LOADING ? BUILDING : saying);
+      return;
+    }
+    if (coming === null) {
+      const at = document.getElementById("spawn-saying");
+      if (!at) return;
+      const bar = el("progress", { max: 1, value: 0 }), words = el("span");
+      bar.setAttribute("aria-label", LOADING);
+      coming = { bar, words, box: el("div", { id: "spawn-coming" }, bar, words) };
+      says(LOADING);
+      at.after(coming.box);
+    }
+    if (share > coming.bar.value) coming.bar.value = share;
+    if (coming.words.textContent !== line) coming.words.textContent = line;
+  },
+  done() { const at = document.getElementById("spawn-loading"); if (!at || at.dataset.done || at.dataset.failed) return; at.dataset.done = "1"; setTimeout(() => at.remove(), 400); if (button) button.hidden = false; },
+  fail(title, text = "") {
+    const at = document.getElementById("spawn-loading") ?? document.body.appendChild(el("div", { id: "spawn-loading" }));
+    if (at.dataset.failed) return;
+    delete at.dataset.done;
+    at.dataset.failed = "1";
+    at.replaceChildren(el("div", { role: "alert" }, el("h1", { textContent: title }), ...(text ? [el("p", { textContent: text })] : []), el("button", { type: "button", textContent: "Try again", onclick: () => location.reload() })));
+  },
+};
+
+let toldLost = false;
+export function lostPart() {
+  const at = document.getElementById("spawn-loading");
+  if (at && !at.dataset.done) return loading.fail("The game did not load: check the connection.");
+  if (root === null || toldLost) return;
+  toldLost = true;
+  const note = el("div", { id: "spawn-lost" }, el("p", { textContent: "A part of the game did not load: check the connection." }), el("button", { type: "button", textContent: "Try again", onclick: () => location.reload() }));
+  note.setAttribute("role", "alert");
+  root.append(note);
+}
+
+export function mountShell(opened) {
+  losses.tell = lostPart;
+  onOpen = opened;
+  root = document.getElementById(ID) ?? document.body.appendChild(el("div", { id: ID }));
+  button = el("button", { type: "button", id: "spawn-menu", hidden: true, onclick: openMenu });
+  button.setAttribute("aria-label", "Menu");
+  button.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  notes = el("div", { id: "spawn-notes" });
+  notes.setAttribute("role", "status");
+  panel = el("dialog", { id: "spawn-panel" });
+  panel.addEventListener("click", (event) => { if (event.target === panel) panel.close(); });
+  root.append(button, notes, panel);
+  setLevels(volumes());
+  clips();
+  heard(() => setLevels(volumes()));
+}

@@ -1,0 +1,2 @@
+room.solo=false;room.maxPlayers=8
+export const view=spawn({eye:{},camera:1,at:[1,0,9,14],rotation:[-.55,0,0]})

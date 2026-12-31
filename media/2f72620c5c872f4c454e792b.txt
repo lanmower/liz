@@ -1,0 +1,5 @@
+# The sun of lib/light, high over the far red rock. Turn it and the hour turns (look.js: the sky follows it). `angle`: how wide it looks, and so how soft a shadow's edge is.
+sun:
+  light/sun: { intensity: 3.4, angle: 0.02 }
+  rotation: [-0.5, -2.87, 0]
+  color: [0.98, 0.06, 80]

@@ -1,0 +1,11 @@
+table:
+  at: [1,0,0,0]
+  size: [48,.1,48]
+  plot: true
+  passable: true
+  color: [.58,.09,165]
+floor:
+  at: [1,0,-.52,0]
+  size: [48,1,48]
+  physics/body: { fixed: true, shape: box }
+  color: [.49,.09,165]

@@ -1,0 +1,18 @@
+{
+  "name": "godmode",
+  "displayName": "Godmode",
+  "description": "GOD MODE • Send /godmode for the full Folio interface in compatible existing games. Scene edits a separate draft, Files edits the project. Requires companion mods and setup; conflicts stop installation.\n\nFILES • Read your project in God mode. Open Markdown or JavaScript → Edit → Review. Compare red and green before Save file changes the shared build. One file at a time. Session drafts survive switching files. Binary bytes are read-only. Project files only, not clone-managed root guides. New text assets may need a reference refresh.\n\nScene, Files and Assets share one navigator. Preview a live model. Check two designs → Builder remix → type one brief → review before sending. Name your Folio draft under Project → Rename. Separate 3D, 2D and page drafts.\n\nDESKTOP • WASD moves the camera. Shift goes faster. Press / and type a tool or object. Use ↑ ↓ and Enter, → to pin a tool. Try MIR for Mirror face. Keys reveals two-letter shortcuts on standard editor buttons. Drag handles still use the pointer.\n\nINSPECT • Tower → Assembly → › Roof → Solo. See the primitive values. Change height under Scale, then Undo. Part edits are visual, not a collider editor. Custom polygon meshes use Mesh data.\n\nWORKSHOP • Beautify tunes 16 values. Assets filters the Hotmesh index, finds scene copies and compares metadata. Remix creates separate drafts. Build scopes a GM pass by task, target and device. AI jobs use Savi. Builder shortcuts stay in play too.\n\nSTART • Install in a fresh Spawn 7 project and send /godmode. Switch workspaces at the top left in God mode. Use the cube to enter God mode. Folio replaces standard flight in this configured project only. Leave to play.\n\n2D GAME • 2D canvas → 2D game → Maze demo → Make maze replaces your canvas after confirmation. Hold to steer, collect gold, dodge red and reach green. Or give your own layers roles and set speed. Local top-down play with axis-aligned collisions.\n\n3D SCENE • Shape meshes, paint materials, animate parts and connect rules. Select an arch → Actions → Graphs. Drag the wired nodes beside the desktop object list. Search Actions for a decal, motor or portal. Look straight up with Views → Below, orbit distant objects with adaptive depth grids, test a four-wheel chassis, tune lighting or walk two local previews. Private 3D saves warn at 3 MB of combined draft and backup text, not a guarantee of remaining space. Inspect a paused rule before returning to edit.\n\nSTATIC PAGE • Stack art and type. Compare phone and wide layouts in Preview.\n\nTOGETHER • Opt into a shared room draft. GM7 green arrows work through Notes; Amber cube opens Assets in the 3D inspector. /studio-brief covers connected agents.",
+  "tags": [
+    "editor",
+    "building",
+    "tools"
+  ],
+  "visibility": "public",
+  "version": "1.34.1",
+  "pictures": [
+    "cdn/value.ac23c2718f18b7b46519383156432227093c79ee4dede30f3e9fbf6c3a47e23d.jpeg",
+    "cdn/value.4e44ee855451f837b0c1c7f852859fdd9ce1a36a7486c77c019c35c787a7af26.jpeg",
+    "cdn/value.cb72a00be96009cd2e3491e1e204d25e063a57643e970ce3e18b11d9982e436b.jpeg",
+    "cdn/value.f7214081373f165d8a7562d3a52675a5de026f3a4fa859fbd82836f4071e73fe.jpeg"
+  ]
+}

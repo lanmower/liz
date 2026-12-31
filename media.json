@@ -1,0 +1,2802 @@
+{
+ "sets": [
+  "media/070ff895b208333f48d41d7a.json",
+  "media/1833be8db43b1ddb3937aa07.json",
+  "media/2f9461836b326e18430a3b90.json",
+  "media/3dc7b0148d3e92e9e5e482a8.json",
+  "media/41c344b04401d0dda2eb3bed.json",
+  "media/47fbd7b6ce2c6bbd31405ccc.json",
+  "media/59029d4df1d4be9e535d3892.json",
+  "media/79c7baa54af933fa619e1672.json",
+  "media/9930f6637e66844c2409fa58.json",
+  "media/9f739e83930d2bf17e231e0d.json",
+  "media/aba80a6c07041021fc1f6ae5.json",
+  "media/b53fb82ea237b9470ee4e8d0.json",
+  "media/c2c2f0aea8905a89e11c4793.json",
+  "media/d6dc75ff121acb439801a020.json",
+  "media/f028bd8c9dcd3161404c80c8.json",
+  "media/f8d1b4e0338e9bda03cf1f75.json",
+  "media/fb275c95217d454ff5494288.json",
+  "media/fce9dff5136601e52b851d32.json",
+  "media/fe33605391d68eb589ca2e7c.json"
+ ],
+ "first": {
+  "code": [
+   "game/all.mjs",
+   "game/media.mjs",
+   "game/previews.mjs",
+   "game/site.mjs",
+   "game/world.mjs",
+   "game/world/ablution.js",
+   "game/world/afterimage.js",
+   "game/world/ageing.js",
+   "game/world/arch.js",
+   "game/world/archback.js",
+   "game/world/archveil.js",
+   "game/world/arrival.js",
+   "game/world/art.js",
+   "game/world/assembly352.js",
+   "game/world/atelier.js",
+   "game/world/avatar/act.js",
+   "game/world/avatar/acts.js",
+   "game/world/avatar/aged.js",
+   "game/world/avatar/angles.js",
+   "game/world/avatar/armhole.js",
+   "game/world/avatar/armpit.js",
+   "game/world/avatar/arms.js",
+   "game/world/avatar/art.js",
+   "game/world/avatar/aside.js",
+   "game/world/avatar/avatar.js",
+   "game/world/avatar/beardlocks.js",
+   "game/world/avatar/beards.js",
+   "game/world/avatar/belly.js",
+   "game/world/avatar/bins.js",
+   "game/world/avatar/bladed.js",
+   "game/world/avatar/blood.js",
+   "game/world/avatar/bodies.js",
+   "game/world/avatar/broad.js",
+   "game/world/avatar/builds.js",
+   "game/world/avatar/built.js",
+   "game/world/avatar/bust.js",
+   "game/world/avatar/capes.js",
+   "game/world/avatar/casts.js",
+   "game/world/avatar/chest.js",
+   "game/world/avatar/chestground.js",
+   "game/world/avatar/chests.js",
+   "game/world/avatar/cloth.js",
+   "game/world/avatar/collars.js",
+   "game/world/avatar/corner.js",
+   "game/world/avatar/covers.js",
+   "game/world/avatar/cuts.js",
+   "game/world/avatar/cutwide.js",
+   "game/world/avatar/dice.js",
+   "game/world/avatar/drapes.js",
+   "game/world/avatar/drapeway.js",
+   "game/world/avatar/drawn.js",
+   "game/world/avatar/dressed.js",
+   "game/world/avatar/eardeep.js",
+   "game/world/avatar/ears.js",
+   "game/world/avatar/earset.js",
+   "game/world/avatar/ease.js",
+   "game/world/avatar/eased.js",
+   "game/world/avatar/eyes.js",
+   "game/world/avatar/facepaint.js",
+   "game/world/avatar/faceplace.js",
+   "game/world/avatar/faces.js",
+   "game/world/avatar/fall.js",
+   "game/world/avatar/far.js",
+   "game/world/avatar/farface.js",
+   "game/world/avatar/farhands.js",
+   "game/world/avatar/farlids.js",
+   "game/world/avatar/fastened.js",
+   "game/world/avatar/feathers.js",
+   "game/world/avatar/features.js",
+   "game/world/avatar/feels.js",
+   "game/world/avatar/feet.js",
+   "game/world/avatar/fewer.js",
+   "game/world/avatar/fingers.js",
+   "game/world/avatar/flushes.js",
+   "game/world/avatar/folding.js",
+   "game/world/avatar/folds.js",
+   "game/world/avatar/font.js",
+   "game/world/avatar/forms.js",
+   "game/world/avatar/fours.js",
+   "game/world/avatar/framing.js",
+   "game/world/avatar/fronts.js",
+   "game/world/avatar/fur.js",
+   "game/world/avatar/fxs.js",
+   "game/world/avatar/girths.js",
+   "game/world/avatar/glasses.js",
+   "game/world/avatar/glimpse.js",
+   "game/world/avatar/grasp.js",
+   "game/world/avatar/grown.js",
+   "game/world/avatar/guard.js",
+   "game/world/avatar/hairdye.js",
+   "game/world/avatar/hairline.js",
+   "game/world/avatar/hairskin.js",
+   "game/world/avatar/halves.js",
+   "game/world/avatar/hand.js",
+   "game/world/avatar/handmap.js",
+   "game/world/avatar/handpaint.js",
+   "game/world/avatar/hangs.js",
+   "game/world/avatar/hats.js",
+   "game/world/avatar/head.js",
+   "game/world/avatar/headnet.js",
+   "game/world/avatar/headwear.js",
+   "game/world/avatar/heel.js",
+   "game/world/avatar/heights.js",
+   "game/world/avatar/herleans.js",
+   "game/world/avatar/hers.js",
+   "game/world/avatar/herskin.js",
+   "game/world/avatar/hips.js",
+   "game/world/avatar/hold.js",
+   "game/world/avatar/homes.js",
+   "game/world/avatar/hung.js",
+   "game/world/avatar/inshoe.js",
+   "game/world/avatar/jaws.js",
+   "game/world/avatar/joints.js",
+   "game/world/avatar/knuckle.js",
+   "game/world/avatar/lain.js",
+   "game/world/avatar/laps.js",
+   "game/world/avatar/lays.js",
+   "game/world/avatar/leans.js",
+   "game/world/avatar/legs.js",
+   "game/world/avatar/letterwide.js",
+   "game/world/avatar/level.js",
+   "game/world/avatar/leveled.js",
+   "game/world/avatar/lie.js",
+   "game/world/avatar/lies.js",
+   "game/world/avatar/lifts.js",
+   "game/world/avatar/limbround.js",
+   "game/world/avatar/lineplaces.js",
+   "game/world/avatar/lines.js",
+   "game/world/avatar/locklines.js",
+   "game/world/avatar/locks.js",
+   "game/world/avatar/lockways.js",
+   "game/world/avatar/lolls.js",
+   "game/world/avatar/loose.js",
+   "game/world/avatar/made.js",
+   "game/world/avatar/madeof.js",
+   "game/world/avatar/marks.js",
+   "game/world/avatar/mood.js",
+   "game/world/avatar/moods.js",
+   "game/world/avatar/motion.js",
+   "game/world/avatar/mouth.js",
+   "game/world/avatar/muzzle.js",
+   "game/world/avatar/nails.js",
+   "game/world/avatar/names.js",
+   "game/world/avatar/nearest.js",
+   "game/world/avatar/neckend.js",
+   "game/world/avatar/neckform.js",
+   "game/world/avatar/necks.js",
+   "game/world/avatar/open.js",
+   "game/world/avatar/outline.js",
+   "game/world/avatar/overskin.js",
+   "game/world/avatar/own.js",
+   "game/world/avatar/ownface.js",
+   "game/world/avatar/ownwear.js",
+   "game/world/avatar/packs.js",
+   "game/world/avatar/person.js",
+   "game/world/avatar/person.library.js",
+   "game/world/avatar/pieced.js",
+   "game/world/avatar/pieces.js",
+   "game/world/avatar/plain.js",
+   "game/world/avatar/plait.js",
+   "game/world/avatar/plans.js",
+   "game/world/avatar/plates.js",
+   "game/world/avatar/posed.js",
+   "game/world/avatar/press.js",
+   "game/world/avatar/prints.js",
+   "game/world/avatar/pupils.js",
+   "game/world/avatar/reader.js",
+   "game/world/avatar/rear.js",
+   "game/world/avatar/relief.js",
+   "game/world/avatar/rests.js",
+   "game/world/avatar/rigged.js",
+   "game/world/avatar/rims.js",
+   "game/world/avatar/rings.js",
+   "game/world/avatar/rows.js",
+   "game/world/avatar/savi.js",
+   "game/world/avatar/says.js",
+   "game/world/avatar/scarf.js",
+   "game/world/avatar/sewn.js",
+   "game/world/avatar/shafts.js",
+   "game/world/avatar/sheaths.js",
+   "game/world/avatar/sheets.js",
+   "game/world/avatar/shell.js",
+   "game/world/avatar/shoulders.js",
+   "game/world/avatar/simple.js",
+   "game/world/avatar/sizes.js",
+   "game/world/avatar/skins.js",
+   "game/world/avatar/skintone.js",
+   "game/world/avatar/skull.js",
+   "game/world/avatar/sleevehang.js",
+   "game/world/avatar/sleeves.js",
+   "game/world/avatar/slim.js",
+   "game/world/avatar/soft.js",
+   "game/world/avatar/somebody.js",
+   "game/world/avatar/spared.js",
+   "game/world/avatar/species.js",
+   "game/world/avatar/spinning.js",
+   "game/world/avatar/spins.js",
+   "game/world/avatar/spun.js",
+   "game/world/avatar/stances.js",
+   "game/world/avatar/stead.js",
+   "game/world/avatar/steps.js",
+   "game/world/avatar/strands.js",
+   "game/world/avatar/strange.js",
+   "game/world/avatar/straps.js",
+   "game/world/avatar/streaks.js",
+   "game/world/avatar/stuffs.js",
+   "game/world/avatar/stumps.js",
+   "game/world/avatar/sums.js",
+   "game/world/avatar/swaying.js",
+   "game/world/avatar/tails.js",
+   "game/world/avatar/teeth.js",
+   "game/world/avatar/things.js",
+   "game/world/avatar/thinline.js",
+   "game/world/avatar/threads.js",
+   "game/world/avatar/thrown.js",
+   "game/world/avatar/throws.js",
+   "game/world/avatar/tiara.js",
+   "game/world/avatar/toes.js",
+   "game/world/avatar/torso.js",
+   "game/world/avatar/tresses.js",
+   "game/world/avatar/trouserfit.js",
+   "game/world/avatar/trousers.js",
+   "game/world/avatar/trunk.js",
+   "game/world/avatar/turns.js",
+   "game/world/avatar/walls.js",
+   "game/world/avatar/wears.js",
+   "game/world/avatar/who.js",
+   "game/world/avatar/words.js",
+   "game/world/avatar/worn.js",
+   "game/world/avatar/zipped.js",
+   "game/world/axes.js",
+   "game/world/bakeoff.js",
+   "game/world/beautyRequest.js",
+   "game/world/belfry.js",
+   "game/world/belfryShell.js",
+   "game/world/bellarc.js",
+   "game/world/bellart.js",
+   "game/world/bellattic.js",
+   "game/world/bellblock.js",
+   "game/world/bellcellar.js",
+   "game/world/bellcinder.js",
+   "game/world/bellcrest.js",
+   "game/world/bellcrow.js",
+   "game/world/belldetails.js",
+   "game/world/belldoor.js",
+   "game/world/belldust.js",
+   "game/world/belleast.js",
+   "game/world/bellfloor.js",
+   "game/world/bellforge.js",
+   "game/world/bellgrounds.js",
+   "game/world/bellhall.js",
+   "game/world/bellhull.js",
+   "game/world/bellpass.js",
+   "game/world/bellprint.js",
+   "game/world/bellquiet.js",
+   "game/world/bellrat.js",
+   "game/world/bellroad.js",
+   "game/world/bellservice.js",
+   "game/world/bellsky.js",
+   "game/world/bellstorm.js",
+   "game/world/bellstudy.js",
+   "game/world/bellvisit.js",
+   "game/world/bellwash.js",
+   "game/world/bellwest.js",
+   "game/world/bigjohn.js",
+   "game/world/binder.js",
+   "game/world/bitemill.js",
+   "game/world/bone/rest.js",
+   "game/world/boxes/boxes.js",
+   "game/world/boxes/cuts.mjs",
+   "game/world/boxes/face.mjs",
+   "game/world/boxes/faces.mjs",
+   "game/world/boxes/fit.js",
+   "game/world/boxes/form.mjs",
+   "game/world/boxes/reads.mjs",
+   "game/world/boxes/words.js",
+   "game/world/bramble.js",
+   "game/world/brambleBody.js",
+   "game/world/brambleStudy.js",
+   "game/world/briar.js",
+   "game/world/briarshade.js",
+   "game/world/bridle.js",
+   "game/world/brokenWest.js",
+   "game/world/builderTrace.js",
+   "game/world/burial.js",
+   "game/world/camera/inside.js",
+   "game/world/camera/said.js",
+   "game/world/castcloth.js",
+   "game/world/causeway.js",
+   "game/world/cellKit.js",
+   "game/world/cellPlan.js",
+   "game/world/cellarKey.js",
+   "game/world/cellarSlate.js",
+   "game/world/chaosleague.js",
+   "game/world/chaosleagueCart.js",
+   "game/world/chaosleagueChair.js",
+   "game/world/chaosleaguePool.js",
+   "game/world/chapter.js",
+   "game/world/churn.js",
+   "game/world/cinderrow.js",
+   "game/world/cinders.js",
+   "game/world/citycrown.js",
+   "game/world/citylife.js",
+   "game/world/clavier.js",
+   "game/world/clay.js",
+   "game/world/coachway.js",
+   "game/world/coat103.js",
+   "game/world/coldTrail.js",
+   "game/world/deathyard.js",
+   "game/world/dossier.js",
+   "game/world/dots276.js",
+   "game/world/downpour.js",
+   "game/world/draft.js",
+   "game/world/draught.js",
+   "game/world/driveFilm.js",
+   "game/world/drycrane.js",
+   "game/world/dryhall.js",
+   "game/world/dryqueen.js",
+   "game/world/duck.js",
+   "game/world/dustlitter.js",
+   "game/world/dustlustre.js",
+   "game/world/dustrooms.js",
+   "game/world/ebb.js",
+   "game/world/edition.js",
+   "game/world/effigy.js",
+   "game/world/elizabeth.js",
+   "game/world/estate.js",
+   "game/world/exchange.js",
+   "game/world/eye.js",
+   "game/world/fairbook.js",
+   "game/world/fairdust.js",
+   "game/world/fairmap.js",
+   "game/world/fairmud.js",
+   "game/world/fairmusic.js",
+   "game/world/fairveil.js",
+   "game/world/families.js",
+   "game/world/fieldwatch.js",
+   "game/world/finalcoach.js",
+   "game/world/finish.js",
+   "game/world/firBough.js",
+   "game/world/firecounter.js",
+   "game/world/firejet.js",
+   "game/world/fixDesk.js",
+   "game/world/fixPin.js",
+   "game/world/fixRequest.js",
+   "game/world/flags.js",
+   "game/world/flyaways.js",
+   "game/world/flyingchina.js",
+   "game/world/folio.js",
+   "game/world/folioDelta.js",
+   "game/world/folioPad.js",
+   "game/world/folioWalk.js",
+   "game/world/folioslab.js",
+   "game/world/follow.js",
+   "game/world/forecourt.js",
+   "game/world/frame/frame.js",
+   "game/world/frame/glance.js",
+   "game/world/frame/lens.js",
+   "game/world/frame/painted.js",
+   "game/world/frame/surfaces.js",
+   "game/world/frame/words.js",
+   "game/world/fright.js",
+   "game/world/funeralfern.js",
+   "game/world/funeraltoy.js",
+   "game/world/galleryage.js",
+   "game/world/gallowswheel.js",
+   "game/world/gardenIron.js",
+   "game/world/gasworks.js",
+   "game/world/gateVision.js",
+   "game/world/generator137.js",
+   "game/world/gibbet.js",
+   "game/world/glassFilm.js",
+   "game/world/glassmere.js",
+   "game/world/gloaming.js",
+   "game/world/gloss/gloss.js",
+   "game/world/gloss/grain.js",
+   "game/world/god/folio.js",
+   "game/world/godVersion.js",
+   "game/world/grain30.js",
+   "game/world/gravy.js",
+   "game/world/greatlustre.js",
+   "game/world/greenrider.js",
+   "game/world/greygrid.js",
+   "game/world/greylamp.js",
+   "game/world/greyroute.js",
+   "game/world/grid.js",
+   "game/world/gridView.js",
+   "game/world/gridlimit.js",
+   "game/world/guide.js",
+   "game/world/hand.js",
+   "game/world/hands/arm.js",
+   "game/world/hands/hand.js",
+   "game/world/hands/law.js",
+   "game/world/hands/poses.js",
+   "game/world/hareloom.js",
+   "game/world/haunting.js",
+   "game/world/havenart.js",
+   "game/world/havendust.js",
+   "game/world/havenflight.js",
+   "game/world/havenrim.js",
+   "game/world/havensky.js",
+   "game/world/hayride.js",
+   "game/world/headtaker.js",
+   "game/world/hearthstep.js",
+   "game/world/hightea.js",
+   "game/world/hingePost.js",
+   "game/world/hollowpine.js",
+   "game/world/home/far.js",
+   "game/world/home/fars.js",
+   "game/world/homeway.js",
+   "game/world/hospicefront.js",
+   "game/world/houseecho.js",
+   "game/world/hushWalk.js",
+   "game/world/infirmary.js",
+   "game/world/ink104.js",
+   "game/world/input/control.js",
+   "game/world/input/heading.js",
+   "game/world/input/input.js",
+   "game/world/input/lock.js",
+   "game/world/input/ring.js",
+   "game/world/input/thumb.js",
+   "game/world/investigator.js",
+   "game/world/invitation.js",
+   "game/world/ironspan.js",
+   "game/world/joints.js",
+   "game/world/keepersRing.js",
+   "game/world/keys186.js",
+   "game/world/kilnHeat.js",
+   "game/world/kit.js",
+   "game/world/land/built.js",
+   "game/world/land/changes.js",
+   "game/world/land/drawn.js",
+   "game/world/land/ground.js",
+   "game/world/land/land.js",
+   "game/world/land/loose.js",
+   "game/world/land/over.js",
+   "game/world/land/part.js",
+   "game/world/land/plainer.js",
+   "game/world/land/r16.js",
+   "game/world/land/r4.js",
+   "game/world/land/r64.js",
+   "game/world/land/said.js",
+   "game/world/land/words.js",
+   "game/world/landingStain.js",
+   "game/world/lane.js",
+   "game/world/lanternroom.js",
+   "game/world/lanternwall.js",
+   "game/world/lastchoir.js",
+   "game/world/lastfair.js",
+   "game/world/lastlight.js",
+   "game/world/lastline.js",
+   "game/world/lastlineaudio.js",
+   "game/world/lasttram.js",
+   "game/world/laundryKit.js",
+   "game/world/layout.js",
+   "game/world/letterfall.js",
+   "game/world/lib/answers.mjs",
+   "game/world/lib/at.js",
+   "game/world/lib/avatar.js",
+   "game/world/lib/beside.mjs",
+   "game/world/lib/bodies.mjs",
+   "game/world/lib/bone.js",
+   "game/world/lib/box.mjs",
+   "game/world/lib/camera.js",
+   "game/world/lib/children.js",
+   "game/world/lib/color.js",
+   "game/world/lib/cube.mjs",
+   "game/world/lib/ends.js",
+   "game/world/lib/eye.mjs",
+   "game/world/lib/heldWith.js",
+   "game/world/lib/hover.js",
+   "game/world/lib/larger.mjs",
+   "game/world/lib/lens.mjs",
+   "game/world/lib/lull.mjs",
+   "game/world/lib/matter.js",
+   "game/world/lib/own.mjs",
+   "game/world/lib/passable.js",
+   "game/world/lib/player.js",
+   "game/world/lib/press.js",
+   "game/world/lib/raybox.mjs",
+   "game/world/lib/rests.mjs",
+   "game/world/lib/riders.mjs",
+   "game/world/lib/rotation.js",
+   "game/world/lib/scissor.js",
+   "game/world/lib/scroll.js",
+   "game/world/lib/sentence.mjs",
+   "game/world/lib/shaped.mjs",
+   "game/world/lib/size.js",
+   "game/world/lib/skeleton.js",
+   "game/world/lib/style.js",
+   "game/world/lib/text.js",
+   "game/world/lib/textInput.js",
+   "game/world/lib/tree.mjs",
+   "game/world/lib/turn.mjs",
+   "game/world/lib/vectors.mjs",
+   "game/world/lib/velocity.js",
+   "game/world/lib/viewer.mjs",
+   "game/world/lib/voice.js",
+   "game/world/lib/worn.js",
+   "game/world/liftcar.js",
+   "game/world/light/cascade.js",
+   "game/world/light/ease.js",
+   "game/world/light/glowsize.js",
+   "game/world/light/indirect.js",
+   "game/world/light/lamp.js",
+   "game/world/light/lamps.js",
+   "game/world/light/light.js",
+   "game/world/light/moving.js",
+   "game/world/light/now.js",
+   "game/world/light/oklab.mjs",
+   "game/world/light/over.js",
+   "game/world/light/pages.mjs",
+   "game/world/light/receivers.js",
+   "game/world/light/shade.js",
+   "game/world/light/shadows.js",
+   "game/world/light/skies.js",
+   "game/world/light/stirred.js",
+   "game/world/light/sun.js",
+   "game/world/light/table.js",
+   "game/world/linenbill.js",
+   "game/world/listening.js",
+   "game/world/loam.js",
+   "game/world/look.js",
+   "game/world/looseContact.js",
+   "game/world/looseHook.js",
+   "game/world/lostScore.js",
+   "game/world/lostacre.js",
+   "game/world/lunair.js",
+   "game/world/madzoo.js",
+   "game/world/mailroad.js",
+   "game/world/manorcoat.js",
+   "game/world/maraSeat.js",
+   "game/world/matter/matter.js",
+   "game/world/meet.js",
+   "game/world/meetReady.js",
+   "game/world/mesh/axes.js",
+   "game/world/mesh/feet.js",
+   "game/world/mesh/mesh.js",
+   "game/world/mileage.js",
+   "game/world/missingBeat.js",
+   "game/world/modPage.js",
+   "game/world/modUpgrade.js",
+   "game/world/mods/gm7/fab.js",
+   "game/world/mods/gm7/request.js",
+   "game/world/mods/gm7/send.js",
+   "game/world/mods/hotmesh/alternate.js",
+   "game/world/mods/hotmesh/bake.js",
+   "game/world/mods/hotmesh/batch.js",
+   "game/world/mods/hotmesh/catalog.js",
+   "game/world/mods/hotmesh/channel.js",
+   "game/world/mods/hotmesh/compare.js",
+   "game/world/mods/hotmesh/create.js",
+   "game/world/mods/hotmesh/desk.js",
+   "game/world/mods/hotmesh/discovery.js",
+   "game/world/mods/hotmesh/feed.js",
+   "game/world/mods/hotmesh/filament.js",
+   "game/world/mods/hotmesh/flight.js",
+   "game/world/mods/hotmesh/ghost.js",
+   "game/world/mods/hotmesh/inspectShape.js",
+   "game/world/mods/hotmesh/inspector.js",
+   "game/world/mods/hotmesh/item.js",
+   "game/world/mods/hotmesh/jump.js",
+   "game/world/mods/hotmesh/keys.js",
+   "game/world/mods/hotmesh/maps.js",
+   "game/world/mods/hotmesh/monitor.js",
+   "game/world/mods/hotmesh/personal.js",
+   "game/world/mods/hotmesh/proposal.js",
+   "game/world/mods/hotmesh/queue.js",
+   "game/world/mods/hotmesh/release.js",
+   "game/world/mods/hotmesh/request.js",
+   "game/world/mods/hotmesh/results.js",
+   "game/world/mods/hotmesh/scan.js",
+   "game/world/mods/hotmesh/scene.js",
+   "game/world/mods/hotmesh/second.js",
+   "game/world/mods/hotmesh/terminal.js",
+   "game/world/mods/hotmesh/turn.js",
+   "game/world/mods/hotmesh/upgrade.js",
+   "game/world/mods/hotmesh/workflow.js",
+   "game/world/motion/aimed.js",
+   "game/world/motion/bare.js",
+   "game/world/motion/body.js",
+   "game/world/motion/bones.js",
+   "game/world/motion/breath.js",
+   "game/world/motion/climb.js",
+   "game/world/motion/footed.js",
+   "game/world/motion/goes.js",
+   "game/world/motion/here.js",
+   "game/world/motion/ids.js",
+   "game/world/motion/knock.js",
+   "game/world/motion/leap.js",
+   "game/world/motion/limp.js",
+   "game/world/motion/lone.js",
+   "game/world/motion/motion.js",
+   "game/world/motion/move.js",
+   "game/world/motion/near.js",
+   "game/world/motion/over.js",
+   "game/world/motion/palm.js",
+   "game/world/motion/posed.js",
+   "game/world/motion/said.js",
+   "game/world/motion/skin.js",
+   "game/world/motion/stirs.js",
+   "game/world/motion/stored.js",
+   "game/world/motion/swim.js",
+   "game/world/motion/tally.js",
+   "game/world/motion/travel.js",
+   "game/world/motion/ways.js",
+   "game/world/motion/words.js",
+   "game/world/motorcourt.js",
+   "game/world/mourning.js",
+   "game/world/murder.js",
+   "game/world/nestbox.js",
+   "game/world/nightclutter.js",
+   "game/world/nightporter.js",
+   "game/world/nightroad.js",
+   "game/world/nocturne.js",
+   "game/world/noise/noise.js",
+   "game/world/northwick.js",
+   "game/world/obstacle.js",
+   "game/world/oct.js",
+   "game/world/octSource.js",
+   "game/world/oddlot.js",
+   "game/world/oddweather.js",
+   "game/world/optics.js",
+   "game/world/oracle.js",
+   "game/world/oracleCut.js",
+   "game/world/oracleDoll.js",
+   "game/world/oracleGlass.js",
+   "game/world/orbloom.js",
+   "game/world/outershow.js",
+   "game/world/pad.js",
+   "game/world/paleghost.js",
+   "game/world/pallbearer.js",
+   "game/world/pane.js",
+   "game/world/pauperpark.js",
+   "game/world/peep.js",
+   "game/world/pendulum.js",
+   "game/world/petition.js",
+   "game/world/physics/asked.js",
+   "game/world/physics/awake.js",
+   "game/world/physics/body.js",
+   "game/world/physics/cracks.js",
+   "game/world/physics/joint.js",
+   "game/world/physics/liquid.js",
+   "game/world/physics/physics.js",
+   "game/world/physics/risen.js",
+   "game/world/physics/share.js",
+   "game/world/plate.js",
+   "game/world/plot.js",
+   "game/world/polygon.js",
+   "game/world/porcelain.js",
+   "game/world/portal/to.js",
+   "game/world/portal/turn.js",
+   "game/world/porterLocal.js",
+   "game/world/portico.js",
+   "game/world/position/position.js",
+   "game/world/preview.js",
+   "game/world/preview354.js",
+   "game/world/program.js",
+   "game/world/pumpcourt.js",
+   "game/world/quayhouse.js",
+   "game/world/quills.js",
+   "game/world/rainFinish.js",
+   "game/world/rainbays.js",
+   "game/world/rainivy.js",
+   "game/world/rainpane.js",
+   "game/world/rainporch.js",
+   "game/world/rally.js",
+   "game/world/range/range.js",
+   "game/world/ratrustle.js",
+   "game/world/ratwatch.js",
+   "game/world/ray/box.js",
+   "game/world/ray/fore.js",
+   "game/world/ray/land.js",
+   "game/world/ray/near.js",
+   "game/world/ray/ray.js",
+   "game/world/ray/ring.js",
+   "game/world/ray/round.js",
+   "game/world/readCue.js",
+   "game/world/recipe352.js",
+   "game/world/recovery174.js",
+   "game/world/release.js",
+   "game/world/relic.js",
+   "game/world/relief.js",
+   "game/world/reliefDial.js",
+   "game/world/relieftrain.js",
+   "game/world/remixRequest.js",
+   "game/world/requiem.js",
+   "game/world/revenant.js",
+   "game/world/review.js",
+   "game/world/riderSeat.js",
+   "game/world/ridge274.js",
+   "game/world/ringfoot.js",
+   "game/world/riteGlow.js",
+   "game/world/roadSound.js",
+   "game/world/roadsteam.js",
+   "game/world/rook.js",
+   "game/world/rookleaf.js",
+   "game/world/rough62.js",
+   "game/world/rules.js",
+   "game/world/rush.js",
+   "game/world/saloon.js",
+   "game/world/saltline.js",
+   "game/world/salttide.js",
+   "game/world/salvagebay.js",
+   "game/world/sashglass.js",
+   "game/world/script83.js",
+   "game/world/sdf/levels.js",
+   "game/world/sdf/out.js",
+   "game/world/sdf/paint.js",
+   "game/world/sdf/passed.js",
+   "game/world/sdf/sdf.js",
+   "game/world/sdf/view.js",
+   "game/world/sedgebank.js",
+   "game/world/shape/box.js",
+   "game/world/sheet.js",
+   "game/world/sheetRequest.js",
+   "game/world/shock.js",
+   "game/world/showhand.js",
+   "game/world/showroom.js",
+   "game/world/sideshow.js",
+   "game/world/sideshowRow.js",
+   "game/world/signal.js",
+   "game/world/silk.js",
+   "game/world/silkfoot.js",
+   "game/world/silver.js",
+   "game/world/skeleton/said.js",
+   "game/world/skeleton/still.js",
+   "game/world/sky/sky.js",
+   "game/world/sky30.js",
+   "game/world/skyisle.js",
+   "game/world/skyrings.js",
+   "game/world/slipware.js",
+   "game/world/slitFlash.js",
+   "game/world/sound/loop.js",
+   "game/world/sound/sound.js",
+   "game/world/source355.js",
+   "game/world/spark251.js",
+   "game/world/spectral.js",
+   "game/world/spinecar.js",
+   "game/world/spinecarTrain.js",
+   "game/world/splitFork.js",
+   "game/world/springs.js",
+   "game/world/stable.js",
+   "game/world/stair.js",
+   "game/world/stairwick.js",
+   "game/world/starter.js",
+   "game/world/steed.js",
+   "game/world/stillart.js",
+   "game/world/stillentry.js",
+   "game/world/stillhall.js",
+   "game/world/stillrelay.js",
+   "game/world/stillshutter.js",
+   "game/world/stock.js",
+   "game/world/stoneBudget.js",
+   "game/world/stonebay.js",
+   "game/world/stormTune.js",
+   "game/world/stride.js",
+   "game/world/striker.js",
+   "game/world/strikerGame.js",
+   "game/world/studio352.js",
+   "game/world/studioRequest.js",
+   "game/world/stuff.js",
+   "game/world/sunshard.js",
+   "game/world/surface/leads.js",
+   "game/world/surface/surface.js",
+   "game/world/swingstep.js",
+   "game/world/teastory.js",
+   "game/world/terraces.js",
+   "game/world/textAssets355.js",
+   "game/world/threshold.js",
+   "game/world/together.js",
+   "game/world/tone/eyed.js",
+   "game/world/tone/tone.js",
+   "game/world/topology163.js",
+   "game/world/torchTune.js",
+   "game/world/track279.js",
+   "game/world/trainstop.js",
+   "game/world/transfer.js",
+   "game/world/undercar.js",
+   "game/world/underlight.js",
+   "game/world/unkept.js",
+   "game/world/valveLanding.js",
+   "game/world/veil.js",
+   "game/world/veilData.js",
+   "game/world/view.js",
+   "game/world/viewLight.js",
+   "game/world/vineleaf.js",
+   "game/world/vintnerKit.js",
+   "game/world/vital.js",
+   "game/world/wail.js",
+   "game/world/wakeBough.js",
+   "game/world/wakecloth.js",
+   "game/world/walk.js",
+   "game/world/ward.js",
+   "game/world/wardleaf.js",
+   "game/world/wards.js",
+   "game/world/watchhouse.js",
+   "game/world/waterline.js",
+   "game/world/wave110.js",
+   "game/world/weepingwell.js",
+   "game/world/westcell.js",
+   "game/world/westcut.js",
+   "game/world/westflight.js",
+   "game/world/whirligig.js",
+   "game/world/wicket.js",
+   "game/world/widowData.js",
+   "game/world/windbreak.js",
+   "game/world/winding.js",
+   "game/world/windscreen.js",
+   "game/world/winterwalk.js",
+   "game/world/witchfire.js",
+   "game/world/woodlatch.js",
+   "game/world/worn/by.js",
+   "game/world/worn/hangs.js",
+   "game/world/worn/hold.js",
+   "game/world/worn/worn.js",
+   "game/world/wreckbody.js",
+   "game/world/ww/rail.js",
+   "game/world/yew.js",
+   "game/world/yewkeeper.js",
+   "game/world/yewyard.js",
+   "game/world/yorkstone.js",
+   "index.html",
+   "spawn/core/date.mjs",
+   "spawn/core/engine.mjs",
+   "spawn/core/jobs.mjs",
+   "spawn/core/layout.mjs",
+   "spawn/core/memory.mjs",
+   "spawn/core/plain.mjs",
+   "spawn/core/raw.mjs",
+   "spawn/core/refusal.mjs",
+   "spawn/core/run.mjs",
+   "spawn/core/start.mjs",
+   "spawn/core/weak.mjs",
+   "spawn/core/wgsl.mjs",
+   "spawn/core/world.mjs",
+   "spawn/device/adapter.mjs",
+   "spawn/device/again.mjs",
+   "spawn/device/canvases.mjs",
+   "spawn/device/device.mjs",
+   "spawn/device/faults.mjs",
+   "spawn/device/forms.mjs",
+   "spawn/device/glass.mjs",
+   "spawn/device/hand.mjs",
+   "spawn/device/keys.mjs",
+   "spawn/device/lasting.mjs",
+   "spawn/device/me.mjs",
+   "spawn/device/moments.mjs",
+   "spawn/device/natives.mjs",
+   "spawn/device/page.css",
+   "spawn/device/page.mjs",
+   "spawn/device/progress.mjs",
+   "spawn/device/shell.mjs",
+   "spawn/device/site.mjs",
+   "spawn/device/sound.mjs",
+   "spawn/device/store.mjs",
+   "spawn/device/typing.mjs",
+   "spawn/draw/buffers.mjs",
+   "spawn/draw/cameras.mjs",
+   "spawn/draw/ceiling.mjs",
+   "spawn/draw/desk.mjs",
+   "spawn/draw/frame.mjs",
+   "spawn/draw/gpu.mjs",
+   "spawn/draw/index.mjs",
+   "spawn/draw/keep.mjs",
+   "spawn/draw/lean.mjs",
+   "spawn/draw/link.mjs",
+   "spawn/draw/loss.mjs",
+   "spawn/draw/mend.mjs",
+   "spawn/draw/meshes.mjs",
+   "spawn/draw/models.mjs",
+   "spawn/draw/pace.mjs",
+   "spawn/draw/parts.mjs",
+   "spawn/draw/prelude.mjs",
+   "spawn/draw/programs.mjs",
+   "spawn/draw/short.mjs",
+   "spawn/draw/text.mjs",
+   "spawn/draw/textures.mjs",
+   "spawn/draw/track.mjs",
+   "spawn/draw/units.mjs",
+   "spawn/draw/unpack.mjs",
+   "spawn/draw/unpacking.mjs",
+   "spawn/draw/writer.mjs",
+   "spawn/engine/spawn.js",
+   "spawn/engine/spawn_bg.wasm",
+   "spawn/net/authority.mjs",
+   "spawn/net/bytes.mjs",
+   "spawn/net/cells.mjs",
+   "spawn/net/desk.mjs",
+   "spawn/net/index.mjs",
+   "spawn/net/keep.mjs",
+   "spawn/net/link.mjs",
+   "spawn/net/names.mjs",
+   "spawn/net/pace.mjs",
+   "spawn/net/players.mjs",
+   "spawn/net/replica.mjs",
+   "spawn/net/room.mjs",
+   "spawn/net/schema.mjs",
+   "spawn/net/session.mjs",
+   "spawn/net/track.mjs",
+   "spawn/net/wire.mjs"
+  ],
+  "media": [
+   "media/024e8a7b98196df6b7056d89.png",
+   "media/037891c6f3d9c006addc87cf.png",
+   "media/0503229e3b9d1b7e4b0588b7.png",
+   "media/05766a8e8d928bd73c9852ba.png",
+   "media/05b33f1bb643fb4d57056a2b.png",
+   "media/0671388f9d383452c52fb720.png",
+   "media/070ff895b208333f48d41d7a.json",
+   "media/0976365a114d6d6b115a0f85.png",
+   "media/0a02e07759fed4a334d012a6.png",
+   "media/0a76b523955c98cf31a3cfb1.png",
+   "media/0ba5d5b1ab34ac52a2547231.webp",
+   "media/0c8619f760d85b36282a9945.png",
+   "media/0ca6332ffe56d52d1ef07f3e.png",
+   "media/0e7672150380a608f54c7a32.png",
+   "media/0e90dd8f9985dc82d80470df.png",
+   "media/0f0ba18c6d371e08f5925eae.webp",
+   "media/113a5846ff197f7f146b51bc.png",
+   "media/17665668f620a1599a72ac33.png",
+   "media/17c0247457d6be3e9b464033.png",
+   "media/1833be8db43b1ddb3937aa07.json",
+   "media/19b393519982042e6e9de350.png",
+   "media/1a67dfaf87e9e52b16756b30.png",
+   "media/1a75ba6c8f0e5b9a093dabe1.png",
+   "media/1c8f64f3942c0fdceae78048.png",
+   "media/1e49774df30196bbbe859826.png",
+   "media/1e97f25acbe0524d70fdb9e2.png",
+   "media/1ea81f3a6f94495d08e7cb7f.png",
+   "media/2004bce31770e5c70ee3bba6.png",
+   "media/25e0c27206855ffc5d9ff845.png",
+   "media/29712ad49c35b79a3cdd8231.png",
+   "media/2a0f29fcf51ed84b5d80cafe.png",
+   "media/2a51fd0e5d755d7f0cd7fd09.png",
+   "media/2a7a184cbababd4158b141d4.png",
+   "media/2ac8d1e1ce05cb543916f458.png",
+   "media/2beb7b4bc0ee9ac3be1cd3ee.png",
+   "media/2f15a76e03ce9af811c92633.png",
+   "media/2f9461836b326e18430a3b90.json",
+   "media/303fee23704b2b1602ea511a.png",
+   "media/307f891775cc1b3261ccc2ba.png",
+   "media/35badfc3c6c77b3f673f0b42.png",
+   "media/38dee7e39d17d6f97bf72f4f.png",
+   "media/3abcc231833654a2f3dcbe14.png",
+   "media/3dc7b0148d3e92e9e5e482a8.json",
+   "media/3e7d5cd95dd15946ce1350b1.png",
+   "media/3eaee09a2299751d8cbd5e97.png",
+   "media/3ee98a10342eabced7bd3bf0.png",
+   "media/414b00c30451c5a918243ae2.png",
+   "media/41c344b04401d0dda2eb3bed.json",
+   "media/47fbd7b6ce2c6bbd31405ccc.json",
+   "media/4c4db10d3c80e9c010bd02b1.png",
+   "media/55600ca64ee6ff6a572cf119.png",
+   "media/558d54be267e9ffabf767c3c.png",
+   "media/5595f2edf837b48f980f8fd1.png",
+   "media/5750e44bafb9dd184c037e4e.png",
+   "media/577c10141ee10af14e84d3a8.png",
+   "media/577dd634f8d3ad2cc3352de2.png",
+   "media/58742a0b306c6343441bf34e.webp",
+   "media/59029d4df1d4be9e535d3892.json",
+   "media/597b966d74e2605919655c37.png",
+   "media/5a446c23c87cea728b02749c.png",
+   "media/5a8a21a97e17d1e2bdf76fcd.png",
+   "media/5ff0eacd39825cbaecccfd61.png",
+   "media/62868999e917d8bc822c46f4.png",
+   "media/62d20bbb5c9c7b829974e40e.png",
+   "media/64e6c0d0f16a86d1760298d2.png",
+   "media/652d0b673395254cf3bc4eab.png",
+   "media/6b7c6b969060f4552801440a.png",
+   "media/7146e66dfb3b4b640dbdb364.png",
+   "media/7257591bd766d7e878ff8dac.png",
+   "media/761bcb7da81fd33c5b1fd8d6.webp",
+   "media/79748a0015d31aa91fcfc792.png",
+   "media/79c7baa54af933fa619e1672.json",
+   "media/7bbb6726ee569a6be36aec09.png",
+   "media/7de2f5b91439f70f1cf16127.png",
+   "media/7ef4fef73be7d9e312c012bb.png",
+   "media/801debdc4c6a189c4e179e7b.png",
+   "media/823e7a671c3f098b4b44812d.png",
+   "media/83e549719734ef1f3e2efa25.png",
+   "media/85fd68bcec5a40cc5c001bc5.png",
+   "media/874087d875bd6b9fe2a1a736.png",
+   "media/88ad4b5d6b40071ff013220a.png",
+   "media/890f209cf2c9a6985ad4c9f0.png",
+   "media/8be516d9a4986856c85fb653.png",
+   "media/8c1f27cfc848b08270067edb.png",
+   "media/8e8bf3fc9903829f05d30938.png",
+   "media/916e99b5a96b6cfdc494004a.png",
+   "media/95081e03416312996be6b709.png",
+   "media/962b7b0545714b0d256091bc.png",
+   "media/97a3f02a65b702a37d749b79.png",
+   "media/97f3f9b37a0829835e46292b.png",
+   "media/9802d0e11100dc3e74fe222a.png",
+   "media/98906dccfda38fd07e2e031d.png",
+   "media/9930f6637e66844c2409fa58.json",
+   "media/9a4767909df3b26f48471c68.png",
+   "media/9b1589e148dc139008f781c4.png",
+   "media/9d7ac6c432bf3f43171f46b7.png",
+   "media/9f739e83930d2bf17e231e0d.json",
+   "media/9f92829106faf1a0b9057a01.png",
+   "media/a3b4471d7f35a73f06b4cdc9.png",
+   "media/a404a7415328813c1cb2a68e.png",
+   "media/a724f00dc576d5dafcaf8965.png",
+   "media/aa347bb46013862236c8fc11.png",
+   "media/ab4a0059a93a521e33875efd.png",
+   "media/aba80a6c07041021fc1f6ae5.json",
+   "media/abb148575691e9f32e386c3d.png",
+   "media/ad6f4bb9f1943028e4bc7808.png",
+   "media/adee85c60ebfad20e1d875cc.png",
+   "media/b00cddec6757c4019220854a.png",
+   "media/b0fbeffa6f47b340e34cd6fe.png",
+   "media/b282f72edcbd8de37261a136.png",
+   "media/b50f5e9ba2cc48b5ee718c49.png",
+   "media/b53fb82ea237b9470ee4e8d0.json",
+   "media/b69282ea6c1524976ab4f562.png",
+   "media/b828eff25d425f66aa06264f.png",
+   "media/b8f62ce5d721a58884e3c463.png",
+   "media/c13d1fc99b9f2ed115b37c0b.png",
+   "media/c26f9dba612b41cbb02b5c42.png",
+   "media/c29107f0121c4c318bffabd9.png",
+   "media/c2c2f0aea8905a89e11c4793.json",
+   "media/c44ae85f33fbb80ea63085cf.png",
+   "media/c7502b4bfb79eac5d54844af.png",
+   "media/c854152303975d211f0476b7.png",
+   "media/c854b84a8ac17e36dace8a08.png",
+   "media/c8735fa0b1a02d77b977202c.png",
+   "media/cb02bdf72cfcf744a3288689.png",
+   "media/ccff4920ec10bddc6b37d39a.png",
+   "media/d4242f89033e933e5c09374d.png",
+   "media/d6dc75ff121acb439801a020.json",
+   "media/dab5a46130102038e19afb3e.png",
+   "media/dcfb6717ca5c3239a4e34bcb.png",
+   "media/dd8dbcaab17fd5b2cc51a4e8.png",
+   "media/de009fa3bc814cae06018249.png",
+   "media/de73fa6dbd5712ad04db0204.webp",
+   "media/deb9b2fbb76740fc3e9ef114.png",
+   "media/e1fa62e7ab790fd4aae7dfd8.png",
+   "media/ef9f73cb038d521e224939b9.png",
+   "media/f028bd8c9dcd3161404c80c8.json",
+   "media/f226fa94a288ed0e68f8dd39.png",
+   "media/f555f1c14908eb20943bf2c1.png",
+   "media/f7ac7ee19833db7a501036f9.png",
+   "media/f87cd280e08902f25fd8ffcf.png",
+   "media/f8d1b4e0338e9bda03cf1f75.json",
+   "media/fa61c16bf958f10b4abea5f5.png",
+   "media/fb0eac0f8c8aea795e0d368a.png",
+   "media/fb275c95217d454ff5494288.json",
+   "media/fce9dff5136601e52b851d32.json",
+   "media/fcf4d4a33604aa3faa106d24.webp",
+   "media/fd88c5ee060725c732ca4e93.png",
+   "media/fe33605391d68eb589ca2e7c.json",
+   "media/feac921e2eec7169410d12fe.png",
+   "media/ff0e7a4a3ee9d29f4592c11e.png"
+  ]
+ },
+ "standIns": [
+  "media/024e8a7b98196df6b7056d89.png",
+  "media/037891c6f3d9c006addc87cf.png",
+  "media/0503229e3b9d1b7e4b0588b7.png",
+  "media/05766a8e8d928bd73c9852ba.png",
+  "media/05b33f1bb643fb4d57056a2b.png",
+  "media/0671388f9d383452c52fb720.png",
+  "media/0976365a114d6d6b115a0f85.png",
+  "media/0a02e07759fed4a334d012a6.png",
+  "media/0a76b523955c98cf31a3cfb1.png",
+  "media/0c8619f760d85b36282a9945.png",
+  "media/0ca6332ffe56d52d1ef07f3e.png",
+  "media/0e7672150380a608f54c7a32.png",
+  "media/0e90dd8f9985dc82d80470df.png",
+  "media/113a5846ff197f7f146b51bc.png",
+  "media/17665668f620a1599a72ac33.png",
+  "media/17c0247457d6be3e9b464033.png",
+  "media/19b393519982042e6e9de350.png",
+  "media/1a67dfaf87e9e52b16756b30.png",
+  "media/1a75ba6c8f0e5b9a093dabe1.png",
+  "media/1c8f64f3942c0fdceae78048.png",
+  "media/1e49774df30196bbbe859826.png",
+  "media/1e97f25acbe0524d70fdb9e2.png",
+  "media/1ea81f3a6f94495d08e7cb7f.png",
+  "media/2004bce31770e5c70ee3bba6.png",
+  "media/25e0c27206855ffc5d9ff845.png",
+  "media/29712ad49c35b79a3cdd8231.png",
+  "media/2a0f29fcf51ed84b5d80cafe.png",
+  "media/2a51fd0e5d755d7f0cd7fd09.png",
+  "media/2a7a184cbababd4158b141d4.png",
+  "media/2ac8d1e1ce05cb543916f458.png",
+  "media/2beb7b4bc0ee9ac3be1cd3ee.png",
+  "media/2f15a76e03ce9af811c92633.png",
+  "media/303fee23704b2b1602ea511a.png",
+  "media/307f891775cc1b3261ccc2ba.png",
+  "media/35badfc3c6c77b3f673f0b42.png",
+  "media/38dee7e39d17d6f97bf72f4f.png",
+  "media/3abcc231833654a2f3dcbe14.png",
+  "media/3e7d5cd95dd15946ce1350b1.png",
+  "media/3eaee09a2299751d8cbd5e97.png",
+  "media/3ee98a10342eabced7bd3bf0.png",
+  "media/414b00c30451c5a918243ae2.png",
+  "media/43bc4da7a034d9e4cd52d587.glb",
+  "media/4c4db10d3c80e9c010bd02b1.png",
+  "media/55600ca64ee6ff6a572cf119.png",
+  "media/558d54be267e9ffabf767c3c.png",
+  "media/5595f2edf837b48f980f8fd1.png",
+  "media/5750e44bafb9dd184c037e4e.png",
+  "media/577c10141ee10af14e84d3a8.png",
+  "media/577dd634f8d3ad2cc3352de2.png",
+  "media/597b966d74e2605919655c37.png",
+  "media/5a446c23c87cea728b02749c.png",
+  "media/5a8a21a97e17d1e2bdf76fcd.png",
+  "media/5ff0eacd39825cbaecccfd61.png",
+  "media/62868999e917d8bc822c46f4.png",
+  "media/62d20bbb5c9c7b829974e40e.png",
+  "media/64e6c0d0f16a86d1760298d2.png",
+  "media/652d0b673395254cf3bc4eab.png",
+  "media/6b7c6b969060f4552801440a.png",
+  "media/7146e66dfb3b4b640dbdb364.png",
+  "media/7257591bd766d7e878ff8dac.png",
+  "media/79748a0015d31aa91fcfc792.png",
+  "media/7bbb6726ee569a6be36aec09.png",
+  "media/7c0fdebca8e6edf2ba72c7c4.glb",
+  "media/7de2f5b91439f70f1cf16127.png",
+  "media/7ef4fef73be7d9e312c012bb.png",
+  "media/801debdc4c6a189c4e179e7b.png",
+  "media/823e7a671c3f098b4b44812d.png",
+  "media/83e549719734ef1f3e2efa25.png",
+  "media/85fd68bcec5a40cc5c001bc5.png",
+  "media/874087d875bd6b9fe2a1a736.png",
+  "media/88ad4b5d6b40071ff013220a.png",
+  "media/890f209cf2c9a6985ad4c9f0.png",
+  "media/8be516d9a4986856c85fb653.png",
+  "media/8c1f27cfc848b08270067edb.png",
+  "media/8e8bf3fc9903829f05d30938.png",
+  "media/916e99b5a96b6cfdc494004a.png",
+  "media/95081e03416312996be6b709.png",
+  "media/962b7b0545714b0d256091bc.png",
+  "media/97a3f02a65b702a37d749b79.png",
+  "media/97f3f9b37a0829835e46292b.png",
+  "media/9802d0e11100dc3e74fe222a.png",
+  "media/98906dccfda38fd07e2e031d.png",
+  "media/9a4767909df3b26f48471c68.png",
+  "media/9b1589e148dc139008f781c4.png",
+  "media/9d7ac6c432bf3f43171f46b7.png",
+  "media/9f92829106faf1a0b9057a01.png",
+  "media/a3b4471d7f35a73f06b4cdc9.png",
+  "media/a404a7415328813c1cb2a68e.png",
+  "media/a724f00dc576d5dafcaf8965.png",
+  "media/aa347bb46013862236c8fc11.png",
+  "media/ab4a0059a93a521e33875efd.png",
+  "media/abb148575691e9f32e386c3d.png",
+  "media/ad6f4bb9f1943028e4bc7808.png",
+  "media/adee85c60ebfad20e1d875cc.png",
+  "media/b00cddec6757c4019220854a.png",
+  "media/b0fbeffa6f47b340e34cd6fe.png",
+  "media/b282f72edcbd8de37261a136.png",
+  "media/b50f5e9ba2cc48b5ee718c49.png",
+  "media/b69282ea6c1524976ab4f562.png",
+  "media/b828eff25d425f66aa06264f.png",
+  "media/b86cd53c1963c7e603ad950d.glb",
+  "media/b8f62ce5d721a58884e3c463.png",
+  "media/c13d1fc99b9f2ed115b37c0b.png",
+  "media/c26f9dba612b41cbb02b5c42.png",
+  "media/c29107f0121c4c318bffabd9.png",
+  "media/c44ae85f33fbb80ea63085cf.png",
+  "media/c7502b4bfb79eac5d54844af.png",
+  "media/c854152303975d211f0476b7.png",
+  "media/c854b84a8ac17e36dace8a08.png",
+  "media/c8735fa0b1a02d77b977202c.png",
+  "media/cb02bdf72cfcf744a3288689.png",
+  "media/ccff4920ec10bddc6b37d39a.png",
+  "media/d4242f89033e933e5c09374d.png",
+  "media/dab5a46130102038e19afb3e.png",
+  "media/dcfb6717ca5c3239a4e34bcb.png",
+  "media/dd8dbcaab17fd5b2cc51a4e8.png",
+  "media/de009fa3bc814cae06018249.png",
+  "media/deb9b2fbb76740fc3e9ef114.png",
+  "media/e1fa62e7ab790fd4aae7dfd8.png",
+  "media/ef9f73cb038d521e224939b9.png",
+  "media/f226fa94a288ed0e68f8dd39.png",
+  "media/f555f1c14908eb20943bf2c1.png",
+  "media/f7ac7ee19833db7a501036f9.png",
+  "media/f87cd280e08902f25fd8ffcf.png",
+  "media/fa61c16bf958f10b4abea5f5.png",
+  "media/fb0eac0f8c8aea795e0d368a.png",
+  "media/fd88c5ee060725c732ca4e93.png",
+  "media/feac921e2eec7169410d12fe.png",
+  "media/ff0e7a4a3ee9d29f4592c11e.png"
+ ],
+ "files": [
+  {
+   "names": [
+    "cdn/value.6f24de3ea093d30a7e50b03b1bf950460605da3a133d9b570a121964497828b5.png"
+   ],
+   "at": "media/024e8a7b98196df6b7056d89.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.6f24de3ea093d30a7e50b03b1bf950460605da3a133d9b570a121964497828b5.png",
+   "bytes": 1966383,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json roughness"
+   ],
+   "at": "media/037891c6f3d9c006addc87cf.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3d77d4443f4919b2a8a8c4dec2ac5723ceffa7ccd6a9380c76011d8273bcc117.png",
+   "bytes": 329820,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brass.png.pbr.json normal"
+   ],
+   "at": "media/0503229e3b9d1b7e4b0588b7.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/89757910c729e6c31cd559fe8e7ee6697abdbe03afa532a5d151cbe4975ec92b.png",
+   "bytes": 425316,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-brick.png.pbr.json basecolor"
+   ],
+   "at": "media/05766a8e8d928bd73c9852ba.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/08b6ca2b90e6e371ebe5f8e7d3e45f0c0edd0cb453e3722c303c3bab2e9b7271.png",
+   "bytes": 453569,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-canvas.png.pbr.json metalness"
+   ],
+   "at": "media/05b33f1bb643fb4d57056a2b.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/56d1dc7aaf9c9eb4ee8dbdc30438b0c52f9ed6afa9f1f15f220df9675c7c9472.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-leather.png.pbr.json metalness"
+   ],
+   "at": "media/0671388f9d383452c52fb720.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fd5dc8337a58a3b1c1e2894648feb7dc35cf9907c6da87569c6af1718e657a6b.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png"
+   ],
+   "at": "media/0976365a114d6d6b115a0f85.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png",
+   "bytes": 2298224,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json normal"
+   ],
+   "at": "media/0a02e07759fed4a334d012a6.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/15a94a39b5d801d71b8c9d9823dfc7fe1d2dd2578766103d8a2440373545d0b2.png",
+   "bytes": 3230231,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.8ac8258e35a321a9bd2e7a163ae904f967f255b9adf83e172f01a6aaf58937e2.png"
+   ],
+   "at": "media/0a76b523955c98cf31a3cfb1.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.8ac8258e35a321a9bd2e7a163ae904f967f255b9adf83e172f01a6aaf58937e2.png",
+   "bytes": 4179843,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brick.png.pbr.json metalness"
+   ],
+   "at": "media/0c8619f760d85b36282a9945.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/15b29a964e74d6226837543a006269b19534588d39987fc2d1529e9c9aa6455b.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json basecolor"
+   ],
+   "at": "media/0ca6332ffe56d52d1ef07f3e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1e569c289b864df2464c0ead64e31f88f808e6466c5e27d87c8985a8e53111ae.png",
+   "bytes": 1031919,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json height"
+   ],
+   "at": "media/0e7672150380a608f54c7a32.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/afe68760ddfadd6728753bfa746e8ca4622b9ad9884e3633f69ab00260e50a13.png",
+   "bytes": 311272,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json normal"
+   ],
+   "at": "media/0e90dd8f9985dc82d80470df.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/99782ced1490d2fc6f8b1e5baec22f93f553031ec6b26571f04a5bf56952f453.png",
+   "bytes": 927898,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/image-u1hxot8he.webp"
+   ],
+   "at": "media/0f0ba18c6d371e08f5925eae.webp",
+   "from": "https://www.spawn.co/core/_/cdn/image-u1hxot8he.webp",
+   "bytes": 428174,
+   "sha256": "0f0ba18c6d371e08f5925eae881db32cd660816c7226fa09466de4717dacd764",
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-gravel.png.pbr.json basecolor"
+   ],
+   "at": "media/113a5846ff197f7f146b51bc.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/df596c2ba6d9eb77ce506a7dd22694c5a5927840a163cb3a24629bd9944b6812.png",
+   "bytes": 700872,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.f0d3188915e8ecc9e33f023eb9144afb59faa6147c16e1b5d1380452551e2b85.png"
+   ],
+   "at": "media/17665668f620a1599a72ac33.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.f0d3188915e8ecc9e33f023eb9144afb59faa6147c16e1b5d1380452551e2b85.png",
+   "bytes": 3107773,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brick.png.pbr.json roughness"
+   ],
+   "at": "media/17c0247457d6be3e9b464033.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/755bd8f12df75ee226fae85730a05944de023801819c0a1e14f6238961adac8e.png",
+   "bytes": 126060,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json height"
+   ],
+   "at": "media/19b393519982042e6e9de350.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/9b860ece83ffb4c3937321cfd5f516c146bdb3533e9750e5d104efbd7a340863.png",
+   "bytes": 320154,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-gravel.png.pbr.json normal"
+   ],
+   "at": "media/1a67dfaf87e9e52b16756b30.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e4d63d66f5d5f983547320fa77c728760bec7d8b83caa1fe6e3d366b971c05a3.png",
+   "bytes": 704791,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-fabric.png.pbr.json height"
+   ],
+   "at": "media/1a75ba6c8f0e5b9a093dabe1.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e197249705fd1883ea95dd53af2f1dba2fca37aa26edd9449a5b0e1ef59ca5b7.png",
+   "bytes": 696723,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brick.png.pbr.json normal"
+   ],
+   "at": "media/1c8f64f3942c0fdceae78048.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e31272adfbe1d0729721654bb50a98a506c9dbfabba72f3cb9c80263bf2e7319.png",
+   "bytes": 408272,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287.png"
+   ],
+   "at": "media/1e49774df30196bbbe859826.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287.png",
+   "bytes": 4985472,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.bc18917fe298af4e4985dd3e4948a4a90dd0b0d61315487c117097bbbfbf855e.png"
+   ],
+   "at": "media/1e97f25acbe0524d70fdb9e2.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.bc18917fe298af4e4985dd3e4948a4a90dd0b0d61315487c117097bbbfbf855e.png",
+   "bytes": 3110317,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.deb8de5fb46c1ec3d6a6197d859316ace81571457f64818471eea09d3dd00e29.png"
+   ],
+   "at": "media/1ea81f3a6f94495d08e7cb7f.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.deb8de5fb46c1ec3d6a6197d859316ace81571457f64818471eea09d3dd00e29.png",
+   "bytes": 4203807,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-stone.png.pbr.json metalness"
+   ],
+   "at": "media/2004bce31770e5c70ee3bba6.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/f88d9401e7479f64dee00a95f38ac5520555e66e3282ecffce8e90f66991decb.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.220d27c506df5cec096d9e6014b074e8b18087f55db011786d1a82230488c9c4.mp3"
+   ],
+   "at": "media/220d27c506df5cec096d9e60.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/value.220d27c506df5cec096d9e6014b074e8b18087f55db011786d1a82230488c9c4.mp3",
+   "bytes": 578016,
+   "sha256": "220d27c506df5cec096d9e6014b074e8b18087f55db011786d1a82230488c9c4",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json metalness"
+   ],
+   "at": "media/25e0c27206855ffc5d9ff845.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c0a0537fb53a1ab680c78f48294c6f8d78ee5a800836acda3fe3d2b61302a6d2.png",
+   "bytes": 14121,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.264514b4baf07be931e43f7ad1bb5779b9f7a30ecb053ba55a73dd23d5c79850.mp3"
+   ],
+   "at": "media/264514b4baf07be931e43f7a.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/value.264514b4baf07be931e43f7ad1bb5779b9f7a30ecb053ba55a73dd23d5c79850.mp3",
+   "bytes": 290304,
+   "sha256": "264514b4baf07be931e43f7ad1bb5779b9f7a30ecb053ba55a73dd23d5c79850",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.27b7b280ebbfacb8a8e3e658c3452569026013dee77fabb2bffeeeb7d43f5d00.mp3"
+   ],
+   "at": "media/27b7b280ebbfacb8a8e3e658.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/value.27b7b280ebbfacb8a8e3e658c3452569026013dee77fabb2bffeeeb7d43f5d00.mp3",
+   "bytes": 264384,
+   "sha256": "27b7b280ebbfacb8a8e3e658c3452569026013dee77fabb2bffeeeb7d43f5d00",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.5361fd4e3855a323b5f0be5981211e9fdba70772dc222d52c926909fee8e00b7.png"
+   ],
+   "at": "media/29712ad49c35b79a3cdd8231.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.5361fd4e3855a323b5f0be5981211e9fdba70772dc222d52c926909fee8e00b7.png",
+   "bytes": 1239048,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.785ea1edf9f1d806d03e9c69d3d49db1f24d786f12c26a4f369ba929a7a02786.png"
+   ],
+   "at": "media/2a0f29fcf51ed84b5d80cafe.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.785ea1edf9f1d806d03e9c69d3d49db1f24d786f12c26a4f369ba929a7a02786.png",
+   "bytes": 5386197,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brass.png.pbr.json metalness"
+   ],
+   "at": "media/2a51fd0e5d755d7f0cd7fd09.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/aa10187b19cd91ef8eb7f129b2aecc6442a879bdc82967e80e97811928e2a27e.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-canvas.png.pbr.json roughness"
+   ],
+   "at": "media/2a7a184cbababd4158b141d4.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/194c2147a31cb04854d4d7594b69990a7dc8b457dd33f16e7e4d87185bcbefb6.png",
+   "bytes": 162928,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-walnut.png.pbr.json roughness"
+   ],
+   "at": "media/2ac8d1e1ce05cb543916f458.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/2f1a7709b4d3697b10709146781aa764a70b4381d00531792aa0fe9ff762f4cf.png",
+   "bytes": 757301,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.fb9a5f44197137981cd8a64cfbeb5d01fd2f62e74aab03932959cd472dfc2d6b.png"
+   ],
+   "at": "media/2beb7b4bc0ee9ac3be1cd3ee.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.fb9a5f44197137981cd8a64cfbeb5d01fd2f62e74aab03932959cd472dfc2d6b.png",
+   "bytes": 2173226,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/music-soft-airy-synth-marimba-ambient-loop.mp3"
+   ],
+   "at": "media/2c3be877ba43f816a1da5738.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/music-soft-airy-synth-marimba-ambient-loop.mp3",
+   "bytes": 1129536,
+   "sha256": "2c3be877ba43f816a1da5738e79e08661321a75fb114a49a04bd40c3775729b8",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.360c67e2ebbef9cf821974c71a13d93df87294816fa13d728de80c1e5f035567.png"
+   ],
+   "at": "media/2f15a76e03ce9af811c92633.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.360c67e2ebbef9cf821974c71a13d93df87294816fa13d728de80c1e5f035567.png",
+   "bytes": 3042112,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-walnut.png.pbr.json basecolor"
+   ],
+   "at": "media/303fee23704b2b1602ea511a.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c627e5a8f5b1e5c7b1bc195344f3d7aebe8a211b42b4a337f695317a87062cc2.png",
+   "bytes": 1392316,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brass.png.pbr.json roughness"
+   ],
+   "at": "media/307f891775cc1b3261ccc2ba.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fe2601a86cb22f06cd2642287c4ab1b520864ac67764e2bf656b1cebda14ed40.png",
+   "bytes": 204014,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-bark.png.pbr.json metalness"
+   ],
+   "at": "media/35badfc3c6c77b3f673f0b42.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/329c8c23bfb54587988fa38686b285b251f0f0ded952a70ab212cf3ac52cc5c1.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json basecolor"
+   ],
+   "at": "media/38dee7e39d17d6f97bf72f4f.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1554b48d8f704b1ba11929713980dd909b4fdf86f6b887c1de0d68ab57d8738e.png",
+   "bytes": 753656,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.00a57fd324fdf76dd59226c853d80594c9cce5449e550b7a05ad65f8c9f96274.png"
+   ],
+   "at": "media/3abcc231833654a2f3dcbe14.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.00a57fd324fdf76dd59226c853d80594c9cce5449e550b7a05ad65f8c9f96274.png",
+   "bytes": 1922756,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json roughness"
+   ],
+   "at": "media/3e7d5cd95dd15946ce1350b1.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b10de37b4829eb1d01c818d80646842889505d46ff5eb1fb29da228556e069f7.png",
+   "bytes": 774713,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.8f191f600de006dcd2c6ad5ad27fbd31d47972a1b5a5efdc6bd5b97a3852088f.png"
+   ],
+   "at": "media/3eaee09a2299751d8cbd5e97.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.8f191f600de006dcd2c6ad5ad27fbd31d47972a1b5a5efdc6bd5b97a3852088f.png",
+   "bytes": 2807074,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-stone.png.pbr.json normal"
+   ],
+   "at": "media/3ee98a10342eabced7bd3bf0.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/af63e8ff6e8470424d636017143ab298c47ed21c731a064971de3cbc00b2a503.png",
+   "bytes": 761148,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-stone.png.pbr.json roughness"
+   ],
+   "at": "media/414b00c30451c5a918243ae2.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c2c8037c1c340d75f2b5d0a1281ba75d8f7998942063a2231486313a68cb3496.png",
+   "bytes": 182500,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/model-crow-black-animated-n0lattyr.glb.rig"
+   ],
+   "at": "media/4182bc26167a54ab80199e60.rig",
+   "from": "https://www.spawn.co/core/_/cdn/model-crow-black-animated-n0lattyr.glb.rig",
+   "bytes": 2796,
+   "kind": "file",
+   "halve": false,
+   "normal": false,
+   "optional": true
+  },
+  {
+   "names": [
+    "cdn/model-bramble-rat-brown-p9lc4s7b.glb"
+   ],
+   "at": "media/43bc4da7a034d9e4cd52d587.glb",
+   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-brown-p9lc4s7b.glb",
+   "bytes": 3220060,
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json basecolor"
+   ],
+   "at": "media/4c4db10d3c80e9c010bd02b1.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e906246e5c2a82a736c876fbe7ed0b1c896543d0b46e91841a149c52e8436df9.png",
+   "bytes": 2194025,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.7519271992722e4a63778b41c4860237a7378865a41d1f79dea900a2b97b6c1d.png"
+   ],
+   "at": "media/55600ca64ee6ff6a572cf119.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.7519271992722e4a63778b41c4860237a7378865a41d1f79dea900a2b97b6c1d.png",
+   "bytes": 2901921,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json normal"
+   ],
+   "at": "media/558d54be267e9ffabf767c3c.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b90744eb92842e0c9529e016e4ce902d4d7bf740d9b55060c82750b23aaad99f.png",
+   "bytes": 1461258,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-fabric.png.pbr.json roughness"
+   ],
+   "at": "media/5595f2edf837b48f980f8fd1.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/daa031eb893a382057e788c622ee46e57f858ffd95eb32732ad2e995dd271986.png",
+   "bytes": 648498,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-stone.png.pbr.json height"
+   ],
+   "at": "media/5750e44bafb9dd184c037e4e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/5a17467393512c9d31311a6b525764853da6e1a1edc1b896818747b2212190f3.png",
+   "bytes": 161520,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-leather.png.pbr.json roughness"
+   ],
+   "at": "media/577c10141ee10af14e84d3a8.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3387120e1f3263685b6567592376bfca0488cb6432b387379652f8581f711d77.png",
+   "bytes": 175513,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.76a774dddc3c89df15c135d8f2fdc2fdac3a7ba05857301659921d21f4b3cf3e.png"
+   ],
+   "at": "media/577dd634f8d3ad2cc3352de2.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.76a774dddc3c89df15c135d8f2fdc2fdac3a7ba05857301659921d21f4b3cf3e.png",
+   "bytes": 2209675,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json basecolor"
+   ],
+   "at": "media/597b966d74e2605919655c37.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fc703dbc54468cae28fb949a65a7fff97fb596c75bf2cd0da75c760bd16071da.png",
+   "bytes": 1228209,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-gravel.png.pbr.json metalness"
+   ],
+   "at": "media/5a446c23c87cea728b02749c.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/6de8f38e71e57a28b52df39a8fd3a4072779e65abcbceb9059915d2e896c8ab0.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-gravel.png.pbr.json height"
+   ],
+   "at": "media/5a8a21a97e17d1e2bdf76fcd.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e56206324e17b5a07d8326a6b7cf5271ec8e5ba98f623a25daae6999b3ec0fff.png",
+   "bytes": 216088,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.5d681e6d68f2283c3b578f3d35b497a032acfe1fc73a03e190b011c0a23fd428.mp3"
+   ],
+   "at": "media/5d681e6d68f2283c3b578f3d.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/value.5d681e6d68f2283c3b578f3d35b497a032acfe1fc73a03e190b011c0a23fd428.mp3",
+   "bytes": 351648,
+   "sha256": "5d681e6d68f2283c3b578f3d35b497a032acfe1fc73a03e190b011c0a23fd428",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-iron.png.pbr.json metalness"
+   ],
+   "at": "media/5ff0eacd39825cbaecccfd61.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3aaec4303b6fe25a628027f89bb87dbfc9392eaa8a45bc59cb82bd06a80ff2cb.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json normal"
+   ],
+   "at": "media/62868999e917d8bc822c46f4.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/6e43af66566128dfee98274b3bed69947bf5bc052ecb54a9e2a5ee2ec6ce9439.png",
+   "bytes": 1237388,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-bark.png.pbr.json basecolor"
+   ],
+   "at": "media/62d20bbb5c9c7b829974e40e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b50bb83dfe312a0b66fc623f817966c49f06c1f48eac78398a4ce3eab03e2cc3.png",
+   "bytes": 643013,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json metalness"
+   ],
+   "at": "media/64e6c0d0f16a86d1760298d2.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e9c7a5af5ade566839552a67dfd862419c853c727bd7e29b438d7a39a61af1f8.png",
+   "bytes": 14121,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-iron.png.pbr.json height"
+   ],
+   "at": "media/652d0b673395254cf3bc4eab.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4bfdcaf50d01f6e166c05c9a708d9942b797160d6441ca3c69ed5a686a826074.png",
+   "bytes": 123397,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-leather.png.pbr.json normal"
+   ],
+   "at": "media/6b7c6b969060f4552801440a.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/14743ca55ecec2a96137c81ccc1aa5f0f50e444302340f0d331967d26f038576.png",
+   "bytes": 396913,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/name.glb"
+   ],
+   "at": "media/6c8013753dfddfb9c6e0be60.glb",
+   "from": "https://www.spawn.co/core/_/cdn/name.glb",
+   "bytes": 2323700,
+   "sha256": "6c8013753dfddfb9c6e0be6088a198325c3c7ba25fc709d76fb675aa89037422",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json normal"
+   ],
+   "at": "media/7146e66dfb3b4b640dbdb364.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/931e4d0be3361d5a365b95244e627db7f2bbbe328b0140bae931abab70e98785.png",
+   "bytes": 2765995,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-bark.png.pbr.json roughness"
+   ],
+   "at": "media/7257591bd766d7e878ff8dac.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/0aecc71cef92c27c9f73427280a7224ccd4106c0810aaef375f076e6bf6d0bc3.png",
+   "bytes": 170534,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-oak.png.pbr.json height"
+   ],
+   "at": "media/79748a0015d31aa91fcfc792.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/eb312224bfabfd3ff8bee561e223d4566948891efc4b6d446798a3794aafe99b.png",
+   "bytes": 137650,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-iron.png.pbr.json basecolor"
+   ],
+   "at": "media/7bbb6726ee569a6be36aec09.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/7bf3466e60a8cb32a7b39b5e2daccbd1bcb5388f37a61e711ea986244dd17f21.png",
+   "bytes": 580852,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/model-bramble-rat-grey-brown-ikuemofj.glb"
+   ],
+   "at": "media/7c0fdebca8e6edf2ba72c7c4.glb",
+   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-grey-brown-ikuemofj.glb",
+   "bytes": 6572228,
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json metalness"
+   ],
+   "at": "media/7de2f5b91439f70f1cf16127.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/889ceedd8a12741ae4366a8fb4c287c0de84e6c8a70168aebc92ff862ed47e48.png",
+   "bytes": 14121,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-fabric.png.pbr.json basecolor"
+   ],
+   "at": "media/7ef4fef73be7d9e312c012bb.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/86bebcee007ca75ac7ad6e72845c8d216382da2a6455f6b3f634faf61bbae144.png",
+   "bytes": 2254788,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-canvas.png.pbr.json height"
+   ],
+   "at": "media/801debdc4c6a189c4e179e7b.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/72dfbcee3b684ad9e1025803d86caae237b0b3999df312d4c6d03ec54e71bd89.png",
+   "bytes": 181708,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.d120cbc1e17339b9952c4e3f04c16f4ae05561f91f16156eb9da93c9e97c60e2.png"
+   ],
+   "at": "media/823e7a671c3f098b4b44812d.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.d120cbc1e17339b9952c4e3f04c16f4ae05561f91f16156eb9da93c9e97c60e2.png",
+   "bytes": 1732431,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json height"
+   ],
+   "at": "media/83e549719734ef1f3e2efa25.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/32df05ee201d7f939246705e216820dcf55e86b09088c12da6928655b8a9d906.png",
+   "bytes": 362329,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brass.png.pbr.json basecolor"
+   ],
+   "at": "media/85fd68bcec5a40cc5c001bc5.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b33552d3d89469f456cde3674b144c0004376dcb007881317729e2fb8d0d1ef4.png",
+   "bytes": 333918,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json height"
+   ],
+   "at": "media/874087d875bd6b9fe2a1a736.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/35437182d5f889b26ac7c0493dda90dce335c9671e68cc99bc301f546a691e7c.png",
+   "bytes": 737773,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json height"
+   ],
+   "at": "media/88ad4b5d6b40071ff013220a.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4146bf9c25b06b1615032dc676f1c05a809a4e35795bd28d94be53dc600e96eb.png",
+   "bytes": 840845,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.c3fca2424b3772de64ef3a957ac44bea4ce346c9fa9bb75d813100f1613d4ec3.png"
+   ],
+   "at": "media/890f209cf2c9a6985ad4c9f0.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.c3fca2424b3772de64ef3a957ac44bea4ce346c9fa9bb75d813100f1613d4ec3.png",
+   "bytes": 4885115,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.8a0e57aa211ae1fb3e49be034d9c015b1aa77a46645dac470a4202ae4960451a.mp3"
+   ],
+   "at": "media/8a0e57aa211ae1fb3e49be03.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/value.8a0e57aa211ae1fb3e49be034d9c015b1aa77a46645dac470a4202ae4960451a.mp3",
+   "bytes": 386208,
+   "sha256": "8a0e57aa211ae1fb3e49be034d9c015b1aa77a46645dac470a4202ae4960451a",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-oak.png.pbr.json basecolor"
+   ],
+   "at": "media/8be516d9a4986856c85fb653.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/714b17896b9ddf84a1cd0bf1aeb083a477f1e52689e3ab7b765c9dc9d4263c72.png",
+   "bytes": 442615,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-leather.png.pbr.json height"
+   ],
+   "at": "media/8c1f27cfc848b08270067edb.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3e125e4c6676bc15ca6ffbe3abc5a8d4c86f388e87c5b619042ba7ff37ca62ff.png",
+   "bytes": 169060,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.e0b9c960309a2ae5a72f1be5eed3ab53255875e3cdaa4802584f7b06a36fed13.png"
+   ],
+   "at": "media/8e8bf3fc9903829f05d30938.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.e0b9c960309a2ae5a72f1be5eed3ab53255875e3cdaa4802584f7b06a36fed13.png",
+   "bytes": 4328010,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/model-bramble-rat-grey-brown-ikuemofj.glb.rig"
+   ],
+   "at": "media/9149b8dbe6721710f03e298d.rig",
+   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-grey-brown-ikuemofj.glb.rig",
+   "bytes": 4169,
+   "kind": "file",
+   "halve": false,
+   "normal": false,
+   "optional": true
+  },
+  {
+   "names": [
+    "cdn/value.2b6f0fa430cc9773f2a88c0b71807df9d22af6d12c3827d50beb19efa03a8cbe.png"
+   ],
+   "at": "media/916e99b5a96b6cfdc494004a.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.2b6f0fa430cc9773f2a88c0b71807df9d22af6d12c3827d50beb19efa03a8cbe.png",
+   "bytes": 2641080,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json roughness"
+   ],
+   "at": "media/95081e03416312996be6b709.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c28691240a8332eb1476fcc67b9a8546dd177ef21f7f5233e32932f6426246e7.png",
+   "bytes": 749791,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-iron.png.pbr.json normal"
+   ],
+   "at": "media/962b7b0545714b0d256091bc.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/50f53acce3c5320a09d8622e41dfafae2f8e24c95401916b66da0cb74e6b9b1f.png",
+   "bytes": 453703,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-walnut.png.pbr.json normal"
+   ],
+   "at": "media/97a3f02a65b702a37d749b79.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/65a751d67e44cdf2a766f0d988c28e49a0b00a8070735bf60eba2da84c43da60.png",
+   "bytes": 1258788,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.58b522995e2bc0f030f6337646f68bcaadc726c3fcb11a1e1e407f5c4b93b19a.png"
+   ],
+   "at": "media/97f3f9b37a0829835e46292b.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.58b522995e2bc0f030f6337646f68bcaadc726c3fcb11a1e1e407f5c4b93b19a.png",
+   "bytes": 2277071,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-canvas.png.pbr.json basecolor"
+   ],
+   "at": "media/9802d0e11100dc3e74fe222a.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/626f2c7b818304547aba21d7415dc654210e2935872713d1d21eb0140ead0d7b.png",
+   "bytes": 581597,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json roughness"
+   ],
+   "at": "media/98906dccfda38fd07e2e031d.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fca25b82a82319b19f2485cfb06ee08905910ba1fb5a8e56db4f19f005dcb8eb.png",
+   "bytes": 163827,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json basecolor"
+   ],
+   "at": "media/9a4767909df3b26f48471c68.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b8919b0a445c8ddbbcee3b7e2ca4619fbcefbed9fafa6dbfc8e51059aa528b85.png",
+   "bytes": 986739,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json roughness"
+   ],
+   "at": "media/9b1589e148dc139008f781c4.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1fea7711867503a583234222981d2b1bb6c463234085a9b2016c232a845348c4.png",
+   "bytes": 498252,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.95f3e1f30e883479a243db6e22deb787549b94304a37ed92df4bc6a124dee3b7.png"
+   ],
+   "at": "media/9d7ac6c432bf3f43171f46b7.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.95f3e1f30e883479a243db6e22deb787549b94304a37ed92df4bc6a124dee3b7.png",
+   "bytes": 2737537,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-gravel.png.pbr.json roughness"
+   ],
+   "at": "media/9f92829106faf1a0b9057a01.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/a94cbae55996f28ed06012ba257b1cf93e4e7e17f14b8b2b84996d94f2931efb.png",
+   "bytes": 184090,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-bark.png.pbr.json height"
+   ],
+   "at": "media/a3b4471d7f35a73f06b4cdc9.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/254421bda31e2ecf3233481c3ac421f2f3e42652210d667622c4acf8187aec58.png",
+   "bytes": 199296,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brass.png.pbr.json height"
+   ],
+   "at": "media/a404a7415328813c1cb2a68e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/23e485c1065e5a251e82cdab949c607254da401d5fd76161bbf654ce2adede31.png",
+   "bytes": 127788,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json basecolor"
+   ],
+   "at": "media/a724f00dc576d5dafcaf8965.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c0a441b03ada9d855c4fbe9bdfad946346323f863f37dcc0bf60d6131a464a6a.png",
+   "bytes": 1037849,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-fabric.png.pbr.json metalness"
+   ],
+   "at": "media/aa347bb46013862236c8fc11.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/825751390dd2861301906fbf8da311ef6a285b38b20010842dee57b68782c0ac.png",
+   "bytes": 14121,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json basecolor"
+   ],
+   "at": "media/ab4a0059a93a521e33875efd.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/ce71892b5e149c72590893662b4213d6218e3abd6c4498daefb0ebec36cc47c7.png",
+   "bytes": 1111255,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.bbcbe90a28d0420ba6576f8224cf2ffe24a91080d4e249319ea0167f9a048d38.png"
+   ],
+   "at": "media/abb148575691e9f32e386c3d.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.bbcbe90a28d0420ba6576f8224cf2ffe24a91080d4e249319ea0167f9a048d38.png",
+   "bytes": 2632445,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json height"
+   ],
+   "at": "media/ad6f4bb9f1943028e4bc7808.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/34548fae9f10ba57b9d0a0b9124ee9ddeb17eb4a85f04e2566f72a3e19fbaf57.png",
+   "bytes": 208185,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json height"
+   ],
+   "at": "media/adee85c60ebfad20e1d875cc.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/81d4eeb2a94f8a179960400e3606c32066e40dbe95d5c7a21ab8ea47950f8f36.png",
+   "bytes": 250584,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json metalness",
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json metalness"
+   ],
+   "at": "media/b00cddec6757c4019220854a.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b7698ed8e6dc91db05b317a38999fa95803a9ccf7647ff99f459ab7cf3c315f6.png",
+   "bytes": 1118,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.0060dcad7ff4ba4b1de631569c6a02643bc07ede74e32ab0d0eaa901727d5169.png"
+   ],
+   "at": "media/b0fbeffa6f47b340e34cd6fe.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.0060dcad7ff4ba4b1de631569c6a02643bc07ede74e32ab0d0eaa901727d5169.png",
+   "bytes": 2183349,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json normal"
+   ],
+   "at": "media/b282f72edcbd8de37261a136.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/9a722aa03e1b29573597f4ba6ba1e766eaa83c0ea5fe287449010aa6645e0d70.png",
+   "bytes": 787312,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json metalness"
+   ],
+   "at": "media/b50f5e9ba2cc48b5ee718c49.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/7b06802ea773283df7e6ae1b03b7ef692a60d8e1c2661898f6c4aa7e18e61ca8.png",
+   "bytes": 14121,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.9de5fc376a1caae2b3419d44ccefcee94d2c79136dbd27cb00cef9aa88a54a45.png"
+   ],
+   "at": "media/b69282ea6c1524976ab4f562.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.9de5fc376a1caae2b3419d44ccefcee94d2c79136dbd27cb00cef9aa88a54a45.png",
+   "bytes": 2201284,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json basecolor"
+   ],
+   "at": "media/b828eff25d425f66aa06264f.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/24d8ab499e69046332d2f8ff105ee81c221fa9aa049ba877f73c29c73f700769.png",
+   "bytes": 2334261,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/model-crow-black-animated-n0lattyr.glb"
+   ],
+   "at": "media/b86cd53c1963c7e603ad950d.glb",
+   "from": "https://www.spawn.co/core/_/cdn/model-crow-black-animated-n0lattyr.glb",
+   "bytes": 11178924,
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-fabric.png.pbr.json normal"
+   ],
+   "at": "media/b8f62ce5d721a58884e3c463.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/635879c37810a697dbb0bccd2e20ce16d1669f998ca6c4f0a8492fe8d0a3c49a.png",
+   "bytes": 2259109,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/model-bramble-rat-brown-p9lc4s7b.glb.rig"
+   ],
+   "at": "media/bbac80ffc8aade9e44fbbd26.rig",
+   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-brown-p9lc4s7b.glb.rig",
+   "bytes": 3291,
+   "kind": "file",
+   "halve": false,
+   "normal": false,
+   "optional": true
+  },
+  {
+   "names": [
+    "cdn/value.7290ddd3bf38eb601e76c0e8d51f76fddec2eca6d8cdd95a24b003fda65dda15.png"
+   ],
+   "at": "media/c13d1fc99b9f2ed115b37c0b.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.7290ddd3bf38eb601e76c0e8d51f76fddec2eca6d8cdd95a24b003fda65dda15.png",
+   "bytes": 2417242,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brick.png.pbr.json height"
+   ],
+   "at": "media/c26f9dba612b41cbb02b5c42.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/025007749767e4c6d87cc491d0fe1991fda734efe0eaec36fc55458f0e77dee6.png",
+   "bytes": 84501,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json roughness"
+   ],
+   "at": "media/c29107f0121c4c318bffabd9.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/530bb5d0a462c9aabc84e8e54da36ac5abce1fc576889e0ebf02391471d30d29.png",
+   "bytes": 303064,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-leather.png.pbr.json basecolor"
+   ],
+   "at": "media/c44ae85f33fbb80ea63085cf.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/433b2c4590a64456ed3e910798f4cde3a873b5de3dfcfe5e86343bfb54d8b19b.png",
+   "bytes": 550011,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-iron.png.pbr.json roughness"
+   ],
+   "at": "media/c7502b4bfb79eac5d54844af.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/9470db44e5c075202ddc9e3f6d3df808a7aed80194dca381627a8735b8ad03fa.png",
+   "bytes": 206772,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-oak.png.pbr.json metalness"
+   ],
+   "at": "media/c854152303975d211f0476b7.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/2611bb3f2d76483858d09268b302e5a3a58a470db18e44057eeebbf772bf4aac.png",
+   "bytes": 13358,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json roughness"
+   ],
+   "at": "media/c854b84a8ac17e36dace8a08.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3e5cd48614f66dabf1774b23976fade416c53719404f4c6a9ed4b70ae77af210.png",
+   "bytes": 390660,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json normal"
+   ],
+   "at": "media/c8735fa0b1a02d77b977202c.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b715d6f3634bc3b3648acfbf082621d639f2b0758a7a9810127d707574db977b.png",
+   "bytes": 535008,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-canvas.png.pbr.json normal"
+   ],
+   "at": "media/cb02bdf72cfcf744a3288689.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/f70a7f455bc110c34938c445b02968e7039beb74c885577fab70b82821d64776.png",
+   "bytes": 689814,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json normal"
+   ],
+   "at": "media/ccff4920ec10bddc6b37d39a.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/40a10b5f6385e26919856c58991abaa892bc191da4b77589368dd5593f5421e2.png",
+   "bytes": 1336352,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.80347663dededf9b1676ce80743da96630bee89e18af1fe52c06553527c23800.png"
+   ],
+   "at": "media/d4242f89033e933e5c09374d.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.80347663dededf9b1676ce80743da96630bee89e18af1fe52c06553527c23800.png",
+   "bytes": 1556606,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.d617e11744a2b386d8b634bb112bed8b6a3c3abcee5b04b1a80093f215e99bae.mp3"
+   ],
+   "at": "media/d617e11744a2b386d8b634bb.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/value.d617e11744a2b386d8b634bb112bed8b6a3c3abcee5b04b1a80093f215e99bae.mp3",
+   "bytes": 337824,
+   "sha256": "d617e11744a2b386d8b634bb112bed8b6a3c3abcee5b04b1a80093f215e99bae",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-walnut.png.pbr.json metalness"
+   ],
+   "at": "media/dab5a46130102038e19afb3e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/716ed70d0031c61c7b248e61837795d943672513f6402bd2f0dc5f1b420e410f.png",
+   "bytes": 14121,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-oak.png.pbr.json normal"
+   ],
+   "at": "media/dcfb6717ca5c3239a4e34bcb.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/0707566920a77b292e7fc40ba2c05df7409fbaecc57180789441fbd755738075.png",
+   "bytes": 515470,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json metalness"
+   ],
+   "at": "media/dd8dbcaab17fd5b2cc51a4e8.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/28c0761470935618966a22311f286f3807bdd379d17a77dddaa411a4fc57713e.png",
+   "bytes": 14121,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-bark.png.pbr.json normal"
+   ],
+   "at": "media/de009fa3bc814cae06018249.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/7b5b7165c3348bf045b3bdf07c56612a17eaa7722e9990037f4d35a8ae559859.png",
+   "bytes": 772411,
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.f03a9d93989913dc5daa0ae7a5e80a3a1a8375d23bb00d45c40888b7e1407ef3.png"
+   ],
+   "at": "media/deb9b2fbb76740fc3e9ef114.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.f03a9d93989913dc5daa0ae7a5e80a3a1a8375d23bb00d45c40888b7e1407ef3.png",
+   "bytes": 175369,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-stone.png.pbr.json basecolor"
+   ],
+   "at": "media/e1fa62e7ab790fd4aae7dfd8.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4f5ccf5ea95b9662071cfdc82fa3b48e819f59a25f2f323ee1690ddc9d73a7b7.png",
+   "bytes": 601682,
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/music-haunted-victorian-funfair-waltz-warped-calliope-music-box-eerie-strings-loop.mp3"
+   ],
+   "at": "media/eca96ca8db88903aeb2a79fa.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/music-haunted-victorian-funfair-waltz-warped-calliope-music-box-eerie-strings-loop.mp3",
+   "bytes": 1597248,
+   "sha256": "eca96ca8db88903aeb2a79fa01a8d86b32aee3f429f244add911e14180f8b8d5",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-oak.png.pbr.json roughness"
+   ],
+   "at": "media/ef9f73cb038d521e224939b9.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/83edbf3b811dd4ad3b787af23e2c7a4cfd8d6b1848890e413bd115a68ac2c9d0.png",
+   "bytes": 220276,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/music-dark-ambient-victorian-funeral-solo-harmonium-detuned-cello-distant-sombre-choir-drone-loop.mp3"
+   ],
+   "at": "media/f0875dcdc4adaeca3be1e3d1.mp3",
+   "from": "https://www.spawn.co/core/_/cdn/music-dark-ambient-victorian-funeral-solo-harmonium-detuned-cello-distant-sombre-choir-drone-loop.mp3",
+   "bytes": 1387584,
+   "sha256": "f0875dcdc4adaeca3be1e3d17967e7c0e2f70f9378edca54a0d7faf2fc0bf0e2",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.d243bd9171e946759e61d4d88c965af06e03d4adb101dfdb47b96f32ae117d6f.png"
+   ],
+   "at": "media/f226fa94a288ed0e68f8dd39.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.d243bd9171e946759e61d4d88c965af06e03d4adb101dfdb47b96f32ae117d6f.png",
+   "bytes": 3773204,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.58816f526d0973275c7cc4154e45ee48b21ee6cb1116091713a95ed52e70c539.png"
+   ],
+   "at": "media/f555f1c14908eb20943bf2c1.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.58816f526d0973275c7cc4154e45ee48b21ee6cb1116091713a95ed52e70c539.png",
+   "bytes": 4873729,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png"
+   ],
+   "at": "media/f7ac7ee19833db7a501036f9.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png",
+   "bytes": 3129457,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json roughness"
+   ],
+   "at": "media/f87cd280e08902f25fd8ffcf.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/bfc7a2a35530ba1b6b50f0bae7139a2717d344a0406f71e2e041329b72bbc7d7.png",
+   "bytes": 510347,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30.png"
+   ],
+   "at": "media/fa61c16bf958f10b4abea5f5.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30.png",
+   "bytes": 4298025,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json height"
+   ],
+   "at": "media/fb0eac0f8c8aea795e0d368a.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/bc540c61b16863b0f975ebf41229673616c52553e2398f1a31116c3ecc292fb0.png",
+   "bytes": 156898,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json metalness"
+   ],
+   "at": "media/fd88c5ee060725c732ca4e93.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/94773ed310b7dda09d8463ed9cd518f47bf37deeb2b9059ac7e2c2753f7aa089.png",
+   "bytes": 14121,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457.png"
+   ],
+   "at": "media/feac921e2eec7169410d12fe.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457.png",
+   "bytes": 1949907,
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-walnut.png.pbr.json height"
+   ],
+   "at": "media/ff0e7a4a3ee9d29f4592c11e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4335cf7505bdc4be0afe0e71729988da91ee52f46194c1467a0d0deb8792bd8e.png",
+   "bytes": 391654,
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  }
+ ]
+}
