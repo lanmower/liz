@@ -1,4 +1,4 @@
-import{run as $run}from"../../../spawn/core/run.mjs";import{module as $module}from"../../../spawn/core/world.mjs";import*as $m from"./camera.mjs";$run.rule=3;
+import{adds as $adds,run as $run}from"../../../spawn/core/run.mjs";import{module as $module}from"../../../spawn/core/world.mjs";import*as $m from"./camera.mjs";$run.rule=3;const $z=(v)=>{$run.add=0;return v};
 
 
 
@@ -65,7 +65,7 @@ export function offCamera(glasses) {
     if (s.state === GOES || (!anew && !touched(b)) || !measures(b)) continue;
     if (s.state !== NEW) {
       if (!moved(U, s.is)) { if (s.state === OFF || edge === -1) continue; }
-      else { s.state = ++s.went > 1 ? GOES : NEW; s.by = 0; if (stands(b, 0)) laid = true; if (s.state === GOES) continue; }
+      else { s.state = $z(s.went += $adds(1)) > 1 ? GOES : NEW; s.by = 0; if (stands(b, 0)) laid = true; if (s.state === GOES) continue; }
     }
     s.deep = -1; came.push([s, deep(b)]);
   }

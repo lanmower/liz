@@ -1,4 +1,4 @@
-import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,worldPosition}from"../../../spawn/core/world.mjs";import{parts}from"../../../spawn/draw/gpu.mjs";import{me}from"../../../spawn/net/players.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./motion.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("avatar/motion.js",85,0),$s1=$site("avatar/motion.js",185,1),$s2=$site("avatar/motion.js",191,2),$s3=$site("avatar/motion.js",197,3),$s4=$site("avatar/motion.js",199,4),$s5=$site("avatar/motion.js",201,5),$s6=$site("avatar/motion.js",207,6),$s7=$site("avatar/motion.js",208,7);
+import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,worldPosition}from"../../../spawn/core/world.mjs";import{parts}from"../../../spawn/draw/gpu.mjs";import{me}from"../../../spawn/net/players.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./motion.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("avatar/motion.js",85,0),$s1=$site("avatar/motion.js",193,1),$s2=$site("avatar/motion.js",199,2),$s3=$site("avatar/motion.js",205,3),$s4=$site("avatar/motion.js",207,4),$s5=$site("avatar/motion.js",209,5),$s6=$site("avatar/motion.js",215,6),$s7=$site("avatar/motion.js",216,7);
 
 
 
@@ -122,7 +122,7 @@ export function fits(t, k) {
   });
   
   const turns = was !== undefined && fitted.get(was).body.rig.id !== f.body.rig.id;
-  (bodies.dressed ??= new Map()).set(t, f); hangsOf(t, swung(t, MOVED)); if (was !== undefined) leaves(was);
+  (bodies.dressed ??= new Map()).set(t, f); swung(t, MOVED); if (was !== undefined) leaves(was);
   
   b.own = f.body.n; if (stray || turns || !posed()) reseats(t); leads(t); lacked = false; chair(t, k.P.move.sit); bodies.stood?.(t);
 }
@@ -148,7 +148,14 @@ const winged = (t, w) => (w < 3 ? w : w - 1 + (w % 2) + (t["avatar/wings"] !== u
 const opens = (t) => { const m = shown.has(t) ? t.avatar?.move : undefined; if (m === undefined || m[58] < 3) return; const is = winged(t, m[58]); if (m[58] !== is) m[58] = is; stirs(t); };
 
 
-let slack; const swung = (t, m = t.avatar.move) => { const is = bodies.rig(t) === PERSON.id && (m[20] !== 0 || m[24] !== 0 || (m[32] !== 2 && ((m[4] >>> 16) & 15) !== 0) || m[33] !== 2 || m[58] !== 2); if (is) slack ??= $later("motion/slack.js", () => import("../motion/slack.js")); return is; };
+let slack;
+function swung(t, m = t.avatar.move) {
+  const person = bodies.rig(t) === PERSON.id;
+  const cloth = person && (m[20] !== 0 || m[24] !== 0);
+  const hangs = cloth || (person && ((m[32] !== 2 && ((m[4] >>> 16) & 15) !== 0) || m[33] !== 2 || m[58] !== 2));
+  if (hangs) slack ??= $later("motion/slack.js", () => import("../motion/slack.js"));
+  hangsOf(t, hangs, cloth);
+}
 
 
 for (const [t, { key, body, hang }] of bodies.dressed ?? []) {
@@ -157,13 +164,14 @@ for (const [t, { key, body, hang }] of bodies.dressed ?? []) {
   if (fitOf(t) === undefined) bodies.dressed.set(t, { key, body: wears(t, "stood " + key, () => ({ body: bodied(body), hang })).body, hang });
   bodies.refits(t);
 }
-for (const t of shown.keys()) if (t.avatar !== undefined) hangsOf(t, swung(t));
+for (const t of shown.keys()) if (t.avatar !== undefined) swung(t);
 
 export function unfits(t) { went(); if (forgets(t)) bareOf(t); }
 
 
-let poser, pass; const asks = () => { pass = $later("avatar/pass.js", () => import("./pass.js")).then((m) => ((poser = m.passes.find((p) => p.shader === "avatarPose")), m)).finally(again); };
-const posed = (bodies.posed = () => { if (pass === undefined) asks(); return !!poser?.ran; }), again = () => { posed.late = null; for (const t of shown.keys()) if (t.motion?.body !== undefined) stirs(t); }; posed.late = PASS; on("end", () => { if (bodies.posed === posed) bodies.posed = null; });
+
+let posers, pass; const asks = () => { pass = $later("avatar/pass.js", () => import("./pass.js")).then((m) => ((posers = m.passes.filter((p) => /Pose$|Bones$/.test(p.shader))), m)).finally(again); };
+const posed = (bodies.posed = () => { if (pass === undefined) asks(); return !!posers?.every((p) => p.ran); }), again = () => { posed.late = null; for (const t of shown.keys()) if (t.motion?.body !== undefined) stirs(t); }; posed.late = PASS; on("end", () => { if (bodies.posed === posed) bodies.posed = null; });
 
 
 let wetOf = null, wetAt = 0; const WET = new Float64Array(4);

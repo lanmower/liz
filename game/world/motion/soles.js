@@ -55,6 +55,15 @@ fn avatarSocket(k: Thing, R: u32, rows: u32, e: u32) -> AvatarJoin {
   var goes = 0.5; var by = normalize(mix(vec4f(0.0, 0.0, 0.0, 1.0), select(-q, q, q.w >= 0.0), share));
   // (CAPES: what hangs behind an arm goes by lib/avatar/halves.js's rule: where the elbow goes and no roll of the arm, and let go of one that goes up)
   if (share == 0.0) { let made = normalize(motionV3(o + 16u) - motionV3(o)); let way = motionTurns(q, made); goes = avatarCapedGoes(way, 1.0); by = avatarCapedTurn(made, way, 1.0, goes); }
+  // A shoulder shell tracks the direction of the humerus independently
+  // of forearm twist. Roll its convex face out past the head on a high reach.
+  if (share == 1.0) {
+    let made = normalize(motionV3(o + 16u) - motionV3(o));
+    let way = motionTurns(q, made);
+    let swing = motionFromTo(made, way);
+    by = motionMul(motionAbout(way, -sign(made.x) * 3.141593 * smoothstep(-0.06, 0.88, way.y)), swing);
+    goes = 1.0;
+  }
   return AvatarJoin(rows + 2u * bone, mix(motionPut(skeletons[c], C, at), motionPut(T, A, at), goes), motionMul(carries, by), T.w, long, at);
 }` : ""}
 // Keep the skeleton writes in one place. A third write here loses a PowerVR D.
@@ -109,17 +118,26 @@ fn avatarJoint(i: u32) -> AvatarJoin {
   let reach = response.z * (0.12 + 0.88 * g) * size;
   // Some of the mass stays with the supporting bone on impact.
   let free = select(1.0, 0.87, (thigh || n == 0u) && jelly < 0.5);
-  let delta = free * fine * followSpring(state, motion_body_seat(k), rotate(origin, k), kick, hz, response.w, reach);
+  // The resting chest already bears its weight upright. Only the change
+  // in the direction of gravity loads it when the rib cage tips. Move
+  // the spring's equilibrium by acceleration / angular frequency squared.
+  var load = vec3f(0.0);
+  if (!thigh && n == 0u && jelly == 0.0) {
+    let up = vec3f(0,1,0);
+    let tilted = rotate(motionTurns(turn, up), k);
+    load = (tilted - up) * (9.81 * g / (39.478418 * hz * hz));
+  }
+  let delta = free * fine * (load + followSpring(state, motion_body_seat(k), rotate(origin, k) + load, kick, hz, response.w, reach));
   let local = vec3f(dot(delta, rotate(vec3f(1,0,0), k)), dot(delta, rotate(vec3f(0,1,0), k)), dot(delta, rotate(vec3f(0,0,1), k)));
   var q = motionTurns(motionBack(turn), local);
   // A swinging thigh lags across its axis. On impact shorten the
   // displacement along the bone and spread the tissue outward instead.
   let spread = 1.0 - select(0.0, 0.065 * tanh(q.y / (0.023 * size)), thigh);
-  q *= select(mix(select(vec3f(0.55, 1.0, 0.5), vec3f(1.0, 0.4, 1.0), n == 3u), vec3f(1.0), jelly), vec3f(0.78, 0.75, 0.9), thigh);
+  q *= select(mix(select(vec3f(0.55, 1.0, 0.5 + 0.5 * one.x), vec3f(1.0, 0.4, 1.0), n == 3u), vec3f(1.0), jelly), vec3f(0.78, 0.75, 0.9), thigh);
   q.z *= select(1.0, 0.3, select(q.z, -q.z, n >= 2u) > 0.0 && jelly < 0.5 && !thigh);
   let rate = select(0.35 * (1.0 - jelly), 0.0, thigh) / (select(dot(one, vec4f(0.13, 0.16, 0.12, 0.4)), 1.0, thigh) * size);
   let roll = 0.5 * clamp(rate * q.x, -0.3, 0.3) * select(1.0, -1.0, n == 3u);
-  let pitch = 0.5 * clamp(rate * q.y, -0.22, 0.22) * select(1.0, -1.0, n == 2u) * f32(n < 3u);
+  let pitch = 0.5 * clamp(rate * select(q.y, -q.z, n == 3u), -0.22, 0.22) * select(1.0, -1.0, n == 2u);
   let swing = motionMul(vec4f(0.0, 0.0, sin(roll), cos(roll)), vec4f(sin(pitch), 0.0, 0.0, cos(pitch)));
   return AvatarJoin(to, origin + motionTurns(turn, q), motionMul(turn, swing), T.w * spread, long / spread, rest);
 }

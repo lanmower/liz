@@ -25,7 +25,7 @@ fn clamp__1izd6cj(value: f32, low: f32, high: f32) -> f32 {
   return select(select(value, high, (value > high)), low, (value < low));
 }
 fn avatarLimbOn_1q8n9cq(b: f32, w: f32, from_: f32, many: f32, end: f32, ends: f32, joint: f32) -> vec4f {
-  let at: f32 = select((b - from_), (3.0 * (b - 168.0)), (((from_ == 12.0) && (b >= 168.0)) && (b < 170.0)));
+  let at: f32 = select((b - from_), (3.0 * (b - 170.0)), (((from_ == 12.0) && (b >= 170.0)) && (b < 172.0)));
   let is: bool = ((at >= 0.0) && (at < many));
   let third: f32 = (at - (3.0 * floor((at / 3.0))));
   return vec4f(select(0.0, w, (is && (third == 0.0))), select(0.0, w, (is && (third == 1.0))), select(0.0, w, ((is && (third == 2.0)) || ((b >= end) && (b < (end + ends))))), select(0.0, w, ((b >= joint) && (b < (joint + 2.0)))));

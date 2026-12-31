@@ -1,17 +1,12 @@
-import{canvas}from"../../../spawn/device/device.mjs";import{detail,gpu,mainCamera}from"../../../spawn/draw/gpu.mjs";import{havingAt as $havingAt,module as $module,on,worldPosition}from"../../../spawn/core/world.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./now.js";$run.rule=3;const $s0=$site("light/now.js",72,0);
+import{canvas}from"../../../spawn/device/device.mjs";import{detail,gpu,mainCamera}from"../../../spawn/draw/gpu.mjs";import{havingAt as $havingAt,module as $module,on,worldPosition}from"../../../spawn/core/world.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./now.js";$run.rule=3;const $s0=$site("light/now.js",68,0);
 
 import { eye, focusPlace, seconds } from "../lib/eye.mjs";
 import { lensOf } from "../lib/lens.mjs";
 import { sentence } from "../lib/sentence.mjs";
 import { oklab } from "./oklab.mjs";
+import { initial, dear } from "./budget.mjs";
+export { dear };
 export const listed = [];
-
-
-
-
-
-const initial = 2.8;
-export const dear = { benchmark: initial };
 
 
 
@@ -29,6 +24,7 @@ export const shortLine = (material) => {
     if (pixels > floored.pixels) return -1;
   }
   const auto = dear.benchmark === initial;
+  if (auto && gpu.benchmark > 0 && gpu.overBudget) return 0;
   
   const cut = dear.benchmark / (pixels > 1e6 ? pixels / 1e6 : 1);
   

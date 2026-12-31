@@ -1,4 +1,4 @@
-import{changedAt as $changedAt,crossedAt as $crossedAt,drop as $drop,goneAt as $goneAt,groupOf,havingAt as $havingAt,intersectingAt as $intersectingAt,later as $later,module as $module,on,time,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{Worker,canvas}from"../../../spawn/device/device.mjs";import{gpu,parts}from"../../../spawn/draw/gpu.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./sdf.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("sdf/sdf.js",749,0),$s1=$site("sdf/sdf.js",789,1),$s2=$site("sdf/sdf.js",938,2),$s3=$site("sdf/sdf.js",939,3),$s4=$site("sdf/sdf.js",942,4),$s5=$site("sdf/sdf.js",943,5),$s6=$site("sdf/sdf.js",946,6),$s7=$site("sdf/sdf.js",949,7),$s8=$site("sdf/sdf.js",950,8),$s9=$site("sdf/sdf.js",954,9),$s10=$site("sdf/sdf.js",955,10),$s11=$site("sdf/sdf.js",1114,11);sdfLong_.wgsl=`fn sdfLong_(own: f32, part: f32, reach: f32) -> f32 {
+import{changedAt as $changedAt,crossedAt as $crossedAt,drop as $drop,goneAt as $goneAt,groupOf,havingAt as $havingAt,intersectingAt as $intersectingAt,later as $later,module as $module,on,time,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{Worker,canvas}from"../../../spawn/device/device.mjs";import{gpu,parts}from"../../../spawn/draw/gpu.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./sdf.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("sdf/sdf.js",754,0),$s1=$site("sdf/sdf.js",794,1),$s2=$site("sdf/sdf.js",943,2),$s3=$site("sdf/sdf.js",944,3),$s4=$site("sdf/sdf.js",947,4),$s5=$site("sdf/sdf.js",948,5),$s6=$site("sdf/sdf.js",951,6),$s7=$site("sdf/sdf.js",954,7),$s8=$site("sdf/sdf.js",955,8),$s9=$site("sdf/sdf.js",959,9),$s10=$site("sdf/sdf.js",960,10),$s11=$site("sdf/sdf.js",1119,11);sdfLong_.wgsl=`fn sdfLong_(own: f32, part: f32, reach: f32) -> f32 {
   let e: f32 = min(1.0, max(0.0, ((part - 0.17) / 0.07)));
   return (own + (((((part * reach) - own) * e) * e) * (3.0 - (2.0 * e))));
 }`;sdfOn_.wgsl=`fn sdfOn_(d: f32, on: f32, ahead: f32, into: f32, cell: f32) -> f32 {
@@ -42,7 +42,6 @@ const sdfEye = new Int32Array(8 * LEVELS);
 
 const AX = SX * SIDE, AZ = SZ * SIDE, SLOTS = SY * LAYER;
 const S3 = SIDE * SIDE * SIDE;
-const AY = SY * SIDE;
 const S2 = SIDE * SIDE;
 const XSH = 31 - Math.clz32(SX);
 const LSH = 31 - Math.clz32(LAYER);
@@ -50,7 +49,6 @@ const ONE_BRICK = [SIDE, SIDE, SIDE];
 const sdfAtlas = new Uint32Array(0);
 const page0 = new Uint32Array(LAYER * S3);
 const brickPages = [page0];
-const brickPages16 = [new Uint16Array(page0.buffer)];
 let high = 1;
 let pagedReady = false;
 
@@ -99,7 +97,8 @@ let outDirty = false, outLo = Infinity, outHi = -1, outGx = 0, outGz = 0;
 let outBinned = false;
 
 export const buffers = { sdfTable, sdfEye, sdfOut };
-export const textures = { sdfBricks: { format: "rgba8unorm", size: [AX, AY, AZ], source: sdfAtlas } };
+const EXTENT = [AX, high * SIDE, AZ];
+export const textures = { sdfBricks: { format: "rgba8unorm", size: EXTENT, source: sdfAtlas } };
 
 
 export const news = { n: 0, made: 0, rests: false, boxes: new Float64Array(512), kinds: new Uint8Array(64), moved: new Uint8Array(64) };
@@ -266,15 +265,17 @@ function trims(g) {
   for (k = 0; k < 6; k++) a[k] = ASK[o + k];
   within_(g.due, a); within_(earthOf(g), a); forgets(g, a);
   for (let i = 0; i < 64; i++) {
-    const x = i & 3, y = (i >> 2) & 3, z = i >> 4, v = g.pages[i] & 0x7fff; if (v < 2 || (x >= a[0] && x <= a[3] && y >= a[1] && y <= a[4] && z >= a[2] && z <= a[5])) continue;
-    freeSlots.push(v - 2); g.pages[i] = 0; x0 = Math.min(x0, x); y0 = Math.min(y0, y); z0 = Math.min(z0, z); x1 = Math.max(x1, x); y1 = Math.max(y1, y); z1 = Math.max(z1, z);
+    const x = i & 3, y = (i >> 2) & 3, z = i >> 4, v = g.pages[i] & 0x7fff; if (v === 0 || (x >= a[0] && x <= a[3] && y >= a[1] && y <= a[4] && z >= a[2] && z <= a[5])) continue;
+    
+    if (v > 1) freeSlots.push(v - 2);
+    g.pages[i] = 0; x0 = Math.min(x0, x); y0 = Math.min(y0, y); z0 = Math.min(z0, z); x1 = Math.max(x1, x); y1 = Math.max(y1, y); z1 = Math.max(z1, z);
   }
   if (x1 >= 0) { seats(g); newsOf(g, x0, y0, z0, x1 + 1, y1 + 1, z1 + 1, 2); }
 }
 function rises() {
   if (!pagedReady && !syncAtlas()) return;
   const pg = new Uint32Array(LAYER * S3);
-  brickPages[high] = pg; brickPages16[high] = new Uint16Array(pg.buffer);
+  brickPages[high] = pg;
   high++; owes.slots = LAYER * high;
 }
 
@@ -311,6 +312,8 @@ function among(h, ax, ay, az, bx, by, bz) {
 }
 const brickOf = (v, bw, r) => Math.min(RB - 1, Math.max(0, Math.floor(v / bw) - r * RB));
 
+
+
 function tellsPaint(g, x0, y0, z0, x1, y1, z1, bare = false) {
   if (g.space < 0 || seatOf(g) < 0) return;
   let ax = RB, ay = RB, az = RB, bx = -1, by = -1, bz = -1;
@@ -325,7 +328,7 @@ function tellsPaint(g, x0, y0, z0, x1, y1, z1, bare = false) {
   for (let k = 0; k < tints.length; k++) {
     const t = tints[k], a = Math.min(t[2], x0), b = Math.min(t[3], y0), c = Math.min(t[4], z0), d = Math.max(t[5], x1), e = Math.max(t[6], y1), f = Math.max(t[7], z1);
     const tv = (t[5] - t[2] + 1) * (t[6] - t[3] + 1) * (t[7] - t[4] + 1);
-    if (t[0] === g.space && t[1] === g.l && d - a < NB && e - b < NB && f - c < NB && (d - a + 1) * (e - b + 1) * (f - c + 1) <= 2 * (tv + vol)) { t[2] = a; t[3] = b; t[4] = c; t[5] = d; t[6] = e; t[7] = f; return; }
+    if (t[0] === g.space && t[1] === g.l && d - a < NB && e - b < NB && f - c < NB && (d - a + 1) * (e - b + 1) * (f - c + 1) <= Math.min(LAYER, 2 * (tv + vol))) { t[2] = a; t[3] = b; t[4] = c; t[5] = d; t[6] = e; t[7] = f; return; }
   }
   tints.push([g.space, g.l, x0, y0, z0, x1, y1, z1]);
 }
@@ -414,7 +417,7 @@ function goes(r, radius) {const $r=$run.rule,$t=$run.thing;try{
   const dx = x - a[1], dy = y - a[2], dz = z - a[3], went = Math.sqrt(dx * dx + dy * dy + dz * dz);
   
   if (a[0] !== space || m.radius !== radius) { m.radius = radius; m.slack = 0; }
-  const n = a[0] !== space ? 2 ** 30 : m.went / STEP ^ (m.went += went) / STEP; if (a[0] !== 0 && n) moverNews(r, n, space, Math.min(a[1], x), Math.min(a[2], y), Math.min(a[3], z), Math.max(a[1], x), Math.max(a[2], y), Math.max(a[3], z));
+  const n = a[0] !== space ? 2 ** 30 : m.went / STEP ^ ($z(m.went += $adds(went))) / STEP; if (a[0] !== 0 && n) moverNews(r, n, space, Math.min(a[1], x), Math.min(a[2], y), Math.min(a[3], z), Math.max(a[1], x), Math.max(a[2], y), Math.max(a[3], z));
   m.still = time.now; if (!m.going) { m.going = true; going.push(r); soon = 0; }
   a[0] = space; a[1] = x; a[2] = y; a[3] = z;
   laysRow(m); $z(m.slack -= $adds(went)); if (!(m.slack > 0)) cellsOf(m); $run.rule=2;if (seeks(m)) stir = true;;$run.rule=$r;
@@ -500,14 +503,14 @@ function near_() {
   rowLo = Infinity; rowHi = -1; if (eyeMoved) { eyeMoved = false; gpu.writeBuffer(sdfEye); }
 }
 const says_ = (i, v) => { if (sdfEye[i] !== v) { sdfEye[i] = v; eyeMoved = true; return true; } return false; };
-function stands(space) {const $r=$run.rule,$t=$run.thing;try{
-  for (let l = 0; l < LEVELS; l++) {$run.rule=$r;
+function stands(space) {
+  for (let l = 0; l < LEVELS; l++) {
     const rw = RC * CELL[l], w = eyeWins[l];
-    $run.rule=2;winTo(w, space, regionIn(focusPlace[1] + rw / 2, rw, 0) - WIN / 2, regionIn(focusPlace[2] + rw / 2, rw, 0) - WIN / 2, regionIn(focusPlace[3] + rw / 2, rw, 0) - WIN / 2);
+    winTo(w, space, regionIn(focusPlace[1] + rw / 2, rw, 0) - WIN / 2, regionIn(focusPlace[2] + rw / 2, rw, 0) - WIN / 2, regionIn(focusPlace[3] + rw / 2, rw, 0) - WIN / 2);
     says_(4 * l, w.x); says_(4 * l + 1, w.y); says_(4 * l + 2, w.z); if (l !== 0 && says_(4 * l + 3, space)) cells = true;
-    for (let a = 0; a < 3; a++) if (says_(4 * (LEVELS + l) + a, Math.floor(focusPlace[1 + a] / (B * CELL[l])) - NEARBY / 2 + 1)) cells = true;;$run.rule=$r;
-  };$run.rule=$r;
-}finally{$run.rule=$r;$run.thing=$t}}
+    for (let a = 0; a < 3; a++) if (says_(4 * (LEVELS + l) + a, Math.floor(focusPlace[1 + a] / (B * CELL[l])) - NEARBY / 2 + 1)) cells = true;
+  }
+}
 
 
 
@@ -542,14 +545,14 @@ function differs(r, was) {
   for (let k = 0; k < 12; k++) if (N[was + k] !== HERE[k]) { const d = HERE[k] - N[was + k]; same = false; if (k === 0 || k > 9) told = false; else if (k < 4) way += d * d; else turn += k < 7 ? 2 * Math.abs(Math.sin(d / 2)) : Math.abs(d) / (HERE[k] || 1); }
   N[8] = turn; return same ? 0 : !told ? 3 : turn * far + Math.sqrt(way) < STEP ? 1 : 2;
 }
-function tells(r, n, moving = false, M = !r.thing ? 255 : n === 0 ? kindOf(r.of) : stood(r.of)) {
+function tells(r, n, moving = false, M = !r.thing ? 255 : n === 0 ? kindOf(r.of) : stood(r.of), lies = false) {
   const t = r.of; if (M < 0) { n = 0; M = ~M; } const b = r.id, was = b + 7, kind = r.levels | (M << 8); let far = 0;
   if (n === 0) { if (N[was + 10] === 0 && N[was + 11] === kind) return; N.fill(0, was, was + 11); N[was + 11] = kind; }
   else {
     if (!r.thing) { HERE.fill(0, 4); HERE[0] = t.space; HERE[1] = t.x; HERE[2] = t.y; HERE[3] = t.z; }
     HERE[10] = n; HERE[11] = kind;
     const d = differs(r, was), told = d < 3; if (d === 0) return;
-    if (r.thing) {
+    if (r.thing && !lies) {
       if (d === 1 && (r.mover === null || r.lain)) return;
       far = +N[7];
       
@@ -558,6 +561,8 @@ function tells(r, n, moving = false, M = !r.thing ? 255 : n === 0 ? kindOf(r.of)
       
       if (told || moving) { r.goes = time.now; gone_.push(r); soon = 0; tells(r, 0); return; }
     }
+    
+    if (r.thing && !known.has(n)) return;
     N.set(HERE, was);
   }
   
@@ -614,8 +619,8 @@ function buildOut() {
   outLo = Infinity; outHi = -1;
 }
 
-function lays(r) { const m = r.mover; liesBy(r); r.mover = null; N.fill(0, r.id + 7, r.id + REC); tells(r, r.n); r.mover = m; r.lain = true; if (!(r.lateAt >= 0)) stops_(r); }
-function lifts(r) { const m = r.mover; r.mover = null; r.lain = false; tells(r, 0); r.mover = m; N[8] = 1; }
+function lays(r) { if (!known.has(r.n)) return; liesBy(r); N.fill(0, r.id + 7, r.id + REC); tells(r, r.n, false, undefined, true); r.lain = true; if (!(r.lateAt >= 0)) stops_(r); }
+function lifts(r) { r.lain = false; tells(r, 0); N[8] = 1; }
 const flush = () => { if (ln !== 0) { says([5, LET.slice(0, ln)]); ln = 0; } if (rn !== 0) { says([3, rows.slice(0, 16 * rn)]); rn = 0; } };
 
 function stirs(l, o) {
@@ -1148,6 +1153,7 @@ const jobsOf = new Map(); let WRN = 0;
 
 const WR = new Int32Array(SLOTS), WO = [0, 0, 0];
 function wrote() {
+  EXTENT[1] = high * SIDE;
   for (let i = 0; i < WRN; i++) {
     const s = WR[i], base = (s & (LAYER - 1)) * S3;
     WO[0] = (s & (SX - 1)) * SIDE; WO[1] = (s >> LSH) * SIDE; WO[2] = ((s >> XSH) & (SZ - 1)) * SIDE;
@@ -1179,14 +1185,54 @@ const OTHER = new Int32Array(6), TOLD = new Int32Array(6), JA = new Int32Array(N
 function one(m) { const U = new Uint32Array(6 + m[2].length + m[3].length + m[4].length + m[5].length); U[1] = m[1]; for (let k = 2, at = 6; k < 6; at += m[k++].length) U.set(m[k], (U[k] = at)); return U; }
 function other(O, x, y, z, n = 0) { O[0] = Math.min(O[0], x); O[1] = Math.min(O[1], y); O[2] = Math.min(O[2], z); O[3] = Math.max(O[3], x + n); O[4] = Math.max(O[4], y + n); O[5] = Math.max(O[5], z + n); }
 
-const AIRS = new Uint32Array(2 * SLOTS);
-function airs(at, o, A) {
-  AIRS[at] = AIRS[at + 1] = 0;
-  each: for (let b = 0; b < 64; b++) {
-    const q = o + 2 * ((b & 3) + SIDE * ((b >> 2) & 3) + S2 * (b >> 4));
-    for (let z = 3; z--; ) for (let y = 3; y--; ) for (let i = 2 * (q + SIDE * y + S2 * z), e = i + 6; i < e; i += 2) if (A[i] !== (AIR & 65535) || A[i + 1] !== AIR >>> 16) continue each;
-    AIRS[at + (b >> 5)] |= 1 << b;
+const AIRS = new Uint32Array(2 * SLOTS), slab = new Uint16Array(SIDE);
+function airs(at, o, pg) {
+  const air = AIR | 0;
+  
+  occupied: {
+    for (let z = 2; z <= 6; z += 4) for (let y = 2; y <= 6; y += 4) {
+      const i = o + S2*z + SIDE*y;
+      if ((pg[i+2] | 0) === air || (pg[i+6] | 0) === air) break occupied;
+    }
+    AIRS[at] = AIRS[at+1] = 0;
+    return;
   }
+  for (let z = 0; z < SIDE; z++) {
+    let plane = 0, left = 0, middle = 0;
+    for (let y = 0; y < SIDE; y++, o += SIDE) {
+      
+      let row = 0, prior = pg[o] ^ air;
+      for (let x = 0; x < 4; x++) {
+        const i = o + 2*x, next = pg[i+2] ^ air;
+        row |= +((prior | (pg[i+1] ^ air) | next) === 0) << x;
+        prior = next;
+      }
+      if (y & 1) middle = row;
+      else {
+        if (y) plane |= (left & middle & row) << ((y-2)*2);
+        left = row;
+      }
+    }
+    slab[z] = plane;
+  }
+  for (let z = 0; z < 8; z += 4)
+    AIRS[at++] = (slab[z] & slab[z+1] & slab[z+2]) | ((slab[z+2] & slab[z+3] & slab[z+4]) << 16);
+}
+function changedSamples(pg, o, m, w, cx, cy, cz) {
+  let xs = 0, ys = 0, zs = 0;
+  for (let z = 0; z < SIDE; z++) for (let y = 0; y < SIDE; y++) {
+    let bits = 0;
+    for (let x = 0; x < SIDE; x++, w++, o++) {
+      const v = m[w] | 0;
+      if ((pg[o] | 0) !== v) { pg[o] = v; bits |= 1 << x; }
+    }
+    if (bits) { xs |= bits; ys |= 1 << y; zs |= 1 << z; }
+  }
+  if (!xs) return false;
+  
+  other(OTHER, cx+30-Math.clz32(xs & -xs), cy+30-Math.clz32(ys & -ys), cz+30-Math.clz32(zs & -zs), 2);
+  other(OTHER, cx+30-Math.clz32(xs), cy+30-Math.clz32(ys), cz+30-Math.clz32(zs), 2);
+  return true;
 }
 function took(g, m, at, kd, b, nx, ny, page) {
   OTHER.fill(RC, 0, 3).fill(-1, 3); TOLD.set(OTHER);
@@ -1197,10 +1243,10 @@ function took(g, m, at, kd, b, nx, ny, page) {
     if (c === 4 || (c > 2 && was < 2)) { dues(g, bx, by, bz, bx, by, bz); continue; }
     other(TOLD, bx, by, bz);
     if (c === 1) { if (was >= 2) freeSlots.push(was - 2); if (was !== 1) other(OTHER, cx, cy, cz, B); g.pages[i] = 1; continue; }
-    const slot = was >= 2 ? was - 2 : slotOf(), pg = brickPages[slot >> LSH], o = (slot & (LAYER - 1)) * S3, A = brickPages16[slot >> LSH]; let w = at[k], same = was >= 2, of = m[kd[k]];
+    const slot = was >= 2 ? was - 2 : slotOf(), pg = brickPages[slot >> LSH], o = (slot & (LAYER - 1)) * S3; let w = at[k], same = was >= 2, of = m[kd[k]];
     if (c === 2) {
       if (was < 2) { pg.set(m.subarray(w, w + S3), o); }
-      else { const M = new Uint16Array(m.buffer, m.byteOffset); w *= 2; for (let j = 0, d = 2 * o; j < S3; j++, w += 2, d += 2) if (A[d] !== M[w] || A[d + 1] !== M[w + 1]) { same = false; A[d] = M[w]; A[d + 1] = M[w + 1]; other(OTHER, cx + (j % SIDE) - 1, cy + (((j / SIDE) | 0) % SIDE) - 1, cz + ((j / S2) | 0) - 1, 2); } }
+      else same = !changedSamples(pg, o, m, w, cx, cy, cz);
     } else {
       
       const land = c === 5 ? pg.slice(o, o + S3) : null; let near = 127, least = 127;
@@ -1211,7 +1257,7 @@ function took(g, m, at, kd, b, nx, ny, page) {
       }
       if (land !== null) { if (near <= least) of = 255; says([9, g.space, g.l, g.rx * RB + bx, g.ry * RB + by, g.rz * RB + bz, land], [land.buffer]); }
     }
-    if (!same) { WR[WRN++] = slot; airs(2 * slot, o, A); if (was < 2) other(OTHER, cx, cy, cz, B); }
+    if (!same) { WR[WRN++] = slot; airs(2 * slot, o, pg); if (was < 2) other(OTHER, cx, cy, cz, B); }
     kinds[slot] = kinds[SLOTS + slot] = kinds[2 * SLOTS + slot] = of; g.pages[i] = (slot + 2) | (was >= 2 ? g.pages[i] & 0x8000 : 0);
   }
   rests(g); if (came) { g.made = true; kept++; if (g.space === SIG[3]) widens(g); }
@@ -1321,7 +1367,7 @@ function matterAt(space, x, y, z) {
 
 
 
-export function raymarch(space, x, y, z, dx, dy, dz, far, one = 0) {
+export function raymarch(space, x, y, z, dx, dy, dz, far, one = 0, stationary = false) {
   if (!pagedReady && !syncAtlas()) return one >= 2 ? ((MW = false), (PAGE = 0), -1) : +far;
   const w = B * CELL[0];
   if (one !== 0) { x = AT[0]; y = AT[1]; z = AT[2]; }
@@ -1336,7 +1382,7 @@ export function raymarch(space, x, y, z, dx, dy, dz, far, one = 0) {
       }
       bx = BX[0]; by = BX[1]; bz = BX[2]; PAGE = p;
       h = -1; mx = (Math.floor(px / w) + 0.5) * w; my = (Math.floor(py / w) + 0.5) * w; mz = (Math.floor(pz / w) + 0.5) * w; ox = px * ic - ux; oy = py * ic - uy; oz = pz * ic - uz;
-      if (movers.length !== 0 && space === eyeWins[0].space) for (let k = l < LEVELS ? l : l - 1, o = 4 * (LEVELS + k); k < LEVELS; k++, o += 4, bx >>= 1, by >>= 1, bz >>= 1) if ((((bx - sdfEye[o]) | (by - sdfEye[o + 1]) | (bz - sdfEye[o + 2])) & -NEARBY) === 0) { const n = NEARBY - 1; h = 2 * HEAD + 8 * ((bx & n) + NEARBY * ((by & n) + NEARBY * ((bz & n) + NEARBY * k))); break; }
+      if (!stationary && movers.length !== 0 && space === eyeWins[0].space) for (let k = l < LEVELS ? l : l - 1, o = 4 * (LEVELS + k); k < LEVELS; k++, o += 4, bx >>= 1, by >>= 1, bz >>= 1) if ((((bx - sdfEye[o]) | (by - sdfEye[o + 1]) | (bz - sdfEye[o + 2])) & -NEARBY) === 0) { const n = NEARBY - 1; h = 2 * HEAD + 8 * ((bx & n) + NEARBY * ((by & n) + NEARBY * ((bz & n) + NEARBY * k))); break; }
     }
     const near = h >= 0 && halves[h] !== 0;
     if (one === 3 && !near) { MW = false; return l < LEVELS ? l : -1; }
@@ -1415,7 +1461,7 @@ fn sdfCell_(l: u32) -> f32 { return bitcast<f32>((125u + l) << 23u); }
 // (a held brick's words at a place in its cells: one smoothed read. Its slot is made a single by f32: by the bits of 2^23 a Pixel 8a's Mali reads one word a brick)
 fn sdfWords_(p: u32, u: vec3f) -> vec4f {
   let s = (p & 0x7fffu) - 2u; let o = vec3f(f32(s % ${SX}u), f32(s / ${LAYER}u), f32((s / ${SX}u) % ${SZ}u)) * ${SIDE}.0;
-  return textureSampleLevel(sdfBricks, repeatSampler, (o + u + 0.5) / vec3f(${AX}.0, ${AY}.0, ${AZ}.0), 0.0);
+  return textureSampleLevel(sdfBricks, repeatSampler, (o + u + 0.5) / vec3f(textureDimensions(sdfBricks)), 0.0);
 }
 fn sdfWay_(w: vec4f, c: f32) -> vec4f {
   let way = (w.rgb * 255.0 - 128.0) / 127.0 * (${WAY} * c); let own = length(way); let long = sdfLong_(own, abs(w.a * 255.0 - 128.0) / 127.0, ${REACH}.0 * c);
@@ -1592,7 +1638,7 @@ fn sdfTint(at: vec3f) -> vec4f {
 `;
 
 function syncAtlas() {
-  if (LSH === undefined || ONE_BRICK === undefined || sdfAtlas === undefined || brickPages === undefined || brickPages16 === undefined) return false;
+  if (LSH === undefined || ONE_BRICK === undefined || sdfAtlas === undefined || brickPages === undefined) return false;
   if (!pagedReady) {
     if (regions.length > 0 || slots > 0 || freeSlots.length > 0 || formOf.length > 0) {
       for (const g of [...regions]) lets(g);
@@ -1607,8 +1653,7 @@ function syncAtlas() {
       news.rests = owes.rests = false; stir = true;
     }
     if (!(brickPages[0] instanceof Uint32Array) || brickPages[0].length !== LAYER * S3) brickPages[0] = new Uint32Array(LAYER * S3);
-    if (!(brickPages16[0] instanceof Uint16Array) || brickPages16[0].buffer !== brickPages[0].buffer) brickPages16[0] = new Uint16Array(brickPages[0].buffer);
-    brickPages.length = brickPages16.length = 1;
+    brickPages.length = 1;
     high = 1; owes.slots = LAYER;
     pagedReady = true;
   }

@@ -1,4 +1,4 @@
-import{WeakRef}from"../../../spawn/core/weak.mjs";import{Worker}from"../../../spawn/device/device.mjs";import{gpu}from"../../../spawn/draw/gpu.mjs";import{intersectingAt as $intersectingAt,module as $module,time}from"../../../spawn/core/world.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./ground.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("physics/ground.js",366,0);
+import{WeakRef}from"../../../spawn/core/weak.mjs";import{gpu}from"../../../spawn/draw/gpu.mjs";import{intersectingAt as $intersectingAt,module as $module,time}from"../../../spawn/core/world.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./ground.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("physics/ground.js",344,0);
 
 
 
@@ -16,7 +16,7 @@ import { RING, BROAD, ring } from "../ray/ring.js";
 import { FORE, fore } from "../ray/fore.js";
 import { along, grown } from "./walk.js";
 import { AHEAD, held as cubeIn, holds as keepOf, lapses, remember, rests as restsIn, spent } from "./cubes.js";
-import { celled, cellOf, packTris } from "./celling.js";
+import { celled, cellOf, packTris, terrain } from "./celling.js";
 
 
 
@@ -44,35 +44,8 @@ let NONE32 = new Float32Array(0);
 const fields = G.fields, came = G.came, STALE = G.stale, borne = G.borne, kept = G.kept, bound = G.bound, STANDS = G.stands, NOCUBE = { n: 0, part: null };
 let AT = new Float64Array(3), LOC = new Float64Array(9);
 
-
-let cellThread = null, cellBell = 0, cellId = 0;
-const cellPending = new Map();
-function stopCells() { clearTimeout(cellBell); cellBell = 0; cellThread?.terminate(); cellThread = null; cellPending.clear(); }
-function restCells() { if (cellBell === 0 && cellThread !== null && cellPending.size === 0) cellBell = setTimeout(stopCells, 1e4); }
-function sendCells(e, asked, from, side, C) {
-  clearTimeout(cellBell); cellBell = 0;
-  if (cellThread === null) {
-    const w = (cellThread = new Worker("physics/cell.js", { unseen: true }));
-    w.onmessage = (ev) => {
-      if (cellThread !== w) return;
-      const [id, n, tris, C, first, list] = ev.data, job = cellPending.get(id);
-      if (job !== undefined) { cellPending.delete(id); if (due(job)) homes(job.e, { n, tris, C, first, list }); }
-      restCells();
-    };
-    w.onerror = () => {
-      w.terminate(); if (cellThread !== w) return;
-      cellThread = null;
-      for (const job of cellPending.values()) if (due(job)) job.e.stale = true;
-      cellPending.clear();
-    };
-  }
-  const id = ++cellId;
-  cellPending.set(id, { e, asked });
-  
-  cellThread.postMessage([id, from, side, C], [from.buffer]);
-}
-
-export function begins(was) { if (was?.fields.includes(was.stands)) STOOD.stale = [1]; stopCells(); turned1++; kept1++; ASKED_OF.clear(); borne.length = 0; kept.clear(); bound.clear(); }
+let generation = 0;
+export function begins(was) { if (was?.fields.includes(was.stands)) STOOD.stale = [1]; generation++; turned1++; kept1++; ASKED_OF.clear(); borne.length = 0; kept.clear(); bound.clear(); }
 export function bears(L, p) {
   if (p.by !== G) { p.by = G; p.K = keepOf(); p.laid = fieldOf(p); }
   const f = p.laid;
@@ -134,7 +107,12 @@ function sends(e) {
     if (!due(job)) return;
     if (got === null) return void sends(e);
     if (got.vertices.length === 0) return void homes(e, laysIn({ field: f }, got.vertices));
-    e.asked = asked; sendCells(e, asked, got.vertices, s, f.cells);
+    e.asked = asked;
+    const began = generation;
+    return terrain(got.vertices, s, f.cells).then(
+      packed => { if (began === generation && due(job)) homes(e, packed); },
+      () => { if (began === generation && due(job)) e.stale = true; });
+
   }, (o) => { if (due(job)) hears(o); });
   LATE.add(e);
   STOOD.asks([e.space, e.x, e.y, e.z, e.x + s, e.y + s, e.z + s], (cut) => {

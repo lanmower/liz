@@ -1,24 +1,25 @@
 {
  "sets": [
-  "media/070ff895b208333f48d41d7a.json",
-  "media/1833be8db43b1ddb3937aa07.json",
-  "media/2f9461836b326e18430a3b90.json",
-  "media/3dc7b0148d3e92e9e5e482a8.json",
-  "media/41c344b04401d0dda2eb3bed.json",
-  "media/47fbd7b6ce2c6bbd31405ccc.json",
-  "media/59029d4df1d4be9e535d3892.json",
-  "media/79c7baa54af933fa619e1672.json",
-  "media/9930f6637e66844c2409fa58.json",
-  "media/9f739e83930d2bf17e231e0d.json",
-  "media/aba80a6c07041021fc1f6ae5.json",
-  "media/b53fb82ea237b9470ee4e8d0.json",
-  "media/c2c2f0aea8905a89e11c4793.json",
-  "media/d6dc75ff121acb439801a020.json",
-  "media/f028bd8c9dcd3161404c80c8.json",
-  "media/f8d1b4e0338e9bda03cf1f75.json",
-  "media/fb275c95217d454ff5494288.json",
-  "media/fce9dff5136601e52b851d32.json",
-  "media/fe33605391d68eb589ca2e7c.json"
+  "media/342f36ae6d1f1aeb31bff5bb.json",
+  "media/43834ab2ed100136baeea2c2.json",
+  "media/4547509f4a3e15ef903af378.json",
+  "media/4badc029a18f3709152a923f.json",
+  "media/515afb8ed8d47abbc7634ca5.json",
+  "media/5a64ff54a6be72c442edbf0d.json",
+  "media/718c7fbd4681e0a1775e93cb.json",
+  "media/71e9870b38cccd6003394578.json",
+  "media/7fd68fa893165b593a878e97.json",
+  "media/9c430ba98b4aec29efb88e8a.json",
+  "media/a00d921eb1b2f86a3bfec3c2.json",
+  "media/a5dc1542a430c0b11bb133a9.json",
+  "media/a829d94eadfe5917c4d4c614.json",
+  "media/c706b0c307a536dd94bf52b6.json",
+  "media/d8adce964221177e9c1f53ad.json",
+  "media/e1eecd00686ac31a49cc8cd3.json",
+  "media/e20ee1d4052e0d0736b42161.json",
+  "media/eb07f6ff7408514a8803aac1.json",
+  "media/f7d63ffbd6660797fa2d88e4.json",
+  "media/fda3f5dc57a0f371d386dec7.json"
  ],
  "first": {
   "code": [
@@ -328,6 +329,7 @@
    "game/world/citylife.js",
    "game/world/clavier.js",
    "game/world/clay.js",
+   "game/world/clouds/clouds.js",
    "game/world/coachway.js",
    "game/world/coat103.js",
    "game/world/coldTrail.js",
@@ -371,6 +373,7 @@
    "game/world/flags.js",
    "game/world/flyaways.js",
    "game/world/flyingchina.js",
+   "game/world/fog/before.js",
    "game/world/folio.js",
    "game/world/folioDelta.js",
    "game/world/folioPad.js",
@@ -378,6 +381,7 @@
    "game/world/folioslab.js",
    "game/world/follow.js",
    "game/world/forecourt.js",
+   "game/world/frame/edges.js",
    "game/world/frame/frame.js",
    "game/world/frame/glance.js",
    "game/world/frame/lens.js",
@@ -523,8 +527,10 @@
    "game/world/lib/voice.js",
    "game/world/lib/worn.js",
    "game/world/liftcar.js",
+   "game/world/light/budget.mjs",
    "game/world/light/cascade.js",
    "game/world/light/ease.js",
+   "game/world/light/filter.js",
    "game/world/light/glowsize.js",
    "game/world/light/indirect.js",
    "game/world/light/lamp.js",
@@ -620,12 +626,14 @@
    "game/world/motion/posed.js",
    "game/world/motion/said.js",
    "game/world/motion/skin.js",
+   "game/world/motion/solver.js",
    "game/world/motion/stirs.js",
    "game/world/motion/stored.js",
    "game/world/motion/swim.js",
    "game/world/motion/tally.js",
    "game/world/motion/travel.js",
    "game/world/motion/ways.js",
+   "game/world/motion/went.js",
    "game/world/motion/words.js",
    "game/world/motorcourt.js",
    "game/world/mourning.js",
@@ -636,6 +644,7 @@
    "game/world/nightroad.js",
    "game/world/nocturne.js",
    "game/world/noise/noise.js",
+   "game/world/noise/tiled.js",
    "game/world/northwick.js",
    "game/world/obstacle.js",
    "game/world/oct.js",
@@ -664,6 +673,7 @@
    "game/world/physics/cracks.js",
    "game/world/physics/joint.js",
    "game/world/physics/liquid.js",
+   "game/world/physics/none.js",
    "game/world/physics/physics.js",
    "game/world/physics/risen.js",
    "game/world/physics/share.js",
@@ -847,6 +857,8 @@
    "game/world/yewyard.js",
    "game/world/yorkstone.js",
    "index.html",
+   "shell/server-address.mjs",
+   "shell/server-config.mjs",
    "spawn/core/data.mjs",
    "spawn/core/date.mjs",
    "spawn/core/engine.mjs",
@@ -864,6 +876,7 @@
    "spawn/device/adapter.mjs",
    "spawn/device/again.mjs",
    "spawn/device/boards.mjs",
+   "spawn/device/built.mjs",
    "spawn/device/canvases.mjs",
    "spawn/device/check.mjs",
    "spawn/device/device.mjs",
@@ -935,322 +948,200 @@
    "spawn/net/wire.mjs"
   ],
   "media": [
-   "media/024e8a7b98196df6b7056d89.png",
-   "media/037891c6f3d9c006addc87cf.png",
-   "media/0503229e3b9d1b7e4b0588b7.png",
-   "media/05766a8e8d928bd73c9852ba.png",
-   "media/05b33f1bb643fb4d57056a2b.png",
-   "media/0671388f9d383452c52fb720.png",
-   "media/070ff895b208333f48d41d7a.json",
-   "media/0976365a114d6d6b115a0f85.png",
-   "media/0a02e07759fed4a334d012a6.png",
-   "media/0a76b523955c98cf31a3cfb1.png",
+   "media/025007749767e4c6d87cc491.png",
+   "media/02b613c21fb08643e7bf8e22.png",
+   "media/02dddd97708e2be8c83250fa.png",
+   "media/0707566920a77b292e7fc40b.png",
+   "media/08b6ca2b90e6e371ebe5f8e7.png",
+   "media/0aecc71cef92c27c9f734272.png",
    "media/0ba5d5b1ab34ac52a2547231.webp",
-   "media/0c8619f760d85b36282a9945.png",
-   "media/0ca6332ffe56d52d1ef07f3e.png",
-   "media/0e7672150380a608f54c7a32.png",
-   "media/0e90dd8f9985dc82d80470df.png",
+   "media/0debddfaa6304277462a4600.png",
    "media/0f0ba18c6d371e08f5925eae.webp",
-   "media/113a5846ff197f7f146b51bc.png",
-   "media/17665668f620a1599a72ac33.png",
-   "media/17c0247457d6be3e9b464033.png",
-   "media/1833be8db43b1ddb3937aa07.json",
-   "media/19b393519982042e6e9de350.png",
-   "media/1a67dfaf87e9e52b16756b30.png",
-   "media/1a75ba6c8f0e5b9a093dabe1.png",
-   "media/1c8f64f3942c0fdceae78048.png",
-   "media/1e49774df30196bbbe859826.png",
-   "media/1e97f25acbe0524d70fdb9e2.png",
-   "media/1ea81f3a6f94495d08e7cb7f.png",
-   "media/2004bce31770e5c70ee3bba6.png",
-   "media/25e0c27206855ffc5d9ff845.png",
-   "media/29712ad49c35b79a3cdd8231.png",
-   "media/2a0f29fcf51ed84b5d80cafe.png",
-   "media/2a51fd0e5d755d7f0cd7fd09.png",
-   "media/2a7a184cbababd4158b141d4.png",
-   "media/2ac8d1e1ce05cb543916f458.png",
-   "media/2beb7b4bc0ee9ac3be1cd3ee.png",
-   "media/2f15a76e03ce9af811c92633.png",
-   "media/2f9461836b326e18430a3b90.json",
-   "media/303fee23704b2b1602ea511a.png",
-   "media/307f891775cc1b3261ccc2ba.png",
-   "media/35badfc3c6c77b3f673f0b42.png",
-   "media/38dee7e39d17d6f97bf72f4f.png",
-   "media/3abcc231833654a2f3dcbe14.png",
-   "media/3dc7b0148d3e92e9e5e482a8.json",
-   "media/3e7d5cd95dd15946ce1350b1.png",
-   "media/3eaee09a2299751d8cbd5e97.png",
-   "media/3ee98a10342eabced7bd3bf0.png",
-   "media/414b00c30451c5a918243ae2.png",
-   "media/41c344b04401d0dda2eb3bed.json",
-   "media/47fbd7b6ce2c6bbd31405ccc.json",
-   "media/4c4db10d3c80e9c010bd02b1.png",
-   "media/55600ca64ee6ff6a572cf119.png",
-   "media/558d54be267e9ffabf767c3c.png",
-   "media/5595f2edf837b48f980f8fd1.png",
-   "media/5750e44bafb9dd184c037e4e.png",
-   "media/577c10141ee10af14e84d3a8.png",
-   "media/577dd634f8d3ad2cc3352de2.png",
+   "media/1138628761e6c3290b0f0d0f.png",
+   "media/14743ca55ecec2a96137c81c.png",
+   "media/1554b48d8f704b1ba1192971.png",
+   "media/15a94a39b5d801d71b8c9d98.png",
+   "media/15b29a964e74d6226837543a.png",
+   "media/194c2147a31cb04854d4d759.png",
+   "media/1e569c289b864df2464c0ead.png",
+   "media/1edb050dd377e58ea68b2a24.png",
+   "media/1fea7711867503a583234222.png",
+   "media/2047f771812e13170509ed56.png",
+   "media/20b6fe3cc607f51451b1c618.png",
+   "media/23e485c1065e5a251e82cdab.png",
+   "media/24d8ab499e69046332d2f8ff.png",
+   "media/254421bda31e2ecf3233481c.png",
+   "media/2611bb3f2d76483858d09268.png",
+   "media/28c0761470935618966a2231.png",
+   "media/28d84fabee38d44f04f11260.png",
+   "media/2c3dcbafae759f9fcd2409fd.png",
+   "media/2c722490ec85f28c09879616.png",
+   "media/2d3684d894554c6015b1ceb3.png",
+   "media/2f1a7709b4d3697b10709146.png",
+   "media/325480b01eaa4fcb2f7c9a9e.png",
+   "media/329c8c23bfb54587988fa386.png",
+   "media/32df05ee201d7f939246705e.png",
+   "media/3387120e1f3263685b656759.png",
+   "media/342f36ae6d1f1aeb31bff5bb.json",
+   "media/34548fae9f10ba57b9d0a0b9.png",
+   "media/35437182d5f889b26ac7c049.png",
+   "media/3aaec4303b6fe25a628027f8.png",
+   "media/3d77d4443f4919b2a8a8c4de.png",
+   "media/3e125e4c6676bc15ca6ffbe3.png",
+   "media/3e5cd48614f66dabf1774b23.png",
+   "media/40a10b5f6385e26919856c58.png",
+   "media/4146bf9c25b06b1615032dc6.png",
+   "media/428b99063bae14b20802bef7.png",
+   "media/4335cf7505bdc4be0afe0e71.png",
+   "media/433b2c4590a64456ed3e9107.png",
+   "media/43834ab2ed100136baeea2c2.json",
+   "media/452a1d06913f1cabc8d80161.png",
+   "media/4547509f4a3e15ef903af378.json",
+   "media/47cea8359f226c07f74d2576.png",
+   "media/4b9aabb0fd6d68045757d69a.png",
+   "media/4badc029a18f3709152a923f.json",
+   "media/4bfdcaf50d01f6e166c05c9a.png",
+   "media/4f5ccf5ea95b9662071cfdc8.png",
+   "media/50f53acce3c5320a09d8622e.png",
+   "media/50f66602e34bb2a205e972f0.png",
+   "media/515afb8ed8d47abbc7634ca5.json",
+   "media/530bb5d0a462c9aabc84e8e5.png",
+   "media/56d1dc7aaf9c9eb4ee8dbdc3.png",
+   "media/5788438a90edc60a1511ef72.png",
    "media/58742a0b306c6343441bf34e.webp",
-   "media/59029d4df1d4be9e535d3892.json",
-   "media/597b966d74e2605919655c37.png",
-   "media/5a446c23c87cea728b02749c.png",
-   "media/5a8a21a97e17d1e2bdf76fcd.png",
-   "media/5ff0eacd39825cbaecccfd61.png",
-   "media/62868999e917d8bc822c46f4.png",
-   "media/62d20bbb5c9c7b829974e40e.png",
-   "media/64e6c0d0f16a86d1760298d2.png",
-   "media/652d0b673395254cf3bc4eab.png",
-   "media/6b7c6b969060f4552801440a.png",
-   "media/7146e66dfb3b4b640dbdb364.png",
-   "media/7257591bd766d7e878ff8dac.png",
+   "media/5a17467393512c9d31311a6b.png",
+   "media/5a64ff54a6be72c442edbf0d.json",
+   "media/601c65f4d3e2b111e74566f1.png",
+   "media/60244bed61b1475dbd1de73f.png",
+   "media/626f2c7b818304547aba21d7.png",
+   "media/635879c37810a697dbb0bccd.png",
+   "media/65a751d67e44cdf2a766f0d9.png",
+   "media/6de8f38e71e57a28b52df39a.png",
+   "media/6e43af66566128dfee98274b.png",
+   "media/714b17896b9ddf84a1cd0bf1.png",
+   "media/716ed70d0031c61c7b248e61.png",
+   "media/718c7fbd4681e0a1775e93cb.json",
+   "media/71e9870b38cccd6003394578.json",
+   "media/72dfbcee3b684ad9e1025803.png",
+   "media/755bd8f12df75ee226fae857.png",
    "media/761bcb7da81fd33c5b1fd8d6.webp",
-   "media/79748a0015d31aa91fcfc792.png",
-   "media/79c7baa54af933fa619e1672.json",
-   "media/7bbb6726ee569a6be36aec09.png",
-   "media/7de2f5b91439f70f1cf16127.png",
-   "media/7ef4fef73be7d9e312c012bb.png",
-   "media/801debdc4c6a189c4e179e7b.png",
-   "media/823e7a671c3f098b4b44812d.png",
-   "media/83e549719734ef1f3e2efa25.png",
-   "media/85fd68bcec5a40cc5c001bc5.png",
-   "media/874087d875bd6b9fe2a1a736.png",
-   "media/88ad4b5d6b40071ff013220a.png",
-   "media/890f209cf2c9a6985ad4c9f0.png",
-   "media/8be516d9a4986856c85fb653.png",
-   "media/8c1f27cfc848b08270067edb.png",
-   "media/8e8bf3fc9903829f05d30938.png",
-   "media/916e99b5a96b6cfdc494004a.png",
-   "media/95081e03416312996be6b709.png",
-   "media/962b7b0545714b0d256091bc.png",
-   "media/97a3f02a65b702a37d749b79.png",
-   "media/97f3f9b37a0829835e46292b.png",
-   "media/9802d0e11100dc3e74fe222a.png",
-   "media/98906dccfda38fd07e2e031d.png",
-   "media/9930f6637e66844c2409fa58.json",
-   "media/9a4767909df3b26f48471c68.png",
-   "media/9b1589e148dc139008f781c4.png",
-   "media/9d7ac6c432bf3f43171f46b7.png",
-   "media/9f739e83930d2bf17e231e0d.json",
-   "media/9f92829106faf1a0b9057a01.png",
-   "media/a3b4471d7f35a73f06b4cdc9.png",
-   "media/a404a7415328813c1cb2a68e.png",
-   "media/a724f00dc576d5dafcaf8965.png",
-   "media/aa347bb46013862236c8fc11.png",
-   "media/ab4a0059a93a521e33875efd.png",
-   "media/aba80a6c07041021fc1f6ae5.json",
-   "media/abb148575691e9f32e386c3d.png",
-   "media/ad6f4bb9f1943028e4bc7808.png",
-   "media/adee85c60ebfad20e1d875cc.png",
-   "media/b00cddec6757c4019220854a.png",
-   "media/b0fbeffa6f47b340e34cd6fe.png",
-   "media/b282f72edcbd8de37261a136.png",
-   "media/b50f5e9ba2cc48b5ee718c49.png",
-   "media/b53fb82ea237b9470ee4e8d0.json",
-   "media/b69282ea6c1524976ab4f562.png",
-   "media/b828eff25d425f66aa06264f.png",
-   "media/b8f62ce5d721a58884e3c463.png",
-   "media/c13d1fc99b9f2ed115b37c0b.png",
-   "media/c26f9dba612b41cbb02b5c42.png",
-   "media/c29107f0121c4c318bffabd9.png",
-   "media/c2c2f0aea8905a89e11c4793.json",
-   "media/c318b1d013b7487c5ffc0025.png",
-   "media/c44ae85f33fbb80ea63085cf.png",
-   "media/c7502b4bfb79eac5d54844af.png",
-   "media/c854152303975d211f0476b7.png",
-   "media/c854b84a8ac17e36dace8a08.png",
-   "media/c8735fa0b1a02d77b977202c.png",
-   "media/cb02bdf72cfcf744a3288689.png",
-   "media/ccff4920ec10bddc6b37d39a.png",
-   "media/d4242f89033e933e5c09374d.png",
-   "media/d6dc75ff121acb439801a020.json",
-   "media/dab5a46130102038e19afb3e.png",
-   "media/dcfb6717ca5c3239a4e34bcb.png",
-   "media/dd8dbcaab17fd5b2cc51a4e8.png",
-   "media/de009fa3bc814cae06018249.png",
+   "media/770120a0e646ddac359fe588.png",
+   "media/775113e1619ed95b3637a26e.png",
+   "media/7b06802ea773283df7e6ae1b.png",
+   "media/7b5b7165c3348bf045b3bdf0.png",
+   "media/7bf3466e60a8cb32a7b39b5e.png",
+   "media/7fd68fa893165b593a878e97.json",
+   "media/80d122ee6ba3ce78f10f84e5.png",
+   "media/81d4eeb2a94f8a179960400e.png",
+   "media/81f3b1059f1383ea8c0f8a93.png",
+   "media/825751390dd2861301906fbf.png",
+   "media/83edbf3b811dd4ad3b787af2.png",
+   "media/86bebcee007ca75ac7ad6e72.png",
+   "media/889ceedd8a12741ae4366a8f.png",
+   "media/89757910c729e6c31cd559fe.png",
+   "media/8e85409554fb7af19c2be198.png",
+   "media/903567e3c593323d9f0fb98c.png",
+   "media/931e4d0be3361d5a365b9524.png",
+   "media/9470db44e5c075202ddc9e3f.png",
+   "media/94773ed310b7dda09d8463ed.png",
+   "media/99782ced1490d2fc6f8b1e5b.png",
+   "media/9a722aa03e1b29573597f4ba.png",
+   "media/9b860ece83ffb4c3937321cf.png",
+   "media/9c430ba98b4aec29efb88e8a.json",
+   "media/9cdd99efdc86d0f95097c841.png",
+   "media/a00d921eb1b2f86a3bfec3c2.json",
+   "media/a5dc1542a430c0b11bb133a9.json",
+   "media/a6561d053b1f03abba894964.png",
+   "media/a829d94eadfe5917c4d4c614.json",
+   "media/a94cbae55996f28ed06012ba.png",
+   "media/aa10187b19cd91ef8eb7f129.png",
+   "media/af63e8ff6e8470424d636017.png",
+   "media/afe68760ddfadd6728753bfa.png",
+   "media/b10de37b4829eb1d01c818d8.png",
+   "media/b33552d3d89469f456cde367.png",
+   "media/b3bfd2d5137c5a3b569079c6.png",
+   "media/b50bb83dfe312a0b66fc623f.png",
+   "media/b715d6f3634bc3b3648acfbf.png",
+   "media/b7698ed8e6dc91db05b317a3.png",
+   "media/b8919b0a445c8ddbbcee3b7e.png",
+   "media/b90744eb92842e0c9529e016.png",
+   "media/bbb3a9645ce598d6bf05dc0a.png",
+   "media/bc540c61b16863b0f975ebf4.png",
+   "media/be1e3785e5a84cfb40f18076.png",
+   "media/bfc7a2a35530ba1b6b50f0ba.png",
+   "media/c0a0537fb53a1ab680c78f48.png",
+   "media/c0a441b03ada9d855c4fbe9b.png",
+   "media/c28691240a8332eb1476fcc6.png",
+   "media/c2c8037c1c340d75f2b5d0a1.png",
+   "media/c627e5a8f5b1e5c7b1bc1953.png",
+   "media/c706b0c307a536dd94bf52b6.json",
+   "media/ce71892b5e149c7259089366.png",
+   "media/d15d966e5bf9cbc68caddbf0.png",
+   "media/d8adce964221177e9c1f53ad.json",
+   "media/daa031eb893a382057e788c6.png",
    "media/de73fa6dbd5712ad04db0204.webp",
-   "media/deb9b2fbb76740fc3e9ef114.png",
-   "media/e1fa62e7ab790fd4aae7dfd8.png",
-   "media/ef9f73cb038d521e224939b9.png",
-   "media/f028bd8c9dcd3161404c80c8.json",
-   "media/f226fa94a288ed0e68f8dd39.png",
-   "media/f555f1c14908eb20943bf2c1.png",
-   "media/f7ac7ee19833db7a501036f9.png",
-   "media/f87cd280e08902f25fd8ffcf.png",
-   "media/f8d1b4e0338e9bda03cf1f75.json",
-   "media/fa61c16bf958f10b4abea5f5.png",
-   "media/fb0eac0f8c8aea795e0d368a.png",
-   "media/fb275c95217d454ff5494288.json",
-   "media/fce9dff5136601e52b851d32.json",
+   "media/df596c2ba6d9eb77ce506a7d.png",
+   "media/e0ea591ac5f56f9356964a23.png",
+   "media/e197249705fd1883ea95dd53.png",
+   "media/e1eecd00686ac31a49cc8cd3.json",
+   "media/e20ee1d4052e0d0736b42161.json",
+   "media/e31272adfbe1d0729721654b.png",
+   "media/e3c8ed9f7697418e6d222872.png",
+   "media/e4d63d66f5d5f983547320fa.png",
+   "media/e56206324e17b5a07d8326a6.png",
+   "media/e906246e5c2a82a736c876fb.png",
+   "media/e9c7a5af5ade566839552a67.png",
+   "media/eb07f6ff7408514a8803aac1.json",
+   "media/eb312224bfabfd3ff8bee561.png",
+   "media/ef4eddcde58b8de1fdf14b6e.png",
+   "media/f03a9d93989913dc5daa0ae7.png",
+   "media/f5387a8575ceba5e88b6b7bd.png",
+   "media/f70a7f455bc110c34938c445.png",
+   "media/f7d63ffbd6660797fa2d88e4.json",
+   "media/f88d9401e7479f64dee00a95.png",
+   "media/f9202c7cb2ca0e0d94426e74.png",
+   "media/fc703dbc54468cae28fb949a.png",
+   "media/fca25b82a82319b19f2485cf.png",
    "media/fcf4d4a33604aa3faa106d24.webp",
-   "media/fd88c5ee060725c732ca4e93.png",
-   "media/fe33605391d68eb589ca2e7c.json",
-   "media/feac921e2eec7169410d12fe.png",
-   "media/ff0e7a4a3ee9d29f4592c11e.png"
+   "media/fd5dc8337a58a3b1c1e28946.png",
+   "media/fda3f5dc57a0f371d386dec7.json",
+   "media/fe2601a86cb22f06cd264228.png"
   ]
  },
- "standIns": [
-  "media/024e8a7b98196df6b7056d89.png",
-  "media/037891c6f3d9c006addc87cf.png",
-  "media/0503229e3b9d1b7e4b0588b7.png",
-  "media/05766a8e8d928bd73c9852ba.png",
-  "media/05b33f1bb643fb4d57056a2b.png",
-  "media/0671388f9d383452c52fb720.png",
-  "media/0976365a114d6d6b115a0f85.png",
-  "media/0a02e07759fed4a334d012a6.png",
-  "media/0a76b523955c98cf31a3cfb1.png",
-  "media/0c8619f760d85b36282a9945.png",
-  "media/0ca6332ffe56d52d1ef07f3e.png",
-  "media/0e7672150380a608f54c7a32.png",
-  "media/0e90dd8f9985dc82d80470df.png",
-  "media/113a5846ff197f7f146b51bc.png",
-  "media/17665668f620a1599a72ac33.png",
-  "media/17c0247457d6be3e9b464033.png",
-  "media/19b393519982042e6e9de350.png",
-  "media/1a67dfaf87e9e52b16756b30.png",
-  "media/1a75ba6c8f0e5b9a093dabe1.png",
-  "media/1c8f64f3942c0fdceae78048.png",
-  "media/1e49774df30196bbbe859826.png",
-  "media/1e97f25acbe0524d70fdb9e2.png",
-  "media/1ea81f3a6f94495d08e7cb7f.png",
-  "media/2004bce31770e5c70ee3bba6.png",
-  "media/25e0c27206855ffc5d9ff845.png",
-  "media/29712ad49c35b79a3cdd8231.png",
-  "media/2a0f29fcf51ed84b5d80cafe.png",
-  "media/2a51fd0e5d755d7f0cd7fd09.png",
-  "media/2a7a184cbababd4158b141d4.png",
-  "media/2ac8d1e1ce05cb543916f458.png",
-  "media/2beb7b4bc0ee9ac3be1cd3ee.png",
-  "media/2f15a76e03ce9af811c92633.png",
-  "media/303fee23704b2b1602ea511a.png",
-  "media/307f891775cc1b3261ccc2ba.png",
-  "media/35badfc3c6c77b3f673f0b42.png",
-  "media/38dee7e39d17d6f97bf72f4f.png",
-  "media/3abcc231833654a2f3dcbe14.png",
-  "media/3e7d5cd95dd15946ce1350b1.png",
-  "media/3eaee09a2299751d8cbd5e97.png",
-  "media/3ee98a10342eabced7bd3bf0.png",
-  "media/414b00c30451c5a918243ae2.png",
-  "media/4c4db10d3c80e9c010bd02b1.png",
-  "media/55600ca64ee6ff6a572cf119.png",
-  "media/558d54be267e9ffabf767c3c.png",
-  "media/5595f2edf837b48f980f8fd1.png",
-  "media/5750e44bafb9dd184c037e4e.png",
-  "media/577c10141ee10af14e84d3a8.png",
-  "media/577dd634f8d3ad2cc3352de2.png",
-  "media/597b966d74e2605919655c37.png",
-  "media/5a446c23c87cea728b02749c.png",
-  "media/5a8a21a97e17d1e2bdf76fcd.png",
-  "media/5ff0eacd39825cbaecccfd61.png",
-  "media/62868999e917d8bc822c46f4.png",
-  "media/62d20bbb5c9c7b829974e40e.png",
-  "media/64e6c0d0f16a86d1760298d2.png",
-  "media/652d0b673395254cf3bc4eab.png",
-  "media/6b47411464a2228a4773af93.glb",
-  "media/6b7c6b969060f4552801440a.png",
-  "media/7146e66dfb3b4b640dbdb364.png",
-  "media/7257591bd766d7e878ff8dac.png",
-  "media/79748a0015d31aa91fcfc792.png",
-  "media/7bbb6726ee569a6be36aec09.png",
-  "media/7c0fdebca8e6edf2ba72c7c4.glb",
-  "media/7de2f5b91439f70f1cf16127.png",
-  "media/7ef4fef73be7d9e312c012bb.png",
-  "media/801debdc4c6a189c4e179e7b.png",
-  "media/823e7a671c3f098b4b44812d.png",
-  "media/83e549719734ef1f3e2efa25.png",
-  "media/85fd68bcec5a40cc5c001bc5.png",
-  "media/874087d875bd6b9fe2a1a736.png",
-  "media/88ad4b5d6b40071ff013220a.png",
-  "media/890f209cf2c9a6985ad4c9f0.png",
-  "media/8be516d9a4986856c85fb653.png",
-  "media/8c1f27cfc848b08270067edb.png",
-  "media/8e8bf3fc9903829f05d30938.png",
-  "media/916e99b5a96b6cfdc494004a.png",
-  "media/95081e03416312996be6b709.png",
-  "media/962b7b0545714b0d256091bc.png",
-  "media/97a3f02a65b702a37d749b79.png",
-  "media/97f3f9b37a0829835e46292b.png",
-  "media/9802d0e11100dc3e74fe222a.png",
-  "media/98906dccfda38fd07e2e031d.png",
-  "media/9a4767909df3b26f48471c68.png",
-  "media/9b1589e148dc139008f781c4.png",
-  "media/9d7ac6c432bf3f43171f46b7.png",
-  "media/9f92829106faf1a0b9057a01.png",
-  "media/a3b4471d7f35a73f06b4cdc9.png",
-  "media/a404a7415328813c1cb2a68e.png",
-  "media/a724f00dc576d5dafcaf8965.png",
-  "media/aa347bb46013862236c8fc11.png",
-  "media/ab4a0059a93a521e33875efd.png",
-  "media/abb148575691e9f32e386c3d.png",
-  "media/ad6f4bb9f1943028e4bc7808.png",
-  "media/adee85c60ebfad20e1d875cc.png",
-  "media/b00cddec6757c4019220854a.png",
-  "media/b0fbeffa6f47b340e34cd6fe.png",
-  "media/b282f72edcbd8de37261a136.png",
-  "media/b50f5e9ba2cc48b5ee718c49.png",
-  "media/b69282ea6c1524976ab4f562.png",
-  "media/b828eff25d425f66aa06264f.png",
-  "media/b86cd53c1963c7e603ad950d.glb",
-  "media/b8f62ce5d721a58884e3c463.png",
-  "media/c13d1fc99b9f2ed115b37c0b.png",
-  "media/c26f9dba612b41cbb02b5c42.png",
-  "media/c29107f0121c4c318bffabd9.png",
-  "media/c318b1d013b7487c5ffc0025.png",
-  "media/c44ae85f33fbb80ea63085cf.png",
-  "media/c7502b4bfb79eac5d54844af.png",
-  "media/c854152303975d211f0476b7.png",
-  "media/c854b84a8ac17e36dace8a08.png",
-  "media/c8735fa0b1a02d77b977202c.png",
-  "media/cb02bdf72cfcf744a3288689.png",
-  "media/ccff4920ec10bddc6b37d39a.png",
-  "media/d4242f89033e933e5c09374d.png",
-  "media/dab5a46130102038e19afb3e.png",
-  "media/dcfb6717ca5c3239a4e34bcb.png",
-  "media/dd8dbcaab17fd5b2cc51a4e8.png",
-  "media/de009fa3bc814cae06018249.png",
-  "media/deb9b2fbb76740fc3e9ef114.png",
-  "media/e1fa62e7ab790fd4aae7dfd8.png",
-  "media/ef9f73cb038d521e224939b9.png",
-  "media/f226fa94a288ed0e68f8dd39.png",
-  "media/f555f1c14908eb20943bf2c1.png",
-  "media/f7ac7ee19833db7a501036f9.png",
-  "media/f87cd280e08902f25fd8ffcf.png",
-  "media/fa61c16bf958f10b4abea5f5.png",
-  "media/fb0eac0f8c8aea795e0d368a.png",
-  "media/fd88c5ee060725c732ca4e93.png",
-  "media/feac921e2eec7169410d12fe.png",
-  "media/ff0e7a4a3ee9d29f4592c11e.png"
- ],
+ "standIns": [],
  "files": [
   {
    "names": [
-    "cdn/value.6f24de3ea093d30a7e50b03b1bf950460605da3a133d9b570a121964497828b5.png"
+    "cdn/value.7290ddd3bf38eb601e76c0e8d51f76fddec2eca6d8cdd95a24b003fda65dda15.png"
    ],
-   "at": "media/024e8a7b98196df6b7056d89.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.6f24de3ea093d30a7e50b03b1bf950460605da3a133d9b570a121964497828b5.png",
-   "bytes": 1966383,
+   "at": "media/02b613c21fb08643e7bf8e22.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.7290ddd3bf38eb601e76c0e8d51f76fddec2eca6d8cdd95a24b003fda65dda15.png",
+   "bytes": 2417242,
+   "sha256": "02b613c21fb08643e7bf8e22824bfb235902432697f8fa7e5fefbd80bf3dc284",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json roughness"
+    "cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png"
    ],
-   "at": "media/037891c6f3d9c006addc87cf.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3d77d4443f4919b2a8a8c4dec2ac5723ceffa7ccd6a9380c76011d8273bcc117.png",
-   "bytes": 329820,
+   "at": "media/02dddd97708e2be8c83250fa.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png",
+   "bytes": 3129457,
+   "sha256": "02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5",
    "kind": "data",
-   "halve": true,
+   "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-brass.png.pbr.json normal"
+    "cdn/texture-oak.png.pbr.json normal"
    ],
-   "at": "media/0503229e3b9d1b7e4b0588b7.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/89757910c729e6c31cd559fe8e7ee6697abdbe03afa532a5d151cbe4975ec92b.png",
-   "bytes": 425316,
+   "at": "media/0707566920a77b292e7fc40b.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/0707566920a77b292e7fc40ba2c05df7409fbaecc57180789441fbd755738075.png",
+   "bytes": 515470,
+   "sha256": "0707566920a77b292e7fc40ba2c05df7409fbaecc57180789441fbd755738075",
    "kind": "data",
    "halve": true,
    "normal": true
@@ -1259,111 +1150,25 @@
    "names": [
     "cdn/texture-brick.png.pbr.json basecolor"
    ],
-   "at": "media/05766a8e8d928bd73c9852ba.png",
+   "at": "media/08b6ca2b90e6e371ebe5f8e7.png",
    "from": "https://spawnfile.io/dev/magic-assets/v5/values/08b6ca2b90e6e371ebe5f8e7d3e45f0c0edd0cb453e3722c303c3bab2e9b7271.png",
    "bytes": 453569,
+   "sha256": "08b6ca2b90e6e371ebe5f8e7d3e45f0c0edd0cb453e3722c303c3bab2e9b7271",
    "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-canvas.png.pbr.json metalness"
+    "cdn/value.d120cbc1e17339b9952c4e3f04c16f4ae05561f91f16156eb9da93c9e97c60e2.png"
    ],
-   "at": "media/05b33f1bb643fb4d57056a2b.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/56d1dc7aaf9c9eb4ee8dbdc30438b0c52f9ed6afa9f1f15f220df9675c7c9472.png",
-   "bytes": 13358,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-leather.png.pbr.json metalness"
-   ],
-   "at": "media/0671388f9d383452c52fb720.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fd5dc8337a58a3b1c1e2894648feb7dc35cf9907c6da87569c6af1718e657a6b.png",
-   "bytes": 13358,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png"
-   ],
-   "at": "media/0976365a114d6d6b115a0f85.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png",
-   "bytes": 2298224,
+   "at": "media/0debddfaa6304277462a4600.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.d120cbc1e17339b9952c4e3f04c16f4ae05561f91f16156eb9da93c9e97c60e2.png",
+   "bytes": 1732431,
+   "sha256": "0debddfaa6304277462a46003bf7fcbffd41b18a0829bf97b06701e93a22dfc4",
    "kind": "data",
    "halve": false,
    "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json normal"
-   ],
-   "at": "media/0a02e07759fed4a334d012a6.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/15a94a39b5d801d71b8c9d9823dfc7fe1d2dd2578766103d8a2440373545d0b2.png",
-   "bytes": 3230231,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/value.8ac8258e35a321a9bd2e7a163ae904f967f255b9adf83e172f01a6aaf58937e2.png"
-   ],
-   "at": "media/0a76b523955c98cf31a3cfb1.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.8ac8258e35a321a9bd2e7a163ae904f967f255b9adf83e172f01a6aaf58937e2.png",
-   "bytes": 4179843,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-brick.png.pbr.json metalness"
-   ],
-   "at": "media/0c8619f760d85b36282a9945.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/15b29a964e74d6226837543a006269b19534588d39987fc2d1529e9c9aa6455b.png",
-   "bytes": 13358,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json basecolor"
-   ],
-   "at": "media/0ca6332ffe56d52d1ef07f3e.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1e569c289b864df2464c0ead64e31f88f808e6466c5e27d87c8985a8e53111ae.png",
-   "bytes": 1031919,
-   "kind": "colour",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json height"
-   ],
-   "at": "media/0e7672150380a608f54c7a32.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/afe68760ddfadd6728753bfa746e8ca4622b9ad9884e3633f69ab00260e50a13.png",
-   "bytes": 311272,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json normal"
-   ],
-   "at": "media/0e90dd8f9985dc82d80470df.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/99782ced1490d2fc6f8b1e5baec22f93f553031ec6b26571f04a5bf56952f453.png",
-   "bytes": 927898,
-   "kind": "data",
-   "halve": true,
-   "normal": true
   },
   {
    "names": [
@@ -1379,11 +1184,48 @@
   },
   {
    "names": [
-    "cdn/texture-gravel.png.pbr.json basecolor"
+    "cdn/texture-leather.png.pbr.json normal"
    ],
-   "at": "media/113a5846ff197f7f146b51bc.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/df596c2ba6d9eb77ce506a7dd22694c5a5927840a163cb3a24629bd9944b6812.png",
-   "bytes": 700872,
+   "at": "media/14743ca55ecec2a96137c81c.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/14743ca55ecec2a96137c81ccc1aa5f0f50e444302340f0d331967d26f038576.png",
+   "bytes": 396913,
+   "sha256": "14743ca55ecec2a96137c81ccc1aa5f0f50e444302340f0d331967d26f038576",
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json basecolor"
+   ],
+   "at": "media/1554b48d8f704b1ba1192971.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1554b48d8f704b1ba11929713980dd909b4fdf86f6b887c1de0d68ab57d8738e.png",
+   "bytes": 753656,
+   "sha256": "1554b48d8f704b1ba11929713980dd909b4fdf86f6b887c1de0d68ab57d8738e",
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json normal"
+   ],
+   "at": "media/15a94a39b5d801d71b8c9d98.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/15a94a39b5d801d71b8c9d9823dfc7fe1d2dd2578766103d8a2440373545d0b2.png",
+   "bytes": 3230231,
+   "sha256": "15a94a39b5d801d71b8c9d9823dfc7fe1d2dd2578766103d8a2440373545d0b2",
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json basecolor"
+   ],
+   "at": "media/1e569c289b864df2464c0ead.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1e569c289b864df2464c0ead64e31f88f808e6466c5e27d87c8985a8e53111ae.png",
+   "bytes": 1031919,
+   "sha256": "1e569c289b864df2464c0ead64e31f88f808e6466c5e27d87c8985a8e53111ae",
    "kind": "colour",
    "halve": true,
    "normal": false
@@ -1392,110 +1234,48 @@
    "names": [
     "cdn/value.f0d3188915e8ecc9e33f023eb9144afb59faa6147c16e1b5d1380452551e2b85.png"
    ],
-   "at": "media/17665668f620a1599a72ac33.png",
+   "at": "media/1edb050dd377e58ea68b2a24.png",
    "from": "https://www.spawn.co/core/_/cdn/value.f0d3188915e8ecc9e33f023eb9144afb59faa6147c16e1b5d1380452551e2b85.png",
    "bytes": 3107773,
+   "sha256": "1edb050dd377e58ea68b2a2438d995e3ac5e543081810a858cbf1f0970d64a27",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-brick.png.pbr.json roughness"
+    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json roughness"
    ],
-   "at": "media/17c0247457d6be3e9b464033.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/755bd8f12df75ee226fae85730a05944de023801819c0a1e14f6238961adac8e.png",
-   "bytes": 126060,
+   "at": "media/1fea7711867503a583234222.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1fea7711867503a583234222981d2b1bb6c463234085a9b2016c232a845348c4.png",
+   "bytes": 498252,
+   "sha256": "1fea7711867503a583234222981d2b1bb6c463234085a9b2016c232a845348c4",
    "kind": "data",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json height"
+    "cdn/value.58b522995e2bc0f030f6337646f68bcaadc726c3fcb11a1e1e407f5c4b93b19a.png"
    ],
-   "at": "media/19b393519982042e6e9de350.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/9b860ece83ffb4c3937321cfd5f516c146bdb3533e9750e5d104efbd7a340863.png",
-   "bytes": 320154,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-gravel.png.pbr.json normal"
-   ],
-   "at": "media/1a67dfaf87e9e52b16756b30.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e4d63d66f5d5f983547320fa77c728760bec7d8b83caa1fe6e3d366b971c05a3.png",
-   "bytes": 704791,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/texture-fabric.png.pbr.json height"
-   ],
-   "at": "media/1a75ba6c8f0e5b9a093dabe1.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e197249705fd1883ea95dd53af2f1dba2fca37aa26edd9449a5b0e1ef59ca5b7.png",
-   "bytes": 696723,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-brick.png.pbr.json normal"
-   ],
-   "at": "media/1c8f64f3942c0fdceae78048.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e31272adfbe1d0729721654bb50a98a506c9dbfabba72f3cb9c80263bf2e7319.png",
-   "bytes": 408272,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/value.4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287.png"
-   ],
-   "at": "media/1e49774df30196bbbe859826.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287.png",
-   "bytes": 4985472,
+   "at": "media/2047f771812e13170509ed56.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.58b522995e2bc0f030f6337646f68bcaadc726c3fcb11a1e1e407f5c4b93b19a.png",
+   "bytes": 2277071,
+   "sha256": "2047f771812e13170509ed560c0596898bdacdf69f9337ff51598248dac5b206",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.bc18917fe298af4e4985dd3e4948a4a90dd0b0d61315487c117097bbbfbf855e.png"
+    "cdn/value.00a57fd324fdf76dd59226c853d80594c9cce5449e550b7a05ad65f8c9f96274.png"
    ],
-   "at": "media/1e97f25acbe0524d70fdb9e2.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.bc18917fe298af4e4985dd3e4948a4a90dd0b0d61315487c117097bbbfbf855e.png",
-   "bytes": 3110317,
+   "at": "media/20b6fe3cc607f51451b1c618.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.00a57fd324fdf76dd59226c853d80594c9cce5449e550b7a05ad65f8c9f96274.png",
+   "bytes": 1922756,
+   "sha256": "20b6fe3cc607f51451b1c6186577bebba15a67846484999d8df639ca61f20fbb",
    "kind": "data",
    "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.deb8de5fb46c1ec3d6a6197d859316ace81571457f64818471eea09d3dd00e29.png"
-   ],
-   "at": "media/1ea81f3a6f94495d08e7cb7f.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.deb8de5fb46c1ec3d6a6197d859316ace81571457f64818471eea09d3dd00e29.png",
-   "bytes": 4203807,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-stone.png.pbr.json metalness"
-   ],
-   "at": "media/2004bce31770e5c70ee3bba6.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/f88d9401e7479f64dee00a95f38ac5520555e66e3282ecffce8e90f66991decb.png",
-   "bytes": 13358,
-   "kind": "data",
-   "halve": true,
    "normal": false
   },
   {
@@ -1512,12 +1292,25 @@
   },
   {
    "names": [
-    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json metalness"
+    "cdn/model-crow-black-animated-n0lattyr.glb"
    ],
-   "at": "media/25e0c27206855ffc5d9ff845.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c0a0537fb53a1ab680c78f48294c6f8d78ee5a800836acda3fe3d2b61302a6d2.png",
-   "bytes": 14121,
-   "kind": "data",
+   "at": "media/238abd9c9928378a545e28fe.glb",
+   "from": "https://www.spawn.co/core/_/cdn/model-crow-black-animated-n0lattyr.glb",
+   "bytes": 11178924,
+   "sha256": "238abd9c9928378a545e28fed0fc58cdf449e7e1886752a420afc725a7eb97d4",
+   "kind": "file",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json basecolor"
+   ],
+   "at": "media/24d8ab499e69046332d2f8ff.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/24d8ab499e69046332d2f8ff105ee81c221fa9aa049ba877f73c29c73f700769.png",
+   "bytes": 2334261,
+   "sha256": "24d8ab499e69046332d2f8ff105ee81c221fa9aa049ba877f73c29c73f700769",
+   "kind": "colour",
    "halve": true,
    "normal": false
   },
@@ -1547,66 +1340,12 @@
   },
   {
    "names": [
-    "cdn/value.5361fd4e3855a323b5f0be5981211e9fdba70772dc222d52c926909fee8e00b7.png"
-   ],
-   "at": "media/29712ad49c35b79a3cdd8231.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.5361fd4e3855a323b5f0be5981211e9fdba70772dc222d52c926909fee8e00b7.png",
-   "bytes": 1239048,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
     "cdn/value.785ea1edf9f1d806d03e9c69d3d49db1f24d786f12c26a4f369ba929a7a02786.png"
    ],
-   "at": "media/2a0f29fcf51ed84b5d80cafe.png",
+   "at": "media/28d84fabee38d44f04f11260.png",
    "from": "https://www.spawn.co/core/_/cdn/value.785ea1edf9f1d806d03e9c69d3d49db1f24d786f12c26a4f369ba929a7a02786.png",
    "bytes": 5386197,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-brass.png.pbr.json metalness"
-   ],
-   "at": "media/2a51fd0e5d755d7f0cd7fd09.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/aa10187b19cd91ef8eb7f129b2aecc6442a879bdc82967e80e97811928e2a27e.png",
-   "bytes": 13358,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-canvas.png.pbr.json roughness"
-   ],
-   "at": "media/2a7a184cbababd4158b141d4.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/194c2147a31cb04854d4d7594b69990a7dc8b457dd33f16e7e4d87185bcbefb6.png",
-   "bytes": 162928,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-walnut.png.pbr.json roughness"
-   ],
-   "at": "media/2ac8d1e1ce05cb543916f458.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/2f1a7709b4d3697b10709146781aa764a70b4381d00531792aa0fe9ff762f4cf.png",
-   "bytes": 757301,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.fb9a5f44197137981cd8a64cfbeb5d01fd2f62e74aab03932959cd472dfc2d6b.png"
-   ],
-   "at": "media/2beb7b4bc0ee9ac3be1cd3ee.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.fb9a5f44197137981cd8a64cfbeb5d01fd2f62e74aab03932959cd472dfc2d6b.png",
-   "bytes": 2173226,
+   "sha256": "28d84fabee38d44f04f112603b7c5cce095a00b4d052be43d9a04e4395341d15",
    "kind": "data",
    "halve": false,
    "normal": false
@@ -1625,234 +1364,278 @@
   },
   {
    "names": [
-    "cdn/value.360c67e2ebbef9cf821974c71a13d93df87294816fa13d728de80c1e5f035567.png"
+    "cdn/value.9de5fc376a1caae2b3419d44ccefcee94d2c79136dbd27cb00cef9aa88a54a45.png"
    ],
-   "at": "media/2f15a76e03ce9af811c92633.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.360c67e2ebbef9cf821974c71a13d93df87294816fa13d728de80c1e5f035567.png",
-   "bytes": 3042112,
+   "at": "media/2c3dcbafae759f9fcd2409fd.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.9de5fc376a1caae2b3419d44ccefcee94d2c79136dbd27cb00cef9aa88a54a45.png",
+   "bytes": 2201284,
+   "sha256": "2c3dcbafae759f9fcd2409fd9fc9bd8e3ce9b9b53fa95d7f2ac77ec091569829",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-walnut.png.pbr.json basecolor"
+    "cdn/value.6f24de3ea093d30a7e50b03b1bf950460605da3a133d9b570a121964497828b5.png"
    ],
-   "at": "media/303fee23704b2b1602ea511a.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c627e5a8f5b1e5c7b1bc195344f3d7aebe8a211b42b4a337f695317a87062cc2.png",
-   "bytes": 1392316,
-   "kind": "colour",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-brass.png.pbr.json roughness"
-   ],
-   "at": "media/307f891775cc1b3261ccc2ba.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fe2601a86cb22f06cd2642287c4ab1b520864ac67764e2bf656b1cebda14ed40.png",
-   "bytes": 204014,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-bark.png.pbr.json metalness"
-   ],
-   "at": "media/35badfc3c6c77b3f673f0b42.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/329c8c23bfb54587988fa38686b285b251f0f0ded952a70ab212cf3ac52cc5c1.png",
-   "bytes": 13358,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json basecolor"
-   ],
-   "at": "media/38dee7e39d17d6f97bf72f4f.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1554b48d8f704b1ba11929713980dd909b4fdf86f6b887c1de0d68ab57d8738e.png",
-   "bytes": 753656,
-   "kind": "colour",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.00a57fd324fdf76dd59226c853d80594c9cce5449e550b7a05ad65f8c9f96274.png"
-   ],
-   "at": "media/3abcc231833654a2f3dcbe14.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.00a57fd324fdf76dd59226c853d80594c9cce5449e550b7a05ad65f8c9f96274.png",
-   "bytes": 1922756,
+   "at": "media/2c722490ec85f28c09879616.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.6f24de3ea093d30a7e50b03b1bf950460605da3a133d9b570a121964497828b5.png",
+   "bytes": 1966383,
+   "sha256": "2c722490ec85f28c09879616d5bc7a113b5c7f32161ff887cc3b14a6eb82460d",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json roughness"
+    "cdn/value.5361fd4e3855a323b5f0be5981211e9fdba70772dc222d52c926909fee8e00b7.png"
    ],
-   "at": "media/3e7d5cd95dd15946ce1350b1.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b10de37b4829eb1d01c818d80646842889505d46ff5eb1fb29da228556e069f7.png",
-   "bytes": 774713,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.8f191f600de006dcd2c6ad5ad27fbd31d47972a1b5a5efdc6bd5b97a3852088f.png"
-   ],
-   "at": "media/3eaee09a2299751d8cbd5e97.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.8f191f600de006dcd2c6ad5ad27fbd31d47972a1b5a5efdc6bd5b97a3852088f.png",
-   "bytes": 2807074,
+   "at": "media/2d3684d894554c6015b1ceb3.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.5361fd4e3855a323b5f0be5981211e9fdba70772dc222d52c926909fee8e00b7.png",
+   "bytes": 1239048,
+   "sha256": "2d3684d894554c6015b1ceb391f5c033e638d179c963a7fb7ecc10328df44297",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-stone.png.pbr.json normal"
+    "cdn/texture-walnut.png.pbr.json roughness"
    ],
-   "at": "media/3ee98a10342eabced7bd3bf0.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/af63e8ff6e8470424d636017143ab298c47ed21c731a064971de3cbc00b2a503.png",
-   "bytes": 761148,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/texture-stone.png.pbr.json roughness"
-   ],
-   "at": "media/414b00c30451c5a918243ae2.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c2c8037c1c340d75f2b5d0a1281ba75d8f7998942063a2231486313a68cb3496.png",
-   "bytes": 182500,
+   "at": "media/2f1a7709b4d3697b10709146.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/2f1a7709b4d3697b10709146781aa764a70b4381d00531792aa0fe9ff762f4cf.png",
+   "bytes": 757301,
+   "sha256": "2f1a7709b4d3697b10709146781aa764a70b4381d00531792aa0fe9ff762f4cf",
    "kind": "data",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/model-crow-black-animated-n0lattyr.glb.rig"
+    "cdn/value.d243bd9171e946759e61d4d88c965af06e03d4adb101dfdb47b96f32ae117d6f.png"
    ],
-   "at": "media/4182bc26167a54ab80199e60.rig",
-   "from": "https://www.spawn.co/core/_/cdn/model-crow-black-animated-n0lattyr.glb.rig",
-   "bytes": 2796,
+   "at": "media/325480b01eaa4fcb2f7c9a9e.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.d243bd9171e946759e61d4d88c965af06e03d4adb101dfdb47b96f32ae117d6f.png",
+   "bytes": 3773204,
+   "sha256": "325480b01eaa4fcb2f7c9a9e865a8d391fd5e26a00aacf33db0eed279855cfc8",
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json height"
+   ],
+   "at": "media/32df05ee201d7f939246705e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/32df05ee201d7f939246705e216820dcf55e86b09088c12da6928655b8a9d906.png",
+   "bytes": 362329,
+   "sha256": "32df05ee201d7f939246705e216820dcf55e86b09088c12da6928655b8a9d906",
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json height"
+   ],
+   "at": "media/35437182d5f889b26ac7c049.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/35437182d5f889b26ac7c0493dda90dce335c9671e68cc99bc301f546a691e7c.png",
+   "bytes": 737773,
+   "sha256": "35437182d5f889b26ac7c0493dda90dce335c9671e68cc99bc301f546a691e7c",
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/model-bramble-rat-brown-p9lc4s7b.glb"
+   ],
+   "at": "media/3bd5491391db6c221ba321de.glb",
+   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-brown-p9lc4s7b.glb",
+   "bytes": 2634248,
+   "sha256": "3bd5491391db6c221ba321de4ce57e691181f2a3de14604ca179e9cf7442bb18",
    "kind": "file",
    "halve": false,
-   "normal": false,
-   "optional": true
+   "normal": false
   },
   {
    "names": [
-    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json basecolor"
+    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json roughness"
    ],
-   "at": "media/4c4db10d3c80e9c010bd02b1.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e906246e5c2a82a736c876fbe7ed0b1c896543d0b46e91841a149c52e8436df9.png",
-   "bytes": 2194025,
-   "kind": "colour",
+   "at": "media/3d77d4443f4919b2a8a8c4de.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3d77d4443f4919b2a8a8c4dec2ac5723ceffa7ccd6a9380c76011d8273bcc117.png",
+   "bytes": 329820,
+   "sha256": "3d77d4443f4919b2a8a8c4dec2ac5723ceffa7ccd6a9380c76011d8273bcc117",
+   "kind": "data",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.7519271992722e4a63778b41c4860237a7378865a41d1f79dea900a2b97b6c1d.png"
+    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json roughness"
    ],
-   "at": "media/55600ca64ee6ff6a572cf119.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.7519271992722e4a63778b41c4860237a7378865a41d1f79dea900a2b97b6c1d.png",
-   "bytes": 2901921,
+   "at": "media/3e5cd48614f66dabf1774b23.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3e5cd48614f66dabf1774b23976fade416c53719404f4c6a9ed4b70ae77af210.png",
+   "bytes": 390660,
+   "sha256": "3e5cd48614f66dabf1774b23976fade416c53719404f4c6a9ed4b70ae77af210",
    "kind": "data",
-   "halve": false,
+   "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json normal"
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json normal"
    ],
-   "at": "media/558d54be267e9ffabf767c3c.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b90744eb92842e0c9529e016e4ce902d4d7bf740d9b55060c82750b23aaad99f.png",
-   "bytes": 1461258,
+   "at": "media/40a10b5f6385e26919856c58.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/40a10b5f6385e26919856c58991abaa892bc191da4b77589368dd5593f5421e2.png",
+   "bytes": 1336352,
+   "sha256": "40a10b5f6385e26919856c58991abaa892bc191da4b77589368dd5593f5421e2",
    "kind": "data",
    "halve": true,
    "normal": true
   },
   {
    "names": [
-    "cdn/texture-fabric.png.pbr.json roughness"
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json height"
    ],
-   "at": "media/5595f2edf837b48f980f8fd1.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/daa031eb893a382057e788c622ee46e57f858ffd95eb32732ad2e995dd271986.png",
-   "bytes": 648498,
+   "at": "media/4146bf9c25b06b1615032dc6.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4146bf9c25b06b1615032dc676f1c05a809a4e35795bd28d94be53dc600e96eb.png",
+   "bytes": 840845,
+   "sha256": "4146bf9c25b06b1615032dc676f1c05a809a4e35795bd28d94be53dc600e96eb",
    "kind": "data",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-stone.png.pbr.json height"
+    "cdn/texture-wood.png.pbr.json basecolor"
    ],
-   "at": "media/5750e44bafb9dd184c037e4e.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/5a17467393512c9d31311a6b525764853da6e1a1edc1b896818747b2212190f3.png",
-   "bytes": 161520,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-leather.png.pbr.json roughness"
-   ],
-   "at": "media/577c10141ee10af14e84d3a8.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3387120e1f3263685b6567592376bfca0488cb6432b387379652f8581f711d77.png",
-   "bytes": 175513,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.76a774dddc3c89df15c135d8f2fdc2fdac3a7ba05857301659921d21f4b3cf3e.png"
-   ],
-   "at": "media/577dd634f8d3ad2cc3352de2.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.76a774dddc3c89df15c135d8f2fdc2fdac3a7ba05857301659921d21f4b3cf3e.png",
-   "bytes": 2209675,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json basecolor"
-   ],
-   "at": "media/597b966d74e2605919655c37.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fc703dbc54468cae28fb949a65a7fff97fb596c75bf2cd0da75c760bd16071da.png",
-   "bytes": 1228209,
+   "at": "media/428b99063bae14b20802bef7.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/428b99063bae14b20802bef7ba4698d335e0afadf82676221f8693f0be3e98fc.png",
+   "bytes": 426893,
+   "sha256": "428b99063bae14b20802bef7ba4698d335e0afadf82676221f8693f0be3e98fc",
    "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-gravel.png.pbr.json metalness"
+    "cdn/texture-walnut.png.pbr.json height"
    ],
-   "at": "media/5a446c23c87cea728b02749c.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/6de8f38e71e57a28b52df39a8fd3a4072779e65abcbceb9059915d2e896c8ab0.png",
-   "bytes": 13358,
+   "at": "media/4335cf7505bdc4be0afe0e71.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4335cf7505bdc4be0afe0e71729988da91ee52f46194c1467a0d0deb8792bd8e.png",
+   "bytes": 391654,
+   "sha256": "4335cf7505bdc4be0afe0e71729988da91ee52f46194c1467a0d0deb8792bd8e",
    "kind": "data",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-gravel.png.pbr.json height"
+    "cdn/texture-leather.png.pbr.json basecolor"
    ],
-   "at": "media/5a8a21a97e17d1e2bdf76fcd.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e56206324e17b5a07d8326a6b7cf5271ec8e5ba98f623a25daae6999b3ec0fff.png",
-   "bytes": 216088,
+   "at": "media/433b2c4590a64456ed3e9107.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/433b2c4590a64456ed3e910798f4cde3a873b5de3dfcfe5e86343bfb54d8b19b.png",
+   "bytes": 550011,
+   "sha256": "433b2c4590a64456ed3e910798f4cde3a873b5de3dfcfe5e86343bfb54d8b19b",
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-wood.png.pbr.json normal"
+   ],
+   "at": "media/452a1d06913f1cabc8d80161.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/452a1d06913f1cabc8d801619ffeb61d61d0a7eb956858c470cfd9afd7823b45.png",
+   "bytes": 357023,
+   "sha256": "452a1d06913f1cabc8d801619ffeb61d61d0a7eb956858c470cfd9afd7823b45",
    "kind": "data",
    "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.8ac8258e35a321a9bd2e7a163ae904f967f255b9adf83e172f01a6aaf58937e2.png"
+   ],
+   "at": "media/47cea8359f226c07f74d2576.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.8ac8258e35a321a9bd2e7a163ae904f967f255b9adf83e172f01a6aaf58937e2.png",
+   "bytes": 4179843,
+   "sha256": "47cea8359f226c07f74d25761ce5bca8023c779c441915e9b582fcf8e76b50d3",
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287.png"
+   ],
+   "at": "media/4b9aabb0fd6d68045757d69a.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287.png",
+   "bytes": 4985472,
+   "sha256": "4b9aabb0fd6d68045757d69a02eba8ff0a182e528d341946c7364ccf22ddb287",
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-stone.png.pbr.json basecolor"
+   ],
+   "at": "media/4f5ccf5ea95b9662071cfdc8.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4f5ccf5ea95b9662071cfdc82fa3b48e819f59a25f2f323ee1690ddc9d73a7b7.png",
+   "bytes": 601682,
+   "sha256": "4f5ccf5ea95b9662071cfdc82fa3b48e819f59a25f2f323ee1690ddc9d73a7b7",
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-iron.png.pbr.json normal"
+   ],
+   "at": "media/50f53acce3c5320a09d8622e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/50f53acce3c5320a09d8622e41dfafae2f8e24c95401916b66da0cb74e6b9b1f.png",
+   "bytes": 453703,
+   "sha256": "50f53acce3c5320a09d8622e41dfafae2f8e24c95401916b66da0cb74e6b9b1f",
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.fb9a5f44197137981cd8a64cfbeb5d01fd2f62e74aab03932959cd472dfc2d6b.png"
+   ],
+   "at": "media/50f66602e34bb2a205e972f0.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.fb9a5f44197137981cd8a64cfbeb5d01fd2f62e74aab03932959cd472dfc2d6b.png",
+   "bytes": 2173226,
+   "sha256": "50f66602e34bb2a205e972f0d8155b3a9c004d1d4da346a3c3dd393da9f5cee2",
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json roughness"
+   ],
+   "at": "media/530bb5d0a462c9aabc84e8e5.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/530bb5d0a462c9aabc84e8e54da36ac5abce1fc576889e0ebf02391471d30d29.png",
+   "bytes": 303064,
+   "sha256": "530bb5d0a462c9aabc84e8e54da36ac5abce1fc576889e0ebf02391471d30d29",
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.2b6f0fa430cc9773f2a88c0b71807df9d22af6d12c3827d50beb19efa03a8cbe.png"
+   ],
+   "at": "media/5788438a90edc60a1511ef72.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.2b6f0fa430cc9773f2a88c0b71807df9d22af6d12c3827d50beb19efa03a8cbe.png",
+   "bytes": 2641080,
+   "sha256": "5788438a90edc60a1511ef72cfa28aed71e35f741d20b418f96d5397a11bf087",
+   "kind": "data",
+   "halve": false,
    "normal": false
   },
   {
@@ -1869,77 +1652,60 @@
   },
   {
    "names": [
-    "cdn/texture-iron.png.pbr.json metalness"
+    "cdn/value.bc18917fe298af4e4985dd3e4948a4a90dd0b0d61315487c117097bbbfbf855e.png"
    ],
-   "at": "media/5ff0eacd39825cbaecccfd61.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3aaec4303b6fe25a628027f89bb87dbfc9392eaa8a45bc59cb82bd06a80ff2cb.png",
-   "bytes": 13358,
+   "at": "media/601c65f4d3e2b111e74566f1.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.bc18917fe298af4e4985dd3e4948a4a90dd0b0d61315487c117097bbbfbf855e.png",
+   "bytes": 3110317,
+   "sha256": "601c65f4d3e2b111e74566f19fb3c3908e31e530b0a5907bde8fb42aa291a924",
    "kind": "data",
-   "halve": true,
+   "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json normal"
+    "cdn/texture-canvas.png.pbr.json basecolor"
    ],
-   "at": "media/62868999e917d8bc822c46f4.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/6e43af66566128dfee98274b3bed69947bf5bc052ecb54a9e2a5ee2ec6ce9439.png",
-   "bytes": 1237388,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/texture-bark.png.pbr.json basecolor"
-   ],
-   "at": "media/62d20bbb5c9c7b829974e40e.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b50bb83dfe312a0b66fc623f817966c49f06c1f48eac78398a4ce3eab03e2cc3.png",
-   "bytes": 643013,
+   "at": "media/626f2c7b818304547aba21d7.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/626f2c7b818304547aba21d7415dc654210e2935872713d1d21eb0140ead0d7b.png",
+   "bytes": 581597,
+   "sha256": "626f2c7b818304547aba21d7415dc654210e2935872713d1d21eb0140ead0d7b",
    "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json metalness"
+    "cdn/texture-fabric.png.pbr.json normal"
    ],
-   "at": "media/64e6c0d0f16a86d1760298d2.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e9c7a5af5ade566839552a67dfd862419c853c727bd7e29b438d7a39a61af1f8.png",
-   "bytes": 14121,
+   "at": "media/635879c37810a697dbb0bccd.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/635879c37810a697dbb0bccd2e20ce16d1669f998ca6c4f0a8492fe8d0a3c49a.png",
+   "bytes": 2259109,
+   "sha256": "635879c37810a697dbb0bccd2e20ce16d1669f998ca6c4f0a8492fe8d0a3c49a",
    "kind": "data",
    "halve": true,
-   "normal": false
+   "normal": true
   },
   {
    "names": [
-    "cdn/texture-iron.png.pbr.json height"
+    "cdn/model-bramble-rat-grey-brown-ikuemofj.glb"
    ],
-   "at": "media/652d0b673395254cf3bc4eab.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4bfdcaf50d01f6e166c05c9a708d9942b797160d6441ca3c69ed5a686a826074.png",
-   "bytes": 123397,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/model-bramble-rat-brown-p9lc4s7b.glb"
-   ],
-   "at": "media/6b47411464a2228a4773af93.glb",
-   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-brown-p9lc4s7b.glb",
-   "bytes": null,
+   "at": "media/64fd435e9b592b0e3c98fd05.glb",
+   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-grey-brown-ikuemofj.glb",
+   "bytes": 6572228,
+   "sha256": "64fd435e9b592b0e3c98fd0503aa103e9dcbf9e6a1a4157ffabdcd1f1cec7d41",
    "kind": "file",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-leather.png.pbr.json normal"
+    "cdn/texture-walnut.png.pbr.json normal"
    ],
-   "at": "media/6b7c6b969060f4552801440a.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/14743ca55ecec2a96137c81ccc1aa5f0f50e444302340f0d331967d26f038576.png",
-   "bytes": 396913,
+   "at": "media/65a751d67e44cdf2a766f0d9.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/65a751d67e44cdf2a766f0d988c28e49a0b00a8070735bf60eba2da84c43da60.png",
+   "bytes": 1258788,
+   "sha256": "65a751d67e44cdf2a766f0d988c28e49a0b00a8070735bf60eba2da84c43da60",
    "kind": "data",
    "halve": true,
    "normal": true
@@ -1958,157 +1724,123 @@
   },
   {
    "names": [
-    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json normal"
+    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json normal"
    ],
-   "at": "media/7146e66dfb3b4b640dbdb364.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/931e4d0be3361d5a365b95244e627db7f2bbbe328b0140bae931abab70e98785.png",
-   "bytes": 2765995,
+   "at": "media/6e43af66566128dfee98274b.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/6e43af66566128dfee98274b3bed69947bf5bc052ecb54a9e2a5ee2ec6ce9439.png",
+   "bytes": 1237388,
+   "sha256": "6e43af66566128dfee98274b3bed69947bf5bc052ecb54a9e2a5ee2ec6ce9439",
    "kind": "data",
    "halve": true,
    "normal": true
   },
   {
    "names": [
-    "cdn/texture-bark.png.pbr.json roughness"
+    "cdn/texture-oak.png.pbr.json basecolor"
    ],
-   "at": "media/7257591bd766d7e878ff8dac.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/0aecc71cef92c27c9f73427280a7224ccd4106c0810aaef375f076e6bf6d0bc3.png",
-   "bytes": 170534,
-   "kind": "data",
+   "at": "media/714b17896b9ddf84a1cd0bf1.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/714b17896b9ddf84a1cd0bf1aeb083a477f1e52689e3ab7b765c9dc9d4263c72.png",
+   "bytes": 442615,
+   "sha256": "714b17896b9ddf84a1cd0bf1aeb083a477f1e52689e3ab7b765c9dc9d4263c72",
+   "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-oak.png.pbr.json height"
+    "cdn/value.deb8de5fb46c1ec3d6a6197d859316ace81571457f64818471eea09d3dd00e29.png"
    ],
-   "at": "media/79748a0015d31aa91fcfc792.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/eb312224bfabfd3ff8bee561e223d4566948891efc4b6d446798a3794aafe99b.png",
-   "bytes": 137650,
+   "at": "media/770120a0e646ddac359fe588.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.deb8de5fb46c1ec3d6a6197d859316ace81571457f64818471eea09d3dd00e29.png",
+   "bytes": 4203807,
+   "sha256": "770120a0e646ddac359fe5881747ca7d03769bf0e1af041451ccb258d1b5c730",
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.e0b9c960309a2ae5a72f1be5eed3ab53255875e3cdaa4802584f7b06a36fed13.png"
+   ],
+   "at": "media/775113e1619ed95b3637a26e.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.e0b9c960309a2ae5a72f1be5eed3ab53255875e3cdaa4802584f7b06a36fed13.png",
+   "bytes": 4328010,
+   "sha256": "775113e1619ed95b3637a26e91e59176770b89aabd38769f934a6f0dcf39ad63",
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-bark.png.pbr.json normal"
+   ],
+   "at": "media/7b5b7165c3348bf045b3bdf0.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/7b5b7165c3348bf045b3bdf07c56612a17eaa7722e9990037f4d35a8ae559859.png",
+   "bytes": 772411,
+   "sha256": "7b5b7165c3348bf045b3bdf07c56612a17eaa7722e9990037f4d35a8ae559859",
    "kind": "data",
    "halve": true,
-   "normal": false
+   "normal": true
   },
   {
    "names": [
     "cdn/texture-iron.png.pbr.json basecolor"
    ],
-   "at": "media/7bbb6726ee569a6be36aec09.png",
+   "at": "media/7bf3466e60a8cb32a7b39b5e.png",
    "from": "https://spawnfile.io/dev/magic-assets/v5/values/7bf3466e60a8cb32a7b39b5e2daccbd1bcb5388f37a61e711ea986244dd17f21.png",
    "bytes": 580852,
+   "sha256": "7bf3466e60a8cb32a7b39b5e2daccbd1bcb5388f37a61e711ea986244dd17f21",
    "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/model-bramble-rat-grey-brown-ikuemofj.glb"
+    "cdn/value.80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457.png"
    ],
-   "at": "media/7c0fdebca8e6edf2ba72c7c4.glb",
-   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-grey-brown-ikuemofj.glb",
-   "bytes": 6572228,
-   "kind": "file",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json metalness"
-   ],
-   "at": "media/7de2f5b91439f70f1cf16127.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/889ceedd8a12741ae4366a8fb4c287c0de84e6c8a70168aebc92ff862ed47e48.png",
-   "bytes": 14121,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-fabric.png.pbr.json basecolor"
-   ],
-   "at": "media/7ef4fef73be7d9e312c012bb.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/86bebcee007ca75ac7ad6e72845c8d216382da2a6455f6b3f634faf61bbae144.png",
-   "bytes": 2254788,
-   "kind": "colour",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-canvas.png.pbr.json height"
-   ],
-   "at": "media/801debdc4c6a189c4e179e7b.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/72dfbcee3b684ad9e1025803d86caae237b0b3999df312d4c6d03ec54e71bd89.png",
-   "bytes": 181708,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.d120cbc1e17339b9952c4e3f04c16f4ae05561f91f16156eb9da93c9e97c60e2.png"
-   ],
-   "at": "media/823e7a671c3f098b4b44812d.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.d120cbc1e17339b9952c4e3f04c16f4ae05561f91f16156eb9da93c9e97c60e2.png",
-   "bytes": 1732431,
+   "at": "media/80d122ee6ba3ce78f10f84e5.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457.png",
+   "bytes": 1949907,
+   "sha256": "80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457",
    "kind": "data",
    "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json height"
-   ],
-   "at": "media/83e549719734ef1f3e2efa25.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/32df05ee201d7f939246705e216820dcf55e86b09088c12da6928655b8a9d906.png",
-   "bytes": 362329,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-brass.png.pbr.json basecolor"
-   ],
-   "at": "media/85fd68bcec5a40cc5c001bc5.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b33552d3d89469f456cde3674b144c0004376dcb007881317729e2fb8d0d1ef4.png",
-   "bytes": 333918,
-   "kind": "colour",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json height"
-   ],
-   "at": "media/874087d875bd6b9fe2a1a736.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/35437182d5f889b26ac7c0493dda90dce335c9671e68cc99bc301f546a691e7c.png",
-   "bytes": 737773,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json height"
-   ],
-   "at": "media/88ad4b5d6b40071ff013220a.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4146bf9c25b06b1615032dc676f1c05a809a4e35795bd28d94be53dc600e96eb.png",
-   "bytes": 840845,
-   "kind": "data",
-   "halve": true,
    "normal": false
   },
   {
    "names": [
     "cdn/value.c3fca2424b3772de64ef3a957ac44bea4ce346c9fa9bb75d813100f1613d4ec3.png"
    ],
-   "at": "media/890f209cf2c9a6985ad4c9f0.png",
+   "at": "media/81f3b1059f1383ea8c0f8a93.png",
    "from": "https://www.spawn.co/core/_/cdn/value.c3fca2424b3772de64ef3a957ac44bea4ce346c9fa9bb75d813100f1613d4ec3.png",
    "bytes": 4885115,
+   "sha256": "81f3b1059f1383ea8c0f8a93a13e769e202c4d8b0279b329787aee6dba0ca5cf",
    "kind": "data",
    "halve": false,
    "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-fabric.png.pbr.json basecolor"
+   ],
+   "at": "media/86bebcee007ca75ac7ad6e72.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/86bebcee007ca75ac7ad6e72845c8d216382da2a6455f6b3f634faf61bbae144.png",
+   "bytes": 2254788,
+   "sha256": "86bebcee007ca75ac7ad6e72845c8d216382da2a6455f6b3f634faf61bbae144",
+   "kind": "colour",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brass.png.pbr.json normal"
+   ],
+   "at": "media/89757910c729e6c31cd559fe.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/89757910c729e6c31cd559fe8e7ee6697abdbe03afa532a5d151cbe4975ec92b.png",
+   "bytes": 425316,
+   "sha256": "89757910c729e6c31cd559fe8e7ee6697abdbe03afa532a5d151cbe4975ec92b",
+   "kind": "data",
+   "halve": true,
+   "normal": true
   },
   {
    "names": [
@@ -2124,145 +1856,145 @@
   },
   {
    "names": [
-    "cdn/texture-oak.png.pbr.json basecolor"
+    "cdn/value.80347663dededf9b1676ce80743da96630bee89e18af1fe52c06553527c23800.png"
    ],
-   "at": "media/8be516d9a4986856c85fb653.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/714b17896b9ddf84a1cd0bf1aeb083a477f1e52689e3ab7b765c9dc9d4263c72.png",
-   "bytes": 442615,
-   "kind": "colour",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-leather.png.pbr.json height"
-   ],
-   "at": "media/8c1f27cfc848b08270067edb.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3e125e4c6676bc15ca6ffbe3abc5a8d4c86f388e87c5b619042ba7ff37ca62ff.png",
-   "bytes": 169060,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.e0b9c960309a2ae5a72f1be5eed3ab53255875e3cdaa4802584f7b06a36fed13.png"
-   ],
-   "at": "media/8e8bf3fc9903829f05d30938.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.e0b9c960309a2ae5a72f1be5eed3ab53255875e3cdaa4802584f7b06a36fed13.png",
-   "bytes": 4328010,
+   "at": "media/8e85409554fb7af19c2be198.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.80347663dededf9b1676ce80743da96630bee89e18af1fe52c06553527c23800.png",
+   "bytes": 1556606,
+   "sha256": "8e85409554fb7af19c2be1982725af730a441ced084eb5df3700d850ef2bf135",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/model-bramble-rat-grey-brown-ikuemofj.glb.rig"
+    "cdn/value.903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30.png"
    ],
-   "at": "media/9149b8dbe6721710f03e298d.rig",
-   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-grey-brown-ikuemofj.glb.rig",
-   "bytes": 4169,
-   "kind": "file",
-   "halve": false,
-   "normal": false,
-   "optional": true
-  },
-  {
-   "names": [
-    "cdn/value.2b6f0fa430cc9773f2a88c0b71807df9d22af6d12c3827d50beb19efa03a8cbe.png"
-   ],
-   "at": "media/916e99b5a96b6cfdc494004a.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.2b6f0fa430cc9773f2a88c0b71807df9d22af6d12c3827d50beb19efa03a8cbe.png",
-   "bytes": 2641080,
+   "at": "media/903567e3c593323d9f0fb98c.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30.png",
+   "bytes": 4298025,
+   "sha256": "903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json roughness"
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json normal"
    ],
-   "at": "media/95081e03416312996be6b709.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c28691240a8332eb1476fcc67b9a8546dd177ef21f7f5233e32932f6426246e7.png",
-   "bytes": 749791,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-iron.png.pbr.json normal"
-   ],
-   "at": "media/962b7b0545714b0d256091bc.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/50f53acce3c5320a09d8622e41dfafae2f8e24c95401916b66da0cb74e6b9b1f.png",
-   "bytes": 453703,
+   "at": "media/931e4d0be3361d5a365b9524.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/931e4d0be3361d5a365b95244e627db7f2bbbe328b0140bae931abab70e98785.png",
+   "bytes": 2765995,
+   "sha256": "931e4d0be3361d5a365b95244e627db7f2bbbe328b0140bae931abab70e98785",
    "kind": "data",
    "halve": true,
    "normal": true
   },
   {
    "names": [
-    "cdn/texture-walnut.png.pbr.json normal"
+    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json normal"
    ],
-   "at": "media/97a3f02a65b702a37d749b79.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/65a751d67e44cdf2a766f0d988c28e49a0b00a8070735bf60eba2da84c43da60.png",
-   "bytes": 1258788,
+   "at": "media/99782ced1490d2fc6f8b1e5b.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/99782ced1490d2fc6f8b1e5baec22f93f553031ec6b26571f04a5bf56952f453.png",
+   "bytes": 927898,
+   "sha256": "99782ced1490d2fc6f8b1e5baec22f93f553031ec6b26571f04a5bf56952f453",
    "kind": "data",
    "halve": true,
    "normal": true
   },
   {
    "names": [
-    "cdn/value.58b522995e2bc0f030f6337646f68bcaadc726c3fcb11a1e1e407f5c4b93b19a.png"
+    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json normal"
    ],
-   "at": "media/97f3f9b37a0829835e46292b.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.58b522995e2bc0f030f6337646f68bcaadc726c3fcb11a1e1e407f5c4b93b19a.png",
-   "bytes": 2277071,
+   "at": "media/9a722aa03e1b29573597f4ba.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/9a722aa03e1b29573597f4ba6ba1e766eaa83c0ea5fe287449010aa6645e0d70.png",
+   "bytes": 787312,
+   "sha256": "9a722aa03e1b29573597f4ba6ba1e766eaa83c0ea5fe287449010aa6645e0d70",
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json height"
+   ],
+   "at": "media/9b860ece83ffb4c3937321cf.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/9b860ece83ffb4c3937321cfd5f516c146bdb3533e9750e5d104efbd7a340863.png",
+   "bytes": 320154,
+   "sha256": "9b860ece83ffb4c3937321cfd5f516c146bdb3533e9750e5d104efbd7a340863",
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.bbcbe90a28d0420ba6576f8224cf2ffe24a91080d4e249319ea0167f9a048d38.png"
+   ],
+   "at": "media/9cdd99efdc86d0f95097c841.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.bbcbe90a28d0420ba6576f8224cf2ffe24a91080d4e249319ea0167f9a048d38.png",
+   "bytes": 2632445,
+   "sha256": "9cdd99efdc86d0f95097c84175b0744f3659a59dc4606b2cdf67cda6de041870",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-canvas.png.pbr.json basecolor"
+    "cdn/value.0060dcad7ff4ba4b1de631569c6a02643bc07ede74e32ab0d0eaa901727d5169.png"
    ],
-   "at": "media/9802d0e11100dc3e74fe222a.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/626f2c7b818304547aba21d7415dc654210e2935872713d1d21eb0140ead0d7b.png",
-   "bytes": 581597,
-   "kind": "colour",
-   "halve": true,
+   "at": "media/a6561d053b1f03abba894964.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.0060dcad7ff4ba4b1de631569c6a02643bc07ede74e32ab0d0eaa901727d5169.png",
+   "bytes": 2183349,
+   "sha256": "a6561d053b1f03abba894964068be43d054ef5fed3222ca13f1f14c186934345",
+   "kind": "data",
+   "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json roughness"
+    "cdn/texture-stone.png.pbr.json normal"
    ],
-   "at": "media/98906dccfda38fd07e2e031d.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fca25b82a82319b19f2485cfb06ee08905910ba1fb5a8e56db4f19f005dcb8eb.png",
-   "bytes": 163827,
+   "at": "media/af63e8ff6e8470424d636017.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/af63e8ff6e8470424d636017143ab298c47ed21c731a064971de3cbc00b2a503.png",
+   "bytes": 761148,
+   "sha256": "af63e8ff6e8470424d636017143ab298c47ed21c731a064971de3cbc00b2a503",
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json height"
+   ],
+   "at": "media/afe68760ddfadd6728753bfa.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/afe68760ddfadd6728753bfa746e8ca4622b9ad9884e3633f69ab00260e50a13.png",
+   "bytes": 311272,
+   "sha256": "afe68760ddfadd6728753bfa746e8ca4622b9ad9884e3633f69ab00260e50a13",
    "kind": "data",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json basecolor"
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json roughness"
    ],
-   "at": "media/9a4767909df3b26f48471c68.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b8919b0a445c8ddbbcee3b7e2ca4619fbcefbed9fafa6dbfc8e51059aa528b85.png",
-   "bytes": 986739,
-   "kind": "colour",
+   "at": "media/b10de37b4829eb1d01c818d8.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b10de37b4829eb1d01c818d80646842889505d46ff5eb1fb29da228556e069f7.png",
+   "bytes": 774713,
+   "sha256": "b10de37b4829eb1d01c818d80646842889505d46ff5eb1fb29da228556e069f7",
+   "kind": "data",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json roughness"
+    "cdn/texture-brass.png.pbr.json basecolor"
    ],
-   "at": "media/9b1589e148dc139008f781c4.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/1fea7711867503a583234222981d2b1bb6c463234085a9b2016c232a845348c4.png",
-   "bytes": 498252,
-   "kind": "data",
+   "at": "media/b33552d3d89469f456cde367.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b33552d3d89469f456cde3674b144c0004376dcb007881317729e2fb8d0d1ef4.png",
+   "bytes": 333918,
+   "sha256": "b33552d3d89469f456cde3674b144c0004376dcb007881317729e2fb8d0d1ef4",
+   "kind": "colour",
    "halve": true,
    "normal": false
   },
@@ -2270,42 +2002,82 @@
    "names": [
     "cdn/value.95f3e1f30e883479a243db6e22deb787549b94304a37ed92df4bc6a124dee3b7.png"
    ],
-   "at": "media/9d7ac6c432bf3f43171f46b7.png",
+   "at": "media/b3bfd2d5137c5a3b569079c6.png",
    "from": "https://www.spawn.co/core/_/cdn/value.95f3e1f30e883479a243db6e22deb787549b94304a37ed92df4bc6a124dee3b7.png",
    "bytes": 2737537,
+   "sha256": "b3bfd2d5137c5a3b569079c66d21991b2c008265c29e0f60ae044383aa3a72ae",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-gravel.png.pbr.json roughness"
+    "cdn/texture-bark.png.pbr.json basecolor"
    ],
-   "at": "media/9f92829106faf1a0b9057a01.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/a94cbae55996f28ed06012ba257b1cf93e4e7e17f14b8b2b84996d94f2931efb.png",
-   "bytes": 184090,
-   "kind": "data",
+   "at": "media/b50bb83dfe312a0b66fc623f.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b50bb83dfe312a0b66fc623f817966c49f06c1f48eac78398a4ce3eab03e2cc3.png",
+   "bytes": 643013,
+   "sha256": "b50bb83dfe312a0b66fc623f817966c49f06c1f48eac78398a4ce3eab03e2cc3",
+   "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-bark.png.pbr.json height"
+    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json normal"
    ],
-   "at": "media/a3b4471d7f35a73f06b4cdc9.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/254421bda31e2ecf3233481c3ac421f2f3e42652210d667622c4acf8187aec58.png",
-   "bytes": 199296,
+   "at": "media/b715d6f3634bc3b3648acfbf.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b715d6f3634bc3b3648acfbf082621d639f2b0758a7a9810127d707574db977b.png",
+   "bytes": 535008,
+   "sha256": "b715d6f3634bc3b3648acfbf082621d639f2b0758a7a9810127d707574db977b",
    "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json basecolor"
+   ],
+   "at": "media/b8919b0a445c8ddbbcee3b7e.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b8919b0a445c8ddbbcee3b7e2ca4619fbcefbed9fafa6dbfc8e51059aa528b85.png",
+   "bytes": 986739,
+   "sha256": "b8919b0a445c8ddbbcee3b7e2ca4619fbcefbed9fafa6dbfc8e51059aa528b85",
+   "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-brass.png.pbr.json height"
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json normal"
    ],
-   "at": "media/a404a7415328813c1cb2a68e.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/23e485c1065e5a251e82cdab949c607254da401d5fd76161bbf654ce2adede31.png",
-   "bytes": 127788,
+   "at": "media/b90744eb92842e0c9529e016.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b90744eb92842e0c9529e016e4ce902d4d7bf740d9b55060c82750b23aaad99f.png",
+   "bytes": 1461258,
+   "sha256": "b90744eb92842e0c9529e016e4ce902d4d7bf740d9b55060c82750b23aaad99f",
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png"
+   ],
+   "at": "media/be1e3785e5a84cfb40f18076.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png",
+   "bytes": 2298224,
+   "sha256": "be1e3785e5a84cfb40f1807606b7a3ac65527009b779a41ebd64f57ea85a1124",
+   "kind": "data",
+   "halve": false,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json roughness"
+   ],
+   "at": "media/bfc7a2a35530ba1b6b50f0ba.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/bfc7a2a35530ba1b6b50f0bae7139a2717d344a0406f71e2e041329b72bbc7d7.png",
+   "bytes": 510347,
+   "sha256": "bfc7a2a35530ba1b6b50f0bae7139a2717d344a0406f71e2e041329b72bbc7d7",
    "kind": "data",
    "halve": true,
    "normal": false
@@ -2314,21 +2086,35 @@
    "names": [
     "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json basecolor"
    ],
-   "at": "media/a724f00dc576d5dafcaf8965.png",
+   "at": "media/c0a441b03ada9d855c4fbe9b.png",
    "from": "https://spawnfile.io/dev/magic-assets/v5/values/c0a441b03ada9d855c4fbe9bdfad946346323f863f37dcc0bf60d6131a464a6a.png",
    "bytes": 1037849,
+   "sha256": "c0a441b03ada9d855c4fbe9bdfad946346323f863f37dcc0bf60d6131a464a6a",
    "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-fabric.png.pbr.json metalness"
+    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json roughness"
    ],
-   "at": "media/aa347bb46013862236c8fc11.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/825751390dd2861301906fbf8da311ef6a285b38b20010842dee57b68782c0ac.png",
-   "bytes": 14121,
+   "at": "media/c28691240a8332eb1476fcc6.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c28691240a8332eb1476fcc67b9a8546dd177ef21f7f5233e32932f6426246e7.png",
+   "bytes": 749791,
+   "sha256": "c28691240a8332eb1476fcc67b9a8546dd177ef21f7f5233e32932f6426246e7",
    "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-walnut.png.pbr.json basecolor"
+   ],
+   "at": "media/c627e5a8f5b1e5c7b1bc1953.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/c627e5a8f5b1e5c7b1bc195344f3d7aebe8a211b42b4a337f695317a87062cc2.png",
+   "bytes": 1392316,
+   "sha256": "c627e5a8f5b1e5c7b1bc195344f3d7aebe8a211b42b4a337f695317a87062cc2",
+   "kind": "colour",
    "halve": true,
    "normal": false
   },
@@ -2336,275 +2122,22 @@
    "names": [
     "cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json basecolor"
    ],
-   "at": "media/ab4a0059a93a521e33875efd.png",
+   "at": "media/ce71892b5e149c7259089366.png",
    "from": "https://spawnfile.io/dev/magic-assets/v5/values/ce71892b5e149c72590893662b4213d6218e3abd6c4498daefb0ebec36cc47c7.png",
    "bytes": 1111255,
+   "sha256": "ce71892b5e149c72590893662b4213d6218e3abd6c4498daefb0ebec36cc47c7",
    "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.bbcbe90a28d0420ba6576f8224cf2ffe24a91080d4e249319ea0167f9a048d38.png"
+    "cdn/value.360c67e2ebbef9cf821974c71a13d93df87294816fa13d728de80c1e5f035567.png"
    ],
-   "at": "media/abb148575691e9f32e386c3d.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.bbcbe90a28d0420ba6576f8224cf2ffe24a91080d4e249319ea0167f9a048d38.png",
-   "bytes": 2632445,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json height"
-   ],
-   "at": "media/ad6f4bb9f1943028e4bc7808.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/34548fae9f10ba57b9d0a0b9124ee9ddeb17eb4a85f04e2566f72a3e19fbaf57.png",
-   "bytes": 208185,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json height"
-   ],
-   "at": "media/adee85c60ebfad20e1d875cc.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/81d4eeb2a94f8a179960400e3606c32066e40dbe95d5c7a21ab8ea47950f8f36.png",
-   "bytes": 250584,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json metalness",
-    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json metalness"
-   ],
-   "at": "media/b00cddec6757c4019220854a.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b7698ed8e6dc91db05b317a38999fa95803a9ccf7647ff99f459ab7cf3c315f6.png",
-   "bytes": 1118,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.0060dcad7ff4ba4b1de631569c6a02643bc07ede74e32ab0d0eaa901727d5169.png"
-   ],
-   "at": "media/b0fbeffa6f47b340e34cd6fe.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.0060dcad7ff4ba4b1de631569c6a02643bc07ede74e32ab0d0eaa901727d5169.png",
-   "bytes": 2183349,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json normal"
-   ],
-   "at": "media/b282f72edcbd8de37261a136.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/9a722aa03e1b29573597f4ba6ba1e766eaa83c0ea5fe287449010aa6645e0d70.png",
-   "bytes": 787312,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json metalness"
-   ],
-   "at": "media/b50f5e9ba2cc48b5ee718c49.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/7b06802ea773283df7e6ae1b03b7ef692a60d8e1c2661898f6c4aa7e18e61ca8.png",
-   "bytes": 14121,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.9de5fc376a1caae2b3419d44ccefcee94d2c79136dbd27cb00cef9aa88a54a45.png"
-   ],
-   "at": "media/b69282ea6c1524976ab4f562.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.9de5fc376a1caae2b3419d44ccefcee94d2c79136dbd27cb00cef9aa88a54a45.png",
-   "bytes": 2201284,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-dark-damp-forest-soil-dead-leaves-moss.png.pbr.json basecolor"
-   ],
-   "at": "media/b828eff25d425f66aa06264f.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/24d8ab499e69046332d2f8ff105ee81c221fa9aa049ba877f73c29c73f700769.png",
-   "bytes": 2334261,
-   "kind": "colour",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/model-crow-black-animated-n0lattyr.glb"
-   ],
-   "at": "media/b86cd53c1963c7e603ad950d.glb",
-   "from": "https://www.spawn.co/core/_/cdn/model-crow-black-animated-n0lattyr.glb",
-   "bytes": 11178924,
-   "kind": "file",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-fabric.png.pbr.json normal"
-   ],
-   "at": "media/b8f62ce5d721a58884e3c463.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/635879c37810a697dbb0bccd2e20ce16d1669f998ca6c4f0a8492fe8d0a3c49a.png",
-   "bytes": 2259109,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/model-bramble-rat-brown-p9lc4s7b.glb.rig"
-   ],
-   "at": "media/bbac80ffc8aade9e44fbbd26.rig",
-   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-brown-p9lc4s7b.glb.rig",
-   "bytes": 3291,
-   "kind": "file",
-   "halve": false,
-   "normal": false,
-   "optional": true
-  },
-  {
-   "names": [
-    "cdn/value.7290ddd3bf38eb601e76c0e8d51f76fddec2eca6d8cdd95a24b003fda65dda15.png"
-   ],
-   "at": "media/c13d1fc99b9f2ed115b37c0b.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.7290ddd3bf38eb601e76c0e8d51f76fddec2eca6d8cdd95a24b003fda65dda15.png",
-   "bytes": 2417242,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-brick.png.pbr.json height"
-   ],
-   "at": "media/c26f9dba612b41cbb02b5c42.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/025007749767e4c6d87cc491d0fe1991fda734efe0eaec36fc55458f0e77dee6.png",
-   "bytes": 84501,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json roughness"
-   ],
-   "at": "media/c29107f0121c4c318bffabd9.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/530bb5d0a462c9aabc84e8e54da36ac5abce1fc576889e0ebf02391471d30d29.png",
-   "bytes": 303064,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.bbb3a9645ce598d6bf05dc0ac403a3f0a0ebd9d7468a3eb283e254627f09b733.png"
-   ],
-   "at": "media/c318b1d013b7487c5ffc0025.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.bbb3a9645ce598d6bf05dc0ac403a3f0a0ebd9d7468a3eb283e254627f09b733.png",
-   "bytes": 114294,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-leather.png.pbr.json basecolor"
-   ],
-   "at": "media/c44ae85f33fbb80ea63085cf.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/433b2c4590a64456ed3e910798f4cde3a873b5de3dfcfe5e86343bfb54d8b19b.png",
-   "bytes": 550011,
-   "kind": "colour",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-iron.png.pbr.json roughness"
-   ],
-   "at": "media/c7502b4bfb79eac5d54844af.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/9470db44e5c075202ddc9e3f6d3df808a7aed80194dca381627a8735b8ad03fa.png",
-   "bytes": 206772,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-oak.png.pbr.json metalness"
-   ],
-   "at": "media/c854152303975d211f0476b7.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/2611bb3f2d76483858d09268b302e5a3a58a470db18e44057eeebbf772bf4aac.png",
-   "bytes": 13358,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.a9a2bb14f409fb51372758ea4cfbb2820bd6134c949d0786633a5fd8ad83a153.png.pbr.json roughness"
-   ],
-   "at": "media/c854b84a8ac17e36dace8a08.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/3e5cd48614f66dabf1774b23976fade416c53719404f4c6a9ed4b70ae77af210.png",
-   "bytes": 390660,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json normal"
-   ],
-   "at": "media/c8735fa0b1a02d77b977202c.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/b715d6f3634bc3b3648acfbf082621d639f2b0758a7a9810127d707574db977b.png",
-   "bytes": 535008,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/texture-canvas.png.pbr.json normal"
-   ],
-   "at": "media/cb02bdf72cfcf744a3288689.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/f70a7f455bc110c34938c445b02968e7039beb74c885577fab70b82821d64776.png",
-   "bytes": 689814,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json normal"
-   ],
-   "at": "media/ccff4920ec10bddc6b37d39a.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/40a10b5f6385e26919856c58991abaa892bc191da4b77589368dd5593f5421e2.png",
-   "bytes": 1336352,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/value.80347663dededf9b1676ce80743da96630bee89e18af1fe52c06553527c23800.png"
-   ],
-   "at": "media/d4242f89033e933e5c09374d.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.80347663dededf9b1676ce80743da96630bee89e18af1fe52c06553527c23800.png",
-   "bytes": 1556606,
+   "at": "media/d15d966e5bf9cbc68caddbf0.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.360c67e2ebbef9cf821974c71a13d93df87294816fa13d728de80c1e5f035567.png",
+   "bytes": 3042112,
+   "sha256": "d15d966e5bf9cbc68caddbf08a72f8cbf983b681116d75f08eee2bb5fecdacfb",
    "kind": "data",
    "halve": false,
    "normal": false
@@ -2623,66 +2156,84 @@
   },
   {
    "names": [
-    "cdn/texture-walnut.png.pbr.json metalness"
+    "cdn/texture-fabric.png.pbr.json roughness"
    ],
-   "at": "media/dab5a46130102038e19afb3e.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/716ed70d0031c61c7b248e61837795d943672513f6402bd2f0dc5f1b420e410f.png",
-   "bytes": 14121,
+   "at": "media/daa031eb893a382057e788c6.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/daa031eb893a382057e788c622ee46e57f858ffd95eb32732ad2e995dd271986.png",
+   "bytes": 648498,
+   "sha256": "daa031eb893a382057e788c622ee46e57f858ffd95eb32732ad2e995dd271986",
    "kind": "data",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-oak.png.pbr.json normal"
+    "cdn/texture-gravel.png.pbr.json basecolor"
    ],
-   "at": "media/dcfb6717ca5c3239a4e34bcb.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/0707566920a77b292e7fc40ba2c05df7409fbaecc57180789441fbd755738075.png",
-   "bytes": 515470,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json metalness"
-   ],
-   "at": "media/dd8dbcaab17fd5b2cc51a4e8.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/28c0761470935618966a22311f286f3807bdd379d17a77dddaa411a4fc57713e.png",
-   "bytes": 14121,
-   "kind": "data",
+   "at": "media/df596c2ba6d9eb77ce506a7d.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/df596c2ba6d9eb77ce506a7dd22694c5a5927840a163cb3a24629bd9944b6812.png",
+   "bytes": 700872,
+   "sha256": "df596c2ba6d9eb77ce506a7dd22694c5a5927840a163cb3a24629bd9944b6812",
+   "kind": "colour",
    "halve": true,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-bark.png.pbr.json normal"
+    "cdn/value.76a774dddc3c89df15c135d8f2fdc2fdac3a7ba05857301659921d21f4b3cf3e.png"
    ],
-   "at": "media/de009fa3bc814cae06018249.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/7b5b7165c3348bf045b3bdf07c56612a17eaa7722e9990037f4d35a8ae559859.png",
-   "bytes": 772411,
-   "kind": "data",
-   "halve": true,
-   "normal": true
-  },
-  {
-   "names": [
-    "cdn/value.f03a9d93989913dc5daa0ae7a5e80a3a1a8375d23bb00d45c40888b7e1407ef3.png"
-   ],
-   "at": "media/deb9b2fbb76740fc3e9ef114.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.f03a9d93989913dc5daa0ae7a5e80a3a1a8375d23bb00d45c40888b7e1407ef3.png",
-   "bytes": 175369,
+   "at": "media/e0ea591ac5f56f9356964a23.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.76a774dddc3c89df15c135d8f2fdc2fdac3a7ba05857301659921d21f4b3cf3e.png",
+   "bytes": 2209675,
+   "sha256": "e0ea591ac5f56f9356964a2352911609daa4807c582180f27f8400db53d0abc4",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/texture-stone.png.pbr.json basecolor"
+    "cdn/texture-fabric.png.pbr.json height"
    ],
-   "at": "media/e1fa62e7ab790fd4aae7dfd8.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4f5ccf5ea95b9662071cfdc82fa3b48e819f59a25f2f323ee1690ddc9d73a7b7.png",
-   "bytes": 601682,
+   "at": "media/e197249705fd1883ea95dd53.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e197249705fd1883ea95dd53af2f1dba2fca37aa26edd9449a5b0e1ef59ca5b7.png",
+   "bytes": 696723,
+   "sha256": "e197249705fd1883ea95dd53af2f1dba2fca37aa26edd9449a5b0e1ef59ca5b7",
+   "kind": "data",
+   "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-brick.png.pbr.json normal"
+   ],
+   "at": "media/e31272adfbe1d0729721654b.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e31272adfbe1d0729721654bb50a98a506c9dbfabba72f3cb9c80263bf2e7319.png",
+   "bytes": 408272,
+   "sha256": "e31272adfbe1d0729721654bb50a98a506c9dbfabba72f3cb9c80263bf2e7319",
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-gravel.png.pbr.json normal"
+   ],
+   "at": "media/e4d63d66f5d5f983547320fa.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e4d63d66f5d5f983547320fa77c728760bec7d8b83caa1fe6e3d366b971c05a3.png",
+   "bytes": 704791,
+   "sha256": "e4d63d66f5d5f983547320fa77c728760bec7d8b83caa1fe6e3d366b971c05a3",
+   "kind": "data",
+   "halve": true,
+   "normal": true
+  },
+  {
+   "names": [
+    "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json basecolor"
+   ],
+   "at": "media/e906246e5c2a82a736c876fb.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/e906246e5c2a82a736c876fbe7ed0b1c896543d0b46e91841a149c52e8436df9.png",
+   "bytes": 2194025,
+   "sha256": "e906246e5c2a82a736c876fbe7ed0b1c896543d0b46e91841a149c52e8436df9",
    "kind": "colour",
    "halve": true,
    "normal": false
@@ -2701,13 +2252,14 @@
   },
   {
    "names": [
-    "cdn/texture-oak.png.pbr.json roughness"
+    "cdn/value.7519271992722e4a63778b41c4860237a7378865a41d1f79dea900a2b97b6c1d.png"
    ],
-   "at": "media/ef9f73cb038d521e224939b9.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/83edbf3b811dd4ad3b787af23e2c7a4cfd8d6b1848890e413bd115a68ac2c9d0.png",
-   "bytes": 220276,
+   "at": "media/ef4eddcde58b8de1fdf14b6e.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.7519271992722e4a63778b41c4860237a7378865a41d1f79dea900a2b97b6c1d.png",
+   "bytes": 2901921,
+   "sha256": "ef4eddcde58b8de1fdf14b6eb2a951cf4f2dafaf5d2c0111cb34ce6dfb902d0a",
    "kind": "data",
-   "halve": true,
+   "halve": false,
    "normal": false
   },
   {
@@ -2724,100 +2276,49 @@
   },
   {
    "names": [
-    "cdn/value.d243bd9171e946759e61d4d88c965af06e03d4adb101dfdb47b96f32ae117d6f.png"
+    "cdn/value.8f191f600de006dcd2c6ad5ad27fbd31d47972a1b5a5efdc6bd5b97a3852088f.png"
    ],
-   "at": "media/f226fa94a288ed0e68f8dd39.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.d243bd9171e946759e61d4d88c965af06e03d4adb101dfdb47b96f32ae117d6f.png",
-   "bytes": 3773204,
+   "at": "media/f5387a8575ceba5e88b6b7bd.png",
+   "from": "https://www.spawn.co/core/_/cdn/value.8f191f600de006dcd2c6ad5ad27fbd31d47972a1b5a5efdc6bd5b97a3852088f.png",
+   "bytes": 2807074,
+   "sha256": "f5387a8575ceba5e88b6b7bd5812b12fc6fb2da9eb3fdc7088744074f2416c4d",
    "kind": "data",
    "halve": false,
    "normal": false
+  },
+  {
+   "names": [
+    "cdn/texture-canvas.png.pbr.json normal"
+   ],
+   "at": "media/f70a7f455bc110c34938c445.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/f70a7f455bc110c34938c445b02968e7039beb74c885577fab70b82821d64776.png",
+   "bytes": 689814,
+   "sha256": "f70a7f455bc110c34938c445b02968e7039beb74c885577fab70b82821d64776",
+   "kind": "data",
+   "halve": true,
+   "normal": true
   },
   {
    "names": [
     "cdn/value.58816f526d0973275c7cc4154e45ee48b21ee6cb1116091713a95ed52e70c539.png"
    ],
-   "at": "media/f555f1c14908eb20943bf2c1.png",
+   "at": "media/f9202c7cb2ca0e0d94426e74.png",
    "from": "https://www.spawn.co/core/_/cdn/value.58816f526d0973275c7cc4154e45ee48b21ee6cb1116091713a95ed52e70c539.png",
    "bytes": 4873729,
+   "sha256": "f9202c7cb2ca0e0d94426e74d8b473994f228a56b6a6a29a3942cf6d0d9480ad",
    "kind": "data",
    "halve": false,
    "normal": false
   },
   {
    "names": [
-    "cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png"
+    "cdn/value.b6f18732a58deda23dca9542897e1d83f3a6260cbf4caf49a735541225200088.png.pbr.json basecolor"
    ],
-   "at": "media/f7ac7ee19833db7a501036f9.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png",
-   "bytes": 3129457,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json roughness"
-   ],
-   "at": "media/f87cd280e08902f25fd8ffcf.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/bfc7a2a35530ba1b6b50f0bae7139a2717d344a0406f71e2e041329b72bbc7d7.png",
-   "bytes": 510347,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30.png"
-   ],
-   "at": "media/fa61c16bf958f10b4abea5f5.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.903567e3c593323d9f0fb98c9571c87bfb8ee72b2e90824eaebd90bac98e2e30.png",
-   "bytes": 4298025,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.722336c57439ceab9defe80119858f4c7c677e0ca4edc6962dcd199ec434cd15.png.pbr.json height"
-   ],
-   "at": "media/fb0eac0f8c8aea795e0d368a.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/bc540c61b16863b0f975ebf41229673616c52553e2398f1a31116c3ecc292fb0.png",
-   "bytes": 156898,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.d398abc6f311684bf4a985e13e5a924a70be73f49e5f728e47b652a94041e137.png.pbr.json metalness"
-   ],
-   "at": "media/fd88c5ee060725c732ca4e93.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/94773ed310b7dda09d8463ed9cd518f47bf37deeb2b9059ac7e2c2753f7aa089.png",
-   "bytes": 14121,
-   "kind": "data",
-   "halve": true,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/value.80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457.png"
-   ],
-   "at": "media/feac921e2eec7169410d12fe.png",
-   "from": "https://www.spawn.co/core/_/cdn/value.80d122ee6ba3ce78f10f84e50296d64b7fabf9daa2738b36c05163cc1fb92457.png",
-   "bytes": 1949907,
-   "kind": "data",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
-    "cdn/texture-walnut.png.pbr.json height"
-   ],
-   "at": "media/ff0e7a4a3ee9d29f4592c11e.png",
-   "from": "https://spawnfile.io/dev/magic-assets/v5/values/4335cf7505bdc4be0afe0e71729988da91ee52f46194c1467a0d0deb8792bd8e.png",
-   "bytes": 391654,
-   "kind": "data",
+   "at": "media/fc703dbc54468cae28fb949a.png",
+   "from": "https://spawnfile.io/dev/magic-assets/v5/values/fc703dbc54468cae28fb949a65a7fff97fb596c75bf2cd0da75c760bd16071da.png",
+   "bytes": 1228209,
+   "sha256": "fc703dbc54468cae28fb949a65a7fff97fb596c75bf2cd0da75c760bd16071da",
+   "kind": "colour",
    "halve": true,
    "normal": false
   }

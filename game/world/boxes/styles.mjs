@@ -218,7 +218,19 @@ function lays(d, lacks, holes) {
   }
 }
 const TL = store(LAY_WORDS), TI = store(INK_WORDS);
-const hash = (u, n) => { let h = 0x811c9dc5; for (let i = 0; i < n; i++) h = Math.imul(h ^ u[i], 0x01000193); return h >>> 0; };
+
+function hash(u, n) {
+  let a = 0x811c9dc5, b = a, c = a, d = a, i=0;
+  const m = 16777619;
+  for (; i+4<=n; i+=4) {
+    a=Math.imul(a^u[i],m); b=Math.imul(b^u[i+1],m);
+    c=Math.imul(c^u[i+2],m); d=Math.imul(d^u[i+3],m);
+  }
+  a ^= a>>>16; b ^= b>>>16; c ^= c>>>16; d ^= d>>>16;
+  let v = Math.imul(Math.imul(Math.imul(a,m)^b,m)^c,m)^d;
+  for (; i<n; i++) v=Math.imul(v^u[i],m);
+  return v>>>0;
+}
 
 
 const GIVEN = [0, 1].map((where) => EVERY.filter((p) => p.where === where && p.inherits).flatMap((p) => Array.from({ length: p.wide }, (_, i) => p.w + i))), INH_LINE = GIVEN[0].length + GIVEN[1].length, INH_CASTS = INH_LINE + 2, INH_VARS = INH_LINE + 3, INH_WORDS = INH_LINE + 4;
@@ -553,7 +565,7 @@ const PLANS = [], FULL = -1, spare = [], KEYS = [], parts = (sid) => { const key
 
 function holey(val, into) { if (!Array.isArray(val)) { if (val !== null && typeof val === "object") for (const k in val) holey(val[k], into); return; } if (val[0] === HOLE) { if (!into.includes(val[1])) into.push(val[1]); return; } for (let i = 0; i < val.length; i++) holey(val[i], into); }
 
-const PLAIN = EVERY.map((p) => ((p.how === "L" || p.how === "N" || p.how === "T") && !/^(font-size|font-weight|line-height|letter-spacing|border-(top|right|bottom|left)-width)$/.test(p.name) && p.starts !== null ? (p.name === "scale" ? 2 : p.y !== 0 ? p.y - p.w + 2 : p.wide) : 0));
+const PLAIN = EVERY.map((p) => ("LNTC".includes(p.how) && !p.inherits && p.name !== "text-decoration-color" && !/^border-(top|right|bottom|left)-width$/.test(p.name) && p.starts !== null ? (p.name === "scale" ? 2 : p.y !== 0 ? p.y - p.w + 2 : p.wide) : 0));
 export function owns() {
   const sid = spare.length ? spare.pop() : S.n++, lay = (LAY.n ||= 1), ink = (INKS.n ||= 1);
   if (S.own[sid] !== 1) { $z(LAY.n += $adds(1)); $z(INKS.n += $adds(1)); room(LAY, (lay + 1) * LAY_WORDS); room(INKS, (ink + 1) * INK_WORDS); S.lay[sid] = lay; S.ink[sid] = ink; }
@@ -598,8 +610,8 @@ export function values(sid, holes, up, which = -1) {
   }
   
   if (inked) {
-    const was = INKS.u[io + INK_BITS], bits = bitsOf(INKS.f, INKS.u, io) | (was & PLACES);
-    if (bits !== was) { late.wrote?.(sid); if (((bits ^ was) & ~(BIT_TURNS | BIT_FADES)) !== 0) r |= INK | UNDER; if (((bits ^ was) & (BIT_TURNS | BIT_FADES | BIT_SHAPED | BIT_CASTS)) !== 0) r |= ORDER; if (((bits ^ was) & BIT_TURNS) !== 0) r |= PLACED; INKS.u[io + INK_BITS] = bits; }
+    const was = INKS.u[io + INK_BITS], bits = bitsOf(INKS.f, INKS.u, io) | (was & PLACES), wasP = INKS.u[io + INK_PARTS], parts = partsOf(INKS.f, INKS.u, io);
+    if (bits !== was || parts !== wasP) { late.wrote?.(sid); r |= heads(was, bits, wasP, parts); INKS.u[io + INK_BITS] = bits; INKS.u[io + INK_PARTS] = parts; }
   }
   return r;
 }
@@ -746,7 +758,7 @@ function cascade(shapes, up, holes, lacks, into = 0) {
   const vs = own ?? OVER;
   if (into !== 0) {
     let plan = marked ? FULL : [0]; const marks = [];
-    if (plan !== FULL) for (let k = 0; k < many; k++) { const i = LISTED[k], val = VAL[i]; marks.length = 0; holey(val, marks); if (marks.length === 0) continue; let mask = 0; for (const h of marks) mask |= h < 31 ? 1 << h : -1; if (i >= EVERY.length || PLAIN[i] === 0) plan[0] |= mask; else plan.push(i, val, mask); }
+    if (plan !== FULL) for (let k = 0; k < many; k++) { const i = LISTED[k], val = VAL[i]; marks.length = 0; holey(val, marks); if (marks.length === 0) continue; let mask = 0; for (const h of marks) mask |= h < 31 ? 1 << h : -1; if (i >= EVERY.length || PLAIN[i] === 0 || (EVERY[i].how === "C" && (!(val[0] >= 0) || (EVERY[i].w === GROUND && TI.u[FILTER] !== 0)))) plan[0] |= mask; else plan.push(i, val, mask); }
     return lies(into, TL.u, 0, TI.u, 0, inh, vs, plan);
   }
   const lay = keep(LAY, TL, LAY_WORDS, 0), ink = keep(INKS, TI, INK_WORDS, 1), key = varsOf === 0 ? lay * 0x4000000 + ink : lay + ":" + ink + ":" + varsOf; let sid = stylesAt.get(key);

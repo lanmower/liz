@@ -1,11 +1,15 @@
-import{canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{gpu}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./light.js";$run.rule=3;const $s0=$site("light/light.js",123,0),$s1=$site("light/light.js",124,1),$s2=$site("light/light.js",125,2),$s3=$site("light/light.js",164,3),$s4=$site("light/light.js",164,4),$s5=$site("light/light.js",164,5),$s6=$site("light/light.js",164,6),$s7=$site("light/light.js",328,7),$s8=$site("light/light.js",330,8),$s9=$site("light/light.js",331,9),$s10=$site("light/light.js",334,10),$s11=$site("light/light.js",335,11),$s12=$site("light/light.js",336,12),$s13=$site("light/light.js",337,13),$s14=$site("light/light.js",338,14),$s15=$site("light/light.js",352,15);
+import{canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{gpu}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./light.js";$run.rule=3;const $s0=$site("light/light.js",199,0),$s1=$site("light/light.js",200,1),$s2=$site("light/light.js",201,2),$s3=$site("light/light.js",234,3),$s4=$site("light/light.js",236,4),$s5=$site("light/light.js",236,5),$s6=$site("light/light.js",236,6),$s7=$site("light/light.js",236,7),$s8=$site("light/light.js",423,8),$s9=$site("light/light.js",425,9),$s10=$site("light/light.js",426,10),$s11=$site("light/light.js",429,11),$s12=$site("light/light.js",430,12),$s13=$site("light/light.js",431,13),$s14=$site("light/light.js",432,14),$s15=$site("light/light.js",433,15),$s16=$site("light/light.js",447,16);
+
 
 
 import { eye, focusPlace, seconds } from "../lib/eye.mjs";
 import { boxOf, lensOf } from "../lib/lens.mjs";
 import { sentence } from "../lib/sentence.mjs";
+import { shaped } from "../lib/shaped.mjs";
 import "../frame/surfaces.js";
-import { DISC8, WEIGHTS, GUARD, resolution, phase, directory, pool, mark, allocate, imageOf, gridOf, column, line, publish, pageText } from "./pages.mjs";
+import "../fog/before.js";
+import { DISC8, WEIGHTS } from "./filter.js";
+import { GUARD, resolution, phase, directory, pool, mark, allocate, imageOf, gridOf, column, line, publish, pageText } from "./pages.mjs";
 import { receivers } from "./receivers.js";
 import { DISC } from "./skies.js";
 import { DEEP, MOVES, FOOT, ABOVE, SQUARE, OVER_PX, WIDES, OVER, OVER_MORE, inDepth, squareText, restsText, partsText } from "./stirred.js";
@@ -19,40 +23,38 @@ const SKY_SPREAD = 0.2;
 
 
 
-
-
-const SINGLE = 1, RATIO = 4, SIDE = Object.freeze([24, 96, SQUARE, 1536]), PX = 1024, OVER_SIDE = Object.freeze(SIDE.slice(0, OVERS)), MSIDE = Object.freeze([SIDE[0] / 8, SIDE[0] / 2, SIDE[1] / 2, SIDE[2] / 2, SIDE[0] / 2]), MPX = [1024, 1024, 1024, 512, OVER_PX];
+const RATIO = 4, SIDE = Object.freeze([24, 96, SQUARE, 1536]), PX = 1024, OVER_SIDE = Object.freeze(SIDE.slice(0, OVERS)), MSIDE = Object.freeze([SIDE[0] / 8, SIDE[0] / 2, SIDE[1] / 2, SIDE[2] / 2, SIDE[0] / 2]);
 
 
 
-const STEP = 0.75, LAST = SIDE[LEVELS - 1], TURNS = Math.floor(2 * Math.log2(LAST / SIDE[0] / 1.7 ** (LEVELS - 1))), sides = SIDE.slice(), leveled = { n: 0, only: -1, step: 1 };
+const STEP = 0.75, LAST = SIDE[LEVELS - 1], TURNS = Math.floor(2 * Math.log2(LAST / SIDE[0] / 1.7 ** (LEVELS - 1))), sides = SIDE.slice(), leveled = { n: 0, only: Infinity, step: 1 };
 let rung = 0, room = 0;
 const nextWidth = (now, need) => need > now + STEP || need < now - STEP ? Math.max(0, Math.round(need)) : now;
-function levels(only) {const $r=$run.rule,$t=$run.thing;try{
+function levels(casting) {
+  
+  const only = casting ? -1 : Infinity;
+  if (only !== leveled.only) {
+    if (coming >= 0 || fading >= 0) parks();
+    leveled.only = only;
+    leveled.n++; by[0] = NaN;
+  }
+  if (!casting) return;
   const h = canvas.height;
   if (!(h > 0)) return;
   const focus = tall(eye.ahead) / h;
   const outer = nextWidth(room, 2 * Math.log2(Math.max(1, focus * Math.hypot(h, canvas.width) / (LAST * INSIDE))));
   const inner = Math.min(TURNS + outer, nextWidth(rung, 2 * Math.log2(Math.max(1, PX * 4 * focus / SIDE[0]))));
-  if (outer === room && inner === rung && only === leveled.only) return;
-  
-  
-  $run.rule=2;if (only !== leveled.only) {
-    if (coming >= 0 || fading >= 0) parks();
-    suns[lies[SINGLE]].light.cascade.space = NOWHERE;
-  }
-  
-  leveled.only = only; leveled.step = only < 0 ? 1 : PX / PX2;
+  if (outer === room && inner === rung) return;
   room = outer; rung = inner;
   const first = SIDE[0] * 2 ** (rung / 2);
   const up = (LAST * 2 ** (room / 2) / first) ** (1 / (LEVELS - 1));
-  for (let k = 0; k < LEVELS; k++) sides[k] = Math.fround(first * up ** k / leveled.step);
-  leveled.n++; by[0] = NaN;;$run.rule=$r;
-}finally{$run.rule=$r;$run.thing=$t}}
+  for (let k = 0; k < LEVELS; k++) sides[k] = Math.fround(first * up ** k);
+  leveled.n++; by[0] = NaN;
+}
 const sunWide = (k) => suns[lies[k]]?.light?.cascade?.wide || sides[k], moveWide = (k) => (k ? sunWide(k - 1) / 2 : sunWide(0) / 8);
 const EDGE = SIDE.map((side) => side / PX / 2);
 
-const SIDE2 = Object.freeze([SIDE[1] / 2, SIDE[2] / 2]), PX2 = 512, MPX2 = 256, square = (px) => Object.freeze([px, px]), RES = Object.freeze([square(PX), square(PX2)]), MRES = [...MPX.map(square), square(MPX2)];
+const SIDE2 = Object.freeze([SIDE[1] / 2, SIDE[2] / 2]), PX2 = 512, MPX2 = 256;
 
 
 
@@ -65,7 +67,7 @@ const LIFT = 2;
 const HOLD = 0.125, SLIDE = 1 / 16, SOON = HOLD - 0.02, INSIDE = 0.36, BAND = 0.04, MHOLD = 1 / 64, MINSIDE = 0.5 - 2.5 * MHOLD;
 
 
-const MHOLE = 2 * ((MINSIDE / RATIO - 12 / MPX[3]) / Math.SQRT2 - MHOLD);
+const MHOLE = 2 * ((MINSIDE / RATIO - 12 / PX) / Math.SQRT2 - MHOLD);
 
 
 
@@ -86,8 +88,8 @@ const FOOT_BLOCKS = 64, BESIDE = FOOT_BLOCKS / 4, LEAN = 0.4, DARK = 0.75, FOOT_
 const FOOT_DEEP = 64, FOOT_HIGH = 0.25, BLOCK_PX = 128, SLANT = 0.6, SKY_TURN = 0.02;
 
 
-const OVER_SIDE2 = OVER_SIDE[1], TAPS = 4, DIRECT_SKY = SIDE2[1];
-const overWide = (k) => leveled.only >= 0 ? DIRECT_SKY : k < OVERS ? OVER_SIDE[k] : OVER_SIDE2;
+const OVER_SIDE2 = OVER_SIDE[1], TAPS = 4, BORDER = (TAPS + 0.5) / PX2;
+const overWide = (k) => k < OVERS ? OVER_SIDE[k] : OVER_SIDE2;
 export const skyEdge = [...SIDE.map((w, k) => k < OVERS ? w / (2 * OVER_PX) : Infinity), OVER_SIDE2 / (2 * OVER_PX)];
 const discOf = (reach) => 4 * reach * reach / Math.PI, DISC_12 = discOf(4 * OVER_SIDE[OVERS - 1] / OVER_PX);
 const wideX = (k) => WIDES.slice(0, k).reduce((x, w) => x + w[1], OVERS * BLOCK_PX);
@@ -102,10 +104,84 @@ const NOWHERE = 2147483000, CLOSED = Object.freeze([0, 0, 0, 0]);
 
 const FLAT_PX = 512, WALK = 64, SINK = 0.8;
 export const FLAT_SAMPLES = FLAT_PX * (SHADES + SKIES + 1);
-export const listed = ["fogHides_", "castShadow", "openAt", "sunlight", "sunReach", "sunReaches", "ambient", "occlusion", "faceNormal", "facing_", "faced_", "soft_", "softly_", "softFill_", "opened_", "partTold", "skylight", "skyShare", "skyAbove", "lamplight", "reflection", "specular", "mirrorMet", "mirrorOver", "mirrorAir_", "lightAt", "lighted_", "specular_plainer", "lampSight_", "Lit", "lit", "pbr", "finish_", "sunDirection", "sunColor", "environment", "sky", "fogShadow", "cloudShadow", "cloudOver_", "fogSeen", "fogged", "skyPlain_", "lampsAt", "lampsLaid", "lampsGlint_", "lampsPlain_", "lampsRound", "flatLamp", "flatLit", "partOpen", "lightRow", "lightFlat", "lightBox", "eyeAt", "sunShade_", "keptOn_", "mirrorRound_", "lampsShow_", "partShut", "partFace", "partShade", "shadeNormal_", "Gathered_", "gathered_", "squaresAre_", "sunLifts_", "throughA", "throughB", "flatRow"];
+
+
+export const fieldSun = { beam: "sunBeam_", reach: "sunField_" };
+export const listed = ["castShadow", "openAt", "sunlight", "sunReach", fieldSun.beam, fieldSun.reach, "sunReaches", "ambient", "occlusion", "faceNormal", "facing_", "faced_", "soft_", "softly_", "softFill_", "opened_", "partTold", "skylight", "skyShare", "skyAbove", "lamplight", "reflection", "specular", "mirrorMet", "mirrorOver", "mirrorAir_", "lightAt", "lighted_", "specular_plainer", "lampSight_", "Lit", "lit", "pbr", "finish_", "sunDirection", "sunColor", "environment", "sky", "fogShadow", "cloudShadow", "skyPlain_", "lampsAt", "lampsLaid", "lampsGlint_", "lampsPlain_", "lampsRound", "flatLamp", "flatLit", "partOpen", "lightRow", "lightFlat", "lightBox", "eyeAt", "sunShade_", "keptOn_", "mirrorRound_", "lampsShow_", "partShut", "partFace", "partShade", "shadeNormal_", "Gathered_", "gathered_", "squaresAre_", "sunLifts_", "throughA", "throughB", "flatRow"];
+
+
+
+const roofGrid = new Uint32Array(64 * 64), corners = new Uint8Array(10 * 10);
+const roofDue = new Float64Array(64), roofAt = new Float32Array(4);
+let roofNews = 0, roofWork = false;
+$run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
+  const field = shaped.sdf;
+  if (!field?.news?.n || !lightNow[8] || !eye.space) return;
+  const { n, boxes, moved } = field.news;
+  const x = Math.round(focusPlace[1] / 16), z = Math.round(focusPlace[3] / 16);
+  
+  const y = Math.abs(focusPlace[2] - roofAt[1]) < 16 ? roofAt[1] : 16 * Math.round(focusPlace[2] / 16);
+  const dx = x - roofAt[0] / 16, dz = z - roofAt[2] / 16;
+  const reset = roofAt[3] !== eye.space || y !== roofAt[1] || Math.max(Math.abs(dx), Math.abs(dz)) >= 8;
+  if (reset || n - roofNews > moved.length || n < roofNews) {
+    if (reset) { roofGrid.fill(0); gpu.writeBuffer(roofGrid); }
+    roofNews = n;
+    
+    for (let i = 0; i < 64; i++) if (reset || !roofDue[i]) roofDue[i] = n + 1;
+    roofWork = true;
+  }
+  if (dx || dz || reset) {
+    roofAt[0] = 16 * x; roofAt[1] = y; roofAt[2] = 16 * z; roofAt[3] = eye.space;
+    gpu.writeBuffer(roofAt);
+  }
+  
+  while (roofNews < n) {
+    const q = roofNews++ % moved.length, o = 8 * q;
+    if (moved[q] || boxes[o] !== eye.space || boxes[o + 2] > y + 32 || boxes[o + 5] < y - 32) continue;
+    const u0 = Math.max(x - 4, Math.ceil((boxes[o + 1] - 17) / 16)), u1 = Math.min(x + 3, Math.floor((boxes[o + 4] + 1) / 16));
+    const v0 = Math.max(z - 4, Math.ceil((boxes[o + 3] - 17) / 16)), v1 = Math.min(z + 3, Math.floor((boxes[o + 6] + 1) / 16));
+    for (let v = v0; v <= v1; v++) for (let u = u0; u <= u1; u++) {
+      roofDue[(u & 7) + 8 * (v & 7)] ||= n + 1;
+      roofWork = true;
+    }
+  }
+  if (!dx && !dz && !roofWork) return;
+
+  
+  
+  let first = Infinity, tile, loX, loZ;
+  for (let v = -4; v < 4; v++) for (let u = -4; u < 4; u++) {
+    const i = ((x + u) & 7) + 8 * ((z + v) & 7);
+    if (!reset && (Math.abs(dx + u + 0.5) > 4 || Math.abs(dz + v + 0.5) > 4)) {
+      roofGrid.fill(0, i * 64, (i + 1) * 64);
+      gpu.writeBuffer(roofGrid, i * 64, 64);
+      roofDue[i] = n + 1;
+    }
+    if (!roofDue[i]) continue;
+    const rank = 64 * roofDue[i] + (u + 0.5) ** 2 + (v + 0.5) ** 2;
+    if (rank < first) { first = rank; tile = i; loX = (x + u) * 16; loZ = (z + v) * 16; }
+  }
+  roofWork = first < Infinity;
+  if (!roofWork) return;
+  roofDue[tile] = 0;
+  
+  
+  $run.rule=2;for (let v = 0, i = 0; v < 10; v++) for (let u = 0; u < 10; u++, i++) {
+    const t = field.raymarch(eye.space, loX + 2 * u - 1, y + 32, loZ + 2 * v - 1, 0, -1, 0, 64, 0, true);
+    corners[i] = Math.min(255, Math.round((64 - t) * 4));
+  }
+  for (let v = 0; v < 9; v++) for (let i = 10 * v; i < 10 * v + 9; i++)
+    corners[i] = Math.min(corners[i], corners[i + 1], corners[i + 10], corners[i + 11]);
+  let dirty = false;
+  for (let v = 0, i = tile * 64; v < 8; v++) for (let j = 10 * v; j < 10 * v + 8; j++, i++) {
+    const h = (corners[j] | corners[j + 1] << 8 | corners[j + 10] << 16 | corners[j + 11] << 24) >>> 0;
+    if (roofGrid[i] !== h) { roofGrid[i] = h; dirty = true; }
+  }
+  if (dirty) gpu.writeBuffer(roofGrid, tile * 64, 64);;$run.rule=$r;
+}finally{$run.rule=$r;$run.thing=$t}});
 export const textures = {
   sunDepth: { format: "depth16unorm", size: [PX, PX] },   
-  sunMoving: { format: "depth16unorm", size: [MPX[0], MPX[0]] },
+  sunMoving: { format: "depth16unorm", size: [PX, PX] },
   overMoving: { format: "depth16unorm", size: [OVER_PX, OVER_PX] },
   overDepth: { format: "depth16unorm", size: [OVER_PX, OVER_PX] },
   overBlock: { format: "rgba16float", size: [FLAT_PX, BLOCK_PX] },
@@ -132,17 +208,12 @@ export const lightNow = new Float32Array(12), eyesNow = ringNow.subarray(0, FOLL
 
 
 const HERS = 12 * (LEVELS + MOVES) + 20, EYES = ((8192 / PX2) ** 2 - (LEVELS + 1) * (PX / PX2) ** 2) / 2, eyesSuns = new Float32Array(48 * EYES), flatWoke = new Uint32Array(1);
-export const skyNow = new Float32Array(8), buffers = { sunPages: sunPool.table, lightNow, skyNow, eyesSuns, flatWoke, flatDepth: () => 4 * FLAT_SAMPLES };
+export const skyNow = new Float32Array(8), buffers = { sunPages: sunPool.table, roofAt, roofGrid, lightNow, skyNow, eyesSuns, flatWoke, flatDepth: () => 4 * FLAT_SAMPLES };
 const inRoom = () => +!plane.flat, inStill = () => +(lightNow[3] === 0 && followed[0] === 1);
 
 const casterLine = () => plane.flat ? Infinity : shortLine();
-
-const sunPass = { label: "sun shadows", shader: "castShadow", target: "sunDepth", pipeline: { cullMode: "none" } };
 export const passes = [
-  { ...sunPass, camera: [cascades, "sunView"], moving: false, quicker: casterLine },
-  
-  
-  { ...sunPass, camera: [cascades, "directView"], pipeline: { ...sunPass.pipeline, depthBiasSlopeScale: 2 }, slower: casterLine },
+  { label: "sun shadows", quicker: casterLine, shader: "castShadow", target: "sunDepth", camera: [cascades, "sunView"], pipeline: { cullMode: "none" }, moving: false },
   { label: "sun shadows of what moves", quicker: casterLine, shader: "castShadow", target: "sunMoving", camera: [movings, "movingView"], pipeline: { cullMode: "none" }, moving: true },
   
   
@@ -160,12 +231,12 @@ export const passes = [
 
 
 
+const page1 = () => { mixed = true; return $spawnAt($s3, { "light/cascade": { px: 1, space: NOWHERE } }); };
 const movingLevel = (k) => k < ABOVE ? k : k + OVERS;
-const sun1 = (k) => { mixed = true; return k === LEVELS ? $spawnAt($s3, { "light/cascade": { space: NOWHERE, deep: DEEP } }) : $spawnAt($s4, { "light/cascade": { level: k < LEVELS ? k : k - 1, space: NOWHERE } }); }, moving1 = (k) => { mixed = true; return $spawnAt($s5, { "light/moving": { level: movingLevel(k), space: NOWHERE } }); }, over1 = (k) => { mixed = true; return $spawnAt($s6, { "light/over": { level: k, space: NOWHERE, deep: OVER + OVER_MORE } }); };
+const sun1 = (k) => { mixed = true; return k === LEVELS ? $spawnAt($s4, { "light/cascade": { space: NOWHERE, deep: DEEP } }) : $spawnAt($s5, { "light/cascade": { level: k < LEVELS ? k : k - 1, space: NOWHERE } }); }, moving1 = (k) => { mixed = true; return $spawnAt($s6, { "light/moving": { level: movingLevel(k), space: NOWHERE } }); }, over1 = (k) => { mixed = true; return $spawnAt($s7, { "light/over": { level: k, space: NOWHERE, deep: OVER + OVER_MORE } }); };
 
 
 const suns = [], moves = [], tops = []; let mixed = true;
-
 
 
 const COMES = [8, 16, 32, 32], lies = [0, 1, 2, 3, LEVELS], T0 = new Float64Array(8); let coming = -1, left = 0, over = 0, fading = -1, faded = 0, pitch0 = 0, yaw0 = 0;
@@ -180,12 +251,31 @@ function sorts(list, set, anew) {
 }
 function sorted() {
   const a = sorts(suns, cascades, (t, k) => { const c = t.light.cascade; c.level = k < LEVELS ? k : k - 1; c.space = NOWHERE; c.wide = 0; c.deep = k === LEVELS ? DEEP : 0; c.frames = 0; if (k <= LEVELS) lies[k] = k; coming = fading = -1; });
-  const b = sorts(moves, movings, (t, k) => { const c = t.light.moving; c.level = movingLevel(k); c.space = NOWHERE; c.wide = c.deep = 0; }), d = sorts(tops, overs, (t, k) => { const o = t.light.over; o.level = k; o.space = NOWHERE; o.deep = 0; });
+  const b = sorts(moves, movings, (t, k) => { const c = t.light.moving; c.level = movingLevel(k); c.space = NOWHERE; c.wide = c.deep = c.px = c.omit = 0; }), d = sorts(tops, overs, (t, k) => { const o = t.light.over; o.level = k; o.space = NOWHERE; o.deep = 0; });
   indices.clear();
   let slot = 0;
   for (const t of cascades) indices.set(t, slot++);
   mixed = !(a && b && d) || refinements.some(t => !indices.has(t));
+  routeViews();
   revision = -1; by[9] = NaN;
+}
+function routeViews() {
+  
+  
+  const sun = ~(plane.sunLevels ?? -1) & ((1 << LEVELS) - 1);
+  const move = ~(plane.movingLevels ?? -1) & ((1 << ABOVE) - 1);
+  if ((coming >= 0 && (sun >> coming & 1)) || (fading >= 0 && (sun >> fading & 1))) parks();
+  waiting &= ~sun;
+  for (let i = 0; i < ABOVE; i++) {
+    const c = moves[i].light.moving;
+    c.omit = move;
+    if (move >> i & 1) { c.space = NOWHERE; c.deep = 0; rooms[i] = Infinity; }
+  }
+  for (let i = 0; i < suns.length; i++) {
+    const c = suns[i].light.cascade;
+    c.omitted = i <= LEVELS && !!(sun >> lies.indexOf(i) & 1);
+    if (c.omitted) { c.space = NOWHERE; c.deep = c.wide = 0; }
+  }
 }
 const parks = () => { const c = suns[lies[LEVELS]].light.cascade; coming = fading = -1; c.space = NOWHERE; c.frames = 0; };
 
@@ -200,7 +290,10 @@ function made() {
 
 
 const ROLL = Math.PI / 4, EIGHTH = Math.SQRT1_2, AXES = new Float64Array(9);
+let axesPitch, axesYaw, axesAbove;
 function axes(pitch, yaw, above) {
+  if (pitch === axesPitch && yaw === axesYaw && above === axesAbove) return;
+  axesPitch = pitch; axesYaw = yaw; axesAbove = above;
   const cq = Math.cos(pitch), sq = Math.sin(pitch), cz = Math.cos(yaw), sz = Math.sin(yaw), c = above ? 1 : EIGHTH, s = above ? 0 : EIGHTH;
   AXES[0] = c * cz + s * sq * sz; AXES[1] = s * cq; AXES[2] = s * sq * cz - c * sz; AXES[3] = c * sq * sz - s * cz; AXES[4] = c * cq; AXES[5] = c * sq * cz + s * sz; AXES[6] = -cq * sz; AXES[7] = sq; AXES[8] = -cq * cz;
 }
@@ -210,13 +303,13 @@ const upon = (k, x, y, z) => x * AXES[k] + y * AXES[k + 1] + z * AXES[k + 2];
 
 
 
-const LEFT = HERS - 12; let rowLo, rowHi, slid = false; 
+const LEFT = HERS - 12; let rowLo, rowHi, slid = 0; 
 function markRows(o, n) { rowLo = Math.min(rowLo, o); rowHi = Math.max(rowHi, o + n); }
 function firstAt() { const o = 12 * (LEVELS + MOVES), by = Math.max(sunsNow[o + 1] / sunsNow[o], sunsNow[o + 2] / sunsNow[o + 1], sunsNow[o + 3] / sunsNow[o + 2]); if (!(by > 1)) return; if (sunsNow[o + 6] !== Math.fround(by)) { sunsNow[o + 6] = by; markRows(o + 6, 1); } }
 function rowed(to, o, wide, lies, c) {
   const { deep } = c;
   
-  if (deep === 0) { if (to[o] === 0 || to[o + 1] !== lies) { to[o] = 1; to[o + 1] = lies; to[o + 3] = 1e9; markRows(o, 4); } return; }
+  if (deep === 0) { if (to[o + 3] !== 1e9 || to[o + 1] !== lies) { to[o] = 1; to[o + 1] = lies; to[o + 3] = 1e9; markRows(o, 4); } return; }
   axes(c.pitch, c.yaw, false); ROWS[0] = AXES[0] / wide; ROWS[1] = lies; ROWS[2] = AXES[2] / wide; ROWS[3] = c.x; ROWS[7] = c.y; ROWS[11] = c.z; for (let k = 0; k < 3; k++) { ROWS[4 + k] = -AXES[3 + k] / wide; ROWS[8 + k] = AXES[6 + k] / deep; }
   if (lands(to, o, 12)) markRows(o, 12);
 }
@@ -226,32 +319,29 @@ function looks(c, roll, wide, px, out) {
   out.rotation.x = c.pitch; out.rotation.y = c.yaw; out.rotation.z = roll;
   out.fov = 0;
   out.size.x = wide; out.size.y = wide; out.size.z = c.deep;
-  out.resolution = px; if (c.space === NOWHERE) out.scissor = CLOSED;
+  out.resolution.x = out.resolution.y = px; if (c.space === NOWHERE) out.scissor = CLOSED;
 }
-const UNUSED = square(1);
-function directional(t, out, direct) {
+function emptyView(_t, out) { out.scissor = CLOSED; out.resolution.x = out.resolution.y = 1; }
+function directional(t, out) {
   const c = t.light.cascade, k = c.level;
-  looks(c, ROLL, c.wide || across(k, LEVELS, SIDE), RES[+(k >= LEVELS || direct)], out);
+  if (c.omitted) return emptyView(t, out);
+  looks(c, ROLL, c.wide || across(k, LEVELS, SIDE), c.px || (k >= LEVELS ? PX2 : PX), out);
   out.inner = -c.far; out.blur = k >= 3 ? 4 : k === 2 ? 3 : 2;
 }
 export function sunView(t, out) {
-  if (leveled.only >= 0) return directView(t, out);
-  if (refinements.includes(t)) return pageView(t, out);
-  directional(t, out, false);
+  if (t.light.cascade.px) return pageView(t, out);
+  directional(t, out);
   out.frames = t.light.cascade.frames;
 }
 
-
-
-export function directView(t, out) {
-  out.frames = 0;
-  if (refinements.includes(t)) return pageView(t, out);
-  if (t === suns[lies[SINGLE]]) directional(t, out, true);
-  else if (t === suns[lies[SINGLE + 1]]) overView(tops[SINGLE], out);
-  else { out.scissor = CLOSED; out.resolution = UNUSED; }
+export function movingView(t, out) {
+  const c = t.light.moving, k = c.level;
+  if (c.omit >> k & 1) return emptyView(t, out);
+  const wide = c.wide || (MSIDE[k] ?? SIDE2[k & 1]);
+  looks(c, k === FOOT ? 0 : ROLL, wide, c.px || (k < MOVES ? PX : k === FOOT ? OVER_PX : MPX2), out);
+  if (k > 1 && k < MOVES - (c.deep === 1)) out.inner = (c.omit >> (k - 1) & 1) ? 0 : MHOLE * wide;
+  if (k > 0 && k <= FOOT) out.blur = 4;
 }
-
-export function movingView(t, out) { const c = t.light.moving, k = c.level, wide = c.wide || (MSIDE[k] ?? SIDE2[k & 1]); looks(c, k === FOOT ? 0 : ROLL, wide, MRES[Math.min(k, ABOVE)], out); if (k > 1 && k < MOVES - (c.deep === 1)) out.inner = MHOLE * wide; if (k > 0 && k <= FOOT) out.blur = 4; }
 export function overView(t, out) {
   const o = t.light.over, k = o.level;
   out.at.space = o.space; out.at.x = o.x; out.at.y = o.y + OVER_MORE / 2; out.at.z = o.z;
@@ -259,7 +349,6 @@ export function overView(t, out) {
   out.fov = 0;
   out.size.x = out.size.y = overWide(k);
   out.size.z = o.deep;
-  if (leveled.only >= 0) out.resolution = RES[1];
   out.blur = 6; if (o.space === NOWHERE) out.scissor = CLOSED;
 }
 const ROWS = new Float32Array(12), next = new Float32Array(12), far = new Float32Array(farNow.length), kept = [NaN, 0];
@@ -282,7 +371,8 @@ function lays(focus, flat, now, turned, busy, hold, parts, slid, above) {
   const off = Math.max(Math.abs(eu - cu), Math.abs(ev - cv)), on = Math.abs(ew - cw), most = near ? side * ALONG : deep * 0.2, far = off > side * hold || (flat ? ew !== cw : on > most);
   if (!far) box[3] = Math.min(box[3], side * hold - off, flat ? box[3] : most - on);
   if (T0[0] !== space) now = true;
-  if (!now && (busy || !(turned || far))) return false;
+  if (!now && !(turned || far)) return false;
+  if (!now && busy) { deferred = true; return false; }
   const step = side / parts, along = near ? step : deep / 16, from = now || flat ? 0 : 1, lies = !(far || from === 0), au = Math.abs(eu - cu) / hold, av = Math.abs(ev - cv) / hold, aw = (on * side) / most, way = !slid || now || turned || flat ? -1 : au >= av && au >= aw ? 0 : av >= aw ? 1 : 2, to = (k, e, c, step) => (lies || (way >= 0 && way !== k) ? c : from * c + Math.round((e - from * c) / step) * step), u = to(0, eu, cu, step), v = to(1, ev, cv, step), w = flat ? ew : to(2, ew, cw, along) + down;
   T0[0] = space; for (let k = 0; k < 3; k++) T0[1 + k] = u * AXES[k] + v * AXES[3 + k] + w * AXES[6 + k];
   return true;
@@ -310,7 +400,7 @@ function spans() {
   }
   return Math.min(2 * most, SIDE[LEVELS - 1]);
 }
-let twice = false, lead = 0;
+let twice = false, lead = 0, advanced = false, deferred = false, waiting = 0;
 
 
 const by = new Float64Array(18 + 4 * EYES).fill(NaN), box = new Float64Array(7), rooms = new Float64Array(MOVES), eyed = new Float64Array(4 * (OVERS + EYES)).fill(NaN); let same = false, whole = false;
@@ -320,36 +410,41 @@ const metBy = new Float64Array(4).fill(NaN); let walked = 0;
 function roomy() { for (let k = 0; k < MOVES; k++) if (!(walked < rooms[k])) return false; return box[5] < box[4]; }
 
 
-const lit = new Float32Array(8); let pitch = -1, yaw = 0, stirs = false, woke;
-plane.casters = passes.slice(0, 2);
-{ made(); $run.rule=2;const ear = on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
-  $run.rule=2;if (woke === undefined) { woke = false; woken(plane, "flat"); woken(plane, "atlas"); woken(shone, "to"); woken(through, "of"); woken(dear, "benchmark"); woken(floored, "pixels"); for (const k in redo) woken(redo, k); eye.lit = () => {const $r=$run.rule,$t=$run.thing;try{ $run.rule=2;woke = ear.wake();;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}}; }
+const lit = new Float32Array(8); let pitch = -1, yaw = 0, stirs = false, woke, drawer;;$run.rule=3; eye.lit = () => {const $r=$run.rule,$t=$run.thing;try{ $run.rule=2;if (woke !== undefined) woke = drawer.wake();;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}};
+
+
+plane.casters = [passes[0], { ran: false }];
+
+{ made(); $run.rule=2;const ear = drawer = on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
+  if (woke === undefined) { woke = false; woken(plane, "flat"); woken(plane, "atlas"); woken(plane, "sunLevels", true); woken(plane, "movingLevels", true); woken(shone, "to"); woken(through, "of"); woken(dear, "benchmark"); woken(floored, "pixels"); for (const k in redo) woken(redo, k); }
   
-  let ended = false;;$run.rule=$r; for (const t of $goneAt($s7, "light/cascade")) {let $g0=$run.rule=$runs($run.thing=t);if (again(suns, t, sun1)) ended = true; else again(refinements, t, sun1);;};$run.rule=$r;$run.thing=$t;
+  if (!suns[LEVELS]) { for (let k = 0; k <= LEVELS; k++) lies[k] = k; coming = fading = -1; if (!suns.length) made(); }
+  
+  let ended = false; for (const t of $goneAt($s8, "light/cascade")) {let $g0=$run.rule=$runs($run.thing=t);if (again(suns, t, sun1)) ended = true; else again(refinements, t, page1);;};$run.rule=$r;$run.thing=$t;
   if (ended && suns[lies[LEVELS]]) parks();
-  for (const t of $goneAt($s8, "light/moving")) {let $g1=$run.rule=$runs($run.thing=t);again(moves, t, moving1);;};$run.rule=$r;$run.thing=$t;
-  for (const t of $goneAt($s9, "light/over")) {let $g2=$run.rule=$runs($run.thing=t);again(tops, t, over1);;};$run.rule=$r;$run.thing=$t;
+  for (const t of $goneAt($s9, "light/moving")) {let $g1=$run.rule=$runs($run.thing=t);again(moves, t, moving1);;};$run.rule=$r;$run.thing=$t;
+  for (const t of $goneAt($s10, "light/over")) {let $g2=$run.rule=$runs($run.thing=t);again(tops, t, over1);;};$run.rule=$r;$run.thing=$t;
   if (mixed) sorted();
   const { space } = eye, flat = plane.flat, given = affords(), open = given === false ? OVERS : +(shone.to !== null), lone = seconds.length === 0, plain = !flat && through.of === null;
-  for (const s of $changedAt($s10, 0, "light/sun", "rotation")) stirs = true;
-  for (const s of $changedAt($s11, 0, "light/sun", "color")) stirs = true;
-  for (const s of $goneAt($s12, "light/sun")) stirs = true;
-  for (const s of $goneAt($s13, "rotation")) if (s.light?.sun !== undefined) stirs = true;
-  for (const s of $goneAt($s14, "color")) if (s.light?.sun !== undefined) stirs = true;
-  $run.rule=2;if (space !== 0 && given !== undefined) levels(flat || given ? -1 : SINGLE);
+  for (const s of $changedAt($s11, 0, "light/sun", "rotation")) stirs = true;
+  for (const s of $changedAt($s12, 0, "light/sun", "color")) stirs = true;
+  for (const s of $goneAt($s13, "light/sun")) stirs = true;
+  for (const s of $goneAt($s14, "rotation")) if (s.light?.sun !== undefined) stirs = true;
+  for (const s of $goneAt($s15, "color")) if (s.light?.sun !== undefined) stirs = true;
+  if (space !== 0) {$run.rule=2;levels(flat || given === true);;$run.rule=$r;}
   same = true;
   
   
   held(12, +given); held(0, space === 0 ? NaN : focusPlace[0]); held(9, open); held(17, seconds.length);
   for (let e = 0; e < seconds.length; e++) { const f = seconds[e].focus, o = 4 * (seconds[e].n + OVERS - 1); if (!(followed[3] === tops.length - OVERS && f[0] === eyed[o] && Math.hypot(f[1] - eyed[o + 1], f[2] - eyed[o + 2], f[3] - eyed[o + 3]) < box[4])) same = false; }
-  return asked(space, flat, open, lone, plain);
+  $run.rule=2;return asked(space, flat, open, lone, plain);
 }finally{$run.rule=$r;$run.thing=$t}});
-  const woken = (o, k, v = o[k]) => Object.defineProperty(o, k, { configurable: true, get: () => v, set: (x) => {const $r=$run.rule,$t=$run.thing;try{ if (v !== x) { v = x; by[9] = NaN; $run.rule=2;ear.wake();;$run.rule=$r; } }finally{$run.rule=$r;$run.thing=$t}} });;$run.rule=3; }
+  const woken = (o, k, slots = false, v = o[k]) => Object.defineProperty(o, k, { configurable: true, get: () => v, set: (x) => {const $r=$run.rule,$t=$run.thing;try{ if (v !== x) { v = x; if (slots) mixed = true; by[9] = NaN; $run.rule=2;ear.wake();;$run.rule=$r; } }finally{$run.rule=$r;$run.thing=$t}} });;$run.rule=3; }
 function asked(space, flat, open, lone, plain) {const $r=$run.rule,$t=$run.thing;try{
   $run.rule=2;if (!same || !plain || stirs) {
   if (stirs) {
     let many = 0; pitch = -1; yaw = lit[4] = lit[5] = lit[6] = 0;
-    for (const s of $havingAt($s15, "light/sun", "rotation")) { many++; pitch = s.rotation.x; yaw = s.rotation.y; linear(lit, 4, s.color, s.light.sun.intensity); lit[7] = s.light.sun.angle; }
+    for (const s of $havingAt($s16, "light/sun", "rotation")) { many++; pitch = s.rotation.x; yaw = s.rotation.y; linear(lit, 4, s.color, s.light.sun.intensity); lit[7] = s.light.sun.angle; }
     
     const cp = Math.cos(pitch); lit[0] = cp * Math.sin(yaw); lit[1] = -Math.sin(pitch); lit[2] = cp * Math.cos(yaw);
     if (many > 1 && !twice) Promise.reject(sentence("light-suns", new Error("light: one sun per world. only the last light/sun shines. for fill use light/lamp with at and castShadow:false")));
@@ -394,10 +489,10 @@ function asked(space, flat, open, lone, plain) {const $r=$run.rule,$t=$run.thing
   if ((same && coming < 0 && !mixed && roomy()) || canvas.getContext === undefined) return plain && lone && !stirs && woke && "loop";
   
   
-  const night = !flat && (Number.isNaN(by[12]) || Math.max(next[4], next[5], next[6]) === 0), dark = night || (!flat && !by[12]), count = Math.max(LEVELS, suns.length - 1), all = count + tops.length;
-  sunLaid(flat, night, open, count, all); if (!(same && dark)) movingLaid(flat, dark, to);
+  const dark = !flat && (!by[12] || Math.max(next[4], next[5], next[6]) === 0), count = Math.max(LEVELS, suns.length - 1), all = count + tops.length;
+  sunLaid(flat, dark, open, count, all); if (!(same && dark)) movingLaid(flat, dark, to);
   
-  const block = MSIDE[FOOT] / FOOT_BLOCKS, on = (i) => Math.round(focusPlace[i] / block) * block; setAt(moves[FOOT].light.moving, flat || !by[12] ? NOWHERE : focusPlace[0], FOOT_DEEP, -DOWN, on(1), on(2), on(3)); box[5] = walked = 0;
+  const block = MSIDE[FOOT] / FOOT_BLOCKS, on = (i) => Math.round(focusPlace[i] / block) * block; if (!(moves[FOOT].light.moving.omit >> FOOT & 1)) setAt(moves[FOOT].light.moving, flat || !by[12] ? NOWHERE : focusPlace[0], FOOT_DEEP, -DOWN, on(1), on(2), on(3)); box[5] = walked = 0;
   if (same && roomy()) return;
   rowsSaid(flat);;$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
@@ -413,32 +508,41 @@ function sunLaid(flat, dark, open, count, all) {
   if (coming >= 0 && --left !== 0) suns[lies[LEVELS]].light.cascade.frames = left;
   else if (coming >= 0) { const on = coming, was = lies[on]; lies[on] = lies[LEVELS]; lies[LEVELS] = was; suns[lies[on]].light.cascade.frames = 0; same = false; coming = -1; if (over > 0) { fading = on; faded = 0; } else parks(); }
   whole = !same;
+  
+  
+  if (advanced) { same = false; advanced = false; }
   for (let n = 0, on, laid, from = lead, moved = false; n < all; box[4] = Math.min(box[4], by[18 + on] = laid ? 0 : box[3]), n++) {
     on = n < count ? (from + n) % count : n; const k = on - count; laid = false;
-    if (same && (box[3] = by[18 + on] - box[5]) > 0) continue;
+    
+    
+    const held = on < LEVELS ? !(waiting & (1 << on)) : k >= 0 && k < OVERS;
+    if ((same || (!whole && held)) && (box[3] = by[18 + on] - box[5]) > 0) continue;
     box[3] = Infinity;
     if (k < 0) {
-      const own = on < LEVELS, t = suns[own ? lies[on] : on + 1], c = t.light.cascade, focus = dark || (leveled.only >= 0 && on !== leveled.only) ? null : own ? focusPlace : flat ? null : second(1 + ((on - LEVELS) >> 1));
+      const own = on < LEVELS, t = suns[own ? lies[on] : on + 1], c = t.light.cascade, focus = dark ? null : own ? focusPlace : flat ? null : second(1 + ((on - LEVELS) >> 1));
+      if (c.omitted) continue;
       if (focus === null) { if (c.space !== NOWHERE) c.space = NOWHERE; if (own && (coming >= 0 || fading >= 0)) { parks(); box[4] = NaN; } continue; }
       
-      const wide = box[0] = across(on, LEVELS, sides), deep = box[1] = flat ? 1 : Math.max(DEEP, wide) + (redo[Math.min(on, LEVELS)] & 1) * AGAIN, other = Math.abs(c.deep - deep) > AGAIN, up = box[2] = flat || on >= LEVELS - 2 ? deep / 2 : Math.min(DEEP / 2, Math.max(NEAR * wide, NARROW * (sides[1] / sides[0]) * wide / PX / next[7]) + (INSIDE + ALONG) * wide), reach = 2 * up < deep ? 2 * up : 0; box[6] = flat || on !== LEVELS - 1 ? 0 : AMID;
-      const dy = yawBy(yaw - c.yaw), off = Math.hypot(c.pitch - pitch, dy * cp), aside = PX * up / wide, old = Math.max(OLD, Math.min(AGED, next[7] / 2 * aside)) / aside, share = (2 * old) / (LEVELS + 2), comes = Math.max(1, Math.min(COMES[Math.min(on, LEVELS - 1)], Math.floor(share / 2 / turn))), late = off + comes * turn > 2 * old, turned = flat ? c.pitch !== 0 || c.yaw !== 0 : off > old;
-      takes(c, c.pitch, c.yaw);
+      takes(c, c.pitch, c.yaw); const was = c.deep;
+      const wide = box[0] = across(on, LEVELS, sides), deep = box[1] = flat ? 1 : Math.max(DEEP, wide) + (redo[Math.min(on, LEVELS)] & 1) * AGAIN, other = Math.abs(was - deep) > AGAIN, up = box[2] = flat || on >= LEVELS - 2 ? deep / 2 : Math.min(DEEP / 2, Math.max(NEAR * wide, NARROW * (sides[1] / sides[0]) * wide / PX / next[7]) + (INSIDE + ALONG) * wide), reach = 2 * up < deep ? 2 * up : 0; box[6] = flat || on !== LEVELS - 1 ? 0 : AMID;
+      const dy = yawBy(yaw - T0[7]), off = Math.hypot(T0[6] - pitch, dy * cp), aside = PX * up / wide, old = Math.max(OLD, Math.min(AGED, next[7] / 2 * aside)) / aside, share = (2 * old) / (LEVELS + 2), comes = Math.max(1, Math.min(COMES[Math.min(on, LEVELS - 1)], Math.floor(share / 2 / turn))), late = off + comes * turn > 2 * old, turned = flat ? T0[6] !== 0 || T0[7] !== 0 : off > old;
       if (flat) T0[4] = T0[5] = 0; else if (turned) { T0[4] = pitch; T0[5] = yaw; }
-      const resized = own && !flat && c.deep !== 0 && c.wide !== wide;
-      const leapt = own && !flat && c.deep !== 0 && past(focus, resized ? c.wide || wide : wide, resized ? HOLD : 0.5);
-      const stands = own && !flat && by[12] && c.deep !== 0 && c.space === focus[0] && !leapt, waits = stands && ((turned && !late) || resized);
+      const resized = own && !flat && was !== 0 && c.wide !== wide;
+      const leapt = own && !flat && was !== 0 && past(focus, resized ? c.wide || wide : wide, resized ? HOLD : 0.5);
+      deferred = false;
+      const stands = own && !flat && by[12] && was !== 0 && T0[0] === focus[0] && !leapt, waits = stands && ((turned && !late) || resized);
       
       if (waits && !moved && coming < 0 && (suns[LEVELS] ??= sun1(LEVELS)) && !mixed) {
         const mix = turned ? Math.max(share / 2, share - comes * turn) : 0;
         if (turned) { const go = (old - mix) / off; T0[4] += (T0[4] - T0[6]) * go; T0[5] += dy * go; } else if (resized) { T0[4] = pitch; T0[5] = yaw; }
         if (!lays(focus, false, other || resized, fading < 0, false, SOON, 16, false, false)) { T0[4] = T0[6]; T0[5] = T0[7]; } else { const s = suns[lies[LEVELS]].light.cascade; s.level = on; s.frames = comes; puts(s); s.deep = deep; s.pitch = +T0[4]; s.yaw = +T0[5]; s.wide = wide; s.far = reach; coming = on; fading = -1; left = comes; over = mix; laid = true; }
       } else if (waits) { T0[4] = T0[6]; T0[5] = T0[7]; }
-      if (!laid && (!resized || !stands) && (laid = lays(focus, flat, !stands && (other || leapt || resized), (turned && !waits) || other, moved, SLIDE, 16, true, false))) { puts(c); c.deep = deep; c.pitch = +T0[4]; c.yaw = +T0[5]; c.level = on; c.frames = 0; c.far = reach; slid = true; if (own) c.wide = wide; if (fading === on || (coming === on && !waits)) parks(); }
+      if (!laid && (!resized || !stands) && (laid = lays(focus, flat, !stands && (other || leapt || resized), (turned && !waits) || other, moved, SLIDE, 16, true, false))) { puts(c); c.deep = deep; c.pitch = +T0[4]; c.yaw = +T0[5]; c.level = on; c.frames = 0; c.far = reach; if (own) { if (c.wide !== wide) { c.wide = wide; whole = true; } slid |= 1 << on; } if (fading === on || (coming === on && !waits)) parks(); }
+      if (own) waiting = turned || resized || deferred ? waiting | (1 << on) : waiting & ~(1 << on);
       if (resized && !laid) box[3] = 0;
-      if (!resized && c.deep !== deep) { c.deep = deep; laid = slid = true; }
+      if (!resized && was !== deep) { c.deep = deep; laid = true; if (own) slid |= 1 << on; }
     } else {
-      const t = tops[k], o = t.light.over, focus = flat || (leveled.only >= 0 ? k !== leveled.only : !by[12] || k < open) ? null : k < OVERS ? focusPlace : second(k - OVERS + 1);
+      const t = tops[k], o = t.light.over, focus = flat || !by[12] || k < open ? null : k < OVERS ? focusPlace : second(k - OVERS + 1);
       if (focus === null) { if (o.space !== NOWHERE) o.space = NOWHERE; eyed[4 * k] = NaN; continue; }
       for (let i = 0; i < 4; i++) eyed[4 * k + i] = focus[i];
       const deep = OVER + OVER_MORE + ((redo[k < OVERS ? k : LEVELS] >> 1) & 1) * AGAIN;
@@ -447,7 +551,7 @@ function sunLaid(flat, dark, open, count, all) {
       if ((laid = lays(focus, false, false, false, false, SLIDE, 16, true, true))) puts(o);
       if (o.deep !== deep) { o.deep = deep; laid = true; }
     }
-    if (laid) { same = false; if (k < 0) { if (coming !== on) box[4] = NaN; if (!moved) { moved = true; lead = on + 1; } } }
+    if (laid) { same = false; if (k < 0) { if (coming !== on) advanced = true; if (!moved) { moved = true; lead = on + 1; } } }
   }
 }
 
@@ -461,10 +565,10 @@ function setAt(c, space, deep, pitch, x, y, z) {
 function movingLaid(flat, dark, to) {
   for (let i = 0; i < 4; i++) metBy[i] = to[i];
   for (let level = 0; level < (same ? MOVES : moves.length); level++) {
-    if (same && (rooms[level] -= walked) > 0) continue;
+    if (!whole && level < MOVES && (rooms[level] -= walked) > 0) continue;
     const t = moves[level], c = t.light.moving, own = level < MOVES, was = c.deep;
+    if (level === FOOT || (c.omit >> level & 1)) continue;
     takes(c, c.pitch, c.yaw);
-    if (level === FOOT) continue;
     const focus = dark ? null : own ? to : flat ? null : second(1 + ((level - ABOVE) >> 1));
     if (focus === null) { if (T0[0] !== NOWHERE) c.space = NOWHERE; rooms[level] = Infinity; continue; }
     const deep = flat ? 1 : level ? DEEP : MDEEP;
@@ -482,35 +586,32 @@ function movingLaid(flat, dark, to) {
 
 let revision = -1;
 const anchor = new Float64Array(LEVELS * 2);
-const crops = {};
 function pageView(t, out) {
-  const i = refinements.indexOf(t), c = t.light.cascade, px = sunPool.px;
-  if (!sunPool.keys[i] || c.space === NOWHERE) { out.scissor = CLOSED; out.resolution = UNUSED; return; }
-  directional(t, out, false);
+  const c = t.light.cascade;
+  if (c.space === NOWHERE) return emptyView(t, out);
+  directional(t, out);
   
   
-  const edge = (c.px - px) / 2;
-  const crop = crops[c.px] ??= { size: square(c.px), cut: [edge, edge, px, px] };
-  out.resolution = crop.size; out.scissor = crop.cut;
+  out.scissor.x = out.scissor.y = (c.px - c.crop) / 2;
+  out.scissor.width = out.scissor.height = c.crop;
 }
 
 
 $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
-  const only = leveled.only, base = only < 0 ? PX : PX2, p = sunPool;
-  const active = eye.space !== 0 && !plane.flat && (passes[0].ran || passes[1].ran) && Math.max(lightNow[4], lightNow[5], lightNow[6]) > 0;
+  const p = sunPool;
+  const active = eye.space !== 0 && !plane.flat && passes[0].ran && Math.max(lightNow[4], lightNow[5], lightNow[6]) > 0;
   $run.rule=2;receivers.sun = active;
   if ((!active && !refinements.length) || (revision === receivers.version && !mixed && active === (p.px > 0))) return;
   revision = receivers.version;
   
   
   
-  const moving = active && only < 0 ? receivers.px * Math.sqrt(receivers.limit) : 0;
+  const moving = active ? receivers.px * Math.sqrt(receivers.limit) : 0;
   for (let k = 1; k <= 2; k++) {
     const c = moves[k]?.light?.moving;
-    if (!c) continue;
-    const side = resolution(c.px, Math.max(MPX[k], moving / k), 4096);
+    if (!c || (c.omit >> k & 1)) continue;
+    const side = resolution(c.px, Math.max(PX, moving / k), 4096);
     if (c.px === side) continue;
-    MRES[k] = square(side);
     c.px = side;
     const o = LEFT - 5 + k;
     sunsNow[o] = 1 / side;
@@ -521,7 +622,6 @@ $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
   if (active && receivers.space === eye.space) {
     let hi = -1;
     for (let k = 0; k < LEVELS; k++) {
-      if (only >= 0 && k !== only) continue;
       const c = suns[lies[k]].light.cascade, w = c.wide;
       if (!(w > 0 && c.space === eye.space)) continue;
       axes(c.pitch, c.yaw, false);
@@ -530,15 +630,13 @@ $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
       const lo = hi; hi = Math.max(lo, (INSIDE * w) ** 2);
       for (let j = 4; j < end; j += 4) {
         const pixel = points[j + 3];
-        if (!(pixel > 0 && w > base * pixel)) continue;
+        if (!(pixel > 0 && w > PX * pixel)) continue;
         const u = points[j], v = points[j + 1], z = points[j + 2];
-        if (only < 0) {
-          const far = (u - focusPlace[1]) ** 2 + (v - focusPlace[2]) ** 2 + (z - focusPlace[3]) ** 2;
-          if (far <= lo || far >= ((INSIDE - BAND) * w) ** 2) continue;
-        }
+        const far = (u - focusPlace[1]) ** 2 + (v - focusPlace[2]) ** 2 + (z - focusPlace[3]) ** 2;
+        if (far <= lo || far >= ((INSIDE - BAND) * w) ** 2) continue;
         const a = upon(0, u, v, z) / w, b = -upon(3, u, v, z) / w;
         if (Math.abs(a - x) >= 0.5 || Math.abs(b - y) >= 0.5) continue;
-        mark(p, k, a - Math.floor(a), b - Math.floor(b), w / pixel, base);
+        mark(p, k, a - Math.floor(a), b - Math.floor(b), w / pixel, PX);
       }
     }
   }
@@ -552,7 +650,7 @@ $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
       publish(p, i, -1); continue;
     }
     const k = imageOf(key), n = gridOf(key), root = suns[lies[k]].light.cascade, w = root.wide;
-    const t = refinements[i] ??= sun1(k), c = t.light.cascade;
+    const t = refinements[i] ??= page1(), c = t.light.cascade;
     axes(root.pitch, root.yaw, false);
     const x = (column(key, n) + 0.5) / n, y = (line(key, n) + 0.5) / n;
     const u = (x + Math.round(anchor[2 * k] - x)) * w;
@@ -568,6 +666,7 @@ $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
     }
     
     const size = n * (p.px - 2 * GUARD);
+    if (c.crop !== p.px) c.crop = p.px;
     if (c.px !== size) c.px = size;
     if (c.deep !== root.deep) c.deep = root.deep;
     if (c.wide !== w) c.wide = w;
@@ -584,10 +683,10 @@ $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
   if (words) gpu.writeBuffer(p.table, 0, words);;$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}});
 function rowsSaid(flat) {
-  rowLo = HERS; rowHi = 0; const all = whole || slid || box[4] !== box[4]; slid = false;
-  if (all) revision = -1;
+  rowLo = HERS; rowHi = 0; const changed = whole || box[4] !== box[4] ? -1 : slid; slid = 0;
+  if (changed) revision = -1;
   for (let k = 0; k < MOVES; k++) if (whole || !(rooms[k] > 0)) rowed(sunsNow, 12 * (LEVELS + k), moveWide(k), k, moves[k].light.moving);
-  for (let k = all ? 0 : LEVELS; k < LEVELS; k++) { const c = suns[lies[k]].light.cascade, wide = c.wide || sides[k]; rowed(sunsNow, 12 * k, wide, tile(lies[k]), c); { const o = 12 * (LEVELS + MOVES) + k; if (sunsNow[o] !== Math.fround(wide)) { sunsNow[o] = wide; markRows(o, 1); } } }
+  for (let k = 0; k < LEVELS; k++) if (changed & (1 << k)) { const c = suns[lies[k]].light.cascade, wide = c.wide || sides[k]; rowed(sunsNow, 12 * k, wide, tile(lies[k]), c); { const o = 12 * (LEVELS + MOVES) + k; if (sunsNow[o] !== Math.fround(wide)) { sunsNow[o] = wide; markRows(o, 1); } } }
   firstAt();
   
   
@@ -622,18 +721,24 @@ fn ${name}Texel(k: u32) -> f32 { return ${name}Side(k) * ${name}Share_(k); }
 
 
 
+
+
+
+
+
+
 const AT = [..."fghi"].flatMap((v) => [..."xyzw"].map((c) => v + "." + c)), four = (n) => (n > 4 ? `mat${n / 4}x4f` : "vec4f"), reads = (of, w, n) => AT.slice(0, n).map((p, i) => `let ${of[0]}${i} = ${of}InRead(${w}, ${p}); `).join(""), read = (c, n) => `${four(n)}(${AT.slice(0, n).map((p, i) => c + i)})`;
 const LAID = "let a = sunLine_(o); let b = sunLine_(o + 1u); let c = sunLine_(o + 2u); let d = at - vec3f(a.w, b.w, c.w);", laid = (v) => `vec3f(dot(a.xz, ${v}.xz) - b.y * ${v}.y, dot(b.xyz, ${v}), dot(c.xyz, ${v}))`;
 const inText = (of, tex, row, leaves, n, shy, deep, name = `${of}In`) => `var<private> ${name}View_: vec2f; var<private> ${name}Walk_: array<mat3x2f, ${n}>; var<private> ${name}Now_: mat3x2f;
 fn ${name}(at: vec3f, k: u32) -> vec4f {
   let o = ${row}(k); ${LAID}
-  let t = 0.5 + ${laid("d")}; let view = ${tex}_camera[sunLies_(a.y)].viewport; ${name}View_ = view.zw;
-  ${leaves ? "sunUV_ = t.xy; sunSlot_ = sunLies_(a.y);" : ""}
+  let t = 0.5 + ${laid("d")}; let view = ${tex}_camera[u32(a.y)].viewport; ${name}View_ = view.zw;
+  ${leaves ? "sunUV_ = t.xy; sunSlot_ = u32(a.y);" : ""}
   return vec4f(view.xy + t.xy * view.zw, min(t.z, 1.0), select(0.5 - max(abs(t.x - 0.5), abs(t.y - 0.5)), 0.0, t.z <= 0.0));
 }
 fn ${name}Walk(at: vec3f, way: vec2f) { for (var k = 0u; k < ${n}u; k++) {
   // (a way along a side meets it nowhere near)
-  let o = ${row}(k); ${LAID} let t = 0.5 + ${laid("d")}.xy; let m = ${laid("vec3f(way, 0.0)")}.xy; let i = 1.0 / select(m, vec2f(1e-9), abs(m) < vec2f(1e-9)); let on = (0.5 - t) * i; let off = abs(0.496 * i); let l = on - off; let h = on + off; let view = ${tex}_camera[sunLies_(a.y)].viewport;
+  let o = ${row}(k); ${LAID} let t = 0.5 + ${laid("d")}.xy; let m = ${laid("vec3f(way, 0.0)")}.xy; let i = 1.0 / select(m, vec2f(1e-9), abs(m) < vec2f(1e-9)); let on = (0.5 - t) * i; let off = abs(0.496 * i); let l = on - off; let h = on + off; let view = ${tex}_camera[u32(a.y)].viewport;
   ${name}Walk_[k] = mat3x2f(view.xy + t * view.zw, m * view.zw, vec2f(max(l.x, l.y), min(h.x, h.y)));
 } }
 fn ${name}Read(w: mat3x2f, far: f32) -> f32 { return textureSampleCompareLevel(${tex}, shadowSampler, w[0] + w[1] * far, 0.9995); }
@@ -653,17 +758,16 @@ fn ${name}Rise(k: u32, side: f32, normal: vec3f) -> vec2f { return ${name}Aside(
 fn ${name}Gaps(nigh: vec4f, t: vec2f, k: u32, rise: vec2f, lean: vec2f${leaves ? ", share: f32" : ""}) -> vec4f {
   let r = rise * ${leaves ? "share" : "movingShare_(k)"}; let up = dot(rise, lean) - dot(r, t); return (nigh - max(vec4f(r.y, r.x + r.y, r.x, 0.0) + up, vec4f(0.0))) * ${deep} - ${shy};
 }
-fn ${name}Tap(v: vec2f, q: mat3x2f, e: vec3f) -> f32 { return textureSampleCompareLevel(${tex}, shadowSampler, q[0] + v * q[1], e.x - clamp(e.y + dot(q[2], v), 0.0, e.z)); }
 fn ${name}Disc(${FACE}, k: u32, side: f32, reach: f32, gap: f32, past: f32${leaves ? ", fine: bool" : ""}) -> f32 {
   let n = clamp(dot(normal, lightNow.toSun), 0.05, 1.0); let lift = (0.6 + 1.6 * (1.0 - n)) / n * side * ${of}Share_(k); let face = clamp(0.5 * gap - sqrt(1.0 - n * n) / n * reach, 0.0, lift); let before = max(face, past);
-  ${leaves ? "let left = sunLeft_(k); var all = 0.0; for (var q = 0u; q <= u32(left > 0.0); q++) { sunOld_ = q == 1u; " : "var all = 1.0; {"} let p = ${name}(at + normal * ((lift - face) * n), k); var sum = 8.0; if (p.w > 0.0) {
+  ${leaves ? "let left = sunLeft_(k); var all = 0.0; for (var q = 0u; q <= u32(left > 0.0); q++) { sunOld_ = q == 1u; " : "var all = 1.0; {"} let p = ${name}(at + normal * ((lift - face) * n), k); var sum = 1.0; if (p.w > 0.0) {
     let d = reach / side; let lean = ${name}Aside(k, lightNow.toSun) * gap; let rise = ${name}Rise(k, side, normal);
     var center = p.xy + ${name}View_ * lean; var scale = ${name}View_;
     ${leaves ? `if fine { let page = sunPage_(sunUV_ + lean, sunSlot_, d);
     if page.w > 0.0 { center = page.xy; scale = 1.0 / (page.z * vec2f(textureDimensions(sunDepth))); } }` : ""}
     let q = mat3x2f(center, scale * d, rise * d); let e = vec3f(p.z - (${shy} + before) / ${deep}, dot(rise, lean), max(0.5 * gap - before, 0.0) / ${deep});
-    sum = ${DISC8.map((v) => `${name}Tap(${v}, q, e)`).join(" + ")};
-  } ${leaves ? "all += sum * 0.125 * select(1.0 - left, left, sunOld_); } sunOld_ = false;" : "all = sum * 0.125; }"}
+    sum = solarDisc_(${tex}, q, e, gap / ${deep});
+  } ${leaves ? "all += sum * select(1.0 - left, left, sunOld_); } sunOld_ = false;" : "all = sum; }"}
   return all;
 }
 fn ${name}Reads(at: vec3f, k: u32) -> vec2f {
@@ -815,7 +919,7 @@ export const shader = `
 struct LightNow { toSun: vec3f, flat: f32, sun: vec3f, sunAngle: f32, roofed: f32 }
 var<uniform> lightNow: LightNow;
 var<uniform> ringNow: array<vec4f, ${WORDS / 4}>;
-var<uniform> skySH: array<vec4f, 3>;
+var<uniform> skySH: array<vec4f, 4>;
 fn most4_(v: vec4f) -> f32 { return max(max(v.x, v.y), max(v.z, v.w)); }
 fn lightBox(l: i32) -> vec4f { return ringNow[${BOXES / 4} + l]; }
 fn lightRow(i: u32) -> vec4f { return ringNow[i]; }
@@ -825,7 +929,7 @@ ${sideText("sun", LEVELS, (k) => `rowSide_(${k})`, exact(1 / PX), PX2)}${sideTex
 fn moverScale_(k: u32) -> f32 {
   let s = ringNow[${(SUNS + LEFT) / 4 - 1}u].xy;
   let inner = select(s.x, s.y, k == 2u);
-  return select(select(${exact(1 / MPX[0])}, inner, k > 0u && inner > 0.0), ${exact(1 / MPX[3])}, k >= 3u);
+  return select(${exact(1 / PX)}, inner, (k == 1u || k == 2u) && inner > 0.0);
 }
 fn sunDirection() -> vec3f { return lightNow.toSun; }
 fn sunColor() -> vec3f { return lightNow.sun; }
@@ -880,7 +984,7 @@ ${skyText("skyShare", `let z = overAt(p.z); var top = skyTop_(r, z); if (r.a > 1
 fn movingWide_(at: vec3f, far: f32) -> f32 { let a = sunLine_(${3 * LEVELS}u); let b = sunLine_(${3 * LEVELS + 1}u); let d = at - vec3f(a.w, b.w, sunLine_(${3 * LEVELS + 2}u).w); return select(0.125 * rowSide_(0u) * length(vec2f(dot(a.xz, d.xz) - b.y * d.y, dot(b.xyz, d))), far, far > ${MINSIDE / 2} * rowSide_(2u)); }
 fn movingFirst(far: f32) -> u32 { let s = ${MINSIDE / 2} * ringNow[${SUNS / 4 + 3 * (LEVELS + MOVES)}u]; return u32(far > 0.25 * s.x) + u32(far > s.x) + u32(far > s.y) + u32(far > s.z); }
 fn rowSide_(k: u32) -> f32 { return ringNow[${SUNS / 4 + 3 * (LEVELS + MOVES)}u][k]; } fn sunRatio() -> f32 { return ringNow[${SUNS / 4 + 3 * (LEVELS + MOVES) + 1}u].z; } fn sunFirst(far: f32) -> u32 { let s = ${INSIDE} * ringNow[${SUNS / 4 + 3 * (LEVELS + MOVES)}u]; return u32(far > s.x) + u32(far > s.y) + u32(far > s.z) + u32(far > s.w); }
-// sunLeft_: how much of a level is still of the picture it leaves (light.js fading), sunOld_: whether that is read. sunRow_, movingRow_: where the rows a level is read by begin; sunLine_: one of them. sunLies_: which picture a row says it lies in
+// sunLeft_: how much of a level is still of the picture it leaves (light.js fading), sunOld_: whether that is read. sunRow_, movingRow_: where the rows a level is read by begin; sunLine_: one of them.
 var<private> sunOld_: bool;
 // sunLifts_: how many meters toward the sun a surface is kept from shading itself: LIFT texels of its level, from one level to the next as they are handed on; past the last, where no picture stands, more than anything is tall. What knows its own depth toward the sun (lib/geometry's crowns) shades itself by that much
 fn sunLifts_(at: vec3f) -> f32 {
@@ -915,6 +1019,24 @@ fn sunCompare_(p: vec4f, bias: f32) -> f32 {
   }
   return open;
 }
+// The two sun projections share their blocker search and filter.
+fn solarDisc_(depths: texture_depth_2d, q: mat3x2f, e: vec3f, gap: f32) -> f32 {
+  let size = vec2f(textureDimensions(depths));
+  // Subtexel and contact footprints only need the original disc.
+  let strata = select(1u, clamp(u32(lightRow(${FOLLOWED / 4}u).y), 1u, 4u), q[1].x * size.x > 2.0 && !lightFlat());
+  var ends = vec2f(gap);
+  if strata > 1u {
+    let ring = array<vec2f,8>(${DISC8.join(",")});
+    for (var j = 0u; j < 8u; j++) {
+      let v = ring[j];
+      let h = e.x - textureLoad(depths, vec2i((q[0] + q[1]*v)*size), 0);
+      if h > max(0.0, e.y + dot(q[2],v)) {
+        ends = vec2f(min(ends.x, h), max(ends.y, h));
+      }
+    }
+  }
+  return depthTrace_(depths, q[0], q[1], e.x, vec4f(q[2],e.yz), ends, 0.0, strata, e.x, vec4f(q[0], q[1]));
+}
 ${inText("sun", "sunDepth", "sunRow_", true, LEVELS, exact(SHY), "sunDeep_(k)")}// (how far before a place what moves must stand to shade it, meters: a texel, and on a person, whose picture may be cast by a coarser form than the eye's, two. No more than what stands has)
 fn movingShy_(k: u32) -> f32 { return min(select(1.0, 2.0, partTold > 0.0) * movingTexel(k), ${SHY}); }
 fn movingDeep_(k: u32) -> f32 { return select(${DEEP}.0, ${MDEEP}.0, k == 0u); }
@@ -943,15 +1065,23 @@ fn sunSeen_(c: u32) -> f32 { let seen = max(${NEAR}, ${exact(NARROW / 2 / PX)} *
 fn sunBehind_(seen: vec2f) -> f32 { return smoothstep(0.5, 1.0, seen.x / max(seen.x + seen.y, 0.0001)) * min(4.0 * seen.x, 1.0); }
 // what moves, in one level, by a search and the disc, each where what stands has its own (up): none read where no depth searched is nearer the sun
 // THE SEARCH IS AS WIDE AS THE DISC: the sixteen texels round a place, each by its share of a square three texels wide and by how far before the place it stands (counted whole or not at all, a neck's shade ended at the picture's own texels, with hard edges).
-// Searching only the four round it cuts the disc off at their sides: steps of the picture's texels. A line a texel wide is a third of the square: met whole, and as faint as it is thin. ON A PERSON THE SQUARE ITSELF IS THE SHADE, from two fifths of it on: a wire, now one texel wide and now two,
-// laid a zigzag on the cheek behind a pair of glasses, and a disc, laid by how far off its few texels' mean stands, went to and fro with it: a jaw's shade on a neck had teeth of a texel.
+// On soft materials use the footprint itself. Cubic coverage keeps
+// a wire one texel wide faint (1/27 across three texels) and full
+// shade opaque. A hard onset outlined the texel steps under a fold.
 // On the ground keep the footprint that hides the texels round feet, 1.6 of the full picture's texels. Measuring it in the reduced picture doubled its width there
 // and washed out the shade of what moved. As for what stands, the disc is at least LEAST across in the picture it reads.
 // asked_: half the meters across the square of the glass one ask answers for (gathersAt_: a stored depth is the camera's deep_ over the meters; nought: a place's own). THE DISC IS NO NARROWER THAN ITS SQUARE, AND AS DARK AS THE NARROW ONE WAS: on a phone held sideways a square of a town seen from above is 30 cm, and legs 10 cm wide fell between two asks: a trunk's shade lay by itself, off the feet.
 var<private> asked_: f32;
 // movingMet_: of one gather's four, how much of the square they fill, in texels, and that times the meters they stand off (s: how far the place lies from the first of them, texels)
 fn movingMet_(near: vec4f, s: vec2f, m: u32, rise: vec2f, shy: f32) -> vec2f {
-  let gap = movingInGaps(near, s, m, rise, vec2f(0.0)); let a = clamp(vec4f(2.0 - s, 1.0 + s), vec4f(0.0), vec4f(1.0)); let met = a.xzzx * a.wwyy * smoothstep(vec4f(0.0), vec4f(shy), gap); return vec2f(dot(met, vec4f(1.0)), dot(met, gap));
+  let gap = movingInGaps(near, s, m, rise, vec2f(0.0)); let a = clamp(vec4f(2.0 - s, 1.0 + s), vec4f(0.0), vec4f(1.0)); var w = a;
+  if (partTold > 0.0) {
+    // Integrate the four depths with a continuous first derivative.
+    // Weights on each axis sum to three at every subtexel offset.
+    let d = abs(vec4f(s, s - 1.0));
+    w = 0.75 * select(2.0 - d * d, a * a, d >= vec4f(1.0));
+  }
+  let met = w.xzzx * w.wwyy * smoothstep(vec4f(0.0), vec4f(shy), gap); return vec2f(dot(met, vec4f(1.0)), dot(met, gap));
 }
 // A PERSON IS READ 12 MM OFF THEIR OWN FACE: who stands is seen to breathe by up to a centimeter, and their shade keeps still (motion/breath.js avatarBreathes), so now and then a bare shoulder lay under its own and was patched by it. Off the face and not up the sun's way, along which that centimeter is three where the sun grazes
 fn sunMoves(${FACE}, up: vec3f, m: u32) -> f32 {
@@ -960,10 +1090,22 @@ fn sunMoves(${FACE}, up: vec3f, m: u32) -> f32 {
   let px = vec2f(textureDimensions(sunMoving)); let o = vec2f(1.0, -1.0);
   ${["yy", "xy", "yx", "xx"].map((v, i) => `let n${i} = p.z - textureGather(sunMoving, nearestSampler, p.xy + o.${v} / px);`).join(" ")}
   if (all(max(max(n0, n1), max(n2, n3)) < vec4f(shy / movingDeep_(m)))) { return 1.0; }
-  let t = fract(p.xy * px + ${GATHERS}); let rise = movingInRise(m, side, normal);
+  let t = fract(p.xy * px + ${GATHERS}); var rise = movingInRise(m, side, normal);
+  // A soft surface curves away under a fold. Extrapolating its
+  // tangent by many texels at grazing angles cuts wedges in the shade.
+  if (partTold > 0.0) { rise *= saturate(dot(normal, lightNow.toSun)); }
   let met = ${["yy", "xy", "yx", "xx"].map((v, i) => `movingMet_(n${i}, t - o.${v}, m, rise, shy)`).join(" + ")}; if (met.x <= 0.0) { return 1.0; }
-  if (partTold > 0.0) { return 1.0 - smoothstep(0.4, 1.0, met.x / 9.0); }
-  let mean = met.y / met.x; let most = ${WIDE / 2}.0 * texel; let own = clamp(0.5 * lightNow.sunAngle * mean, max(1.6 * min(share, ${exact(1 / MPX[0])}) * side, ${LEAST / 2} * texel), most); let reach = clamp(asked_, own, most);
+  if (partTold > 0.0) {
+    // At contact the material already shades the crease. In a
+    // moving depth map a fold thinner than the filter footprint
+    // alternates between one blocker and none as the camera turns.
+    // Fade in the cast shadow over the depth of that footprint.
+    let cover = met.x / 9.0;
+    let scatter = 3.0 * (shy + 0.012) * takes_();
+    let covered = saturate(cover) * smoothstep(0.0, 3.0 * met.x * scatter, met.y);
+    return 1.0 - covered * covered * covered;
+  }
+  let mean = met.y / met.x; let most = ${WIDE / 2}.0 * texel; let own = clamp(0.5 * lightNow.sunAngle * mean, max(1.6 * min(share, ${exact(1 / PX)}) * side, ${LEAST / 2} * texel), most); let reach = clamp(asked_, own, most);
   // The blocker search already integrates a three-texel square. Reuse it for contact shadows
   // until the penumbra exceeds the radius of the disc of equal area.
   let radius = reach / texel;
@@ -1069,9 +1211,12 @@ fn sunShades(${FACE}) -> f32 {
   return lit;
 }
 fn sunReaches(at: vec3f) -> f32 {
+  if (lightNow.roofed > 0.5) { return sunReaches_plainer(at); }
+  return sunAt_(at);
+}
+fn sunAt_(at: vec3f) -> f32 {
   if (!sunIs_()) { return 0.0; }
   if (lightNow.flat > 0.5) { return flatFrom(0, at.xy); }
-  if (lightNow.roofed > 0.5) { return sunReaches_plainer(at); }
   let far = distance(at, followedAt()); var k = sunFirst(far); var up = 0u; var m = movingFirst(movingWide_(at, far)); var mUp = 0u;
   if (!isEye) { let e = sunEye_(at); if (e == NOEYE_) { return 1.0; } if (e != 0u) { k = ${LEVELS - 2}u; up = 2u * e; m = ${MOVES - 2}u; mUp = up + ${ABOVE - MOVES}u; } }
   var lit = 1.0;
@@ -1082,7 +1227,16 @@ fn sunReaches(at: vec3f) -> f32 {
   return lit;
 }
 // (through the air too; a flat place is seen through none)
-fn sunReach(at: vec3f) -> f32 { let s = sunReaches(at); if (s <= 0.0 || lightNow.flat > 0.5) { return s; } return s * fogShadow(at); }
+fn sunReach(at: vec3f) -> f32 { return throughFog_(at, sunReaches(at)); }
+fn sunBeam_(at: vec3f) -> f32 {
+  if (sunReaches_said) { return sunReaches(at); }
+  return sunAt_(at);
+}
+fn sunField_(at: vec3f) -> f32 {
+  if (sunReach_said) { return sunReach(at); }
+  return throughFog_(at, sunBeam_(at));
+}
+fn throughFog_(at: vec3f, s: f32) -> f32 { if (s <= 0.0 || lightNow.flat > 0.5) { return s; } return s * fogShadow(at); }
 var<private> sunOf: f32;
 var<private> sunHas: vec4f;
 var<private> sunFaced: vec3f;
@@ -1190,7 +1344,6 @@ fn softly_(facing: f32) -> vec3f {
 fn softFill_(light: vec3f) -> vec3f { if (partTold <= 0.0) { return light; } let white = vec3f(dot(light, weighs)); let flesh = min(2.2 * goes_(), 1.0); let sent = mix(light, white, 0.66 * goes_()); return mix(sent, sent / (1.0 + 0.24 * (1.0 - flesh) * max(sent.r, max(sent.g, sent.b)) + mix(0.775, 1.2, flesh) * partLuma * mix(sent, white, flesh)), takes_()); }
 // WHO STANDS WITH THE SUN BEHIND THEM IS A ROUND SHAPE AND NOT A CUT ONE. What comes from all round is alike on a cheek and a brow, so a face it alone lights is flat. edged_: flesh that turns aside from the eye sends back less, and a little redder: the light that would come to the eye
 // there goes through more of it. rimmed_: a sun beyond them meets the edge of them at a glance and is sent on to the eye by it: a line of its light, wide on cloth's threads and fine on flesh, as strong on what is dark as on what is pale. Both are the eye's alone (no mirror's, no water's). eyeWay_: the way it looks to a place
-fn eyeWay_(at: vec3f) -> vec3f { return select(normalize(at - camera.at), camera.forward, camera.fov == 0.0); }
 fn edged_(${FACE}) -> vec3f {
   if (partTold <= 0.0 || !isEye) { return vec3f(1.0); } let off = 1.0 - min(abs(dot(normal, eyeWay_(at))), 1.0); if (partTold <= 0.25) { return vec3f(1.0 + select(0.0, 0.16, wove_()) * off * sqrt(off) / (partLuma + 0.02)); } return mix(vec3f(1.0), mix(vec3f(0.62), 0.72 * partGive, 0.15 + partLives), 1.1 * off * sqrt(off));
 }
@@ -1475,7 +1628,7 @@ fn gathered_(is: bool, at: vec3f, normal: vec3f, rough: f32, z: f32) -> Gathered
   // (the sun's shade first: no read of it holds the lamps' or the round's light)
   if (sunShade__asked) {
     let face = faced_(normal);
-    if (lightNow.flat < 0.5 && sunIs_() && dot(face, lightNow.toSun) > -reach_()) { sun = sunShades(at, face); if (sun > 0.0) { sun *= fogShadow(at) * cloudShadow(at); } }
+    if ((lightNow.flat < 0.5) & sunIs_() & (dot(face, lightNow.toSun) > -reach_())) { sun = sunShades(at, face); if (sun > 0.0) { sun *= fogShadow(at) * cloudShadow(at); } }
   }
   let way = mirrorWay(at, normal);
   var gloss = 0u;
@@ -1683,12 +1836,7 @@ fn skyPlain_(direction: vec3f) -> vec3f {
 }
 fn environment(direction: vec3f) -> vec3f { return sky(direction); }
 fn fogShadow(at: vec3f) -> f32 { return 1.0; }
-// (lib/clouds says these, and lib/fog the last)
 fn cloudShadow(at: vec3f) -> f32 { return 1.0; }
-fn cloudOver_(at: vec3f) -> vec4f { return vec4f(0.0); }
-fn fogSeen(at: vec3f) -> vec4f { return vec4f(0.0); }
-fn fogHides_(at: vec3f) -> f32 { return 1.0 - (1.0 - fogSeen(at).a) * (1.0 - cloudOver_(at).a); }
-fn fogged(color: vec3f, at: vec3f) -> vec3f { let c = cloudOver_(at); return color * (1.0 - c.a) + c.rgb; }
 // A FACE IN A WORLD WITH NO fn lit OF ITS OWN IS LIT BY THIS, and seen through the world's air (lib/fog).
 fn lighted_(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { return fogged(color * (sunlight(at, normal) + lamplight(at, normal) + ambient(at, normal)), at); }
 // Direct light uses the same preintegrated sky and BRDF as a stored surface.
@@ -1696,59 +1844,44 @@ fn specular_plainer(at: vec3f, normal: vec3f, roughness: f32, f0: vec3f) -> vec3
   if (roughness >= 1.0 && all(f0 <= vec3f(0.04))) { return vec3f(0.0); }
   let way = mirrorWay(at, normal);
   let rough = roughness * roughness;
-  let sun = lightNow.sun * solarLobe_(way, rough, dot(normal, lightNow.toSun)) * sunReaches_plainer(at);
+  let sun = lightNow.sun * solarLobe_(way, rough, dot(normal, lightNow.toSun));
   var lamps = vec3f(0.0);
   // Fade out a broad, weak reflection when its peak (F0 / (pi * rough²))
   // falls to the reflectance of a dielectric. Keep strong metal glints.
   let peak = saturate(max(f0.r, max(f0.g, f0.b)) / 0.04 - 3.14159265 * rough * rough);
-  if (isEye && peak > 0.0 && rough < 0.99) { lamps = lampsGlint_(at, normal, way, rough) * peak; }
-  return (lamps + skyReflect_(way, rough) * skyShare_plainer(at) + sun) * partOpen(normal) * mirrorSent(f0, roughness, dot(normal, way), 0.0);
+  // A shared call on a matte face uses -1 to skip glints.
+  let shine = isEye && peak > 0.0;
+  if (shine) { lamps = lampsGlint_(at, normal, way, select(-1.0, rough, shine)) * peak; }
+  return (lamps + (skyReflect_(way, rough) + sun) * roofShare_(at)) * partOpen(normal) * mirrorSent(f0, roughness, dot(normal, way), 0.0);
 }
 // The water shader fills a missed screen trace with its own sky and glint.
 fn mirrorOver_plainer(at: vec3f, normal: vec3f, way: vec3f, rough: f32, fine: f32, dots: f32, count: i32) -> vec4f { return vec4f(0.0); }
 fn reflection_plainer(at: vec3f, normal: vec3f, roughness: f32) -> vec3f { return specular_plainer(at, normal, roughness, vec3f(1.0)); }
-// In the direct atlas the next cascade looks down. Reuse the row written for this
-// camera, which snaps to world texels as the eye moves.
-fn overhead_(at: vec3f) -> vec2f {
-  let slot = sunLies_(sunLine_(sunRow_(${SINGLE + 1}u)).y);
-  if (lightNow.roofed < 0.5 || (!isEye && camera.space != sunDepth_camera[slot].space)) { return vec2f(1.0); }
-  let pos = ringNow[${TOPS / 4 + SINGLE}u];
-  let t = (at.xz - pos.xz) / ${DIRECT_SKY}.0;
-  let edge = 0.5 - max(abs(t.x), abs(t.y));
-  let view = sunDepth_camera[slot].viewport;
-  let z = saturate(0.5 + (pos.y - at.y - ${UNDER + DIRECT_SKY * SLOPES / PX2}) / pos.w);
-  let on = view.xy + (t + 0.5) * view.zw;
-  let center = textureSampleCompareLevel(sunDepth, shadowSampler, on, z);
-  let blend = smoothstep(${(TAPS + 0.5) / PX2}, ${FADE}, edge);
-  if (center >= 1.0 || blend == 0.0) { return vec2f(1.0); }
-  let d = view.zw * ${TAPS / PX2};
-  let wide = ${skyCorners("sunDepth")};
-  // Under a ledge, one side of the sky can still light the surface.
-  // The four corners estimate the outer half of the projected hemisphere.
-  let shade = (1.0 - center) * blend;
-  return vec2f(1.0 - shade, 1.0 - shade * (1.0 - wide * 0.125));
-}
-fn skyShare_plainer(at: vec3f) -> f32 { return overhead_(at).y; }
-fn sunlight_plainer(${FACE}) -> vec3f { if (lightFlat()) { return lightNow.sun * flatFrom(0, at.xy); } let n = dot(normal, lightNow.toSun); if (n <= 0.0) { return vec3f(0.0); } return lightNow.sun * (n * sunReaches_plainer(at)); }
-fn ambient_plainer(${FACE}) -> vec3f { return skyOn(select(normal, vec3f(0.0, 1.0, 0.0), lightFlat())) * skyShare_plainer(at) * partOpen(normal); }
-// Water and particles query light at a point instead of lighting a surface.
-// Beyond the directional map, the roof approximates distant sun occlusion.
-fn sunReaches_plainer(at: vec3f) -> f32 {
-  if (!sunIs_()) { return 0.0; }
-  if (lightNow.flat > 0.5 || (!isEye && camera.space != sunDepth_camera[sunLies_(sunLine_(sunRow_(${SINGLE}u)).y)].space)) { return 1.0; }
-  let p = sunIn(at, ${SINGLE}u);
-  var lit = 0.0;
-  if (p.w > 0.01) {
-    lit = sunCompare_(p, ${exact(1 / 65535)});
-    if (p.w >= ${BAND}) { return lit; }
+// Direct 3D light has no shadow maps. Flat lighting still uses its wall distances.
+var<uniform> roofAt: vec4f;
+var<uniform> roofGrid: array<vec4u, 1024>;
+fn roofShare_(at: vec3f) -> f32 {
+  if (sdf_said && lightNow.roofed > 0.5 && camera.space == u32(roofAt.w)) {
+    let uv = at.xz * 0.5;
+    let c = vec2u(vec2i(floor(uv))) & vec2u(63u);
+    let i = ((c.y & 56u) << 6u) | ((c.x & 56u) << 3u) | ((c.y & 7u) << 3u) | (c.x & 7u);
+    let h = unpack4x8unorm(roofGrid[i >> 2u][i & 3u]);
+    let w = fract(uv);
+    let q = mix(h.xz, h.yw, w.x);
+    let d = at - roofAt.xyz;
+    let edge = 64.0 - max(max(abs(d.x), abs(d.z)), abs(d.y) * 2.0);
+    let above = 63.75 * mix(q.x, q.y, w.y) - 32.0 - d.y;
+    return 1.0 - smoothstep(0.25, 1.0, above) * saturate(edge / 8.0);
   }
-  // At zenith, the overhead map is the shadow map. A lower sun can come
-  // in beneath an edge, as the surrounding sky can.
-  let open = overhead_(at);
-  let far = mix(open.y, open.x, lightNow.toSun.y * lightNow.toSun.y);
-  return mix(far, lit, smoothstep(0.01, ${BAND}, p.w));
+  return 1.0;
 }
-fn lightAt_plainer(at: vec3f) -> vec4f { return vec4f(lamplight_plainer(at, vec3f(0.0)), skyShare_plainer(at)); }
+fn skyShare_plainer(at: vec3f) -> f32 { return roofShare_(at); }
+fn sunlight_plainer(${FACE}) -> vec3f { if (lightFlat()) { return lightNow.sun * flatFrom(0, at.xy); } return lightNow.sun * max(0.0, dot(normal, lightNow.toSun)) * roofShare_(at); }
+fn ambient_plainer(${FACE}) -> vec3f { return skyOn(select(normal, vec3f(0.0, 1.0, 0.0), lightFlat())) * partOpen(normal) * roofShare_(at); }
+fn sunReaches_plainer(at: vec3f) -> f32 {
+  if (!sunIs_()) { return 0.0; } return roofShare_(at);
+}
+fn lightAt_plainer(at: vec3f) -> vec4f { return vec4f(lamplight_plainer(at, vec3f(0.0)), roofShare_(at)); }
 fn lamplight_plainer(${FACE}) -> vec3f { return lampsPlain_(at, normal); }
 // WHAT A FACE SENDS THE EYE OF ITSELF, beside its matte light: every light's glint and the sky along the mirror's way, the picture apart
 // (\`reflection\` walks it, at a pass's cost). f0: what a face that looks at the eye sends, 0.04 of no metal, a metal's own color: more at a
@@ -1777,8 +1910,7 @@ fn finish_(color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f3
   return color * (1.0 - metalness) * matte + sent + emissive;
 }
 fn lit(s: Lit) -> vec4f {
-  let sent = specular(s.at, s.normal, s.roughness, mix(vec3f(0.04), s.color, s.metalness));
-  return vec4f(lighted_(s.color * (1.0 - s.metalness), s.at, s.normal) + sent + s.emissive, 1.0);
+  return vec4f(fogged(finish_(s.color, s.at, s.normal, s.roughness, s.metalness, s.emissive), s.at), 1.0);
 }
 fn pbr(color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f) -> vec3f {
   return lit(glossed_(color, at, normal, roughness, metalness, emissive)).rgb;

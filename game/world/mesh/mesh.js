@@ -1,14 +1,14 @@
 import{gpu}from"../../../spawn/draw/gpu.mjs";import{adds as $adds,run as $run}from"../../../spawn/core/run.mjs";import{module as $module,within as $within}from"../../../spawn/core/world.mjs";import*as $m from"./mesh.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};
 import { hex8, oklab } from "../light/oklab.mjs";
 import { sentence } from "../lib/sentence.mjs";
-import { angles, multiply, determinant, local as UNIT } from "./axes.js";
+import { angles, multiply, determinant, stretch, cofactors, local as UNIT } from "./axes.js";
 import { cross, norm as unit, sub } from "../lib/vectors.mjs";
 import "../frame/painted.js";
 
 export const listed = ["afloat"];
 export const attributes = { normal: "snorm8x4", color: "unorm8x4", material: "unorm8x4", emissive: "unorm8x4", uv: "float16x2" };
 
-const CREASE = Math.PI / 6;
+const CREASE = Math.PI / 6, AUTO = Math.cos(CREASE);
 
 const SIDES = 24;
 
@@ -16,11 +16,23 @@ const EASE = 1.4;
 
 export const lods = [1024, 512, 256, 128, 64, 32];
 
-export const detailRange = [lods[2] / lods[0], 1];
+
+export const detailRange = [lods[3] / lods[0], 1];
 
 const WELD = 65536;
 
 
+
+
+
+
+function grainOf(s) {
+  if (Array.isArray(s)) s = s[0];
+  const a = s?.grain, path = typeof s === "string" ? s : s?.set;
+  if (a == null) return path === "cdn/texture-oak.png.pbr.json" || path === "cdn/texture-wood.png.pbr.json" ? "length" : false;
+  if (a === false || a === "length" || a === "x" || a === "y" || a === "z") return a;
+  throw new Error("mesh: surface grain takes 'length', local 'x', 'y', 'z' or false");
+}
 const TINT = 0, COLOR = 1, ROUGH = 5, SURFACE = 7, GLOW = 9, PAINT = 13;
 
 export const TEXTURES = 128;
@@ -190,7 +202,7 @@ function inset(p, d) {
 
 let KEPT = 0, ORPHANS = 0, FIRST_ACT = 0;
 function sights(W, H, i, faces, eps) {
-  const F = W.F, G = W.G, fHead = W.first, pNext = W.next, orphans = W.slot, x = H[3 * i], y = H[3 * i + 1], z = H[3 * i + 2], stamp = $z(W.at += $adds(1)); let E = W.E, X = W.X; if (9 * faces > E.length) { E = wide(W, "E", 9 * faces); X = wide(W, "X", 32 * faces); } const mask = (X.length >> 1) - 1; let kept = 0, edges = 0, orph = 0, firstAct = -1;
+  const F = W.F, G = W.G, fHead = W.first, pNext = W.next, orphans = W.A, x = H[3 * i], y = H[3 * i + 1], z = H[3 * i + 2], stamp = $z(W.at += $adds(1)); let E = W.E, X = W.X; if (9 * faces > E.length) { E = wide(W, "E", 9 * faces); X = wide(W, "X", 32 * faces); } const mask = (X.length >> 1) - 1; let kept = 0, edges = 0, orph = 0, firstAct = -1;
   for (let f = 0; f < faces; f++) {
     const o = 3 * f, g = 4 * f;
     if (!(G[g] * x + G[g + 1] * y + G[g + 2] * z + G[g + 3] > eps)) {
@@ -229,7 +241,7 @@ function rimmed(W, H, edges, faces, mx, my, mz) {
 function hulled(W, n) {
   const H = W.H, many = 3 * n; if (n < 4) return 0;
   
-  wide(W, "F", 6 * n); wide(W, "G", 8 * n); wide(W, "E", 18 * n); wide(W, "X", 64 * n); wide(W, "first", 2 * n); wide(W, "next", n); wide(W, "slot", n);
+  wide(W, "F", 6 * n); wide(W, "G", 8 * n); wide(W, "E", 18 * n); wide(W, "X", 64 * n); wide(W, "first", 2 * n); wide(W, "next", n); wide(W, "A", n);
   let size = -Infinity, i1 = -1, i2 = -1, i3 = -1, most = 0;
   for (let a = 0; a < 3; a++) { let lo = Infinity, hi = -Infinity; for (let i = a; i < many; i += 3) { lo = Math.min(lo, H[i]); hi = Math.max(hi, H[i]); } size = Math.max(size, hi - lo); }
   const eps = size * 1e-9, x0 = H[0], y0 = H[1], z0 = H[2];
@@ -245,7 +257,7 @@ function hulled(W, n) {
   const E = W.E; i1 /= 3; i2 /= 3; i3 /= 3;
   E[0] = E[3] = E[6] = 0; E[1] = E[4] = E[9] = i1; E[2] = E[7] = E[10] = i2; E[5] = E[8] = E[11] = i3;
   let faces = rimmed(W, H, 4, 0, mx, my, mz);
-  let G = W.G, fHead = W.first, pNext = W.next, orphans = W.slot;
+  let G = W.G, fHead = W.first, pNext = W.next, orphans = W.A;
   for (let i = 1; i < n; i++) {
     if (i === i1 || i === i2 || i === i3) continue;
     const px = H[3 * i], py = H[3 * i + 1], pz = H[3 * i + 2]; let bestF = -1, bestD = eps;
@@ -333,7 +345,7 @@ function shares(R, f, q, ways, sharp) {
 
 const point = (x) => Math.floor(x * WELD + 0.5);
 function tabled(t, n, _, theirs, P, T, C, O, first, next, slot) {
-  for (; t < n; t++) if (C[t] <= 1 && O[T[t]] === theirs) for (let c = 3 * t; c < 3 * t + 3; c++) {
+  for (; t < n; t++) if (Math.abs(C[t]) <= 1 && O[T[t]] === theirs) for (let c = 3 * t; c < 3 * t + 3; c++) {
     const x = point(P[3 * c]), y = point(P[3 * c + 1]), z = point(P[3 * c + 2]);
     let h = x ^ (y << 19 | y >>> 13) ^ (z << 9 | z >>> 23); h = Math.imul(h ^ (h >>> 15), 739982445); h = (h ^ (h >>> 12)) - 1;
     let f; while ((f = first[(h = (h + 1) & (first.length - 1))]) >= 0 && ((point(P[3 * f]) | 0) !== x || (point(P[3 * f + 1]) | 0) !== y || (point(P[3 * f + 2]) | 0) !== z));
@@ -386,12 +398,41 @@ function emits(t, n, j, R, P, U, T, C, K, N, B, next, slot, Y, O, M, Z, light) {
 }
 
 const swatch = new Float64Array(PAINT), bits = new Uint32Array(swatch.buffer);
-const fits = (g) => {
+
+
+
+function fibers(g, x, y, z, box) {
+  const id = Math.round(g.now[SURFACE] * 255), M = g.M;
+  const grain = g.grains[id < TEXTURES ? id - 1 : g.names.indexOf(g.shown[id - TEXTURES]?.surface)];
+  if (!grain) return;
+  if (grain !== "length") { x = +(grain === "x"); y = +(grain === "y"); z = +(grain === "z"); }
+  else if (box) {
+    if (M[12]) {
+      x *= Math.hypot(M[0], M[1], M[2]);
+      y *= Math.hypot(M[3], M[4], M[5]);
+      z *= Math.hypot(M[6], M[7], M[8]);
+    }
+    const longest = Math.max(x, y, z);
+    x = +(x === longest); y = +(y === longest); z = +(z === longest);
+    if (x+y+z !== 1) return;
+  }
+  const a = M[0]*x + M[3]*y + M[6]*z, b = M[1]*x + M[4]*y + M[7]*z, c = M[2]*x + M[5]*y + M[8]*z;
+  const largest = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
+  if (!largest) return;
+  const k = 2 / (Math.abs(a) === largest ? a : Math.abs(b) === largest ? b : c);
+  const axis = Math.abs(Math.round(a*k) + 5*Math.round(b*k) + 25*Math.round(c*k));
+  if (axis === 10) return; 
+  const row = g.row;
+  g.row = -1; fits(g, axis / 127);
+  return row;
+}
+const fits = (g, grain) => {
   const W = g.W, n = W.n; if (n === W.T.length) { const l = Math.min(4 * n, (most = Math.max(most, 2 * n))); W.P = more(W.P, 9 * l); W.U = more(W.U, 6 * l); W.T = more(W.T, l); W.C = more(W.C, l); }
   if (g.row >= 0) return;
   
   
   swatch.set(g.now);
+  if (grain) swatch[TINT] = swatch[TINT] ? 1-grain : grain;
   let h = 0;
   for (let i = 0; i < bits.length; i++) h = Math.imul(h ^ bits[i], 16777619);
   const saved = g.paints.get(h);
@@ -427,12 +468,14 @@ function tubeEnd(Q, M, step, i, last, px) {
 }
 class Builder {
   constructor(W, surfaces, textures, across) {
-    this.names = surfaces ? Object.keys(surfaces) : null; this.pictures = textures ? Object.keys(textures) : null; this.worn = Object.values(surfaces ?? {}); this.shown = Object.values(textures ?? {}); this.across = across;
+    this.names = surfaces ? Object.keys(surfaces) : null; this.pictures = textures ? Object.keys(textures) : null; const sets = this.worn = Object.values(surfaces ?? {});
+    for (let i = 0; i < sets.length; i++) { const axis = grainOf(sets[i]); if (axis) (this.grains ??= [])[i] = axis; }
+    this.shown = Object.values(textures ?? {}); this.across = across;
     
     this.M = UNIT.slice(); this.kept = []; this.plainR = 1; this.plainM = 0;
     
     this.W = W; this.was = {}; this.K = W.K; this.paints = new Map(); this.n = this.k = 0;
-    this.now = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]; this.row = -1; this.cos = Math.cos(CREASE);
+    this.now = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]; this.row = -1; this.cos = undefined; W.curved = 0;
   }
   get n() { return this.W.n; }
   set n(v) { this.W.n = v; }
@@ -460,7 +503,7 @@ class Builder {
     if (layer !== 0) {
       const t = this.shown[id - TEXTURES], size = t?.size, cell = t?.cell;
       const count = cell ? (size ? Math.floor(size[0] / cell[0]) * Math.floor(size[1] / cell[1]) : $within("source" , t) ? 256 : 0) :
-        Array.isArray(t?.source) ? t.source.length : t?.dimension === "2d-array" ? size?.[2] : 1;
+        Array.isArray(t?.source) ? t.source.length : t?.dimension === "2d-array" ? size?.[2] ?? ($within("source" , t) ? 256 : 0) : 1;
       if (!Number.isSafeInteger(count) || count < 1) throw sentence("mesh-number", new Error(`mesh: to select a layer of ${told(name)}, give its size as ${cell ? "[sheet width, sheet height]" : "[width, height, layers]"}`));
       const last = Math.min(255, count - 1);
       if (!Number.isInteger(layer) || layer < 0 || layer > last) throw sentence("mesh-number", new Error(`mesh: ${told(name)} takes an integer layer from 0 to ${last}, got ${told(layer)}`));
@@ -498,6 +541,7 @@ class Builder {
   
   
   
+  
   density() {
     if (this.across === Infinity) return Infinity;
     const H = this.extent ??= [0.5, 0.5, 0.5, 0], P = this.P, end = 9*this.n;
@@ -511,9 +555,16 @@ class Builder {
     H[0] = x; H[1] = y; H[2] = z; H[3] = end;
     return this.across / (2*Math.sqrt(x*x + y*y + z*z));
   }
-  px(length) { return length * Math.cbrt(Math.abs(this.det())) * this.density() || 0; }
-  sides(radius, most = SIDES) { return Math.max(3, Math.min(Math.round(most), Math.ceil(Math.PI / Math.acos(Math.max(-1, 1 - 0.5 / this.px(radius)))))); }
-  eased(n, most, run) { const c = this.cos; if (n < most && c <= 1) this.cos = Math.min(c, Math.cos(Math.min((Math.acos(c) * most) / n, EASE))); run(); this.cos = c; }
+  px(length, plane) {
+    if (this.across === Infinity) return length * Infinity || 0;
+    
+    
+    let M = this.M;
+    if (plane && M[12]) multiply(M = [], this.M, [...plane[0], ...plane[1], 0, 0, 0]);
+    return length * stretch(M) * this.density() || 0;
+  }
+  sides(radius, most = SIDES, plane) { return Math.max(3, Math.min(Math.round(most), Math.ceil(Math.PI / Math.acos(Math.max(-1, 1 - 0.5 / this.px(radius, plane)))))); }
+  eased(n, most, run) { const was = this.cos, c = was ?? AUTO; if (n < most && c <= 1) this.cos = Math.min(c, Math.cos(Math.min((Math.acos(c) * most) / n, EASE))); run(); this.cos = was; }
   
   
   tri(a, b, c) { this.put(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], ux(a, 0), uy(a, 1), ux(b, 1), uy(b, 1), ux(c, 1), uy(c, 0)); return this; }
@@ -528,7 +579,7 @@ class Builder {
     const sum = ax + ay + az + bx + by + bz + cx + cy + cz; if (sum !== sum) throw unplaced("a face's point", [[ax, ay, az], [bx, by, bz], [cx, cy, cz]].find((p) => !p.every(Number.isFinite)));
     const W = this.W; if (W.n === W.T.length || this.row < 0) fits(this);
     const P = W.P, U = W.U, M = this.M, t = ($z(W.n += $adds(1)) - 1), o = 9 * t, u = 6 * t, a = M[0], b = M[1], c = M[2], d = M[3], e = M[4], f = M[5], g = M[6], h = M[7], i = M[8], x = M[9], y = M[10], z = M[11];
-    W.T[t] = this.row; W.C[t] = this.cos;
+    W.T[t] = this.row; W.C[t] = this.cos ?? AUTO;
     const flip = a * (e * i - f * h) - d * (b * i - c * h) + g * (b * f - c * e) < 0, q = flip ? 6 : 3, r = flip ? 3 : 6, v = flip ? 4 : 2, w = flip ? 2 : 4;
     P[o] = a * ax + d * ay + g * az + x; P[o + 1] = b * ax + e * ay + h * az + y; P[o + 2] = c * ax + f * ay + i * az + z; U[u] = au; U[u + 1] = av;
     P[o + q] = a * bx + d * by + g * bz + x; P[o + q + 1] = b * bx + e * by + h * bz + y; P[o + q + 2] = c * bx + f * by + i * bz + z; U[u + v] = bu; U[u + v + 1] = bv;
@@ -539,23 +590,49 @@ class Builder {
   box(min, max, bevel = 0) {
     const ax = Math.min(min[0], max[0]), ay = Math.min(min[1], max[1]), az = Math.min(min[2], max[2]), bx = Math.max(min[0], max[0]), by = Math.max(min[1], max[1]), bz = Math.max(min[2], max[2]), dx = bx - ax, dy = by - ay, dz = bz - az;
     const e = bevel > 0 && this.px(bevel) >= 1 ? Math.max(0, Math.min(bevel, dx * 0.45, dy * 0.45, dz * 0.45)) : 0, W = this.W, H = W.H, on = e > 0 ? 3 : 1, p = this.now; let F;
-    if (this.cos > 0.82 && (this.bare ? !this.M[12] : boxes(this.M) > on >> 1) && p[COLOR + 3] === 1 && p[SURFACE] < 0.5 && Math.min(dx, dy, dz) > 1e-6 * (dx + dy + dz)) F = FACED[on] ??= (corners(H, on, 0.25, 0, 0, 0, 1, 1, 1), F = 3 * hulled(W, 8 * on), W.F.slice(0, F));
+    if ((this.cos ?? AUTO) > 0.82 && (this.bare ? !this.M[12] : boxes(this.M) > on >> 1) && p[COLOR + 3] === 1 && Math.min(dx, dy, dz) > 1e-6 * (dx + dy + dz)) F = FACED[on] ??= (corners(H, on, 0.25, 0, 0, 0, 1, 1, 1), F = 3 * hulled(W, 8 * on), W.F.slice(0, F));
+    const row = this.grains && this.put === Builder.prototype.put ? fibers(this, dx, dy, dz, true) : undefined;
     corners(H, on, e, ax, ay, az, bx, by, bz); const n = F ? F.length : 3 * hulled(W, 8 * on), face = p[SURFACE] < 0.5 ? this : chart(this, [min,max]); F ??= W.F;
     for (let k = 0; k < n; k += 3) { const a = 3 * F[k], b = 3 * F[k + 1], c = 3 * F[k + 2]; face.put(H[a], H[a + 1], H[a + 2], H[b], H[b + 1], H[b + 2], H[c], H[c + 1], H[c + 2], 0, 0, 0, 0, 0, 0); }
+    if (row !== undefined) this.row = row;
     if (F !== W.F) { for (let k = 0; k < 9; k++) if (W.O[k] !== (W.O[k] = this.M[k])) W.o = 0; (W.B = more(W.B, W.n)).fill((W.o ||= $z(W.at += $adds(1))), W.n - n / 3, W.n); }
     return this;
   }
   
   lay3(Q, a, b, c) { this.put(Q[a], Q[a + 1], Q[a + 2], Q[b], Q[b + 1], Q[b + 2], Q[c], Q[c + 1], Q[c + 2], Q[a + 3], Q[a + 4], Q[b + 3], Q[b + 4], Q[c + 3], Q[c + 4]); }
   lay4(Q, a, b, c, d) { this.lay3(Q, a, b, c); this.lay3(Q, a, c, d); }
-  turn(o, w, profile, segments, loop, lids) {
-    const S = squared(w), u = S[0], v = S[1], line = loop ? [...profile, profile[0]] : profile, m = line.length; let most = -Infinity; for (let i = 0; i < m; i++) most = Math.max(most, Math.abs(line[i][0])); const n = this.sides(most, segments);
+  turn(o, w, profile, segments, loop, lids, round) {
+    const S = squared(w), u = S[0], v = S[1], line = loop ? [...profile, profile[0]] : profile, m = line.length; let most = -Infinity; for (let i = 0; i < m; i++) most = Math.max(most, Math.abs(line[i][0])); const n = this.sides(most, segments, S);
     if (most !== most) throw sentence("mesh-number", new Error(`mesh: this radius is one number, and it comes to ${line.find((p) => isNaN(p[0]))[0]}: an oval is g.scale(x, y, z) ahead of it`));
     
     const Q = wide(this.W, "H", 5 * (n + 1) * m), ox = o[0], oy = o[1], oz = o[2], wx = w[0], wy = w[1], wz = w[2], stride = 5 * m;
+    
+    
+    const R = this.W, first = R.curved, det = round && this.cos === undefined && !this.bare && this.put === Builder.prototype.put && determinant(this.M);
+    const T = det && cofactors(this.M); 
+    if (T) {
+      if (det < 0) for (let i = 0; i < 9; i++) T[i] = -T[i];
+      R.V = more(R.V, 3 * (R.curved += m * (n + 1)));
+      R.slot = more(R.slot, 3 * (R.n + 2 * n * (m - 1)));
+    }
+    const lay = (a, b, c) => {
+      this.lay3(Q, a, b, c);
+      if (!T) return;
+      const t = R.n - 1;
+      R.C[t] = -2; 
+      R.slot[3*t] = first + a/5;
+      R.slot[3*t+1] = first + (det < 0 ? c : b)/5;
+      R.slot[3*t+2] = first + (det < 0 ? b : c)/5;
+    };
     for (let k = 0, q = 0; k <= n; k++) {
       const a = ((k % n) / n) * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), x = u[0] * c + v[0] * s, y = u[1] * c + v[1] * s, z = u[2] * c + v[2] * s, uk = k / n;
-      for (let i = 0; i < m; i++, q += 5) { const p = line[i], r = p[0], h = p[1]; Q[q] = ox + wx * h + x * r; Q[q + 1] = oy + wy * h + y * r; Q[q + 2] = oz + wz * h + z * r; Q[q + 3] = uk; Q[q + 4] = p[2] ?? 1 - i / (m - 1); }
+      for (let i = 0; i < m; i++, q += 5) { const p = line[i], r = p[0], h = p[1]; Q[q] = ox + wx * h + x * r; Q[q + 1] = oy + wy * h + y * r; Q[q + 2] = oz + wz * h + z * r; Q[q + 3] = uk; Q[q + 4] = p[2] ?? 1 - i / (m - 1);
+        if (T) {
+          const a = r - round.radius, b = h - (2*i >= m ? round.length : 0);
+          const dx = x*a + wx*b, dy = y*a + wy*b, dz = z*a + wz*b;
+          aim(R.V, 3*(first+q/5), T[0]*dx+T[3]*dy+T[6]*dz, T[1]*dx+T[4]*dy+T[7]*dz, T[2]*dx+T[5]*dy+T[8]*dz);
+        }
+      }
       
       if (lids) {
         const a = q - stride;
@@ -563,13 +640,15 @@ class Builder {
         Q[a+8] = Q[a+23] = .5 + .5*s; Q[a+9] = .5 - .5*c; Q[a+24] = .5 + .5*c;
       }
     }
+    const row = this.grains && !loop && !round && this.put === Builder.prototype.put ? fibers(this, wx, wy, wz, false) : undefined;
     
-    this.eased(n, Math.round(segments), () => { for (let i = 0; i < m - 1; i += lids ? 2 : 1) for (let k = 0; k < n; k++) { const a = k * stride + 5 * i, b = a + stride, c = b + 5, d = a + 5; if (Q[a] !== Q[b] || Q[a + 1] !== Q[b + 1] || Q[a + 2] !== Q[b + 2]) this.lay3(Q, a, b, c); if (Q[d] !== Q[c] || Q[d + 1] !== Q[c + 1] || Q[d + 2] !== Q[c + 2]) this.lay3(Q, a, c, d); } });
+    this.eased(n, Math.round(segments), () => { for (let i = 0; i < m - 1; i += lids ? 2 : 1) for (let k = 0; k < n; k++) { const a = k * stride + 5 * i, b = a + stride, c = b + 5, d = a + 5; if (Q[a] !== Q[b] || Q[a + 1] !== Q[b + 1] || Q[a + 2] !== Q[b + 2]) lay(a, b, c); if (Q[d] !== Q[c] || Q[d + 1] !== Q[c + 1] || Q[d + 2] !== Q[c + 2]) lay(a, c, d); } });
+    if (row !== undefined) this.row = row;
   }
   sphere(center, radius, segments = SIDES) {
     const M = this.M.slice(); this.translate(center); this.scale(radius);
     const n = Math.max(2, Math.round(this.sides(1, segments) / 2)), arc = []; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI; arc.push([i % n ? Math.sin(a) : 0, -Math.cos(a)]); }
-    this.turn([0, 0, 0], [0, 1, 0], arc, segments); this.M = M;
+    this.turn([0, 0, 0], [0, 1, 0], arc, segments, false, false, {radius:0, length:0}); this.M = M;
     return this;
   }
   cylinder(from, to, radius, radiusTo, segments = SIDES) {
@@ -584,12 +663,12 @@ class Builder {
     const w = sub(to, from), long = Math.hypot(w[0], w[1], w[2]), n = Math.max(1, Math.round(this.sides(radius, segments) / 4)), arc = [];
     for (let i = 0; i <= n; i++) { const a = ((i / n - 1) * Math.PI) / 2; arc.push([i ? radius * Math.cos(a) : 0, radius * Math.sin(a)]); }
     for (let i = 0; i <= n; i++) { const a = ((i / n) * Math.PI) / 2; arc.push([i < n ? radius * Math.cos(a) : 0, long + radius * Math.sin(a)]); }
-    this.turn(from, long > 0 ? unit(w) : [0, 1, 0], arc, segments);
+    this.turn(from, long > 0 ? unit(w) : [0, 1, 0], arc, segments, false, false, {radius:0, length:long});
     return this;
   }
   torus(center, axis, radius, tube, segments = SIDES, tubeSegments = SIDES / 2) {
     const n = this.sides(tube, tubeSegments), ring = []; for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI; ring.push([radius + tube * Math.cos(a), tube * Math.sin(a)]); }
-    ring.push(ring[0]); this.turn(center, unit(axis), ring, segments);
+    ring.push(ring[0]); this.turn(center, unit(axis), ring, segments, false, false, {radius, length:0});
     return this;
   }
   lathe(profile, segments = SIDES) { this.turn([0, 0, 0], [0, 1, 0], profile, segments); return this; }
@@ -723,13 +802,13 @@ class Builder {
     const theirs = strides(faces, n, 0, P, T, C, K, N, W, bare, all, O, m, area);
     if (bare) return void (all && all(P, theirs, 9 * n));
     
-    if (m.dye) { const area = W[259]; let s = 0; for (let k = 1; k < 256; k++) if (2 * W[k] > area) s = k; const entry = s && [s < TEXTURES ? this.worn[s - 1] : this.shown[s - TEXTURES]?.source].flat().at(-1), of = s < TEXTURES ? entry?.color ?? entry : entry; if (typeof of === "string") m.dye(of); else if (area > 0) m.dye((W[256] / area) ** 2.2, (W[257] / area) ** 2.2, (W[258] / area) ** 2.2); }
+    if (m.dye) { const area = W[259]; let s = 0; for (let k = 1; k < 256; k++) if (2 * W[k] > area) s = k; const entry = s && [s < TEXTURES ? this.worn[s - 1] : this.shown[s - TEXTURES]?.source].flat().at(-1), of = s < TEXTURES ? entry?.set ?? entry?.color ?? entry : entry; if (typeof of === "string") m.dye(of); else if (area > 0) m.dye((W[256] / area) ** 2.2, (W[257] / area) ** 2.2, (W[258] / area) ** 2.2); }
     let size = 16; while (size < 6 * (n - theirs)) size *= 2;
     const light = area && this.bakeShade(P, n, area);
-    const first = wide(R, "first", size).subarray(0, size).fill(-1), next = wide(R, "next", 3 * n), slot = wide(R, "slot", 3 * n); wide(R, "A", 3 * n).fill(0, 0, 3 * n);
+    const first = wide(R, "first", size).subarray(0, size).fill(-1), next = wide(R, "next", 3 * n), slot = R.slot = more(R.slot, 3 * n); wide(R, "A", 3 * n).fill(0, 0, 3 * n);
     for (let k = 0; k <= (theirs && 1); k++) strides(tabled, n, 0, k, P, T, C, O, first, next, slot);
     const r = m.vertex?.r; if (r?.p) { first.fill(-1); r.reserveFaces?.(n); }
-    strides(emits, n, 0, R, P, R.U, T, C, K, N, B, next, slot, r?.p ? r : null, O, m, first, light);
+    strides(emits, n, R.curved, R, P, R.U, T, C, K, N, B, next, slot, r?.p ? r : null, O, m, first, light);
     if (light) light.done();
   }
 }
@@ -738,6 +817,13 @@ for (const k of "PUTC") Object.defineProperty(Builder.prototype, k, { configurab
 export function build(m, fn, surfaces = m.surfaces, textures = m.textures, lod = m.lod) {
   if (m.rests) own = m;
   const mine = own && !used, g = new Builder(mine ? (works ??= room()) : room(), surfaces, textures, lod > 1 ? lods[Math.min(lod, lods.length + 1) - 2] : Infinity); g.bare = m.bare;
+  
+  
+  const read = m.watchLevel?.();
+  if (read) {
+    let width = g.across;
+    Object.defineProperty(g, "across", { get() { read(); return width; }, set(x) { width = x; } });
+  }
   const W = g.W; if (mine) { used = true; own.rests(idles); }
   try { try { fn(g); } finally { for (const k in g.was) { const a = g.was[k]; if (a.length && a.buffer !== W[k].buffer) a.buffer.transfer?.(0); } } g.ends(m); } finally { W.B.fill(0, 0, g.n); W.K = g.K; if (!mine) gives(W); else { used = false; if (W.T.length > ROOM) idles(); } }
 }
@@ -748,7 +834,7 @@ export function material(surfaces, textures, alphaCutoff = 0.5, edits = {}) {
   if (!edits || typeof edits !== "object" || Array.isArray(edits)) throw new Error("mesh: fourth argument must be {vertex, fragment, normalScale, recolor, wear}");
   for (const k in edits) if (k !== "normalScale" && k !== "recolor" && k !== "wear" && ((k !== "vertex" && k !== "fragment") || typeof edits[k] !== "string")) throw new Error(`mesh: invalid ${k}. Use vertex or fragment with WGSL text`);
   const { vertex = "", fragment = "", normalScale = 1, recolor = [], wear = 0 } = edits;
-  const names = Object.keys(surfaces ?? {});
+  const names = Object.keys(surfaces ?? {}), hasGrain = Object.values(surfaces ?? {}).some(grainOf);
   if (!Array.isArray(recolor) || [...recolor].some(n => !names.includes(n))) throw new Error("mesh: recolor is a list of surface names in this material");
   if (!Number.isFinite(normalScale) || !Number.isFinite(Math.fround(normalScale))) throw new Error("mesh: normalScale is a number multiplying surface relief");
   if (!Number.isFinite(alphaCutoff) || alphaCutoff < 0 || alphaCutoff > 1) throw new Error("mesh: alphaCutoff must be a number from 0 to 1");
@@ -797,9 +883,10 @@ diagnostic(off, derivative_uniformity);${on ? `\nfn meshGrain_(raw_:i32) -> vec2
 fn meshTexel_(raw_: i32, uv_: vec2f${layers ? ", layer_: i32" : ""}) -> vec4f { switch (raw_) { ${pics.map((n, i) => `case ${TEXTURES + i}: { return textureSample(${n}, repeatSampler, uv_${array[i] ? ", layer_" : ""}); }`).join(" ")} default: { return vec4f(1.0); } } }` : ""}${first ? `
 // (one text for every part that wears surfaces: its thing's row says where its file's begin in the list of layers, surfaceFours_. A pixel of a face that wears one reads its layer there: ${chosen ? "vertices read the mean to recolor" : "no corner does, the words those a game's copy has"})
 fn meshFirst_() -> i32 { return ${first}; }` : ""}
-struct VertexOutput { at: vec3f, normal: vec3f, color: vec4f, material: vec4f, emissive: vec3f, ${dye ? "@interpolate(flat) gain_: f32, " : ""}uv: vec2f }
+struct VertexOutput { at: vec3f, normal: vec3f, color: vec4f, material: vec4f, emissive: vec3f, ${hasGrain ? "@interpolate(flat) fiber_: vec3f, " : ""}${dye ? "@interpolate(flat) gain_: f32, " : ""}uv: vec2f }
 fn vertex(v: VertexInput, k: Thing) -> VertexOutput {
   var c: VertexOutput; c.flat = false; c.at = afloat(toWorld(v.at, k), k); c.normal = worldNormal(v.normal.xyz, k); c.material = v.material; c.uv = v.uv;
+  ${hasGrain ? "let g_ = 62u + u32(round(127.0 * min(v.normal.w, 1.0 - v.normal.w))); c.fiber_ = vec3f(vec3u(g_ % 5u, g_ / 5u % 5u, g_ / 25u)) - vec3f(2.0);" : ""}
   var hue = ${decoded("v.color.rgb")}; if (v.normal.w > 0.5) { hue *= tint(k); } c.color = vec4f(hue, v.color.a);
   c.emissive = vec3f(0.0); if (v.emissive.a > 0.0) { c.emissive = ${decoded("v.emissive.rgb")} * ${OCTAVES("v.emissive.a")}; }${vertex ? `\n  c.local = select(c.at, v.at * rowSize_(), has(k));\n  {\n${vertex}\n  }\n ` : ""}${chosen ? ` { ${worn} if (${chosen}) { ${dye ? `c.gain_ = 1. / ${value(mean)};` : `c.color = vec4f(c.color.rgb / ${value(mean)}, c.color.a);`} } }` : ""} return c;
 }${pics.length > on && alphaCutoff > 0 ? `
@@ -807,7 +894,7 @@ fn keep(c: VertexOutput) -> bool { ${first ? raw : worn}${on ? " if (meshGrain_(
 fn fragment(c: VertexOutput) -> Painted_ {
   var normal = normalize(c.normal); if (!c.frontFacing) { normal = -normal; }
   var color = c.color.rgb; ${dye ? "var pigment_ = 1.; " : ""}var roughness = c.material.x; var metalness = c.material.y; ${worn}${first ? `
-  if (wears_) { let s = ${normalScale === 1 ? "surfaceOf_" : "surfaceScaled_"}(meshFirst_() + worn - 1, c, ${on ? `select(${repeat},grain_.y,grain_.x > 0.)` : repeat}${normalScale === 1 ? "" : `, ${normalScale}f`}); ${dye ? `if (${chosen}) { pigment_ = ${value("s.color")} * c.gain_; } else { color *= s.color; }` : `color *= ${chosen ? `select(s.color,vec3f(${value("s.color")}),${chosen})` : "s.color"};`} roughness = s.roughness; metalness = s.metalness; normal = select(-s.normal, s.normal, c.frontFacing); }
+  if (wears_) { let s = ${hasGrain ? "surfaceAligned_" : normalScale === 1 ? "surfaceOf_" : "surfaceScaled_"}(meshFirst_() + worn - 1, c, ${on ? `select(${repeat},grain_.y,grain_.x > 0.)` : repeat}${hasGrain ? `, ${normalScale}f, c.fiber_` : normalScale === 1 ? "" : `, ${normalScale}f`}); ${dye ? `if (${chosen}) { pigment_ = ${value("s.color")} * c.gain_; } else { color *= s.color; }` : `color *= ${chosen ? `select(s.color,vec3f(${value("s.color")}),${chosen})` : "s.color"};`} roughness = s.roughness; metalness = s.metalness; normal = select(-s.normal, s.normal, c.frontFacing); }
   if (wears_) { let finish_ = select(vec2f(roughness,metalness), (c.material.xy * 255.0 - vec2f(1.0)) / 254.0, c.material.xy > vec2f(0.5 / 255.0)); roughness = finish_.x; metalness = finish_.y; }` : ""}${pics.length ? `
   ${relief || on ? `${wear ? "var" : "let"} ink_ = ${sample}; ${wear ? `ink_.a *= 1. - saturate((pigment_ - 1.) * ${wear}f); ` : ""}${on ? "if (grain_.x > 0.) { color = mix(color,ink_.rgb,ink_.a); } else { color *= ink_.rgb; }" : "color *= ink_.rgb;"}${relief ? `\n  switch (raw_) { ${relief} default: {} }` : ""}` : `color *= ${sample}.rgb;`}` : ""}
   ${dye ? "color *= pigment_; " : ""}${fragment ? "var s =" : "return"} Painted_(color, c.at, normal, roughness, metalness, c.emissive, c.color.a, false);${fragment ? `\n  {\n${fragment}\n  }\n  return s;` : ""}

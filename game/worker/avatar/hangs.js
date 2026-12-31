@@ -100,7 +100,7 @@ function ofThem(P, all, full, men, b) { if (men && builtOf(P)) return rowOf(P, m
 const LEGS = [[0.095, 0.067, 0.045], [0.086, 0.06, 0.05], [0.139, 0.112, 0.078], [0.095, 0.067, 0.045]], FULLLEG = [0.13, 0.09, 0.047];
 
 
-export const GROWNLEG = [[1124, 650, 442], [1052, 624, 394], [1089, 609, 384], [1017, 621, 396], [1077, 591, 396], [1079, 611, 391], [1570, 769, 420], [1047, 634, 386], [1052, 634, 392], [1028, 615, 391], [1030, 608, 553], [1024, 696, 498], [1162, 703, 513], [1027, 750, 536], [1044, 671, 440]], STANDARD = GROWNLEG.length - 1;
+export const GROWNLEG = [[1363, 733, 555], [1331, 715, 490], [1259, 691, 501], [1374, 683, 491], [1278, 692, 502], [1223, 723, 501], [1652, 776, 465], [1302, 720, 491], [1266, 719, 506], [1352, 696, 481], [1019, 624, 552], [1014, 709, 494], [1152, 720, 513], [1193, 714, 550], [1044, 671, 440]], STANDARD = GROWNLEG.length - 1;
 export function grownLeg(P, sk, rows = GROWNLEG) { const { w, picks } = mixedOf(P), men = builtOf(P), of = men ?? [[STANDARD, w[1]], [0, w[3]], ...picks].filter(([, s]) => s > 0), by = (men ? 1 : 1 - SLIGHTLEG * slightOf(P)) / of.reduce((t, [, s]) => t + s, 0) / 1e4; return [0, 9, 16].map((j, k) => of.reduce((t, [i, s]) => t + s * rows[i][k], 0) * by * ((P.hers?.figure?.leg[k] ?? hersAt(P, j)) / hersAt({}, j)) * (1 + fuller(P, j, 0)) * (k ? 1 : (trunkSays(P, 0, 0, sk.r)?.(0, 0.8, 0, [1, 0])[0] ?? 1))); }
 
 const OWED = LEGS[0].map((v, k) => (PICKS[0] * GROWNLEG[4][k] + PICKS[1] * GROWNLEG[7][k]) / 1e4 - v);
@@ -143,13 +143,32 @@ export function deepOf(P, sk) {
   if (held(P)) return null; const hips = (TALL * numbersOf(P, sk)[17]) / 0.96 - GIVES; if (!builtOf(P) || P.wear.some((w) => w.kind === "cape")) return [hips, 0];
   return [hips, (rowOf(P, BLADES)[0] + P.wear.reduce((s, w, i) => { if (w.kind !== "top") return s; const [h, k] = hangOf(w, P.told?.[i]); return s + EASES[h][0] * k * (lainUnder(P, i)?.[0](1.3) ?? 1) + 0.002; }, 0)) * sk.S[BI.chest][2] + (P.wear.some((w) => w.hood === "down") ? HOOD : 0)];
 }
+
+
+export function easeOf(fit, room) {
+  return (fit - 0.4) * (fit < 0.4 ? room : 0.024 + 0.32 * room);
+}
+function legRoom(P) {
+  const room = [0,0,0];
+  P.wear.forEach((w,i) => {
+    if (w.kind !== "legs" && w.kind !== "socks" && w.kind !== "shoes") return;
+    const W = wordAt(madeWorn(P,i) ?? "");
+    if (W?.bag) for (let k=0; k<3; k++) {
+      const r = W.bag[k];
+      room[k] = Math.max(room[k], r + (w.kind === "legs" && !W.hard ? easeOf(w.fit, r) : 0));
+    }
+    if (w.kind === "legs") room[2] = Math.max(room[2],cutOf(fitHung(P,w))[3]);
+  });
+  return room;
+}
 export function numbersOf(P, sk) {
   const { hem, back } = hangsOf(P), o = [0, 0, 0, 0, 0, 0, 0, 0], at = (b, y) => place(sk, b, [0, y, 0])[1] / TALL - 0.5, limb = sk.S[BI.leftUpperLeg][0] / TALL;
   const [fore, side, behind] = hipsOf(P), out = (x, z) => Math.hypot(...[0, 2].map((i) => place(sk, BI.hips, [0.94 * x, HELD, 0.94 * z])[i])) / TALL;
    if (hem) { o[0] = hem.vent ? 3 : hem.tabard ? 4 : hem.gap > 0 ? 2 : 1; o[1] = at(BI.hips, hem.y0); o[2] = P.hers && !P.hers.figure ? -0.016 * limb * TALL : (0.94 * side) / (side + hem.wide(rowAt(hem, 1) / (hem.y0 - hem.y1), Math.PI / 2) - 0.165); o[3] = hem.air; }
   if (back) { o[4] = 2 + pinned(P, back) / 8; o[5] = at(BI.chest, back.y0); o[6] = back.front ? 1 : back.lies / back.out(1 / BACK[1]); o[7] = back.air; }
   
-  return [...o, ...(held(P) ? [0.088, 0.058, 0.05] : (legSaid(P) === null ? ofThem(P, LEGS, FULLLEG) : grownLeg(P, sk).map((r, k) => r - OWED[k])).map((r, k) => r + P.wear.reduce((most, w, i) => { const bag = w.kind === "shoes" || w.kind === "legs" ? wordAt(madeWorn(P, i) ?? "")?.bag : null, cut = w.kind === "legs" ? cutOf(fitHung(P, w))[3] : 0; return most.map((v, k) => Math.max(v, bag?.[k] ?? 0, k === 2 ? cut : 0)); }, [0, 0, 0])[k])).map((r) => r * limb), hem && back ? 1 : 0, 0, 0, 0, 0, out(0, fore), out(0, -behind), out(side, 0)];
+  const room = held(P) ? null : legRoom(P);
+  return [...o, ...(held(P) ? [0.088, 0.058, 0.05] : (legSaid(P) === null ? ofThem(P, LEGS, FULLLEG) : grownLeg(P, sk).map((r, k) => r - OWED[k])).map((r, k) => r + room[k])).map((r) => r * limb), hem && back ? 1 : 0, 0, 0, 0, 0, out(0, fore), out(0, -behind), out(side, 0)];
 }
 
 
@@ -162,4 +181,4 @@ const thighOf = (P) => { const T = legSaid(P) ?? 0, fat = heavyOf(P); return mix
 
 export function foldOf(P, sk) { return (noPerson(P) ? 0.3 : legSaid(P) === null ? 0 : Math.max(0, (thighOf(P) * sk.S[BI.leftUpperLeg][0]) / sk.S[BI.hips][0] - mix(0.133, 0.118, manly(P)))); }
 function overSeat(P, sk, T, man) { const fat = heavyOf(P), limb = sk.S[BI.leftUpperLeg][0] / TALL; return mix(0.0775 + 0.0064 * T + 0.0208 * fat + 0.0054 * P.body.muscle - 0.016 * (limb - 0.62), 0.0725 + 0.0119 * T + 0.0386 * fat + 0.0052 * P.body.muscle + 0.011 * (limb - 0.62), man) * limb; }
-export function lapOf(P, sk, ease) { const T = legSaid(P), limb = sk.S[BI.leftUpperLeg][0] / TALL, { hem } = hangsOf(P), wide = roomy(P), over = Math.max(0, wide - (T === null ? 0.018 : 0.0075)); return [T === null && hem === null ? over && (0.088 + over) * limb : (builtOf(P) ? lapAs(P, sk.S[BI.leftUpperLeg][0]) + wide : thighOf(P) + over) * limb - (hem ? 0.017 : 0), T === null && (!ease || held(P)) ? 0 : overSeat(P, sk, T ?? 0, manly(P))]; }
+export function lapOf(P, sk, ease) { const T = legSaid(P), limb = sk.S[BI.leftUpperLeg][0] / TALL, { hem } = hangsOf(P), wide = Math.max(roomy(P), legRoom(P)[0]), over = Math.max(0, wide - (T === null ? 0.018 : 0.0075)); return [T === null && hem === null ? over && (0.088 + over) * limb : (builtOf(P) ? lapAs(P, sk.S[BI.leftUpperLeg][0]) + wide : thighOf(P) + over) * limb - (hem && shutOf(P) ? 0.017 : 0), T === null && (!ease || held(P)) ? 0 : overSeat(P, sk, T ?? 0, manly(P))]; }

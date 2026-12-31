@@ -1,4 +1,4 @@
-import{Date,changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,nearAt as $nearAt,on,time,worldPosition}from"../../../spawn/core/world.mjs";import{Audio,files,page}from"../../../spawn/device/device.mjs";import{WeakMap,WeakRef,WeakSet}from"../../../spawn/core/weak.mjs";import{adds as $adds,caught as $caught,held as $held,run as $run,site as $site,woke as $woke}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./core.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("sound/core.js",922,0),$s1=$site("sound/core.js",967,1),$s2=$site("sound/core.js",970,2),$s3=$site("sound/core.js",1000,3),$s4=$site("sound/core.js",1048,4),$s5=$site("sound/core.js",1075,5),$s6=$site("sound/core.js",1077,6),$s7=$site("sound/core.js",1103,7),$s8=$site("sound/core.js",1146,8),$s9=$site("sound/core.js",1147,9),$s10=$site("sound/core.js",1151,10),$s11=$site("sound/core.js",1152,11),$s12=$site("sound/core.js",1153,12),$s13=$site("sound/core.js",1154,13),$s14=$site("sound/core.js",1155,14),$s15=$site("sound/core.js",1158,15),$s16=$site("sound/core.js",1160,16),$s17=$site("sound/core.js",1161,17),$s18=$site("sound/core.js",1162,18),$s19=$site("sound/core.js",1164,19),$s20=$site("sound/core.js",1165,20),$s21=$site("sound/core.js",1165,21),$s22=$site("sound/core.js",1166,22),$s23=$site("sound/core.js",1167,23),$s24=$site("sound/core.js",1169,24),$s25=$site("sound/core.js",1170,25),$s26=$site("sound/core.js",1172,26);
+import{Date,changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,nearAt as $nearAt,on,time,worldPosition}from"../../../spawn/core/world.mjs";import{Audio,files,page}from"../../../spawn/device/device.mjs";import{WeakMap,WeakRef,WeakSet}from"../../../spawn/core/weak.mjs";import{adds as $adds,caught as $caught,held as $held,run as $run,site as $site,woke as $woke}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./core.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("sound/core.js",930,0),$s1=$site("sound/core.js",975,1),$s2=$site("sound/core.js",978,2),$s3=$site("sound/core.js",1008,3),$s4=$site("sound/core.js",1056,4),$s5=$site("sound/core.js",1083,5),$s6=$site("sound/core.js",1085,6),$s7=$site("sound/core.js",1111,7),$s8=$site("sound/core.js",1154,8),$s9=$site("sound/core.js",1155,9),$s10=$site("sound/core.js",1159,10),$s11=$site("sound/core.js",1160,11),$s12=$site("sound/core.js",1161,12),$s13=$site("sound/core.js",1162,13),$s14=$site("sound/core.js",1163,14),$s15=$site("sound/core.js",1166,15),$s16=$site("sound/core.js",1168,16),$s17=$site("sound/core.js",1169,17),$s18=$site("sound/core.js",1170,18),$s19=$site("sound/core.js",1172,19),$s20=$site("sound/core.js",1173,20),$s21=$site("sound/core.js",1173,21),$s22=$site("sound/core.js",1174,22),$s23=$site("sound/core.js",1175,23),$s24=$site("sound/core.js",1177,24),$s25=$site("sound/core.js",1178,25),$s26=$site("sound/core.js",1180,26);
 import * as game from "./mix.js";
 import * as START from "./start.js";
 import { flat } from "./flat.js";
@@ -110,7 +110,7 @@ function group(name) {
   if (g === undefined) {
     const set = GROUPS[name] ?? {}, node = context.createGain(), sum = context.createGain(), now = down(set.duck, context.currentTime);
     let level = set.gain ?? 1;
-    g = groups[name] = { node, sum, get gain() { return level; }, set gain(to) { to = told(name, "a gain", +to); if (to !== level) { level = to; acts++; ease(node.gain, level * g.now, 0.03); } }, duck: set.duck ?? null, spoken: set.spoken ?? name === "voice", near: set.near ?? 1, late: set.late ?? 1, ear: null, sides: null, beds: null, now, by: BY.has(name), n: 0 };
+    g = groups[name] = { node, sum, get gain() { return level; }, set gain(to) { to = told(name, "a gain", +to); if (to === to && to !== level) { level = to; acts++; ease(node.gain, level * g.now, 0.03); } }, duck: set.duck ?? null, spoken: set.spoken ?? name === "voice", near: set.near ?? 1, late: set.late ?? 1, ear: null, sides: null, beds: null, now, by: BY.has(name), n: 0 };
     if (DIALS.includes(name)) node[name] = true;
     node.gain.value = level * now; node.connect(output); node.connect(sum);
   }
@@ -187,7 +187,7 @@ function sound(name, first = 0, asks = true, e = cache.get(name)) {
   
   if (e !== undefined) { if (first > e.first) { const was = farOf(e); e.first = first; if (farOf(e) < was && e.state === 0) { nearOf(e, farOf(e)); turns(); } } if (first > 0) { e.used = time.now; if (e.state === 4) fetches(e); } if (e.state === 3 && e.fn === null && time.now - e.at > 5) fetches(e); return e; }
   const { file, fn, gain, group, ungrouped } = named(name);
-  e = { name, file, asks: null, first, state: 4, at: 0, buffer: null, audio: null, waits: null, norm: 1, bed: 1, rms: LOUD, mean: LOUD, a: 0, b: 0, soft: true, fn, stream: null, gain, group, ungrouped, bar: 0, used: time.now, size: 0, long: 0 };
+  e = { name, file, asks: null, first, state: 4, at: 0, buffer: null, held: null, audio: null, waits: null, norm: 1, bed: 1, rms: LOUD, mean: LOUD, a: 0, b: 0, soft: true, fn, stream: null, gain, group, ungrouped, bar: 0, used: time.now, size: 0, long: 0 };
   cache.set(name, e);
   if (fn !== null) { e.state = 2; return e; }
   if (MUSIC.test(file)) { const bpm = /(\d+)bpm/.exec(file); e.stream = file; e.state = 2; e.long = Infinity; e.mean = e.rms = 0.07; if (bpm) e.bar = 240 / +bpm[1]; return e; }
@@ -234,15 +234,22 @@ async function brought(e) {const $r=$run.rule,$t=$run.thing;try{
 }finally{$run.rule=$r;$run.thing=$t}}
 
 const EARLY = 4, wanted = [], came = [];
-let ranked = 0, turn = false, coming = 0, taken = 0, resident = 0;
+let ranked = 0, turn = false, coming = 0, taken = 0, resident = 0, full = false;
 const roomy = () => taken + coming < VOICES;
 
 context.wants = (file) => { for (const e of cache.values()) if (e.first > 0 && e.file === file) return true; return false; };
-function fetches(e) { const b = e.was?.deref(); coming++; if (b !== undefined) return brings(e, b); e.state = 0; e.at = time.now; e.asks = null; wanted.push(e); }
+function fetches(e) { const b = e.was?.deref(); coming++; if (b !== undefined) return brings(e, b); e.state = 0; e.at = time.now; e.asks = null; if (e.held === null) wanted.push(e); else { came.push([e, e.held]); turns(); } }
 function pumps() {
   wanted.sort((a, b) => b.first - a.first);
-  for (const e of wanted) brought(e).then((bytes) => (bytes?.length ? (came.push([e, bytes]), turns()) : lacks(e)), (x) => lacks(e, x));
+  for (const e of wanted) brought(e).then((bytes) => (bytes?.length ? comes_(e, bytes) : lacks(e)), (x) => lacks(e, x));
   wanted.length = 0;
+}
+
+function comes_(e, bytes) { filed(e, bytes); if (full && e.first === 0) { coming--; e.state = 4; refill(); } else { came.push([e, bytes]); turns(); } }
+
+function filed(e, bytes) {
+  e.held = bytes; let sum = 0; for (const o of cache.values()) sum += o.held?.length ?? 0;
+  if (sum > KEPT) { early = null; for (const o of [...cache.values()].filter((o) => o.held && o !== e).sort((a, b) => a.used - b.used)) { if (sum <= KEPT) break; sum -= o.held.length; o.held = null; } }
 }
 function lacks(e, x = "its file did not come") { coming--; e.was = null; e.state = 3; e.at = time.now; again = freed = true; console.warn(`lib/sound: no sound at ${e.file}: ${x}`); refill(); }
 
@@ -252,7 +259,8 @@ function turns() {
   const at = +(came[k][0].first < 2); if (at && turn) return;
   const [e, bytes] = came.splice(k, 1)[0], n = bytes.length; if (at) turn = true;
   
-  Object.assign(context.decodeAudioData(bytes.buffer), { file: e.file }).then((buffer) => lands(e, buffer, n), (x) => lacks(e, x)).catch((x) => { if (e.state === 0) lacks(e); console.warn(`lib/sound: the sound at ${e.file} threw as it landed: ${x}`); }).finally(() => { if (bytes.length) bytes.buffer.transfer?.(0); if (at) turn = false; turns(); });
+  const own = e.held === bytes ? bytes.slice() : bytes;
+  Object.assign(context.decodeAudioData(own.buffer), { file: e.file }).then((buffer) => lands(e, buffer, n), (x) => lacks(e, x)).catch((x) => { if (e.state === 0) lacks(e); console.warn(`lib/sound: the sound at ${e.file} threw as it landed: ${x}`); }).finally(() => { if (own.length) own.buffer.transfer?.(0); if (at) turn = false; turns(); });
 }
 
 
@@ -265,7 +273,7 @@ function lets(e) {
   for (const v of voices) busy.add(v.e);
   for (const o of cache.values()) if (o.buffer) { if (busy.has(o)) sum -= o.size; else idle.push(o); }
   if (sum <= KEPT) return;
-  early = null;
+  full = true;
   idle.sort((a, b) => a.used - b.used);
   for (const o of idle) { if (sum <= KEPT) return; sum -= o.size; resident -= o.size; if (o.size) o.was = new WeakRef(o.buffer); o.buffer = null; o.state = 4; o.first = 0; alls.delete(o); }
 }
@@ -280,7 +288,7 @@ function lands(e, buffer, n) {
 
 function brings(e, buffer, size = e.size) { const was = e.buffer; charge(e, size); e.size = size; coming--; e.buffer = buffer; e.was = null; e.long = e.b > 0 ? e.b - e.a : buffer.duration; e.state = 2; again = freed = true; if (was !== null && was !== buffer) lost_(e); lets(e); }
 function lost_(e) { alls.delete(e); voices.filter((v) => v.e === e && v.loop).forEach(cedes); }
-function anew(e, bytes) { charge(e, 0); e.size = 0; e.was = null; if (e.buffer === null) { if (e.state === 3) fetches(e); return; } coming++; if (bytes !== null && bytes.length > 0) { came.push([e, bytes]); turns(); } else { e.buffer = null; lost_(e); lacks(e); } }
+function anew(e, bytes) { charge(e, 0); e.size = 0; e.was = e.held = null; if (e.buffer === null) { if (e.state === 3) fetches(e); return; } coming++; if (bytes !== null && bytes.length > 0) { filed(e, bytes); came.push([e, bytes]); turns(); } else { e.held = null; e.buffer = null; lost_(e); lacks(e); } }
 
 
 
@@ -1094,7 +1102,7 @@ let early = Object.keys(game.sounds ?? {}), earlied = 0;
 function earlies() {
   while (early !== null && coming < EARLY && roomy()) {
     if (earlied >= early.length) { early = null; return; }
-    const e = sound(early[earlied++], 0, false); if (e.state === 4) { e.used = -earlied; fetches(e); }
+    const e = sound(early[earlied++], 0, false); if (e.state === 4 && e.held === null) { e.used = -earlied; fetches(e); }
   }
 }
 function refill() { if (early !== null && coming < EARLY && roomy()) { earlies(); if (wanted.length) pumps(); } }

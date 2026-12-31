@@ -1,4 +1,4 @@
-import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,groupOf,havingAt as $havingAt,intersectingAt as $intersectingAt,later as $later,module as $module,nearAt as $nearAt,on,regroup,spawnAt as $spawnAt,time,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{WeakMap}from"../../../spawn/core/weak.mjs";import{gpu,parts}from"../../../spawn/draw/gpu.mjs";import{hasAuthority,runs as $runs,withAuthority}from"../../../spawn/net/authority.mjs";import{me}from"../../../spawn/net/players.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./glue.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("physics/glue.js",194,0),$s1=$site("physics/glue.js",210,1),$s2=$site("physics/glue.js",378,2),$s3=$site("physics/glue.js",397,3),$s4=$site("physics/glue.js",420,4),$s5=$site("physics/glue.js",424,5),$s6=$site("physics/glue.js",532,6),$s7=$site("physics/glue.js",1044,7),$s8=$site("physics/glue.js",1350,8),$s9=$site("physics/glue.js",1415,9),$s10=$site("physics/glue.js",1438,10),$s11=$site("physics/glue.js",1445,11),$s12=$site("physics/glue.js",1447,12),$s13=$site("physics/glue.js",1459,13),$s14=$site("physics/glue.js",1460,14),$s15=$site("physics/glue.js",1461,15),$s16=$site("physics/glue.js",1462,16),$s17=$site("physics/glue.js",1486,17),$s18=$site("physics/glue.js",1560,18),$s19=$site("physics/glue.js",1575,19),$s20=$site("physics/glue.js",1581,20),$s21=$site("physics/glue.js",1590,21),$s22=$site("physics/glue.js",1592,22),$s23=$site("physics/glue.js",1594,23),$s24=$site("physics/glue.js",1595,24),$s25=$site("physics/glue.js",1616,25),$s26=$site("physics/glue.js",1634,26),$s27=$site("physics/glue.js",1635,27),$s28=$site("physics/glue.js",1637,28),$s29=$site("physics/glue.js",1639,29),$s30=$site("physics/glue.js",1640,30),$s31=$site("physics/glue.js",1644,31),$s32=$site("physics/glue.js",1644,32),$s33=$site("physics/glue.js",1645,33),$s34=$site("physics/glue.js",1650,34),$s35=$site("physics/glue.js",1661,35),$s36=$site("physics/glue.js",1670,36),$s37=$site("physics/glue.js",1687,37),$s38=$site("physics/glue.js",1706,38),$s39=$site("physics/glue.js",1815,39),$s40=$site("physics/glue.js",1845,40),$s41=$site("physics/glue.js",1851,41),$s42=$site("physics/glue.js",1919,42),$s43=$site("physics/glue.js",2006,43),$s44=$site("physics/glue.js",2010,44),$s45=$site("physics/glue.js",2019,45),$s46=$site("physics/glue.js",2037,46),$s47=$site("physics/glue.js",2118,47),$s48=$site("physics/glue.js",2125,48),$s49=$site("physics/glue.js",2210,49),$s50=$site("physics/glue.js",2244,50),$s51=$site("physics/glue.js",2282,51),$s52=$site("physics/glue.js",2394,52);
+import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,groupOf,havingAt as $havingAt,intersectingAt as $intersectingAt,later as $later,module as $module,nearAt as $nearAt,on,regroup,spawnAt as $spawnAt,time,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{WeakMap}from"../../../spawn/core/weak.mjs";import{gpu,parts}from"../../../spawn/draw/gpu.mjs";import{hasAuthority,runs as $runs,withAuthority}from"../../../spawn/net/authority.mjs";import{me}from"../../../spawn/net/players.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./glue.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("physics/glue.js",194,0),$s1=$site("physics/glue.js",210,1),$s2=$site("physics/glue.js",395,2),$s3=$site("physics/glue.js",414,3),$s4=$site("physics/glue.js",437,4),$s5=$site("physics/glue.js",441,5),$s6=$site("physics/glue.js",549,6),$s7=$site("physics/glue.js",1061,7),$s8=$site("physics/glue.js",1367,8),$s9=$site("physics/glue.js",1432,9),$s10=$site("physics/glue.js",1455,10),$s11=$site("physics/glue.js",1462,11),$s12=$site("physics/glue.js",1464,12),$s13=$site("physics/glue.js",1476,13),$s14=$site("physics/glue.js",1477,14),$s15=$site("physics/glue.js",1478,15),$s16=$site("physics/glue.js",1479,16),$s17=$site("physics/glue.js",1503,17),$s18=$site("physics/glue.js",1577,18),$s19=$site("physics/glue.js",1592,19),$s20=$site("physics/glue.js",1599,20),$s21=$site("physics/glue.js",1608,21),$s22=$site("physics/glue.js",1610,22),$s23=$site("physics/glue.js",1612,23),$s24=$site("physics/glue.js",1613,24),$s25=$site("physics/glue.js",1634,25),$s26=$site("physics/glue.js",1652,26),$s27=$site("physics/glue.js",1653,27),$s28=$site("physics/glue.js",1655,28),$s29=$site("physics/glue.js",1657,29),$s30=$site("physics/glue.js",1658,30),$s31=$site("physics/glue.js",1662,31),$s32=$site("physics/glue.js",1662,32),$s33=$site("physics/glue.js",1663,33),$s34=$site("physics/glue.js",1668,34),$s35=$site("physics/glue.js",1679,35),$s36=$site("physics/glue.js",1688,36),$s37=$site("physics/glue.js",1705,37),$s38=$site("physics/glue.js",1724,38),$s39=$site("physics/glue.js",1833,39),$s40=$site("physics/glue.js",1863,40),$s41=$site("physics/glue.js",1869,41),$s42=$site("physics/glue.js",1937,42),$s43=$site("physics/glue.js",2024,43),$s44=$site("physics/glue.js",2028,44),$s45=$site("physics/glue.js",2037,45),$s46=$site("physics/glue.js",2055,46),$s47=$site("physics/glue.js",2136,47),$s48=$site("physics/glue.js",2143,48),$s49=$site("physics/glue.js",2228,49),$s50=$site("physics/glue.js",2262,50),$s51=$site("physics/glue.js",2301,51),$s52=$site("physics/glue.js",2413,52);
 
 
 
@@ -238,9 +238,26 @@ export function owes(space, x, y, z) {
   return far.length > 0;
 }
 function late1(t) {
-  const all = kindOf, ps = parts(t), is = (box) => { if (shut || all !== kindOf || !drawnLate.delete(t)) return; reached.add(t); if (lives(t) && parts(t) === ps) reaches(t, { box }); };
+  const all = kindOf, ps = parts(t), is = (box) => {const $r=$run.rule,$t=$run.thing;try{ if (shut || all !== kindOf || !drawnLate.delete(t)) return; reached.add(t); if (lives(t) && parts(t) === ps) { if (!DRAWS && box) itsBox.set(t, box); reaches(t, { box }); $run.rule=2;if (!DRAWS) told1(t);;$run.rule=$r; } $run.rule=2;if (!DRAWS) nexts();;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}};
   drawnLate.set(t, true); wrap.spans(t, reads(t), true).then(is, () => is(null));
 }
+
+const LOOKER = [0, 0, 0, 0];
+function asksReach(t) {
+  const box = itsBox.get(t); if (box) return reaches(t, { box });
+  if (!reached.has(t) && !drawnLate.has(t)) { drawnLate.set(t, false); if (lookedIn.size > 0) nexts(); }
+}
+function nexts() {
+  let next, least = Infinity;
+  for (const [t, asked] of drawnLate) {
+    if (asked) return; if (!lives(t)) { drawnLate.delete(t); continue; }
+    const a = t.at, d = a?.space === LOOKER[0] ? Math.hypot(a.x - LOOKER[1], a.y - LOOKER[2], a.z - LOOKER[3]) : 1e300;
+    if (d < least) { least = d; next = t; }
+  }
+  if (next !== undefined) late1(next);
+}
+
+function told1(c) { const j = slotOf(c); if (j > 0 && dirty[j] === 2) { dirty[j] = 1; comeTold(c); if (placed(c)) nears(PL[0], PL[1], PL[2], PL[3], spanOf(c), unmoved(c.physics?.body)); } if (wideN.has(c) || vast(c)) came1(c); }
 
 const arrived = new Map(), bodied = new Map();
 
@@ -257,9 +274,9 @@ function comes(t, anew = false) {const $r=$run.rule,$t=$run.thing;try{
 function kinds(t) {const $r=$run.rule,$t=$run.thing;try{
   unasked.add(t);
   const ps = parts(t); let K = kindOf.get(ps);
-  $run.rule=2;if (K === undefined) { kindOf.set(ps, (K = { ps, own: DRAWS && gpu.reach !== undefined && ps.some((p) => p.third === true), models: null, of: [] })); if (!K.own) { if (reads(t).includes(false)) unlearnt.push(K); else learn(K, t, false); } else owns = true; }
-  if (K.own) return its(t, K);
-  if (K.box === undefined) K.of.push(t); else reaches(t, K);;$run.rule=$r;
+  if (K === undefined) { kindOf.set(ps, (K = { ps, own: gpu.reach !== undefined && ps.some((p) => p.third === true), models: null, of: [] })); if (!K.own) { if (reads(t).includes(false)) unlearnt.push(K); else learn(K, t, false); } else owns = true; }
+  if (K.own) {$run.rule=2;return DRAWS ? its(t, K) : asksReach(t);}
+  $run.rule=2;if (K.box === undefined) K.of.push(t); else reaches(t, K);;$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
 
 
@@ -287,7 +304,7 @@ function learns(all = false) {const $r=$run.rule,$t=$run.thing;try{
 }finally{$run.rule=$r;$run.thing=$t}}
 function learn(K, t, waits) {
   K.asked = true; K.waits = waits; spanning++;
-  const all = kindOf, is = (box) => {const $r=$run.rule,$t=$run.thing;try{ if (shut) return; if (all === kindOf) spanning--; K.box = box; for (const c of K.of.splice(0)) if (lives(c)) { if (parts(c) === K.ps) reaches(c, K); else if (meshed(c)) {$run.rule=2;kinds(c);;$run.rule=$r;} const j = slotOf(c); if (j > 0 && dirty[j] === 2) { dirty[j] = 1; comeTold(c); if (placed(c)) nears(PL[0], PL[1], PL[2], PL[3], spanOf(c), unmoved(c.physics?.body)); } if (wideN.has(c) || vast(c)) came1(c); };$run.rule=$r; if (learning === K) { learning = null; learns(); } }finally{$run.rule=$r;$run.thing=$t}};
+  const all = kindOf, is = (box) => {const $r=$run.rule,$t=$run.thing;try{ if (shut) return; if (all === kindOf) spanning--; K.box = box; for (const c of K.of.splice(0)) if (lives(c)) { if (parts(c) === K.ps) reaches(c, K); else if (meshed(c)) {$run.rule=2;kinds(c);;$run.rule=$r;} told1(c); };$run.rule=$r; if (learning === K) { learning = null; learns(); } }finally{$run.rule=$r;$run.thing=$t}};
   wrap.spans(t, reads(t), waits).then(is, () => is(null));
 }
 
@@ -320,7 +337,7 @@ function farther(t, far, formed, box) {
 
 const OF = new Float64Array(6);
 const vast = (t, sure) => { if (!sure && (!unmoved(t.physics?.body) || !(spanOf(t) > CUBE))) return false; const j = slotOf(t); return (j < 0 || ((wants[j] ?? null) === null && stoodAs[j] === undefined)) && meshed(t) && !squared(t); };
-const unknown = (t) => { const K = kindOf.get(parts(t)); if (K === undefined || K.own || K.box !== undefined) return false; if (!K.waits) learn(K, t, true); return true; };
+const unknown = (t) => {const $r=$run.rule,$t=$run.thing;try{ const K = kindOf.get(parts(t)); if (K === undefined) return false; if (K.own) { const asked = DRAWS || drawnLate.get(t); $run.rule=2;if (asked === false) late1(t); return !DRAWS && asked !== undefined; } if (K.box !== undefined) return false; if (!K.waits) learn(K, t, true); return true; }finally{$run.rule=$r;$run.thing=$t}};
 function clearOf(t, ax, ay, az, bx, by, bz, r) {
   const box = itsBox.get(t) ?? kindOf.get(parts(t))?.box, s = t.size;
   if (!box || !boxed1(box, s.x, s.y, s.z) || !placed(t)) return false;
@@ -343,18 +360,18 @@ function cleared(t, ax, ay, az, bx, by, bz, r) {
   return true;
 }
 
-function widely(i, space, x, y, z, r, found) {
+function widely(i, space, x, y, z, r, found) {const $r=$run.rule,$t=$run.thing;try{
   const self = owner[i];
   let late = false;
-  for (let q = 0, n = wideBy(space, x, y, z, x, y, z, r, WTHINGS); q < n; q++) {
+  for (let q = 0, n = wideBy(space, x, y, z, x, y, z, r, WTHINGS); q < n; q++) {$run.rule=$r;
     const c = WTHINGS[q];
     if (c === self || c.passable || (c.at.parent !== null && rides(c, self)) || (rider[i] === 1 && rides(self, c))) continue;
     let j = slotOf(c);
-    if (j > 0 && laid[j] === tick) { if (KIND[j] !== STATIC) continue; } else if (vast(c) && cleared(c, x, y, z, x, y, z, r)) continue; else { j = stands(c); if (j === -2) late = true; if (j < 0) continue; }
-    found.push(j);
-  }
+    $run.rule=2;if (j > 0 && laid[j] === tick) { if (KIND[j] !== STATIC) continue; } else if (vast(c) && cleared(c, x, y, z, x, y, z, r)) continue; else { j = stands(c); if (j === -2) late = true; if (j < 0) continue; }
+    found.push(j);;$run.rule=$r;
+  };$run.rule=$r;
   return late;
-}
+}finally{$run.rule=$r;$run.thing=$t}}
 
 let tended = -1, rested = 0, stepping = false;
 own.stirs = stirs; own.bands = bands;
@@ -647,11 +664,11 @@ function remade(t, made) {
   const had = shapes.delete(t), j = slotOf(t); if (wrap.forgets(t) && lives(t) && meshed(t)) { unasked.add(t); unnears(t); } if (made && !had && j <= 0 && !parted) return;
   if (t.physics === undefined || t.physics.piece === undefined) remades++; if (j > 0) { if (stoodAs[j] !== undefined) { wasHome.add(t); if (stoodAs[j] === null) stoodAs[j] = undefined; } dirty[j] = 1; wants[j] = null; if (stepping) reshapes.push(j, stoodAs[j]); else nearThing(t, j); }
 }
-on("mesh", (mesh, of) => {
+on("mesh", (mesh, of) => {const $r=$run.rule,$t=$run.thing;try{
   if (!of) return;
-  if (began && S.cap >= top && of.at !== undefined) { remade(of, true); if (owns) { const K = kindOf.get(parts(of)); if (K?.own) its(of, K, mesh); } }
+  if (began && S.cap >= top && of.at !== undefined) { remade(of, true); if (owns) { const K = kindOf.get(parts(of)); $run.rule=2;if (K?.own && DRAWS) its(of, K, mesh);;$run.rule=$r; } }
   else if (of.size !== undefined && of.x !== undefined && ground !== null) ground.again(mesh, of);
-});
+}finally{$run.rule=$r;$run.thing=$t}});
 
 
 const NEWS = new Float64Array(7);
@@ -821,13 +838,13 @@ function cuts() {
 const heavy = (t, b) => (b.mass > 0 ? b.mass : -(DENSE[t.matter] || 0));
 const reweighs = (t) => { const b = t.physics?.body, id = b?.id; if (owner[id - 1] === t && weight[id - 1] !== heavy(t, b)) reforms(t, id - 1); };
 const reforms = (t, j) => { dirty[j] = 1; if (t.physics !== undefined && t.physics.awake === undefined) awakes(t); };
-function formed(t, b, j, kind) { const L = j * 20; return dirty[j] !== 1 && t.size.x === last[L + 7] && t.size.y === last[L + 8] && t.size.z === last[L + 9] ? stays1(j) : forms(t, b, j, kind); }
+function formed(t, b, j, kind) {const $r=$run.rule,$t=$run.thing;try{ const L = j * 20; $run.rule=2;return dirty[j] !== 1 && t.size.x === last[L + 7] && t.size.y === last[L + 8] && t.size.z === last[L + 9] ? stays1(j) : forms(t, b, j, kind); }finally{$run.rule=$r;$run.thing=$t}}
 const stays1 = (j) => (dirty[j] === 0 ? (wall[j] === 2 ? 0 : 1) : dirty[j] === 2 ? 4 : dirty[j] === 3 ? 5 : 3);
 const runs = (j3, belt) => { S.surf[j3] = belt.x; S.surf[j3 + 1] = belt.y; S.surf[j3 + 2] = belt.z; if (belt.x !== 0 || belt.y !== 0 || belt.z !== 0) S.belts = true; };
 
 const wholeOf = (b) => (b.shape === "mesh" ? 0 : b.shape.length) + (b.fixed ? 8 : 0) + (b.kinematic ? 16 : 0) + (b.upright ? 32 : 0) + (b.afloat ? 64 : 0) + (b.layer << 7) + (b.parts << 12);
 const numbers = (b) => { const r = Math.fround; return wholeOf(b) + b.mask * 7.37e-7 + r(b.mass) * 8.41 + r(b.force) * 9.43 + r(b.friction) * 10.47 + r(b.restitution) * 11.53 + r(b.linearDamping) * 12.59 + r(b.angularDamping) * 13.61 + r(b.toughness) * 14.67 + r(b.rolling) * 15.71; };
-function forms(t, b, j, kind) {
+function forms(t, b, j, kind) {const $r=$run.rule,$t=$run.thing;try{
   const L = j * 20, sx = t.size.x, sy = t.size.y, sz = t.size.z; resized(t, j);
   const piece = b === undefined ? undefined : t.physics.piece, stays = unmoved(b);
   if (b === undefined) b = WALL;
@@ -845,13 +862,13 @@ function forms(t, b, j, kind) {
     late = root === LATE && cell === null;
     if (cell === null && !late) { if (rotten.indexOf(t) < 0) rotten.push(t); return 0; }
     
-    const f = root === LATE ? piece.faces : breaks.pieceFaces(root, BS, BC, BN, SC), was = piece.faces;
+    $run.rule=2;const f = root === LATE ? piece.faces : breaks.pieceFaces(root, BS, BC, BN, SC), was = piece.faces;
     let same = was.length === f.length;
     for (let k = 0; same && k < f.length; k++) same = was[k] === Math.fround(f[k]);
     if (!same) piece.faces = f;
     
     const held = root === LATE ? undefined : wholes.get(t);
-    if (held !== undefined) if (piece.root === 3) held.cells = null; else wholes.delete(t);
+    if (held !== undefined) if (piece.root === 3) held.cells = null; else wholes.delete(t);;$run.rule=$r;
   }
   
   
@@ -859,7 +876,7 @@ function forms(t, b, j, kind) {
   const ox = off[j3], oy = off[j3 + 1], oz = off[j3 + 2];
   
   
-  if (!solid && b.shape === "mesh" && sz !== 0) {
+  $run.rule=2;if (!solid && b.shape === "mesh" && sz !== 0) {
     const most = stays ? -1 : b.parts;
     if (most < 0 && vast(t) && unknown(t)) late = true;
     else about = wraps(t, j, most);
@@ -924,7 +941,7 @@ function forms(t, b, j, kind) {
   last[L + 7] = sx; last[L + 8] = sy; last[L + 9] = sz; dirty[j] = late ? 2 : askew ? 3 : 0; fsum[j] = numbers(b);
   if (seen(L) && (ox !== off[j3] || oy !== off[j3 + 1] || oz !== off[j3 + 2])) shifts(j, off[j3] - ox, off[j3 + 1] - oy, off[j3 + 2] - oz);
   return late ? 4 : askew ? 5 : 1;
-}
+}finally{$run.rule=$r;$run.thing=$t}}
 
 export const QT = new Float64Array(11);
 
@@ -989,7 +1006,7 @@ function goes(i) {
 }
 
 
-function stands(t) {
+function stands(t) {const $r=$run.rule,$t=$run.thing;try{
   if (!lives(t)) return -1;
   const P = t.physics, b = P === undefined ? undefined : P.body;
   if (b === undefined && !walled(t)) return -1;
@@ -999,23 +1016,23 @@ function stands(t) {
   if (b === undefined) calm[j * 4] = NaN;
   if (!placed(t)) return -1;
   
-  const L = j * 20, read = formed(t, b, j, 1);
+  $run.rule=2;const L = j * 20, read = formed(t, b, j, 1);
   if (read === 0 || read === 3) return read === 3 ? -2 : -1;
   
   if (read === 5 || woken[j] === tick - 1 || !stood(L)) { if (read === 5) dirty[j] = 0; poses(j); looked(L); S.space[j] = last[L]; }
   rests[j] = unmoved(b) || t.at.parent !== null || P.awake !== undefined ? 0 : 1;
   relays(j);
   return j;
-}
+}finally{$run.rule=$r;$run.thing=$t}}
 
 
 
-export function posed(t) {
+export function posed(t) {const $r=$run.rule,$t=$run.thing;try{
   if (!lives(t)) return -1;
   if (began !== OVER || (top > 0 && S.cap < top)) tends();
   const P = t.physics, b = P === undefined ? undefined : P.body;
   if (b === undefined && !walled(t)) return -1;
-  const j = seated(t, b) - 1, read = formed(t, b, j, S.kind[j] === 0 ? 1 : S.kind[j]);
+  $run.rule=2;const j = seated(t, b) - 1, read = formed(t, b, j, S.kind[j] === 0 ? 1 : S.kind[j]);
   if (j >= 0) come[j] = time.now;
   if (read === 0 || read === 3 || read === 4) return read === 0 ? -1 : -2;
   
@@ -1030,7 +1047,7 @@ export function posed(t) {
   } else if (last[L + 4] !== last[L + 4]) { last[L + 4] = PL[8]; last[L + 5] = PL[9]; last[L + 6] = PL[10]; }
   if (afl[j] === 1) lifts(j, 0);
   return j;
-}
+}finally{$run.rule=$r;$run.thing=$t}}
 
 let leastGap = Infinity, handedN = 0;
 export const offs = () => leastGap, handed = () => handedN;
@@ -1082,7 +1099,7 @@ export function lined(N, space, ax, ay, az, bx, by, bz, r, soft, tries, but, pla
 const STRIDE = REACH, HERD = { on: false, cells: new Map(), slot: new Map(), rides: new Map(), made: 0, of: [], A: { things: [], slots: [] } };
 own.herds = (on) => { for (const m of HERD.cells.values()) m.clear(); if (HERD.made !== 0) { HERD.slot.clear(); HERD.rides.clear(); HERD.made = 0; } HERD.on = on; };
 const rode = (t) => { let r = t.at.parent; for (let a; (a = r.at) !== undefined && a.parent !== null; r = a.parent); const l = HERD.rides.get(r); if (l === undefined) HERD.rides.set(r, [t]); else l.push(t); };
-own.herded = (space) => {
+own.herded = (space) => {const $r=$run.rule,$t=$run.thing;try{
   if (!HERD.on) return null;
   const x = FROM[0], y0 = FROM[1], z = FROM[2], R = FROM[3] + over, y1 = FROM[4];
   let cells = HERD.cells.get(space); if (cells === undefined) HERD.cells.set(space, (cells = new Map()));
@@ -1095,19 +1112,19 @@ own.herded = (space) => {
     c.kx = kx; c.kz = kz; c.girth = girth; c.lo = ky * CELL - tall; c.hi = (ky + 1) * CELL + tall;
     const n = lined(A, space, cx, c.lo, cz, cx, c.hi, cz, CELL * Math.SQRT1_2 + girth, false);
     let m = 0;
-    for (let k = 0; k < n; k++) {
+    for (let k = 0; k < n; k++) {$run.rule=$r;
       const t = A.things[k]; let j = A.slots[k];
-      if (j === -2) { j = HERD.slot.get(t); if (j === undefined) { j = posed(t); HERD.slot.set(t, j); if (j >= 0 && t.at.parent !== null) rode(t); } if (j === -1) continue; }
+      $run.rule=2;if (j === -2) { j = HERD.slot.get(t); if (j === undefined) { j = posed(t); HERD.slot.set(t, j); if (j >= 0 && t.at.parent !== null) rode(t); } if (j === -1) continue; }
       else if (j >= 0) HERD.slot.set(t, j);
-      c.things[m] = t; c.slots[m++] = j;
-    }
-    c.n = m;
+      c.things[m] = t; c.slots[m++] = j;;$run.rule=$r;
+    };$run.rule=$r;
+    $run.rule=2;c.n = m;;$run.rule=$r;
   }
   return c.kx !== kx || c.kz !== kz || R + STRIDE > c.girth || y0 < c.lo || y1 > c.hi ? null : c;
-};
-own.paced = (t) => {
+}finally{$run.rule=$r;$run.thing=$t}};
+own.paced = (t) => {const $r=$run.rule,$t=$run.thing;try{
   if (!HERD.on || HERD.made === 0 || !began || S.cap < top) return;
-  const was = HERD.slot.get(t), i = was === undefined ? slotOf(t) : was, i3 = i * 3, x = i < 0 ? 0 : S.x[i3], y = i < 0 ? 0 : S.x[i3 + 1], z = i < 0 ? 0 : S.x[i3 + 2], j = posed(t), j3 = j * 3;
+  $run.rule=2;const was = HERD.slot.get(t), i = was === undefined ? slotOf(t) : was, i3 = i * 3, x = i < 0 ? 0 : S.x[i3], y = i < 0 ? 0 : S.x[i3 + 1], z = i < 0 ? 0 : S.x[i3 + 2], j = posed(t), j3 = j * 3;
   if (j !== i) return void (HERD.on = false);
   if (j < 0) return;
   let d = Math.hypot(S.x[j3] - x, S.x[j3 + 1] - y, S.x[j3 + 2] - z);
@@ -1115,8 +1132,8 @@ own.paced = (t) => {
   if (!(d <= STRIDE)) return void (HERD.on = false);
   HERD.slot.set(t, j);
   const rs = HERD.rides.get(t);
-  if (rs !== undefined) for (let k = 0; k < rs.length; k++) if (posed(rs[k]) !== HERD.slot.get(rs[k])) return void (HERD.on = false);
-};
+  if (rs !== undefined) for (let k = 0; k < rs.length; k++) if (posed(rs[k]) !== HERD.slot.get(rs[k])) return void (HERD.on = false);;$run.rule=$r;
+}finally{$run.rule=$r;$run.thing=$t}};
 
 export function came2(i) { come[i] = time.now; }
 const SPARE = {};
@@ -1212,10 +1229,10 @@ function swims(t, b) {
 
 
 
-function wakes(i) {
-  for (let n = nmv; ; i = mv[n++]) {
+function wakes(i) {const $r=$run.rule,$t=$run.thing;try{
+  for (let n = nmv; ; i = mv[n++]) {$run.rule=$r;
     const held = links[i];
-    for (let q = 0, m = held ? held.length : 0; q < m; q++) {
+    $run.rule=2;for (let q = 0, m = held ? held.length : 0; q < m; q++) {
       const k = held[q], p = ja[k] === i ? jb[k] : ja[k];
       
       if (jplaced[k] === 0) unplaced.add(k);
@@ -1228,9 +1245,9 @@ function wakes(i) {
       core.active(p, true);
       mv[nmv++] = p;
     }
-    if (n === nmv) return;
-  }
-}
+    if (n === nmv) return;;$run.rule=$r;
+  };$run.rule=$r;
+}finally{$run.rule=$r;$run.thing=$t}}
 
 
 function relays(j) {
@@ -1245,14 +1262,14 @@ function relays(j) {
 
 
 
-function binds(i) { const held = links[i]; if (held !== undefined && held !== null) for (let q = 0; q < held.length; q++) gathers(held[q]); }
-function gathers(k) {
+function binds(i) {const $r=$run.rule,$t=$run.thing;try{ const held = links[i]; if (held !== undefined && held !== null) {for (let q = 0; q < held.length; q++) {$run.rule=2;gathers(held[q]);;$run.rule=$r;};$run.rule=$r;} }finally{$run.rule=$r;$run.thing=$t}}
+function gathers(k) {const $r=$run.rule,$t=$run.thing;try{
   if (jat[k] === tick) return;
   jat[k] = tick;
   const j = jowner[k], sa = ja[k], sb = jb[k];
   if (j === null || sa < 1 || sb < 0 || owner[sa] === null || (sb > 0 && owner[sb] === null)) return;
-  if (laid[sa] !== tick) { if (stands(owner[sa]) < 0) return; core.turned(sa); }
-  if (sb === 0) core.active(0, false); else if (laid[sb] !== tick) { if (stands(owner[sb]) < 0) return; core.turned(sb); }
+  if (laid[sa] !== tick) { $run.rule=2;if (stands(owner[sa]) < 0) return; core.turned(sa);;$run.rule=$r; }
+  $run.rule=2;if (sb === 0) core.active(0, false); else if (laid[sb] !== tick) { if (stands(owner[sb]) < 0) return; core.turned(sb); }
   
   
   const ha = KIND[sa] === 3 && mine[sa] === 1, hb = sb > 0 && KIND[sb] === 3 && mine[sb] === 1;
@@ -1261,8 +1278,8 @@ function gathers(k) {
   if (!hb && sb > 0 && KIND[sb] === 3) core.active(sb, true);
   
   if (jplaced[k] === 0 && hasAuthority(j)) { joined.places(j, sa, sb); unplaced.delete(k); jplaced[k] = jdirty[k] = 1; }
-  joined.lays(k, j, sa, sb, jtop);
-}
+  joined.lays(k, j, sa, sb, jtop);;$run.rule=$r;
+}finally{$run.rule=$r;$run.thing=$t}}
 
 
 function faced(piece) {
@@ -1513,15 +1530,15 @@ function steps() {const $r=$run.rule,$t=$run.thing;try{
   S.layer[0] = 1; S.mask[0] = -1;
   S.carries = carry;
 
-  const hollows = lays1(dt); $run.rule=2;holdsBack(meets1(dt));
+  $run.rule=2;const hollows = lays1(dt); holdsBack(meets1(dt));
   
-  let ticks = Math.max(1, Math.round(dt * 30));;$run.rule=$r;
-  const h = dt / ticks, inStep = S.tick * 2 + 1, clock = own.clock ?? never, since1 = ticks > 1 ? clock() : 0;
+  let ticks = Math.max(1, Math.round(dt * 30));
+  const h = dt / ticks, inStep = S.tick * 2 + 1, clock = own.clock ?? never, since1 = ticks > 1 ? clock() : 0;;$run.rule=$r;
   if (joined) joined.begin();
   if (HS[0] !== h) HS[0] = h;
   blows.length = 0;
-  S.apart = hollows + inOne.length > 0 ? apart : null;
-  const first = contacts.n; let began = first;
+  $run.rule=2;S.apart = hollows + inOne.length > 0 ? apart : null;
+  const first = contacts.n; let began = first;;$run.rule=$r;
   for (let part = 0; part < ticks; part++) {
     const nm = plays1(dt, h, part);
     if (part < ticks - 1 && clock() - since1 > 1000 * h * (part + 1)) ticks = part + 1;
@@ -1559,14 +1576,14 @@ function heard1() {const $r=$run.rule,$t=$run.thing;try{
   
   for (const t of $changedAt($s18, "physics/cracks")) { const P = t.physics, j = P === undefined || P.body === undefined || P.piece === undefined ? 0 : P.body.id - 1; if (slotIs(j, t)) { dirty[j] = 1; reshapes.push(j, undefined); } }
   
-  for (let k = 0; k < reshapes.length; k += 2) {
+  for (let k = 0; k < reshapes.length; k += 2) {$run.rule=$r;
     const j = reshapes[k], t = owner[j], L = j * 20, was = reshapes[k + 1];
     if (t === null || t === undefined || !seen(L) || t.size === undefined) continue;
-    if (t.physics === undefined || t.physics.piece === undefined) { formed(t, t.physics === undefined ? undefined : t.physics.body, j, S.kind[j] === 0 ? 1 : S.kind[j]); if (stoodAs[j] === was) continue; home(j, t, true); }
+    if (t.physics === undefined || t.physics.piece === undefined) { $run.rule=2;formed(t, t.physics === undefined ? undefined : t.physics.body, j, S.kind[j] === 0 ? 1 : S.kind[j]); if (stoodAs[j] === was) continue; home(j, t, true);;$run.rule=$r; }
     nearThing(t, j);
     if (hasAuthority(t)) rouse(t);
     stir(j);
-  }
+  };$run.rule=$r;
   reshapes.length = 0;
   
   const was = prior; prior = going; going = was; going.length = 0;
@@ -1574,7 +1591,8 @@ function heard1() {const $r=$run.rule,$t=$run.thing;try{
   for (let k = 0; k < prior.length; k += 9) { const i = prior[k]; halts(i * 3); if (owner[i]?.physics?.body) wall[i] = 0; }
   for (const r of $changedAt($s19, 0, "at", "physics/wall")) {let $g15=$run.rule=$runs($run.thing=r);
     const t = r.at.parent, i = r.physics.wall - 1;
-    if (t === null || owner[i] !== t || riders[i] !== r || t.passable || !lives(t) || calms(i, t.at) || !placed(t) || alone(i, t)) continue;
+    
+    if (t === null || owner[i] !== t || riders[i] !== r || t.passable || !lives(t) || calms(i, t.at) || !placed(t) || alone(i, t) || (toldAt[i] > tick && (!seen(i * 20) || stood(i * 20)))) continue;
     hears(i);
   };$run.rule=$r;$run.thing=$t;
   
@@ -1716,7 +1734,7 @@ function lays1(dt) {const $r=$run.rule,$t=$run.thing;try{
     const moved = !stood(L), before = seen(L);
     mine[i] = hasAuthority(t) ? 1 : 0;
     
-    if (mine[i] === 1 && !kin && !before && vx === 0 && vy === 0 && vz === 0 && !HEARD.told(groupOf(t))) continue;
+    $run.rule=2;if (mine[i] === 1 && !kin && !before && vx === 0 && vy === 0 && vz === 0 && !HEARD.told(groupOf(t))) continue;
     if (!kin) { if (mine[i] === 0) keep[i] = aw.keeper; else if (aw.keeper !== KEPT) aw.keeper = KEPT; }
     if (LV[i] !== 0) { V[i3 + 1] -= LV[i]; LV[i] = 0; }
     const read = dirty[i] !== 1 && t.size.x === last[L + 7] && t.size.y === last[L + 8] && t.size.z === last[L + 9] ? stays1(i) : forms(t, t.physics.body, i, kin ? KINEMATIC : DYNAMIC);
@@ -1769,12 +1787,12 @@ function lays1(dt) {const $r=$run.rule,$t=$run.thing;try{
       LOCK[i] &= 3; core.active(i, true);
       
       if (links[i] !== undefined && links[i] !== null && (!kin || V[i3] !== 0 || V[i3 + 1] !== 0 || V[i3 + 2] !== 0 || W[i3] !== 0 || W[i3 + 1] !== 0 || W[i3 + 2] !== 0)) wakes(i);
-    } else { LOCK[i] = (LOCK[i] & 3) | 4; }
+    } else { LOCK[i] = (LOCK[i] & 3) | 4; };$run.rule=$g33;
   };$run.rule=$r;$run.thing=$t;
-  for (let k = 0; k < going.length; k += 9) {
+  for (let k = 0; k < going.length; k += 9) {$run.rule=$r;
     const i = going[k], t = owner[i], L = i * 20, i3 = i * 3;
     if (!t || !lives(t) || wall[i] === 0) continue;
-    const read = formed(t, t.physics?.body, i, KINEMATIC);
+    $run.rule=2;const read = formed(t, t.physics?.body, i, KINEMATIC);
     
     if (read === 0 || read === 3 || (read === 4 && !seen(L))) continue;
     
@@ -1786,9 +1804,9 @@ function lays1(dt) {const $r=$run.rule,$t=$run.thing;try{
     tells1(i);
     PL[8] = NaN; looked(L);
     if (KIND[i] !== KINEMATIC) { KIND[i] = KINEMATIC; unweighs(i); QUIET[i] = 0; }
-    rests[i] = 0; mine[i] = 1; LOCK[i] &= 3; laid[i] = tick; mv[nmv++] = i; S.space[i] = PL[0]; rider[i] = t.at.parent === null ? 0 : 1;
-  }
-  for (let n = 0; n < nmv; n++) { const i = mv[n], t = owner[i], was = saidBy[i]; saidAt[i] = tick; if (was === t) continue; if (was == null) sayers.push(i); else if (lives(was) && !movesNow(was)) $drop(was, "physics/moving"); saidBy[i] = t; t["physics/moving"] = true; }
+    rests[i] = 0; mine[i] = 1; LOCK[i] &= 3; laid[i] = tick; mv[nmv++] = i; S.space[i] = PL[0]; rider[i] = t.at.parent === null ? 0 : 1;;$run.rule=$r;
+  };$run.rule=$r;
+  $run.rule=2;for (let n = 0; n < nmv; n++) { const i = mv[n], t = owner[i], was = saidBy[i]; saidAt[i] = tick; if (was === t) continue; if (was == null) sayers.push(i); else if (lives(was) && !movesNow(was)) $drop(was, "physics/moving"); saidBy[i] = t; t["physics/moving"] = true; }
   for (let k = sayers.length; k-- > 0; ) { const i = sayers[k], t = saidBy[i]; if (owner[i] === t && saidAt[i] === tick) continue; if (lives(t) && !movesNow(t)) $drop(t, "physics/moving"); saidBy[i] = null; sayers[k] = sayers[sayers.length - 1]; sayers.pop(); }
   if (PUT.length !== 0) joined.carries(PUT, links, owner);
   
@@ -1919,13 +1937,13 @@ function holdsBack(waiters) {const $r=$run.rule,$t=$run.thing;try{
   if (unplaced.size > 0) {for (const t of $havingAt($s42, "physics/body", "physics/awake", "at", "size")) {let $g36=$run.rule=$runs($run.thing=t);
     const i = t.physics.body.id - 1, l = i < 1 || i >= top || owner[i] !== t || mine[i] === 0 || laid[i] !== tick ? undefined : links[i];
     if (l === undefined || l === null) continue;
-    for (let q = 0; q < l.length; q++) {
+    for (let q = 0; q < l.length; q++) {$run.rule=$g36;
       const k = l[q], j = jowner[k], sa = ja[k], sb = jb[k];
       if (!unplaced.has(k) || j === null || sa < 1 || sb < 0 || owner[sa] === null || (sb > 0 && owner[sb] === null)) continue;
-      if ((laid[sa] !== tick && stands(owner[sa]) < 0) || (sb > 0 && laid[sb] !== tick && stands(owner[sb]) < 0)) continue;
+      $run.rule=2;if ((laid[sa] !== tick && stands(owner[sa]) < 0) || (sb > 0 && laid[sb] !== tick && stands(owner[sb]) < 0)) continue;
       if (!j.physics.joint.placed) joined.places(j, sa, sb);
-      if (j.physics.joint.placed) { unplaced.delete(k); jplaced[k] = 1; jdirty[k] = 1; }
-    }
+      if (j.physics.joint.placed) { unplaced.delete(k); jplaced[k] = 1; jdirty[k] = 1; };$run.rule=$g36;
+    };$run.rule=$g36;
   };$run.rule=$r;$run.thing=$t;}
   
   if (unplaced.size > 0) for (const k of unplaced) {
@@ -2037,11 +2055,11 @@ function plays1(dt, h, part) {const $r=$run.rule,$t=$run.thing;try{
     for (const c of $intersectingAt($s46, [its.at.space, x, y, z, x + dx, y + dy, z + dz, RAD[r] + REACH + over], "size", { not: "physics/none" })) {let $g40=$run.rule=$runs($run.thing=c);
       if (c === its || c.passable || (c.at.parent !== null && rides(c, its)) || (its.at.parent !== null && rides(its, c)) || wideN.has(c)) continue;
       let j = ($within("physics/body" , c) ? c.physics.body.id : walls.get(c) ?? 0) - 1;
-      if (!(slotIs(j, c) && laid[j] === tick)) { if (vast(c) && cleared(c, x, y, z, x + dx, y + dy, z + dz, RAD[r])) continue; j = stands(c); if (j < 0) continue; }
+      $run.rule=2;if (!(slotIs(j, c) && laid[j] === tick)) { if (vast(c) && cleared(c, x, y, z, x + dx, y + dy, z + dz, RAD[r])) continue; j = stands(c); if (j < 0) continue; }
       if (KIND[j] === KINEMATIC) core.active(j, true);
-      core.pair(r, j);
+      core.pair(r, j);;$run.rule=$g40;
     };$run.rule=$r;$run.thing=$t;
-    if (wideN.size > 0) { WIDE.length = 0; widely(r, its.at.space, x, y, z, RAD[r] + REACH, WIDE); for (let q = 0; q < WIDE.length; q++) core.pair(r, WIDE[q]); }
+    if (wideN.size > 0) { WIDE.length = 0; $run.rule=2;widely(r, its.at.space, x, y, z, RAD[r] + REACH, WIDE); for (let q = 0; q < WIDE.length; q++) core.pair(r, WIDE[q]);;$run.rule=$r; }
   };$run.rule=$r;
   if (rn > 0) {
     if (S.np > from) core.collides(from, hs);
@@ -2207,8 +2225,8 @@ function unnears(t) { if (!still) anew1[anews++] = t; }
 
 function seeksBy(space, ax, ay, az, bx, by, bz, r) {const $r=$run.rule,$t=$run.thing;try{
   if (!unasked.size) return;
-  for (const c of $intersectingAt($s49, [space, ax, ay, az, bx, by, bz, r], "size", { not: ["physics/moving", "physics/none"] })) {let $g43=$run.rule=$runs($run.thing=c);if (unasked.has(c) && !clears(c, ax, ay, az, bx, by, bz, r)) seeks(c, true, 0);;};$run.rule=$r;$run.thing=$t;
-  for (let k = wideBy(space, ax, ay, az, bx, by, bz, r, WTHINGS) - 1; k >= 0; k--) if (unasked.has(WTHINGS[k]) && !clears(WTHINGS[k], ax, ay, az, bx, by, bz, r)) seeks(WTHINGS[k], true, 0);
+  for (const c of $intersectingAt($s49, [space, ax, ay, az, bx, by, bz, r], "size", { not: ["physics/moving", "physics/none"] })) {let $g43=$run.rule=$runs($run.thing=c);if (unasked.has(c) && !clears(c, ax, ay, az, bx, by, bz, r)) {$run.rule=2;seeks(c, true, 0);;$run.rule=$g43;};};$run.rule=$r;$run.thing=$t;
+  for (let k = wideBy(space, ax, ay, az, bx, by, bz, r, WTHINGS) - 1; k >= 0; k--) if (unasked.has(WTHINGS[k]) && !clears(WTHINGS[k], ax, ay, az, bx, by, bz, r)) {$run.rule=2;seeks(WTHINGS[k], true, 0);;$run.rule=$r;};$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
 function nearing() {const $r=$run.rule,$t=$run.thing;try{
   const anew = still, r = WAY * THROW;
@@ -2241,9 +2259,9 @@ function nearing() {const $r=$run.rule,$t=$run.thing;try{
   }
   MT[1] = Math.sqrt(most) / WAY * QT[10]; MT[2] = pull() * QT[10] * QT[10];
   const reach = far < 0 ? 0 : Math.sqrt(far) + r;
-  for (const c of $changedAt($s50, "size", "at")) {let $g44=$run.rule=$runs($run.thing=c);if (!anew && unasked.has(c)) seeks(c, met.has(c), reach);;};$run.rule=$r;$run.thing=$t;
+  for (const c of $changedAt($s50, "size", "at")) {let $g44=$run.rule=$runs($run.thing=c);if (!anew && unasked.has(c)) {$run.rule=2;seeks(c, met.has(c), reach);;$run.rule=$g44;};};$run.rule=$r;$run.thing=$t;
   
-  while (anews > 0) { const c = anew1[--anews]; anew1[anews] = null; if (!anew && lives(c) && unasked.has(c)) seeks(c, false, reach); }
+  while (anews > 0) {$run.rule=$r; const c = anew1[--anews]; anew1[anews] = null; if (!anew && lives(c) && unasked.has(c)) {$run.rule=2;seeks(c, false, reach);;$run.rule=$r;} };$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
 
 export function looksBy(space, x, y, z, px, py, pz) {
@@ -2251,16 +2269,17 @@ export function looksBy(space, x, y, z, px, py, pz) {
   if (cx !== cell(px - r) || cy !== cell(py - r) || cz !== cell(pz - r)) looksIn(space, cx, cy, cz);
 }
 
-function came1(t) {
+function came1(t) {const $r=$run.rule,$t=$run.thing;try{
   const a = t.at;
   if (!a || !unasked.has(t) || !lookedIn.size) return;
   if (a.parent === null) { PL[0] = a.space; PL[1] = a.x; PL[2] = a.y; PL[3] = a.z; } else if (!placed(t)) return;
   const here = lookedIn.get(PL[0] | 0)?.get(flat(cell(PL[1]), cell(PL[3])))?.get(cell(PL[2])) === looks;
-  if (here || wideN.has(t)) seeks(t, here, WAY * THROW);
-}
+  if (here || wideN.has(t)) {$run.rule=2;seeks(t, here, WAY * THROW);;$run.rule=$r;}
+}finally{$run.rule=$r;$run.thing=$t}}
 
-function looksIn(space, cx, cy, cz) {
+function looksIn(space, cx, cy, cz) {const $r=$run.rule,$t=$run.thing;try{
   let by = lookedIn.get(space); if (by === undefined) lookedIn.set(space, (by = new Map()));
+  $run.rule=2;if (!DRAWS && drawnLate.size > 0) { LOOKER[0] = space; LOOKER[1] = (cx + 1) * CUBE; LOOKER[2] = (cy + 1) * CUBE; LOOKER[3] = (cz + 1) * CUBE; nexts(); };$run.rule=$r;
   for (let q = 0; q < 4; q++) {
     const x = cx + (q & 1), z = cz + (q >> 1), key = flat(x, z); let ys = by.get(key); if (ys === undefined) by.set(key, (ys = new Map()));
     for (let k = 0; k < 2; k++) {
@@ -2271,7 +2290,7 @@ function looksIn(space, cx, cy, cz) {
       seeksBy(space, a, b, c, a, b, c, CUBE * 0.8660254);
     }
   }
-}
+}finally{$run.rule=$r;$run.thing=$t}}
 
 function seeks(c, here, reach) {const $q=$run.rule,$t=$run.thing;let $r=$q;try{
   const asks = meshed(c) && reads(c);
@@ -2283,10 +2302,10 @@ function seeks(c, here, reach) {const $q=$run.rule,$t=$run.thing;let $r=$q;try{
     if (!here) return;
   }
   
-  if (unknown(c) && vast(c)) return;
+  $run.rule=2;if (unknown(c) && vast(c)) return;
   unasked.delete(c);
   wrap.plain(c, asks);
-  if (!squared(c)) asksHull();
+  if (!squared(c)) asksHull();;$run.rule=$r;
 }finally{$run.rule=$q;$run.thing=$t}}
 
 

@@ -9,6 +9,7 @@ export const stores = (name, depth, pass) => Object.entries(WORDS).map(([k, [sur
 export const textures = stored("surface");
 
 
+
 const materialLine = () => shortLine(true);
 const PICTURE = { shader: "fragment", target: ["scene", "depth"] };
 const LIGHT = { label: "light", ...PICTURE, shader: "lights", surfaces: true, drew: true };

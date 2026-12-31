@@ -39,7 +39,9 @@ fn headSpot(x: f32, y: f32) -> f32 {
 import { mix, smooth } from "./person.js";
 import { avatarStrange, STRANGE } from "./strange.js";
 import { avatarBloodShows, BLOODS, headSpot, NECKBLOOD } from "./blood.js";
+
 export const SKINSAYS = `
+${avatarStrange.wgsl}
 fn avatarSkinSays(own: vec3f, free: bool, much: f32) -> f32 { let hers = much * (1.0 - ${STRANGE("own")}); return mix(avatarSkinRough(own, free), mix(0.56, 0.47, smoothstep(0.06, 0.3, avatarLuma(own))), hers) + floor(8.0 * hers + 0.5); }
 fn avatarSkinSaid(says: f32) -> vec2f { let hers = floor(says); return vec2f(says - hers, 1.0 + 0.045 * hers); }
 `;

@@ -1,5 +1,5 @@
 
-import { MATTER as M, PRINT, smooth, clamp, mix8 } from "./person.js";
+import { PRINT, smooth, clamp, mix8 } from "./person.js";
 import { PRINTS, shared } from "./glimpse.js";
 
 const SQUARE = 1.6, SPOT = 1.9, BACK = 1.25, BLOT = 4.1, ZEBRAX = 0.8, ZEBRAY = 1.4, BONEX = 2, BONEY = 4, ROW = 2, RING = 2;
@@ -27,6 +27,7 @@ export function avatarHeart(x, y) { const ax = Math.abs(x); return Math.hypot(ax
 export function avatarFlower(x, y) { const a = Math.atan2(x, y); const c = Math.abs(Math.cos(a * 2.5)); return Math.hypot(x, y) - 0.15 - 0.2 * Math.sqrt(c) + 0.06 * smooth(0.96, 1, c); }
 
 export function avatarPlain(kind, x, y, w) {
+  if (kind === PRINT.fade) return Math.min(1, Math.max(0, 1 - y));
   const fx = x - Math.floor(x), fy = y - Math.floor(y), su = smooth(0.5 - w, 0.5 + w, Math.abs(fx - 0.5) * 2), sv = smooth(0.5 - w, 0.5 + w, Math.abs(fy - 0.5) * 2);
   let said = 0; if (kind === PRINT.stripes) said = sv;
   if (kind === PRINT.pins) said = su;
@@ -60,43 +61,29 @@ const FAR = PRINTS.map(shared);
 export const printFar = (kind) => FAR[kind];
 
 const OFTEN = [1, 1, 1, 1, 1, 1, SQUARE, BLOT / 2, SQUARE, SPOT, Math.hypot(ZEBRAX, ZEBRAY), SQUARE, SQUARE, 1, Math.SQRT2, 1, 1, ROW, Math.hypot(BONEX, BONEY), 1, 1, RING, 1, Math.SQRT2, 1, BACK, 1];
+
+const halfPrints = FAR.reduce((bits, share, i) => bits | (share * 2 << i), 0) >>> 0;
 const list9 = (of) => `array<f32, ${of.length}>(${of.map((v) => v.toFixed(3)).join(", ")})`;
-export const PRINTFAR = `const avatarFar = ${list9(FAR)}; const avatarOften = ${list9(OFTEN)};`;
+export const PRINTFAR = `const avatarHalf = ${halfPrints}u; const avatarOften = ${list9(OFTEN)};`;
 
 
-const NEAR = { camo: ["none", 0.4, 1, 1, 0, 0, 0, 1, 0], flowers: ["dots", 0.85, SQUARE, SQUARE, 0, 0, 0, SQUARE, 0], leopard: ["dots", 0.85, SPOT, 0.87 * SPOT, 0.49 * SPOT, 0, -0.49 * SPOT, 0.87 * SPOT, 0], zebra: ["stripes", 1, Math.hypot(ZEBRAX, ZEBRAY), 0.4, 0.15, 0, ZEBRAX, ZEBRAY, 0], stars: ["dots", 0.8, SQUARE, SQUARE, 0, 0, 0, SQUARE, 0], hearts: ["dots", 0.85, SQUARE, SQUARE, 0, 0, 0, SQUARE, 0], argyle: ["checks", 0.75, 0.7, 0.5, 0.5, 0, -0.5, 0.5, 0], chevron: ["stripes", 1, 1, 1, 0, 0.25, 0, 1, 0.25], houndstooth: ["checks", 1, 1, 1, 0, 0, 0, 1, 0], waves: ["stripes", 1, 1, 1, 0, 0, 0, 1, 0], scales: ["dots", 1, 1.4, 1, 1, 0.5, -1, 1, 0.5], herringbone: ["stripes", 1, BONEY, 0.5, 0, -0.25, 0, BONEY, 0], dye: ["none", 0.5, 1, 1, 0, 0, 0, 1, 0], flames: ["none", 0.5, 1, 1, 0, 0, 0, 1, 0], fade: ["none", 0.5, 1, 1, 0, 0, 0, 1, 0], polka: ["dots", 0.75, 1.4, 1, 1, -0.25, -1, 1, -0.25], snake: ["none", 0.3, 1, 1, 0, 0, 0, 1, 0], web: ["plaid", 0.3, 1.4, 1, 1, 0, -1, 1, 0], tartan: ["plaid", 0.8, 1, 1, 0, 0, 0, 1, 0] };
-const nearNum = (v) => (Number.isInteger(v) ? v.toFixed(1) : String(v));
-const nearBody = (row) => {
-  const n = [PRINT[row[0]] ?? 0, ...row.slice(1)].map((v) => +v.toFixed(2)), d = [0, 0, 1, 1, 0, 0, 0, 1, 0], out = [];
-  const col = (c, base) => { const s = n.slice(base, base + 3), e = d.slice(base, base + 3), diff = s.map((v, i) => v !== e[i]); const cnt = diff.filter(Boolean).length; if (!cnt) return; if (cnt === 1) { const i = diff.indexOf(true); out.push(`a[${c}].${"xyz"[i]} = ${nearNum(s[i])};`); } else out.push(`a[${c}] = vec3f(${s.map(nearNum).join(", ")});`); };
-  col(0, 0); col(1, 3); col(2, 6); return out.join(" ");
-};
-export const printNear = () => {
-  const groups = new Map();
-  for (let i = 0; i < PRINTS.length; i++) { const row = NEAR[PRINTS[i]]; if (!row) continue; const b = nearBody(row); (groups.get(b) ?? groups.set(b, []).get(b)).push(`${i}u`); }
-  const cases = [...groups].map(([b, ids]) => `case ${ids.join(", ")}: { ${b} }`).join(" ");
-  return `struct AvatarNear { what: vec4u, strip: vec2f }
-fn avatarNear(what: vec4u, strip: vec2f) -> AvatarNear {
-  let kind = what.y >> 24u; if (kind <= ${PRINT.speckle}u || kind == 22u || kind >= ${PRINTS.length}u) { return AvatarNear(what, strip); }
-  // (told by a choice and not out of a list: a list that a number asks was a fifth of all that Direct3D's compiler took for a person's vertex, 0.24 of 1.21 s of a T4)
-  var a = mat3x3f(0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0); switch (kind) { ${cases} default: {} }
-  let size = max(f32(what.z >> 24u), 2.0); let ours = max(round(size / a[0].z), 2.0); let at = vec3f(strip * 500.0 / size, 1.0); let cell = what.z & 255u; let of = what.x >> 24u; let none = a[0].x < 0.5 || of == ${M.slime}u || of == ${M.glass}u || of == ${M.ice}u;
-  let one = unpack4x8unorm(what.x); let two = unpack4x8unorm(what.y).rgb; let mean = vec4f(mix(one.rgb, two, min(a[0].y, 0.5)), one.a); if (none) { return AvatarNear(vec4u(pack4x8unorm(mean), pack4x8unorm(vec4f(two, 0.0)), what.zw), strip); }
-  return AvatarNear(vec4u(what.x, pack4x8unorm(vec4f(mix(one.rgb, two, select(a[0].y, 1.0, cell > 0u && cell < 100u)), a[0].x / 255.0)), (what.z & 0xffffffu) | (u32(ours) << 24u), what.w), vec2f(dot(a[1], at), dot(a[2], at)) * ours / 500.0);
-}`;
-};
+export const printNear = () => `struct AvatarNear { what: vec4u, strip: vec2f }
+fn avatarNear(what: vec4u, strip: vec2f) -> AvatarNear { return AvatarNear(what, strip); }`;
 
+export const printShare = () => `let often = avatarOften[print]; let far9 = 0.5 * f32((avatarHalf >> print) & 1u); let qx9 = vec2f(dpdx(q.x), dpdy(q.x)); let qy9 = vec2f(dpdx(q.y), dpdy(q.y)); let wide = sqrt(max(dot(qx9, qx9), dot(qy9, qy9))); let six = 6.0 * px / max(psize, 0.004) * often; let large = exp2(ceil(log2(max(six, 1.0)))); let half9 = select(0.0, 1.0 - smoothstep(1.0, 1.5, 2.0 * six / large), large > 1.0); let away9 = six * six * dot(l9, l9) / (px * px * px * px);
+    var share9 = 0.0; for (var k9 = 0u; k9 < 2u; k9++) { let part = select(1.0 - half9, half9, k9 == 1u); if (part > 0.0) { let by = select(large, 0.5 * large, k9 == 1u); let w = clamp(wide / by, 0.001, 0.5); share9 += part * mix(avatarPrinted(f32(print), q.x / by, q.y / by, w), far9, smoothstep(1.0, 4.0, away9 / (by * by))); } }`;
 
-export const printShare = (woven) => `let often = avatarOften[print]; let qx9 = vec2f(dpdx(q.x), dpdy(q.x)); let qy9 = vec2f(dpdx(q.y), dpdy(q.y)); let wide = sqrt(max(dot(qx9, qx9), dot(qy9, qy9))) * often; let six = 6.0 * px / max(psize, 0.004) * often; let large = exp2(ceil(log2(max(six, 1.0)))); let half9 = select(0.0, 1.0 - smoothstep(1.0, 1.5, 2.0 * six / large), large > 1.0); let away9 = six * six * dot(l9, l9) / (px * px * px * px);
-    var share9 = 0.0; for (var k9 = 0u; k9 < 2u; k9++) { let part = select(1.0 - half9, half9, k9 == 1u); if (part > 0.0) { let by = select(large, 0.5 * large, k9 == 1u); let w = clamp(wide / by, 0.001, 0.5); share9 += part * mix(${woven ? "avatarPrint" : "avatarPlain"}(f32(print), q.x / by, q.y / by, w), avatarFar[print], smoothstep(1.0, 4.0, away9 / (by * by))); } }`;
+export function avatarWeb(x, y, w) {
+  const a = Math.atan2(x, 0 - y) * 2.8648, f = 2 * Math.abs(a - Math.floor(a + 0.5)), r = Math.hypot(x, y), t = (r * (1 + 0.22 * f * (2 - f))) / 0.16, d = Math.min(0.1745 * f * r, 0.16 * Math.abs(t - Math.floor(t + 0.5)));
+  return Math.max(1 - smooth(0.0045 - w, 0.0045 + w, d), 0.02 * Math.exp(-5 * r * r) + 0.5 * Math.exp(-150 * (x - 0.302 + 0.44 * y) * (x - 0.302 + 0.44 * y) - 34 * (y - 0.37) * (y - 0.37)));
+}
 export function avatarPrint(kind, x, y, w) {
+  if (kind === PRINT.web) return avatarWeb(x, y, w);
   const fx = x - Math.floor(x), fy = y - Math.floor(y); let said = 0, like = kind, at = y;
   
   if (kind === PRINT.polka) { const r = Math.floor(y * 2), ox = x + 0.5 * (r - 2 * Math.floor(r / 2)); said = 1 - smooth(0.16 - w, 0.16 + w, Math.hypot(ox - Math.floor(ox) - 0.5, (y * 2 - r - 0.5) * 0.5)); }
   
   if (kind === PRINT.tartan) { let left = 1, light = 0; for (let i = 0; i < 2; i++) { const f = i === 0 ? fx : fy, fine = Math.min(1, 0.036 / (0.016 + w)), broad = Math.abs(f - 0.3); left *= 3 - 2 * Math.max((1 - smooth(0.15 - w, 0.15 + w, broad)) * (1 - 0.7 * fine * (1 - smooth(0.014 - w, 0.014 + w, broad))), 0.6 * fine * (1 - smooth(0.02 - w, 0.02 + w, Math.abs(f - 0.8)))); light = Math.max(light, 0.8 * fine * (1 - smooth(0.012 - w, 0.012 + w, Math.abs(f - 0.55)))); } said = (1 - light) * (9 - left) * 0.125 - light; }
-  
-  if (kind === PRINT.web) { const a = Math.atan2(x, 0 - y) * 2.8648, f = 2 * Math.abs(a - Math.floor(a + 0.5)), r = Math.hypot(x, y), t = (r * (1 + 0.22 * f * (2 - f))) / 0.16, d = Math.min(0.1745 * f * r, 0.16 * Math.abs(t - Math.floor(t + 0.5))); said = Math.max(1 - smooth(0.0045 - w, 0.0045 + w, d), 0.02 * Math.exp(-5 * r * r) + 0.5 * Math.exp(-150 * (x - 0.302 + 0.44 * y) * (x - 0.302 + 0.44 * y) - 34 * (y - 0.37) * (y - 0.37))); }
   
   const many = kind === PRINT.camo ? 4 : kind === PRINT.flames || kind === PRINT.snake ? 2 : kind === PRINT.zebra || kind === PRINT.dye || kind === PRINT.leopard ? 1 : 0; let b0 = 0, b1 = 0, b2 = 0, b3 = 0;
   for (let i = 0; i < many; i++) { const p = avatarBlotted(kind, i, x, y), n = avatarBlot(p[0], p[1]); if (i === 0) b0 = n; else if (i === 1) b1 = n; else if (i === 2) b2 = n; else b3 = n; }
@@ -112,7 +99,7 @@ export function avatarPrint(kind, x, y, w) {
   if (like <= PRINT.speckle) said = avatarPlain(like, x, at, w);
   
   if (kind === PRINT.flames) { const c = avatarTongue(0, x, y), d = avatarTongue(1, x, y), f = 1 - 2 * Math.abs(c - Math.floor(c) - 0.5), k = 1 - 2 * Math.abs(d - Math.floor(d) - 0.5); said = smooth(-w, w, Math.max(0.3 + (0.8 + 1.5 * b0) * f * f * (0.35 + 0.65 * f), 0.25 + (0.45 + 0.9 * b1) * k * k * (0.35 + 0.65 * k)) - y) * (1 - 0.15 * Math.min(2, Math.max(0, y))); }
-  if (kind === PRINT.fade) said = Math.min(1, Math.max(0, 1 - y));
+  if (kind === PRINT.fade) return avatarPlain(kind, x, y, w);
   if (kind === PRINT.dye) { const r = Math.hypot(x, y), a = Math.atan2(y, x), s = r * RING + a * 0.4774648 + 0.5 * b0, f = s - Math.floor(s); said = smooth(0.35, 0.65, Math.abs(f - 0.5) * 2); }
   
   

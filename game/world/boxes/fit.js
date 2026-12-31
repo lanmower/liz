@@ -1,4 +1,4 @@
-import{canvas,pointer}from"../../../spawn/device/device.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{module as $module,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import*as $m from"./fit.js";$run.rule=3;const $s0=$site("boxes/fit.js",27,0);
+import{canvas,pointer}from"../../../spawn/device/device.mjs";import{havingAt as $havingAt,module as $module,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./fit.js";$run.rule=3;const $s0=$site("boxes/fit.js",14,0),$s1=$site("boxes/fit.js",38,1);
 export function clearWidth([left, top, w, h]) {
   const right = left + w;
   for (const [x, y, width, height] of canvas.cutouts)
@@ -6,8 +6,19 @@ export function clearWidth([left, top, w, h]) {
   return w;
 }
 
+
+let before = null, typed = false;
+function layoutArea() {
+  const area = canvas.safeArea, { width, height } = canvas;
+  let typing = false;
+  for (const { textInput } of $havingAt($s0, "textInput")) if (textInput.focused || textInput.held) typing = true;
+  typed = before !== null && before.width === width && before.height === height && (typing || (typed && area[3] < before.area[3]));
+  if (!typed) before = { area, width, height };
+  return before.area;
+}
+
 export function fit(short = 400) {
-  const area = canvas.safeArea, [left, top, , h] = area, w = clearWidth(area);
+  const area = layoutArea(), [left, top, , h] = area, w = clearWidth(area);
   const s = Math.min(w, h) / short || 1;
   const length = n => Number.isNaN(+n) ? n : n * s + "px";
   return {
@@ -24,7 +35,7 @@ export function box(text = "", button = false, icon) {
   const b = { text, style: "display:none" };
   if (button) b.press = {};
   if (icon) b.children = [{ style: "order:-1;flex:none;width:1.25em;height:1.25em;margin-right:.5em;pointer-events:none;" + art(icon) }];
-  return $spawnAt($s0, b);
+  return $spawnAt($s1, b);
 }
 
 export function art(file, i = 0, cols = 1, rows = 1) {

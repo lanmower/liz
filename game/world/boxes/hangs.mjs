@@ -41,6 +41,7 @@ export const rowOf = AT.get, boxOf = (t) => { const b = rowOf(t); return OF[b] =
 
 
 export const SHAPE = [], VALS = [], WHICH = [0, 0], OWN = [0, 0], NAMES = [], KIDS = [], LISTS = [0, 0], FLAGS = [0, 0], STATE = [0, 0], SCOPE = [0, 0], KIND = [0, 0];
+const PREV1 = [], PREV2 = [];
 export const HOVERS = 2, SCROLLS = 4, TYPES = 8;
 export const ENDED = 1, FRESH = 2, ROOTED = 4, PLACED = 8, TOOK = 16, GLASSED = 32, STATED = 64, MADE = 128, LET = 256, LAIN = 512, UNLAID = 1024;
 
@@ -61,7 +62,7 @@ export const GLASS_BOX = makes(), PLANES = new Map(); let AWAY = 0;
 
 const PLAIN = styled([EMPTY.d], 0, null, null);
 ROW.i[GLASS_BOX * ROW_WORDS + SID] = PLAIN;
-const blank = (b) => { FLAGS[b] = ROOTED; KIND[b] = 0; SCOPE[b] = 0; STATE[b] = 0; SHAPE[b] = NO_STYLE; VALS[b] = null; WHICH[b] = 0; OWN[b] = 0; NAMES[b] = NONE; KIDS[b] = NONE; };
+const blank = (b) => { FLAGS[b] = ROOTED; KIND[b] = 0; SCOPE[b] = 0; STATE[b] = 0; SHAPE[b] = PREV1[b] = PREV2[b] = NO_STYLE; VALS[b] = null; WHICH[b] = 0; OWN[b] = 0; NAMES[b] = NONE; KIDS[b] = NONE; };
 blank(GLASS_BOX);
 const away = () => {
   if (AWAY !== 0) return AWAY;
@@ -105,16 +106,26 @@ const read = (css) => { const s = shapes.get(css); if (s !== undefined) return s
 let cut = 0, kept = 0;
 
 
-const MARK = /\ue000./, digits = (css, at) => { for (let c; (c = css.charCodeAt(at)) > 47 && c < 58; ) at++; return at; };
+const MARK = /\ue000./;
 const held = (was, css) => {
   if (!was.raw) return was.css === css ? 0 : -1;
   const fit = (was.fit ??= was.raw.split(MARK)); if (!css.startsWith(fit[0])) return -1;
   let at = fit[0].length, n = 0;
   for (let i = 1; i < fit.length; i++, n++) {
-    const from = at, whole = css.charCodeAt(at) === 45 ? at + 1 : at; at = digits(css, whole); const part = css.charCodeAt(at) === 46 ? digits(css, at + 1) : 0;
-    if (part > at + 1) at = part; else if (at === whole) return -1;
-    if (!css.startsWith(fit[i], at)) return -1;
-    CUT[n === 10 ? (n = 17) : n] = +css.slice(from, at); at += fit[i].length;
+    const from = at, negative = css.charCodeAt(at) === 45;
+    if (negative) at++;
+    const first = at;
+    let value = 0, scale = 1, c;
+    while ((c = css.charCodeAt(at)) >= 48 && c <= 57) { value = 10 * value + (c - 48); at++; }
+    if (c === 46) {
+      while ((c = css.charCodeAt(at + 1)) >= 48 && c <= 57) { value = 10 * value + (c - 48); scale *= 10; at++; }
+      if (scale !== 1) at++;
+    }
+    if (at === first || !css.startsWith(fit[i], at)) return -1;
+    
+    
+    CUT[n === 10 ? (n = 17) : n] = value <= Number.MAX_SAFE_INTEGER && scale <= 1e22 ? (negative ? -value : value) / scale : +css.slice(from, at);
+    at += fit[i].length;
   }
   return at === css.length ? n : -1;
 };
@@ -124,14 +135,14 @@ export const taken = took;
 
 
 
-const bare = (b, flags) => { FLAGS[b] = flags; KIND[b] = 0; TINT[b] = null; STATE[b] = 0; SCOPE[b] = 0; SHAPE[b] = NO_STYLE; VALS[b] = null; WHICH[b] = 0; OWN[b] = 0; NAMES[b] = NONE; KIDS[b] = NONE; LISTS[b] = 0; AHEAD[b] = BEHIND[b] = WORDED[b] = 0; TOLD[b] = undefined; BESIDE[b] = OFFED[b] = ASKS[b] = DUE[b] = SAW[b] = 0; };
+const bare = (b, flags) => { FLAGS[b] = flags; KIND[b] = 0; TINT[b] = null; STATE[b] = 0; SCOPE[b] = 0; SHAPE[b] = PREV1[b] = PREV2[b] = NO_STYLE; VALS[b] = null; WHICH[b] = 0; OWN[b] = 0; NAMES[b] = NONE; KIDS[b] = NONE; LISTS[b] = 0; AHEAD[b] = BEHIND[b] = WORDED[b] = 0; TOLD[b] = undefined; BESIDE[b] = OFFED[b] = ASKS[b] = DUE[b] = SAW[b] = 0; };
 
 function rowFor(t) {
   let b = rowOf(t);
   if (b === 0 || OF[b] !== t) {
     b = makes(); AT.set(t, b); OF[b] = t; bare(b, FRESH); fresh.push(b); owes = true;
     const lister = wanted(t); if (lister !== 0) relists.add(lister);
-  } else if (FLAGS[b] & ENDED) { FLAGS[b] &= ~ENDED; if (SHAPE[b] !== NO_STYLE) { said(b, NO_STYLE); VALS[b] = null; } if (TOLD[b] !== undefined) tells(b, undefined); }
+  } else if (FLAGS[b] & ENDED) { FLAGS[b] &= ~ENDED; if (SHAPE[b] !== NO_STYLE) { said(b, NO_STYLE); VALS[b] = null; } PREV1[b] = PREV2[b] = NO_STYLE; if (TOLD[b] !== undefined) tells(b, undefined); }
   return b;
 }
 
@@ -147,8 +158,9 @@ export function styleIs(t, shape, vals = null, n = 0) {
   if (shape === "") shape = EMPTY;
   else if (typeof shape === "string") {
     let css = shape;
-    const b = rowOf(t), was = OF[b] === t ? SHAPE[b] : EMPTY, m = held(was, css);
+    const b = rowOf(t), ok = b !== 0 && OF[b] === t, was = ok ? SHAPE[b] : EMPTY, m = held(was, css);
     if (m >= 0) { shape = was; vals = CUT; n = m; }
+    else if (ok && (PREV1[b].css === css ? (shape = PREV1[b]) : PREV2[b].css === css ? (shape = PREV2[b]) : false)) {}
     else if (was.cut !== undefined || !(shape = shapes.get(css))) {
       cut = 0; const raw = (css = [...new Set(css.match(ONCE).reverse())].reverse().join("")).replace(NUMBER, cuts), key = raw.replace(IDLE, "$1$2");
       if (was.raw && was.cut === key) { shape = was; vals = CUT; n = cut; }
@@ -225,7 +237,8 @@ const same = (a, b) => { if (a === b) return true; if (!a || !b || a.length !== 
 
 
 function said(b, is) {
-  const was = SHAPE[b], x = was.rules, y = is.rules; SHAPE[b] = is; lacked(is, 1); lacked(was, -1);
+  const was = SHAPE[b], x = was.rules, y = is.rules, keep = was.css !== undefined && was.css.length <= 4096 ? was : NO_STYLE;
+  SHAPE[b] = is; if (is !== PREV1[b]) PREV2[b] = PREV1[b]; PREV1[b] = keep; lacked(is, 1); lacked(was, -1);
   if (FLAGS[b] & FRESH) return;
   marks(b, RULED);
   if (x.length === 0 || y.length === 0) { if (x.length !== y.length) { scoped(b, y.length ? b : SCOPE[holderOf(b)]); rules(b); } return; }
@@ -263,7 +276,7 @@ function gives(n, e) {
   if (old !== undefined && AT.get(old) === e) AT.set(old, 0);
   AT.set(t, e); OF[e] = t; FLAGS[e] = (FLAGS[e] & ~(ENDED | LET | LAIN)) | TOOK; took.push(e, old);
   if (SHAPE[n] !== SHAPE[e]) said(e, SHAPE[n]);
-  lacked(SHAPE[n], -1); SHAPE[n] = NO_STYLE; KIND[e] = KIND[n];
+  lacked(SHAPE[n], -1); SHAPE[n] = PREV1[n] = PREV2[n] = NO_STYLE; KIND[e] = KIND[n];
   { const a = TINT[n] ?? null, c = TINT[e] ?? null; if ((a === null ? undefined : a[1]) !== (c === null ? undefined : c[1])) { TINT[e] = a; marks(e, RULED); } TINT[n] = null; }
   if (!same(VALS[n], VALS[e])) { VALS[e] = VALS[n]; marks(e, RULED); }
   if (TOLD[n] !== TOLD[e]) { tells(e, TOLD[n]); BOX.f[e * BOX_WORDS + 8] = BOX.f[e * BOX_WORDS + 9] = 0; }
@@ -455,7 +468,7 @@ function roots(b, before = 0) {
   if (before === 0) { const u = where === 0 ? GLASS_BOX : where === 2 ? tree.shares(b) : 0, fresh1 = (FLAGS[b] & FRESH) !== 0; let last = u === 0 ? 0 : ROW.i[u * ROW_WORDS + LAST]; while (fresh1 && last !== 0 && OF[last] === undefined) last = ROW.i[last * ROW_WORDS + PREV]; if (last !== 0 && (!fresh1 || tree.before(t, OF[last]))) for (let k = firstIn(u); k !== 0 && before === 0; k = nextTo(k)) if (OF[k] !== undefined && tree.before(t, OF[k])) before = k; }
   if (where === 0) { FLAGS[b] &= ~(PLACED | GLASSED); hangs(b, GLASS_BOX, before); return; }
   let top = PLANES.get(b);
-  if (top === undefined && where === 2 && (top = tree.shares(b)) !== 0) PLANES.set(b, top); else if (!top) { top = makes(); ROW.i[top * ROW_WORDS + SID] = PLAIN; FLAGS[top] = ROOTED | PLACED; KIND[top] = 0; STATE[top] = 0; SCOPE[top] = 0; SHAPE[top] = NO_STYLE; VALS[top] = null; WHICH[top] = 0; OWN[top] = 0; NAMES[top] = NONE; KIDS[top] = NONE; LISTS[top] = SAW[top] = 0; PLANES.set(b, top); }
+  if (top === undefined && where === 2 && (top = tree.shares(b)) !== 0) PLANES.set(b, top); else if (!top) { top = makes(); ROW.i[top * ROW_WORDS + SID] = PLAIN; FLAGS[top] = ROOTED | PLACED; KIND[top] = 0; STATE[top] = 0; SCOPE[top] = 0; SHAPE[top] = PREV1[top] = PREV2[top] = NO_STYLE; VALS[top] = null; WHICH[top] = 0; OWN[top] = 0; NAMES[top] = NONE; KIDS[top] = NONE; LISTS[top] = SAW[top] = 0; PLANES.set(b, top); }
   FLAGS[b] = (FLAGS[b] & ~(PLACED | GLASSED)) | (where === 1 ? PLACED : GLASSED); hangs(b, top, before !== 0 && holderOf(before) === top ? before : 0); tree.planted?.(b, top);
 }
 

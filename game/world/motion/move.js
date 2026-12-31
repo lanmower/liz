@@ -1,4 +1,4 @@
-import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,intersectingAt as $intersectingAt,module as $module,on,perPlayer,time,watch,worldPosition}from"../../../spawn/core/world.mjs";import{hasAuthority,runs as $runs}from"../../../spawn/net/authority.mjs";import{me}from"../../../spawn/net/players.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./move.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("motion/move.js",69,0),$s1=$site("motion/move.js",558,1),$s2=$site("motion/move.js",559,2),$s3=$site("motion/move.js",593,3),$s4=$site("motion/move.js",622,4),$s5=$site("motion/move.js",627,5),$s6=$site("motion/move.js",628,6),$s7=$site("motion/move.js",628,7),$s8=$site("motion/move.js",635,8),$s9=$site("motion/move.js",639,9),$s10=$site("motion/move.js",640,10),$s11=$site("motion/move.js",641,11);
+import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,intersectingAt as $intersectingAt,module as $module,on,perPlayer,time,watch,worldPosition}from"../../../spawn/core/world.mjs";import{hasAuthority,runs as $runs}from"../../../spawn/net/authority.mjs";import{me}from"../../../spawn/net/players.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./move.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("motion/move.js",69,0),$s1=$site("motion/move.js",558,1),$s2=$site("motion/move.js",559,2),$s3=$site("motion/move.js",593,3),$s4=$site("motion/move.js",599,4),$s5=$site("motion/move.js",627,5),$s6=$site("motion/move.js",632,6),$s7=$site("motion/move.js",633,7),$s8=$site("motion/move.js",633,8),$s9=$site("motion/move.js",640,9),$s10=$site("motion/move.js",644,10),$s11=$site("motion/move.js",645,11),$s12=$site("motion/move.js",646,12);
 
 
 
@@ -11,7 +11,7 @@ import { asked } from "../physics/asked.js";
 import { HEARD } from "../lib/cube.mjs";
 import { feet } from "../mesh/feet.js";
 import { SPACE } from "../position/position.js";
-import "../lib/beside.mjs";
+import "../lib/beside.mjs"; import "./went.js";
 
 bodies.moves = (t) => t.motion?.move; bodies.aloft = (t) => t.motion?.move?.airborne;
 
@@ -593,6 +593,10 @@ const owns = (t) => { for (let k = 0; k < held; k++) if (mine[k] === t) return t
 function ours() { const who = me; held = 0; if (awake.length && who) for (const p of $havingAt($s3, "player", "at")) if (p.player === who) for (let c = p; c && !owns(c); c = c.at?.parent) mine[held++] = c; if (held < mine.length) mine.length = held; }
 
 const steps = (t, dt, p) => { const r = goes(t, dt, p); if (!ruled) own.led?.(t, dt); return r; };
+
+const paced = [];
+const paces = (t, x, z) => { if (t.motion.body !== undefined) { t["motion/went"] = { x, z }; paced.push(t); } };
+const stopped = () => {const $r=$run.rule,$t=$run.thing;try{ for (const t of $havingAt($s4, "motion/went")) {let $g2=$run.rule=$runs($run.thing=t);if (!paced.includes(t)) { const w = t.motion.went; if (w.x !== 0 || w.z !== 0) t["motion/went"] = { x: 0, z: 0 }; };};$run.rule=$r;$run.thing=$t; paced.length = 0; }finally{$run.rule=$r;$run.thing=$t}};
 const sends = (dt, hand, n) => {
   let none = true; ruled = !hand; if (ruled) sifted = false;
   
@@ -607,8 +611,9 @@ const sends = (dt, hand, n) => {
     stood = null;
     if (p.a && holds(t, p.a)) { none = false; continue; }
     
-    const led = hasAuthority(t), m = t.motion.move, r = m === undefined || (led ? steps(t, dt, p) : m.x === 0 && m.y === 0 && m.z === 0);
+    const led = hasAuthority(t), m = t.motion.move, pace = hand && led && m !== undefined && dt > 0, x = pace ? t.at.x : 0, z = pace ? t.at.z : 0, r = m === undefined || (led ? steps(t, dt, p) : m.x === 0 && m.y === 0 && m.z === 0);
     if (herd && led && m !== undefined) own.paced(t);
+    if (pace && !r && t.at.parent === null) paces(t, (t.at.x - x) / dt, (t.at.z - z) / dt);
     if (!r) { none &&= slept && r === 0; continue; }
     rested(p, led); if (hand && led && p.h < 0) walked.add(t);
   }
@@ -619,29 +624,30 @@ const sends = (dt, hand, n) => {
 
 
 function seeks() {const $r=$run.rule,$t=$run.thing;try{
-  for (let k = 0; k < due && still.size; k += 5) {$run.rule=$r; const x = BALLS[k + 1], y = BALLS[k + 2], z = BALLS[k + 3], r = BALLS[k + 4]; for (const t of $intersectingAt($s4, [BALLS[k] | 0, x, y, z, x, y, z, r], "size", "motion/move")) {let $g2=$run.rule=$runs($run.thing=t);lists(t);;};$run.rule=$r;$run.thing=$t; };$run.rule=$r;
+  for (let k = 0; k < due && still.size; k += 5) {$run.rule=$r; const x = BALLS[k + 1], y = BALLS[k + 2], z = BALLS[k + 3], r = BALLS[k + 4]; for (const t of $intersectingAt($s5, [BALLS[k] | 0, x, y, z, x, y, z, r], "size", "motion/move")) {let $g3=$run.rule=$runs($run.thing=t);lists(t);;};$run.rule=$r;$run.thing=$t; };$run.rule=$r;
   due = 0;
 }finally{$run.rule=$r;$run.thing=$t}}
 
 const mover = (bodies.mover = on("tick", (tick, dt) => {const $r=$run.rule,$t=$run.thing;try{
-  for (const c of $changedAt($s5, "size")) {let $g3=$run.rule=$runs($run.thing=c); strayOf(c); if (c.motion.move !== undefined) lists(c); else dug(c); };$run.rule=$r;$run.thing=$t;
-  for (const c of $changedAt($s6, "land/changes", "at", "size")) {let $g4=$run.rule=$runs($run.thing=c);if (LAND.depth) dug(c);;};$run.rule=$r;$run.thing=$t; for (const c of $changedAt($s7, "land/built", "at", "size")) {let $g5=$run.rule=$runs($run.thing=c);if (LAND.depth) dug(c);;};$run.rule=$r;$run.thing=$t;
+  for (const c of $changedAt($s6, "size")) {let $g4=$run.rule=$runs($run.thing=c); strayOf(c); if (c.motion.move !== undefined) lists(c); else dug(c); };$run.rule=$r;$run.thing=$t;
+  for (const c of $changedAt($s7, "land/changes", "at", "size")) {let $g5=$run.rule=$runs($run.thing=c);if (LAND.depth) dug(c);;};$run.rule=$r;$run.thing=$t; for (const c of $changedAt($s8, "land/built", "at", "size")) {let $g6=$run.rule=$runs($run.thing=c);if (LAND.depth) dug(c);;};$run.rule=$r;$run.thing=$t;
   if (due !== 0) seeks();
   if (awake.length !== 0) { if (slept) ours(); sends(+dt, false, awake.length); }
   
   if (lastTick !== +tick) { lastTick = +tick; ticks++; }
   if (awake.length === 0 && mover.wake) return "loop";
 }finally{$run.rule=$r;$run.thing=$t}}));
-function lands(by) {const $r=$run.rule,$t=$run.thing;try{ polled ||= by; if (MOVES.cell !== LAND.cell) { MOVES.cell = LAND.cell; for (const t of $havingAt($s8, "motion/move")) {let $g6=$run.rule=$runs($run.thing=t);lists(t);;};$run.rule=$r;$run.thing=$t; } }finally{$run.rule=$r;$run.thing=$t}}
+function lands(by) {const $r=$run.rule,$t=$run.thing;try{ polled ||= by; if (MOVES.cell !== LAND.cell) { MOVES.cell = LAND.cell; for (const t of $havingAt($s9, "motion/move")) {let $g7=$run.rule=$runs($run.thing=t);lists(t);;};$run.rule=$r;$run.thing=$t; } }finally{$run.rule=$r;$run.thing=$t}}
 bodies.lands = lands;
 const led = (bodies.led = on("frame", (now, dt) => {const $r=$run.rule,$t=$run.thing;try{
   slept = (polled || LAND.cell === null) && awake.length === 0 && led.wake;
-  for (const t of $changedAt($s9, "motion/move")) {let $g7=$run.rule=$runs($run.thing=t); slept = 0; if (!lists(t).by) bodies.moved?.(t); };$run.rule=$r;$run.thing=$t;
-  for (const t of $changedAt($s10, "motion/move.hands")) own.hands?.push(t);
-  for (const t of $goneAt($s11, "motion/move")) {let $g8=$run.rule=$runs($run.thing=t); const p = MOVES.get(t); if (p) { if (p.i >= 0) unlist(p); leaves(p); MOVES.delete(t); } early.IN.delete(t); walked.delete(t); stirs(t); bodies.moved?.(t); };$run.rule=$r;$run.thing=$t;
+  for (const t of $changedAt($s10, "motion/move")) {let $g8=$run.rule=$runs($run.thing=t); slept = 0; if (!lists(t).by) bodies.moved?.(t); };$run.rule=$r;$run.thing=$t;
+  for (const t of $changedAt($s11, "motion/move.hands")) own.hands?.push(t);
+  for (const t of $goneAt($s12, "motion/move")) {let $g9=$run.rule=$runs($run.thing=t); const p = MOVES.get(t); if (p) { if (p.i >= 0) unlist(p); leaves(p); MOVES.delete(t); } early.IN.delete(t); walked.delete(t); stirs(t); bodies.moved?.(t); };$run.rule=$r;$run.thing=$t;
   lands();
   ours();
   const none = held === 0 || sends(dt * time.scale, true, held);
+  stopped();
   frames++;
   if (none) return slept && awake.length === 0 ? "loop" : walked.size === 0 ? "pace" : "tick";
   slept = 0;

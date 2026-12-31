@@ -595,6 +595,25 @@ const cutting = (cutsFn) => `
     let r = boxesPieces[c.slot].w[${R_CUTS}]; let h = boxes_moved(how, c.slot, ${R_CH}u);
     for (var k = 0u; k < 2u; k++) { let a = k == 0u; seen *= ${cutsFn}(select(cut.zw, cut.xy, a), select(h.zw, h.xy, a), select(r.zw, r.xy, a), select(reach.y, reach.x, a)); }
   }`;
+
+const coverage = `
+fn boxes_shape(c: BoxLaid) -> f32 {
+  let deep = c.half.xy - abs(c.p.xy);
+  if ((c.how & ((1u << 26u) | (1u << 28u))) == (1u << 26u) && min(deep.x, deep.y) >= c.half.z && max(deep.x, deep.y) >= c.half.w) { return c.tone.a; }
+  return boxes_shape_mid(c);
+}
+// Coverage from the panel and every ancestor that clips it.
+fn boxes_shape_mid(c: BoxLaid) -> f32 {
+  ${ASKS}
+  ${cutting("boxes_cuts")}
+  if (seen > 0.0 && (how & ${(1 << 27) | (1 << 28)}u) != ${1 << 27}u) {
+    let round = boxes_rounds(boxesPieces[c.slot].w[${R_ROUND}]);
+    if (upright) { seen *= boxes_holds(p.xy, c.half.xy, round, (how & ${SLOPE}u) != 0u, aa); } else { seen *= boxes_covers(boxes_far3(p.xy, c.half.xy, boxes_r2(round, p.xy)), jx, jy); }
+  }
+  return c.tone.a * seen;
+}
+`;
+
 const border = (mid) => {
   const s = mid ? "_mid" : "";
   return `
@@ -602,8 +621,9 @@ ${mid ? "" : `fn boxes_corner(o: u32, i: u32, half: vec2f) -> vec2f { let q = bo
 fn boxes_cuts${s}(p: vec2f, half: vec2f, r: vec2u, aa: f32) -> f32 {
   let o = r.x; if (half.x >= ${FARTHER / 2}.0) { return 1.0; }
   if (half.x >= 0.0) { if (o == 65537u) { return select(0.0, 1.0, all(abs(p) < half)); } return boxes_holds(p, half, boxes_rounds(r.xyxy), false, aa); }
-  ${mid ? "return 1.0;" : `let h = vec2f(-half.x, half.y);
+  let h = vec2f(-half.x, half.y);
   let core = h * (vec2f(vec2u(r.y & 32767u, (r.y >> 16u) & 32767u)) / 32768.0);
+  ${mid ? "return select(0.0, f32(r.y >> 31u), all(abs(p) < core));" : `
   if (all(abs(p) + aa < core)) { return f32(r.y >> 31u); }
   let n = boxes_iu(o);
   if (boxes_iu(o + 2u) == ${SHAPE.ellipse}u) { let e = boxes_corner(o, 0u, h) + h; let k = (p - boxes_corner(o, 1u, h)) / max(e, vec2f(0.000001)); return clamp(0.5 - (dot(k, k) - 1.0) / (2.0 * max(length(k / max(e, vec2f(0.000001))), 0.000001)) / aa, 0.0, 1.0); }
@@ -618,16 +638,6 @@ fn boxes_cuts${s}(p: vec2f, half: vec2f, r: vec2u, aa: f32) -> f32 {
   }
   let inside = select(turns != 0, (turns & 1) != 0, boxes_iu(o + 2u) == ${SHAPE.evenodd}u);
   return clamp(0.5 + select(-1.0, 1.0, inside) * sqrt(d) / aa, 0.0, 1.0);`}
-}
-fn boxes_shape${s}(c: BoxLaid) -> f32 {
-  ${ASKS}
-  ${cutting(`boxes_cuts${s}`)}
-  let deep = c.half.xy - abs(c.p.xy); let inside = min(deep.x, deep.y) >= c.half.z && max(deep.x, deep.y) >= c.half.w;
-  if (seen > 0.0 && !inside && (how & ${(1 << 27) | (1 << 28)}u) != ${1 << 27}u) {
-    let round = boxes_rounds(boxesPieces[c.slot].w[${R_ROUND}]);
-    if (upright) { seen *= boxes_holds(p.xy, c.half.xy, round, (how & ${SLOPE}u) != 0u, aa); } else { seen *= boxes_covers(boxes_far3(p.xy, c.half.xy, boxes_r2(round, p.xy)), jx, jy); }
-  }
-  return c.tone.a * seen;
 }
 fn boxes_border${s}(l: BoxInk, aa: f32, out: f32, inner: f32, one: bool, filled: bool) -> vec4f {
   let bw = l.wide; let dense = l.dense; let g = aa * dense; let rx = l.round.x; let ry = l.round.y;
@@ -804,6 +814,6 @@ fn ${name}(c: BoxLaid) -> vec4f {
 }
 `;
 
-export const INK = (HEAD + PIXEL).replace(/^[ \t]*\/\/.*\n/gm, "") + border(false) + ends("boxes_inks", false, false, "boxes_border") + ends("boxes_inks_flat", false, true, "") + border(true) + ends("boxes_inks_mid", true, false, "boxes_border_mid") + ends("boxes_inks_cut", false, false, "boxes_border_mid");
+export const INK = (HEAD + PIXEL).replace(/^[ \t]*\/\/.*\n/gm, "") + coverage + border(false) + ends("boxes_inks", false, false, "boxes_border") + ends("boxes_inks_flat", false, true, "") + border(true) + ends("boxes_inks_mid", true, false, "boxes_border_mid") + ends("boxes_inks_cut", false, false, "boxes_border_mid");
 
 ;$run.rule=2;$module("boxes/ink.mjs",$m,{});

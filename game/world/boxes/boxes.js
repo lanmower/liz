@@ -10,7 +10,7 @@ let hand = null, frame = null, drew, laid;
 const left = [], kids = [];
 $run.rule=2;if (canvas.style) {
   
-  const lands = $later("boxes/tool.js", () => Promise.all([import("./tool.js"), import("./undrawn.js"), import("./asks.js"), import("./line.js"), import("./began.js"), import("./hand.js"), import("./frost.js"), import("./flat.js")]).then((m) => m[0])).then((m) => { hand = m.hand; frame = m.frame; return new Promise((ok) => { laid = ok; }); });
+  const lands = $later("boxes/tool.js", () => Promise.all([import("./tool.js"), import("./undrawn.js"), import("./asks.js"), import("./line.js"), import("./began.js"), import("./hand.js"), import("./frost.js")]).then((m) => m[0])).then((m) => { hand = m.hand; frame = m.frame; return new Promise((ok) => { laid = ok; }); });
   if (canvas.heir) { canvas.heir(lands); files.nears("boxes/tool.js", -Infinity); }
   
   

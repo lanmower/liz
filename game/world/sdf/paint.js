@@ -1,4 +1,4 @@
-import{havingAt as $havingAt,module as $module,on,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{gpu}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./paint.js";$run.rule=3;const $s0=$site("sdf/paint.js",15,0),$s1=$site("sdf/paint.js",29,1);
+import{havingAt as $havingAt,module as $module,on,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{gpu}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./paint.js";$run.rule=3;const $s0=$site("sdf/paint.js",15,0),$s1=$site("sdf/paint.js",31,1);
 
 import { CELL, B, RB, LAYER } from "./levels.js";
 export const listed = [];
@@ -19,8 +19,10 @@ export const views = $havingAt($s0, "sdf/view");
 
 
 
+
+const SAMPLES = B ** 3 * LAYER;
 const sdfWork = new Float32Array(12);
-export const buffers = { sdfWork, sdfDrawn: Object.assign(() => drawn ? 20 * CELLS ** 3 : 4, { scratch: true }), sdfTints: () => 4 * B ** 3 * owes.slots };
+export const buffers = { sdfWork, sdfDrawn: Object.assign(() => drawn ? 20 * SAMPLES : 4, { scratch: true }), sdfTints: () => 4 * B ** 3 * owes.slots };
 export const textures = { sdfSlab: { format: "depth16unorm", size: [PX, PX] } };
 
 
@@ -47,9 +49,11 @@ $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
   $run.rule=2;if (said) { said = false; owes.laid(ROW); laid.rows.set(ROW, 12 * (laid.n++ % 64)); }
   if (!job) {
     if (!owes.next(ROW)) { if (step >= 0) { step = -1; rests(); } if (owes.rests) drawn = false; return "tick"; }
-    job = drawn = true; step = 0;
+    job = true; step = 0;
   }
   if (canvas.making) { step = 0; return; }
+  
+  drawn = true;
   const r = ROW, o = 0, c = CELL[r[1]];
   if (step === 3) { job = false; step = -1; rests(); lays = (r[8] - r[5] + 1) * (r[9] - r[6] + 1) * (r[10] - r[7] + 1) * B ** 3; said = true; return; }
   draws = 1;
@@ -63,7 +67,7 @@ $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
 
 export const shader = `
 var<uniform> sdfWork: array<vec4f, 3>;
-var<storage, read_write> sdfDrawn: array<atomic<u32>, ${5 * CELLS ** 3}>;
+var<storage, read_write> sdfDrawn: array<atomic<u32>, ${5 * SAMPLES}>;
 var<storage, read_write> sdfTints: array<u32>;
 // (the cells of the box to be drawn say none: a surface that left sends nothing back)
 fn sdfLays(i: u32, turn: u32) {

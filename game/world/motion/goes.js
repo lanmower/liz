@@ -1,4 +1,4 @@
-import{changedAt as $changedAt,destroy,drop as $drop,module as $module,nearAt as $nearAt,on,spawnAt as $spawnAt,time,watch,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{gpu,mainCamera}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./goes.js";$run.rule=3;const $s0=$site("motion/goes.js",60,0),$s1=$site("motion/goes.js",387,1),$s2=$site("motion/goes.js",388,2),$s3=$site("motion/goes.js",395,3),$s4=$site("motion/goes.js",396,4),$s5=$site("motion/goes.js",405,5),$s6=$site("motion/goes.js",406,6),$s7=$site("motion/goes.js",425,7),$s8=$site("motion/goes.js",425,8),$s9=$site("motion/goes.js",425,9);
+import{changedAt as $changedAt,destroy,drop as $drop,module as $module,nearAt as $nearAt,on,spawnAt as $spawnAt,time,watch,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{gpu,mainCamera}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./goes.js";$run.rule=3;const $s0=$site("motion/goes.js",60,0),$s1=$site("motion/goes.js",392,1),$s2=$site("motion/goes.js",393,2),$s3=$site("motion/goes.js",400,3),$s4=$site("motion/goes.js",401,4),$s5=$site("motion/goes.js",410,5),$s6=$site("motion/goes.js",411,6),$s7=$site("motion/goes.js",430,7),$s8=$site("motion/goes.js",430,8),$s9=$site("motion/goes.js",430,9);
 
 
 
@@ -226,6 +226,14 @@ function moves(e, g) {
   }
   if (again) stands(e, g);
 }
+
+const COLUMN = { of: null, at: NaN, x: NaN, z: NaN, base: NaN, list: null };
+function columnOf(e, x, z, base, tall) {
+  const C = COLUMN, now = time.now; if (C.of === e && C.at === now && C.x === x && C.z === z && C.base === base) return C.list;
+  let far = 0; for (let j = 0; j < 2 * e.feet; j++) { const o = rowOf(e, j) * 4, a = asks[o] - x, b = asks[o + 1] - z, d = Math.sqrt(a * a + b * b); if (d < 4 * tall && d > far) far = d; }
+  C.of = e; C.at = now; C.x = x; C.z = z; C.base = base;
+  return (C.list = boxColumn(e.t.at.space, x, base + ROUND * tall, z, base - ROUND * tall, far + SOLE * tall, passes));
+}
 function sole(e, j) {
   const t = e.t, p = t.at, o = rowOf(e, j) * 4; if (p === undefined) return;
   
@@ -238,23 +246,20 @@ function sole(e, j) {
   
   let base = (e.s.rig.high ? p.y : p.y - tall / 2) + (bodies.soles?.(t) ?? 0); const go = e.t.motion?.move, ahead9 = x - fromX, aside9 = z - fromZ, way = Math.sqrt(ahead9 * ahead9 + aside9 * aside9), up = go !== undefined && go.step > 0 ? go.step : 0.25 * tall; walker = t; moment = Math.ceil(time.now);
   
-  let late = own.asks === null, from0 = NaN; reach = up + 0.3 * tall;
+  let late = own.asks === null, from0 = NaN, column = null; reach = up + 0.3 * tall;
   
   for (let each = Math.max(0.1, (HEEL + TOE) * tall), d = each; ; d += each) {
-    if (own.asks !== null && !(Math.abs(base - from0) + up + 0.5 * tall <= ROUND * tall)) {
-      from0 = base; round = own.asks.around(space, (fromX + x) / 2, base - ROUND * tall, (fromZ + z) / 2, base + ROUND * tall, way / 2 + SOLE * tall, passes);
+    if (!(Math.abs(base - from0) + up + 0.5 * tall <= ROUND * tall)) {
+      from0 = base; if (own.asks === null) column = columnOf(e, fromX, fromZ, base, tall); else { round = own.asks.around(space, (fromX + x) / 2, base - ROUND * tall, (fromZ + z) / 2, base + ROUND * tall, way / 2 + SOLE * tall, passes);
       late ||= round.late;
-      for (let k = 0; k < round.n; k++) { const sl = round.slots[k]; if (sl === -2 || sl === -3) { late = true; (e.waits ??= new Set()).add(round.things[k]); } }
+      for (let k = 0; k < round.n; k++) { const sl = round.slots[k]; if (sl === -2 || sl === -3) { late = true; (e.waits ??= new Set()).add(round.things[k]); } } }
     }
     if (!(d < way)) break;
-    X[0] = fromX + (ahead9 * d) / way; X[1] = base + up; X[2] = fromZ + (aside9 * d) / way; floorAt(space, 0); const h = H[0]; if (!(h >= base - 0.3 * tall && h <= base + up)) break; base = h;
+    X[0] = fromX + (ahead9 * d) / way; X[1] = base + up; X[2] = fromZ + (aside9 * d) / way; floorAt(space, 0, column); const h = H[0]; if (!(h >= base - 0.3 * tall && h <= base + up)) break; base = h;
   }
   
   const met = e.by[j], y = base + 0.23 * tall, far = 0.46 * tall, sx = x - e.stood[j * 3], sz = z - e.stood[j * 3 + 1]; met.fill(0); e.dues[j] = 0; Q[0] = x; Q[1] = z; Q[2] = fx; Q[3] = fz; X[1] = y; reach = far;
-  
-  
-  
-  const r = 0.26 * tall, column = own.asks === null ? boxColumn(space, x, y, z, y - far, r, passes) : null;
+  const r = 0.26 * tall;
   
   U[0] = -HEEL * tall; U[1] = TOE * tall; U[2] = 0.032 * tall; U[3] = U[4] = W[0] = W[1] = W[2] = 0; W[4] = -(W[3] = -HALF * tall); at(e, met, space, 0, 2, column);
   let rises = (H[1] - H[0]) / ((HEEL + TOE) * tall), high = H[0] + rises * HEEL * tall, ahead = 0, aside = 0, leans = 0, ok = false; const flat = 0.008 * tall;
@@ -263,7 +268,7 @@ function sole(e, j) {
     const from = -(HEEL + 1.25 * MOVES) * tall, n = Math.ceil((SOLE * tall) / step) + 1; for (let i = 0; i < n; i++) { U[i] = from + i * step; W[i] = 0; }
     
     if (round?.n > 0) round = own.asks.around(space, x, y - far, z, y, r, passes);
-    if (round?.n === 0 && !round.scattered && own.ground?.hollow?.(space, Math.floor(x - r), Math.floor(y - far), Math.floor(z - r), Math.ceil(x + r), Math.ceil(y), Math.ceil(z + r), moment)) H.fill(-Infinity, 0, n); else scan(e, met, space, n, column, tall);
+    if (column !== null ? column.length === 0 && LAND.cast === null : round?.n === 0 && !round.scattered && own.ground?.hollow?.(space, Math.floor(x - r), Math.floor(y - far), Math.floor(z - r), Math.ceil(x + r), Math.ceil(y), Math.ceil(z + r), moment)) H.fill(-Infinity, 0, n); else scan(e, met, space, n, column, tall);
     Q[4] = base; Q[5] = tall; Q[6] = e.told[j] !== 0 && Math.sqrt(sx * sx + sz * sz) < 0.12 * tall ? e.stood[j * 3 + 2] : NaN; fits(n, U, HEEL, TOE, MOVES); ok = OUT[3] === 1; high = OUT[0]; ahead = OUT[1]; rises = OUT[2]; leans = 0;
     
     if (ok) {

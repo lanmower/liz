@@ -31,6 +31,8 @@ export function says(b) { hands.under(b); }
 
 export const PARTS = new Map(), OPAQUE = new Set();
 
+export const ANEW = new Set(), anew = (w0, w1) => { const kind = w0 >>> 28; return ANEW.has(kind === DRAWN.panel ? (w1 & 4) !== 0 && w1 >>> 3 : (kind === DRAWN.cast || kind === DRAWN.frame) && w1); };
+
 export const KEPT = new Map();
 export function celled(x, y, wide, high, leadX, leadY, how) {
   const o = lends(CELL_WORDS); cells(o, x, y, wide, high, leadX, leadY, how); return o;
@@ -223,9 +225,15 @@ function named(b, w) {
 }
 
 
+
 export function coreOf(o, hx, hy) {
   const U = STYLES.u, F = STYLES.f, kind = U[o + 2];
-  if ((kind !== SHAPE.polygon && kind !== SHAPE.evenodd) || !(hx > 0 && hy > 0)) return 0;
+  if (!(hx > 0 && hy > 0)) return 0;
+  if (kind === SHAPE.ellipse) {
+    const e = o + SHAPE_HEAD, x = (F[e] / hx + 2 * F[e + 1]) * 0.7071 - Math.abs(F[e + 4] / hx + 2 * F[e + 5] - 1), y = (F[e + 2] / hy + 2 * F[e + 3]) * 0.7071 - Math.abs(F[e + 6] / hy + 2 * F[e + 7] - 1);
+    return x > 0 && y > 0 ? (Math.floor(Math.min(x, 1) * 32767) | (Math.floor(Math.min(y, 1) * 32767) << 16) | (1 << 31)) >>> 0 : 0;
+  }
+  if (kind !== SHAPE.polygon && kind !== SHAPE.evenodd) return 0;
   const start = o + SHAPE_HEAD, end = start + 4 * U[o];
   let x = 1, y = 1, ax = 0, ay = 0, turns = 0;
   for (let j = start - 4; j < end; j += 4) {
@@ -427,6 +435,7 @@ function spreads(a, b, p, whole = false) {
   const most = (Math.min(b, Math.max(re, filled)) - a) * 2; let x = 0; for (; x < most && U[a * 2 + x] === OLD[x]; x++);
   let y = most; for (; y > x && U[a * 2 + y - 1] === OLD[y - 1]; y--);
   if (y > x) hands.wrote(LIST, a * 2 + x, y - x);
+  if (ANEW.size !== 0) for (let s = a * 2; s < Math.min(b, re) * 2; s += 2) if (anew(U[s], U[s + 1])) hands.wrote(LIST, s, 2);
 }
 
 const roomFor = (slots, holds, at) => (holds <= ROWS_MOST - at ? Math.min(slots, ROWS_MOST - at) : slots);
@@ -622,7 +631,7 @@ function reruns(b, role) {
   let lo = -1, hi = 0;
   for (let i = 0, most = Math.max(n, was); i < most; i++) {
     const w0 = i < n ? CW[i * 2] : 0, w1 = i < n ? CW[i * 2 + 1] : 0, s = (to + i) * 2;
-    if (U[s] !== w0 || U[s + 1] !== w1) { U[s] = w0; U[s + 1] = w1; if (lo < 0) lo = i; hi = i + 1; }
+    if (U[s] !== w0 || U[s + 1] !== w1 || (ANEW.size !== 0 && anew(w0, w1))) { U[s] = w0; U[s + 1] = w1; if (lo < 0) lo = i; hi = i + 1; }
     ROLE[to + i] = i >= n ? 0 : i === 0 ? role : role | 8;
   }
   SPOT[o + 1] = n; if (to + n > re) re = to + n; if (was - n > rs >> 2) shrunk.add(rootNow);

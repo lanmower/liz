@@ -14,11 +14,11 @@ export const tables = art.tables ?? {};
 export const pointerEvents = "none";
 export const pipeline = { ...SHEER, cullMode: "none" };
 
+
+export const seen = (m, lod, thing) => art.through?.(m, lod, thing.avatar.bodied || thing.avatar.drawn, thing.avatar.home, thing.avatar.l0, thing.avatar.l1, thing.avatar.l2, thing.avatar.lost);
+
 export const stands = true;
-export const mesh = (m, lod, thing) => {
-  const a = thing.avatar;
-  return a?.lies < 16 ? art.through?.(m, lod, a.bodied || a.drawn, a.home, a.l0, a.l1, a.l2, a.lost) : (m.none?.(), 0);
-};
+export const mesh = (m, lod, thing) => thing.avatar?.lies < 16 ? seen(m, lod, thing) : (m.none?.(), 0);
 export const shader = art.blended ?? SENDS;
 
 ;$run.rule=2;$module("avatar/through.js",$m,{});

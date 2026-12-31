@@ -1,4 +1,4 @@
-import{me}from"../../../spawn/net/players.mjs";import{hasAuthority,runs as $runs}from"../../../spawn/net/authority.mjs";import{gpu,parts}from"../../../spawn/draw/gpu.mjs";import{Worker,canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{adds as $adds,caught as $caught,held as $held,run as $run,site as $site,woke as $woke}from"../../../spawn/core/run.mjs";import*as $m from"./worn.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("worn/worn.js",148,0),$s1=$site("worn/worn.js",170,1),$s2=$site("worn/worn.js",186,2),$s3=$site("worn/worn.js",187,3),$s4=$site("worn/worn.js",196,4),$s5=$site("worn/worn.js",197,5);
+import{me}from"../../../spawn/net/players.mjs";import{hasAuthority,runs as $runs}from"../../../spawn/net/authority.mjs";import{gpu,parts}from"../../../spawn/draw/gpu.mjs";import{Worker,canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{adds as $adds,caught as $caught,held as $held,run as $run,site as $site,woke as $woke}from"../../../spawn/core/run.mjs";import*as $m from"./worn.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("worn/worn.js",148,0),$s1=$site("worn/worn.js",170,1),$s2=$site("worn/worn.js",187,2),$s3=$site("worn/worn.js",188,3),$s4=$site("worn/worn.js",197,4),$s5=$site("worn/worn.js",198,5);
 
 
 import { bodies } from "../lib/bodies.mjs";
@@ -172,7 +172,8 @@ const laysDue = () => {const $r=$run.rule,$t=$run.thing;try{
   for (const t of due) if (!flying.has(t)) { due.delete(t); if (mine(t)) lays(t); else if (stands(t) && !t.player && !rides(t)) { others.add(t); ear.wake?.(); } }
   left = due.size + alone.size + others.size !== 0;;$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}};
-bodies.worn = { wears, owes, dueIn, seeks, laysDue };
+
+export { owes, dueIn, seeks, laysDue };
 
 const comes = (t) => {
   const w = t.worn, by = w.by;

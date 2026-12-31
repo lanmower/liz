@@ -2,7 +2,7 @@ import{module as $module,time}from"../../../spawn/core/world.mjs";import{canvas}
 
 
 import { P, BOX_WORDS, INK_WORDS, W, H, INKS, WORDS_AT, WORDS_N, CELL_WORDS, CELL_COLORS, CELL_WHOLE, C_SPOT, C_WIDE, C_HOW, C_BOX, CAST_WORDS, GLYPH_WORDS, G_LETTER, G_CELL, RULE, L_HOW, L_STOPS, L_SPOT, L_FIT, FIT, AGAIN, F_CELL, F_MIDDLE, FRAME_WORDS, BITS, BIT_ROUND, LAYER, LAYER_HEAD, LAYER_WORDS, SHADOW_HEAD, SHADOW_WORDS } from "./form.mjs";
-import { cells, celled, hands as inks, reach, blurs, movesOf, PARTS, OPAQUE, KEPT } from "./paints.mjs";
+import { cells, celled, hands as inks, reach, blurs, movesOf, PARTS, OPAQUE, ANEW, KEPT } from "./paints.mjs";
 import { layerAt, LACKED, RELAYS } from "./lays.mjs";
 import { GLYPH, LETTER, LETTER_WORDS, L_FACE, L_FAR, SOFT, used } from "./letters.mjs";
 import { INKS as STYLES, GLASS, pics, lends, spares, lengthOf, isLength } from "./styles.mjs";
@@ -57,7 +57,7 @@ const LEAST = 1 << 21, asked = [0, 0]; let stood = 0, live = LEAST, crest = 0, r
 
 export function begins(d, ends) {
   const area = PICTURE[0] * PICTURE[1]; if (area !== carried) { prior = area < carried ? 0 : prior + carried; carried = area; }
-  beat++; was = null; drew = d; if (moving.length) moves(); if (back.length !== 0) lands(); if (landed.length !== 0) { letters(ends); handsInk(); }
+  beat++; was = null; drew = d; ANEW.clear(); if (moving.length) moves(); if (back.length !== 0) lands(); if (landed.length !== 0) { letters(ends); handsInk(); }
   
   
   if (asked[0] - stood > live) live = asked[0] - stood;
@@ -518,7 +518,7 @@ function hears({ data: [cells, letters, home] }) {
 
 
 function laid1(pic, key, at, wide, high, part, solid) {
-  const c = celled(at[0], at[1], wide, high, (pic.wide || pic.w) - 32768, (pic.high || pic.h) - 32768, CELL_COLORS | (64 << 8)); if (part === null) PARTS.delete(c); else PARTS.set(c, part); if (solid && part === null && typeof key === "number") OPAQUE.add(c); else OPAQUE.delete(c); setSized(pic, key ?? -c, c); calm = false; return c;
+  const c = celled(at[0], at[1], wide, high, (pic.wide || pic.w) - 32768, (pic.high || pic.h) - 32768, CELL_COLORS | (64 << 8)); if (part === null) PARTS.delete(c); else PARTS.set(c, part); if (solid && part === null && typeof key === "number") OPAQUE.add(c); else OPAQUE.delete(c); ANEW.add(c); setSized(pic, key ?? -c, c); calm = false; return c;
 }
 
 function coarser(pic, key, e, wide, high, part) {const $r=$run.rule,$t=$run.thing;try{
@@ -824,7 +824,7 @@ inks.casts = (b, list, k) => {const $r=$run.rule,$t=$run.thing;try{
   for (const t of tiles) if (t.pic !== null && !holds(t.pic)) { bides(t.pic); const i = was === null ? -1 : was.indexOf(cast - k), c = i < 3 ? 0 : was[i + 1]; return c !== 0 && castKeyOf.has(c) ? takes(b, cast - k, c, true) : 0; }
   const at = seats(0, wide, high, 1); if (at === null) return 0;
   
-  const c = lends(CAST_WORDS), n = cut.next(); cells(c, at[0], at[1], wide, high, -far, -far, CELL_WHOLE | (Math.round(kx * 64) << 8)); STYLES.f[c + C_BOX] = STYLES.f[c + C_BOX + 1] = 0; castAt.set(key, c); castKeyOf.set(c, key); LACKED.set(c, new Set()); awaySet(n, { at, c, w, h });
+  const c = lends(CAST_WORDS), n = cut.next(); cells(c, at[0], at[1], wide, high, -far, -far, CELL_WHOLE | (Math.round(kx * 64) << 8)); STYLES.f[c + C_BOX] = STYLES.f[c + C_BOX + 1] = 0; castAt.set(key, c); castKeyOf.set(c, key); ANEW.add(c); LACKED.set(c, new Set()); awaySet(n, { at, c, w, h });
   for (const t of tiles) if (t.pic !== null) CAST.add(t.pic);
   TOLD.push([n, wide, high, { w, h, far, kx, ky, sigma, ground, ring, round, alone, smooth: hands.smooth, tiles: tiles.map(({ pic, cell, ...t }) => ({ ...t, n: pic === null ? -1 : pics.indexOf(pic) })) }]);
   return takes(b, cast - k, c, true);

@@ -1,4 +1,4 @@
-import{addEventListener,canvas,document,haptic,keys,pad,page,pointer,pointers,storage}from"../../../spawn/device/device.mjs";import{me}from"../../../spawn/net/players.mjs";import{destroy,drop as $drop,groupOf,havingAt as $havingAt,later as $later,module as $module,on,time,typedAt as $typedAt,worldPosition}from"../../../spawn/core/world.mjs";import{mainCamera}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./input.js";$run.rule=3;const $s0=$site("input/input.js",49,0),$s1=$site("input/input.js",50,1),$s2=$site("input/input.js",156,2),$s3=$site("input/input.js",177,3),$s4=$site("input/input.js",205,4),$s5=$site("input/input.js",262,5),$s6=$site("input/input.js",264,6),$s7=$site("input/input.js",265,7),$s8=$site("input/input.js",266,8),$s9=$site("input/input.js",312,9),$s10=$site("input/input.js",378,10),$s11=$site("input/input.js",443,11),$s12=$site("input/input.js",530,12);
+import{addEventListener,canvas,document,haptic,keys,pad,page,pointer,pointers,storage}from"../../../spawn/device/device.mjs";import{me}from"../../../spawn/net/players.mjs";import{destroy,drop as $drop,groupOf,havingAt as $havingAt,later as $later,module as $module,on,time,typedAt as $typedAt,worldPosition}from"../../../spawn/core/world.mjs";import{mainCamera}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./input.js";$run.rule=3;const $s0=$site("input/input.js",49,0),$s1=$site("input/input.js",50,1),$s2=$site("input/input.js",156,2),$s3=$site("input/input.js",177,3),$s4=$site("input/input.js",206,4),$s5=$site("input/input.js",263,5),$s6=$site("input/input.js",265,6),$s7=$site("input/input.js",266,7),$s8=$site("input/input.js",267,8),$s9=$site("input/input.js",313,9),$s10=$site("input/input.js",379,10),$s11=$site("input/input.js",444,11),$s12=$site("input/input.js",531,12);
 
 
 
@@ -132,7 +132,7 @@ const RAYS = POINTERS, hold = new Array(POINTERS + 1).fill(null), FRONT = new Fl
 
 const PICK = 65536;
 let gripped = 0, waits = 0, tapped = 0, strikes = 0, near = 0, placed = false;
-function stands() {const $r=$run.rule,$t=$run.thing;try{ placed = true; laid.placed = null; sees(); $run.rule=2;page.picked(here() ? 1 : 2);;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}}
+function stands() {const $r=$run.rule,$t=$run.thing;try{ placed = true; laid.placed = null; $run.rule=2;if (!pointer.touch) sees(); page.picked(here() ? 1 : 2);;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}}
 
 const RAY = new Float64Array(11), FAR = 7;
 
@@ -188,8 +188,9 @@ function names() {
     const many = v - b; while (v < n && NTH[v] > 1) v++;
     for (let j = 0; j < many; j++) { let all = PADS[b - many + j]; for (let k = b + j; k < v; k += many) all |= PADS[k]; PADS[b - many + j] = all; for (let k = b + j; k < v; k += many) PADS[k] = all; }
   }
-  laid.holds = holds; laid.took = goesOn; if (!placed) laid.placed = stands;
 }
+
+laid.holds = holds; laid.took = goesOn; if (!placed) laid.placed = stands;
 
 
 
@@ -327,7 +328,7 @@ function worked(first, on) {const $r=$run.rule,$t=$run.thing;try{
         
         if ((owed & PICK) !== 0 && landing !== 0) { places(false); near = hold[RAYS] !== null || laid.over(finger, true) === 2 ? 1 : 0; if (!finger && near === 0) owed &= ~PICK; }
       }
-      if (landing !== 0) { const lies = here(); page.picked(near === 0 ? 0 : lies ? 1 : 2, gripped & 1 ? 2 : lies && !(owed & PICK)); }
+      if (landing !== 0) { if (near) sees(); const lies = here(); page.picked(near === 0 ? 0 : lies ? 1 : 2, gripped & 1 ? 2 : lies && !(owed & PICK)); }
       if ((owed & PICK) !== 0 && landing === 0) {
         owed &= ~PICK; near = 0;
         if ((now & ~takes & 1) === 1) { places(true); hold[0] = hold[RAYS]; if (hold[0] !== null || laid.over(finger, false) === 2) { gripped |= 1; if (finger && hold[0] !== null && laid.lands(hold[0], 0, pointers[0].x, pointers[0].y)) waits |= 1; } }

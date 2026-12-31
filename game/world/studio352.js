@@ -51,7 +51,7 @@ export function studioPaint352(o){const $r=$run.rule,$t=$run.thing;try{
   H-=40;y+=40
   if(mode===2){
    $run.rule=2;let {lib,n,counts,rows}=inventory(u),tab=['All','Designs','Models'],Y=y+H-38
-   tab.forEach((s,i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return box(s,x+6+i*dx,y+3,dx-2,33,()=>{const $r=$run.rule,$t=$run.thing;try{n.filter=i;$run.rule=2;n.page=0;n.tool='';if(desk)go(2);$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}},field+'font-size:11px;color:'+(i===n.filter?mint:muted)+';');}finally{$run.rule=$r;$run.thing=$t}})
+   tab.forEach((s,i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return box(s,x+6+i*dx,y+3,dx-2,33,()=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;n.filter=i;n.page=0;n.tool='';if(desk)go(2);$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}},field+'font-size:11px;color:'+(i===n.filter?mint:muted)+';');}finally{$run.rule=$r;$run.thing=$t}})
    box((n.shelf?['','Workspace','Bin'][n.shelf]:'Filter')+(n.q?' · '+n.q.slice(0,9):'')+'   ▾',x+6,y+42,W-85,30,()=>{n.tool='filter';go(2)},left+field+'font-size:12px;color:'+mint+';')
    box(`${rows.length} found`,x+W-80,y+42,76,30,null,'font-size:11px;color:'+muted+';')
    let rh=desk?46:43,N=Math.max(1,Math.floor((H-165)/rh)),last=Math.max(0,Math.ceil(rows.length/N)-1),page=cap(n.page||0,0,last)
@@ -194,9 +194,9 @@ export function studioPaint352(o){const $r=$run.rule,$t=$run.thing;try{
   let {n,lib,live,counts,rows}=inventory(u),v=rows.find(e=>e.path===u.path)||rows[0],tool=n.tool,liveRows=live.filter(a=>a.path===v?.path),chosen=n.picks.map(path=>entries.get(path)).filter(Boolean)
   const jump=(s='')=>{n.tool=s;n.write='';u.confirm=u.msg='';n.index=0}, back=()=>jump(), briefKey=()=>n.targets?.map(e=>e.path).join('|')||'',action=(text,y,f)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return cell(text,y,f,primary,0,W,39);}finally{$run.rule=$r;$run.thing=$t}},foot=txt=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return note((u.msg||txt||'').slice(0,49),399);}finally{$run.rule=$r;$run.thing=$t}}
   const adjust=(label,value,y,f)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;cell(label,y,null,left+'font-size:12px;',0,W*.45,36);cell(value+'    ▾',y,f,field+'color:'+mint+';font-size:12px;',W*.45,W*.55,36);$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}}
-  function write(key){n.before=n[key];n.write=key;n.caps=false;u.confirm=u.msg=''}
+  function write(key){const $r=$run.rule,$t=$run.thing;try{$run.rule=2;n.before=n[key];n.write=key;n.caps=false;u.confirm=u.msg='';$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}}
   function updateList(){const $r=$run.rule,$t=$run.thing;try{$run.rule=2;n.page=0;u.path='';$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}}
-  function configure(targets,kind){const $r=$run.rule,$t=$run.thing;try{n.targets=targets.slice();$run.rule=2;n.kind=kind;jump('review');n.drafts??={};n.brief=n.drafts[briefKey()]||'';if(['remix','redraw','new'].includes(kind))write('brief');$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}}
+  function configure(targets,kind){const $r=$run.rule,$t=$run.thing;try{n.targets=targets.slice();$run.rule=2;n.kind=kind;jump('review');n.drafts??={};n.brief=n.drafts[briefKey()]||'';;$run.rule=$r;if(['remix','redraw','new'].includes(kind))write('brief')}finally{$run.rule=$r;$run.thing=$t}}
   function place(paths){const $r=$run.rule,$t=$run.thing;try{$run.rule=2;if(!copies.propose(paths)){u.msg='Cannot place here';return}jump('place');n.placing=true;$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}}
   function showFile(path){const $r=$run.rule,$t=$run.thing;try{n.dir=path.split('/').slice(0,-1).join('/');$run.rule=2;n.file=path;n.related=[v.path];n.mode=1;jump();;$run.rule=$r;go(6)}finally{$run.rule=$r;$run.thing=$t}}
   function fileAction(){let src=v.props?.[0]?v.props[0]+'.js':v.sources?.[0]|| (v.procedural?v.path.slice(5)+'.js':'');return src}
@@ -223,7 +223,7 @@ export function studioPaint352(o){const $r=$run.rule,$t=$run.thing;try{
    options(['Any use','Placed','Unused'],117,n.usage,i=>{n.usage=i;updateList()})
    Object.entries(find.facets).forEach(([k,a],i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return adjust(['Type','File size','Triangles','Textures'][i],a[n.facets[k]],157+i*37,()=>{n.facets[k]=(n.facets[k]+1)%a.length;updateList()});}finally{$run.rule=$r;$run.thing=$t}})
    let sorts=['name','bytes','tris','placed','tex','version'];cell('Sort: '+['Name','Size','Triangles','Live','Maps','Version'][sorts.indexOf(n.sort)],307,()=>{const $r=$run.rule,$t=$run.thing;try{n.sort=sorts[(sorts.indexOf(n.sort)+1)%sorts.length];$run.rule=2;n.page=0;$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}},field,0,W-48);cell(n.rev?'↓':'↑',307,()=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return n.rev=!n.rev;}finally{$run.rule=$r;$run.thing=$t}},field,W-44,44)
-   cell('Reset',347,()=>{const $r=$run.rule,$t=$run.thing;try{n.facets=find.blank();n.usage=n.filter=n.shelf=0;$run.rule=2;n.q='';n.sort='name';n.rev=false;;$run.rule=$r;updateList()}finally{$run.rule=$r;$run.thing=$t}},field,0,W*.33)
+   cell('Reset',347,()=>{const $r=$run.rule,$t=$run.thing;try{n.facets=find.blank();$run.rule=2;n.usage=n.filter=n.shelf=0;n.q='';n.sort='name';n.rev=false;;$run.rule=$r;updateList()}finally{$run.rule=$r;$run.thing=$t}},field,0,W*.33)
    cell('Reindex',347,()=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;if(lib){lib.scan();u.msg=lib.message()};$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}},field,W*.34,W*.32)
    cell('+ Design',347,()=>configure([],'new'),field,W*.67,W*.33);foot('Workspace and bin are personal.');return
   }

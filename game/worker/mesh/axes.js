@@ -15,6 +15,20 @@ export function determinant(m) {
   return m[0] * (m[4] * m[8] - m[5] * m[7]) - m[3] * (m[1] * m[8] - m[2] * m[7]) + m[6] * (m[1] * m[5] - m[2] * m[4]);
 }
 
+
+
+export function stretch([a, b, c, d, e, f, g, h, i]) {
+  const u = a * a + b * b + c * c, v = d * d + e * e + f * f, w = g * g + h * h + i * i;
+  const r = a * d + b * e + c * f, s = a * g + b * h + c * i, t = d * g + e * h + f * i;
+  const off = r * r + s * s + t * t;
+  if (off === 0) return Math.sqrt(Math.max(u, v, w));
+  const mid = (u + v + w) / 3, x = u - mid, y = v - mid, z = w - mid;
+  const scale = Math.sqrt((x * x + y * y + z * z + 2 * off) / 6);
+  const det = x * y * z + 2 * r * s * t - x * t * t - y * s * s - z * r * r;
+  const angle = Math.acos(Math.max(-1, Math.min(1, det / (2 * scale ** 3)))) / 3;
+  return Math.sqrt(mid + 2 * scale * Math.cos(angle));
+}
+
 export function invertible(m) {
   const [a, b, c, d, e, f, g, h, i] = m, det = determinant(m);
   const span = Math.abs(a * e * i) + Math.abs(a * f * h) + Math.abs(d * b * i) +

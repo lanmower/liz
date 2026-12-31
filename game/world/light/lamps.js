@@ -1,9 +1,10 @@
-import{detail,gpu}from"../../../spawn/draw/gpu.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,module as $module,nearAt as $nearAt,on,spawnAt as $spawnAt,worldPosition}from"../../../spawn/core/world.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./lamps.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("light/lamps.js",62,0),$s1=$site("light/lamps.js",430,1),$s2=$site("light/lamps.js",436,2),$s3=$site("light/lamps.js",441,3),$s4=$site("light/lamps.js",442,4),$s5=$site("light/lamps.js",484,5),$s6=$site("light/lamps.js",489,6),$s7=$site("light/lamps.js",490,7),$s8=$site("light/lamps.js",491,8),$s9=$site("light/lamps.js",495,9),$s10=$site("light/lamps.js",518,10);
+import{detail,gpu}from"../../../spawn/draw/gpu.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,module as $module,nearAt as $nearAt,on,spawnAt as $spawnAt,worldPosition}from"../../../spawn/core/world.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./lamps.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("light/lamps.js",63,0),$s1=$site("light/lamps.js",431,1),$s2=$site("light/lamps.js",437,2),$s3=$site("light/lamps.js",442,3),$s4=$site("light/lamps.js",443,4),$s5=$site("light/lamps.js",485,5),$s6=$site("light/lamps.js",490,6),$s7=$site("light/lamps.js",491,7),$s8=$site("light/lamps.js",492,8),$s9=$site("light/lamps.js",496,9),$s10=$site("light/lamps.js",519,10);
 
 import { eye, focusPlace, seconds } from "../lib/eye.mjs";
 import { sentence } from "../lib/sentence.mjs";
 import "./shadows.js";
-import { DISC8, WEIGHTS, GUARD as PAGE_GUARD, pageText } from "./pages.mjs";
+import { DISC8, WEIGHTS, traceText } from "./filter.js";
+import { GUARD as PAGE_GUARD, pageText } from "./pages.mjs";
 import { EASE, nearer } from "./ease.js";
 import "../gloss/grain.js";
 import { GLOWCELL, GLOWOUT, GLOWX, GLOWY, GLOWREACH, GLOWN, GLOWNONE } from "./glowsize.js";
@@ -306,11 +307,11 @@ function holds(i, walks) {
   shade[i].snug = made[m + 3] <= Math.fround(1.25 * halves[m + 3]);
 }
 
-function places(i, is, tilt) {const $r=$run.rule,$t=$run.thing;try{
+function places(i, is, tilt) {
   const o = ROW * i, l = set[i], space = where[0], x = where[1], y = where[2], z = where[3], x0 = rows[o], y0 = rows[o + 1], z0 = rows[o + 2], lit = rows[o + 3] !== 0;
   if (!is || x !== x || y !== y || z !== z) return ends(l);
   
-  if (space !== spaces[i]) { ends(l); $run.rule=2;if (reached(true)) keeps(l, true); return; }
+  if (space !== spaces[i]) { ends(l); if (reached(true)) keeps(l, true); return; }
   const way = turned(where[4]) + 65536 * turned(tilt);
   const moved = x0 !== Math.fround(x) || y0 !== Math.fround(y) || z0 !== Math.fround(z);
   if (!moved && words[o + 6] === way) return;
@@ -322,7 +323,7 @@ function places(i, is, tilt) {const $r=$run.rule,$t=$run.thing;try{
   if (moved) { const s = shade[i], q = SPOTS + 4 * s.cell; if (!(s.cell >= 0 && (x - rows[q]) ** 2 + (y - rows[q + 1]) ** 2 + (z - rows[q + 2]) ** 2 < shaped.sdf?.STEP ** 2)) stir(i); holds(i); }
   balls(i);
   if (worth[i]) stirs.n++;
-}finally{$run.rule=$r;$run.thing=$t}}
+}
 
 export function shines(i) {
   
@@ -433,7 +434,7 @@ let nap = false, eyes = true;
 
 const shown = new Float64Array(8), ways = new Set();
 function stands(l) { const is = worldPosition(l, shown); for (let k = 0; k < 5; k++) where[k] = shown[k]; if (is && shown[7] !== 0) ways.add(l); else ways.delete(l); return is; }
-function seeks(at, far) {const $r=$run.rule,$t=$run.thing;try{ for (const l of $nearAt($s2, at, far, "light/lamp")) {let $g0=$run.rule=$runs($run.thing=l);{$run.rule=2;if (!slot.has(l) && reached(stands(l))) keeps(l, true);;$run.rule=$g0;};};$run.rule=$r;$run.thing=$t; }finally{$run.rule=$r;$run.thing=$t}}
+function seeks(at, far) {const $r=$run.rule,$t=$run.thing;try{ for (const l of $nearAt($s2, at, far, "light/lamp")) {let $g0=$run.rule=$runs($run.thing=l);if (!slot.has(l) && reached(stands(l))) keeps(l, true);;};$run.rule=$r;$run.thing=$t; }finally{$run.rule=$r;$run.thing=$t}}
 function sought() { let seek = seconds.length !== had2; for (let e = 0; e < seconds.length && !seek; e++) if (seconds[e].space !== spaceNow) { const f = seconds[e].focus, w = (swept2[seconds[e].n] ??= [0, 0, 0, 0]); seek = w[0] !== f[0] || Math.max(Math.abs(f[1] - w[1]), Math.abs(f[2] - w[2]), Math.abs(f[3] - w[3])) > SWEEP2; } return seek; }
 $run.rule=2;const ear = on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
   const space = eye.space;
@@ -501,7 +502,7 @@ $run.rule=2;const ear = on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
   if (first > 0 && reachBy === 1 && rises <= 0 && nodesN + 8 * nodesIn[first] < NODES / 2) { ringed(first - 1); shifted = true; }
   while (full && set.length < MOST && first < RINGS - 1) { ringed(first + 1); shifted = true; }
   if (swept || churn > set.length + 16) rebounds();
-  if (shifted || boxed || counted !== set.length) { boxed = false; own[4 * RINGS] = counted = set.length; own[4 * RINGS + 3] = shownBy ** -2 / 64; gpu.writeBuffer(ringNow, OWN, TOPS - OWN); }
+  if (shifted || boxed || counted !== set.length || own[4 * RINGS + 2] !== AT / 4) { boxed = false; own[4 * RINGS] = counted = set.length; own[4 * RINGS + 2] = AT / 4; own[4 * RINGS + 3] = shownBy ** -2 / 64; gpu.writeBuffer(ringNow, OWN, TOPS - OWN); }
   for (let k = 0; whole >> k; k++) if (whole & (1 << k)) { gpu.writeBuffer(lampRows, AT + k * CELLS, CELLS); untold(AT + k * CELLS, AT + (k + 1) * CELLS); }
   if (most[1] >= 0) runs(1);
   whole = 0;
@@ -554,7 +555,6 @@ const drawn = (face, F = (t) => (face ? t : "")) => `fn ${face ? "lampDrawn" : "
   // Lift the plane by 1/20 texel to cover raster and normal rounding.
   let size = vec2f(textureDimensions(lampDepth)); let d = 1.0 / size; let t = on * size - 0.5; let c = floor(t);
   let g0 = textureGather(lampDepth, nearestSampler, (c + 1.0) * d);
-  let closest = min(min(g0.x, g0.y), min(g0.z, g0.w));
   let f = t - c; let lean = dot(normal, to); let over = 1.0 / min(lean + 0.05 * texel, -0.000001); let per = lies * (vec2f(-0.1, 0.1) * (s.z * over) * select(1.0 / (size * view.zw), vec2f(page.z), page.w > 0.0));
   let keeps = z + (left * (1.0 - (lean + lift * dot(normal, normal)) * over) - dot(f, per) + vec4f(per.y, per.x + per.y, per.x, 0.0));
   let weights = ${WEIGHTS};
@@ -579,30 +579,39 @@ const drawn = (face, F = (t) => (face ? t : "")) => `fn ${face ? "lampDrawn" : "
       // Reject the receiver plane and the lamp itself. Search past
       // the center so softness extends onto the lit side of an edge.
       let slope = vec2f(-0.1, 0.1) * lies * (s.z / min(dot(normal, to), -0.000001));
-      var gap = select(0.0, z - closest, lit < 1.0 && closest >= ours);
-      var hits = f32(gap > 0.0);
+      // Keep both depths at a contact edge, including when the
+      // source covers only part of the bilinear footprint.
+      let blocked = !open & (g0 >= vec4f(ours));
+      let depths = select(vec4f(1.0), vec4f(z) - g0, blocked);
+      let high = select(vec4f(0.0), depths, blocked);
+      var ends = vec2f(min(min(depths.x, depths.y), min(depths.z, depths.w)),
+                       max(max(high.x, high.y), max(high.z, high.w)));
+      let strata = select(clamp(u32(lightRow(${FOLLOWED / 4}u).y), 1u, 4u), 1u, lightFlat());
       let ring = array<vec2f, 8>(${DISC8.join(",")});
       for (var j = 0u; j < 8u; j++) {
         let offset = ring[j] * search;
         let pos = vec2i((view.xy + (center + offset) * view.zw) * size);
         let sampleZ = textureLoad(lampDepth, pos, 0);
         let receiver = z + min(0.0, dot(offset, slope) - coarse * length(slope));
-        if sampleZ < receiver && sampleZ >= ours { gap += z - sampleZ; hits += 1.0; }
+        if sampleZ < receiver && sampleZ >= ours {
+          let h = z - sampleZ;
+          ends = vec2f(min(ends.x, h), max(ends.y, h));
+        }
       }
-      let r = min(search, kernel * gap / max(1.0, hits));
+      let r = min(search, kernel * ends.y);
       if r > fine {
         // Wide discs use the resident face. A page carries the
         // narrower disc only when all its taps fit in the guard.
         let local = page.w > 0.0 && r / fine + length(shift) < ${PAGE_GUARD-1}.0;
         let middle = select(view.xy + center * view.zw, on, local);
         let scale = select(view.zw, d / fine, local);
-        var open = 0.0;
-        for (var j = 0u; j < 8u; j++) {
-          let offset = ring[j] * r;
-          let slopeZ = min(0.0, dot(offset, slope) - select(coarse, fine, local) * length(slope));
-          open += textureSampleCompareLevel(lampDepth, shadowSampler, middle + offset * scale, z + slopeZ);
-        }
-        lit = mix(lit, open * 0.125, smoothstep(fine, 2.0 * fine, r));
+        let tilt = vec4f(-r * slope, select(coarse, fine, local) * length(slope), 1.0);
+        // The contact interval can fit a fine page even when the
+        // distant blocker forces the outer disc onto the root.
+        let contact = page.w > 0.0 && kernel * ends.x / fine + length(shift) < ${PAGE_GUARD-1}.0;
+        let inner = select(vec4f(middle, scale*r), vec4f(on, d*(r/fine)), contact);
+        let open = lampTrace_(middle, scale*r, z, tilt, ends, ours, strata, inner);
+        lit = mix(lit, open, smoothstep(fine, 2.0 * fine, r));
       }
     }
   } }`)}
@@ -616,7 +625,7 @@ const opens = (face, F = (t) => (face ? t : ""), n = face ? "normal" : "vec3f(0.
   if ((drawn >= 0.0) & (near > 62u)) { lit = drawn; } else {
   // (A MARCHED PICTURE IS READ FROM WHERE IT WAS MARCHED: a moved lamp is a shadow late; from where it stands it spikes the floor round)
   let far = f32((w >> 13u) & 63u) / 63.0;
-  if (far > 0.0) { let from = bitcast<vec4f>(lampRows[lampAt + ${LISTS / 4}u + (w & 4095u)]).xyz; let middle = lampMarched(w, from, at, ${n}); let wide = sqrt(wide2) * 0.5774; if (wide > ${BROAD / 2}) { lit = lampSoft(middle, w, from, at, ${n}, wide); } else { lit = middle; } lit = mix(1.0, lit, far${F(" * lampFaced_(from, stands, at, normal)")}); }
+  if (sdfMarch_said && far > 0.0) { let from = bitcast<vec4f>(lampRows[lampBase_() + ${LISTS / 4}u + (w & 4095u)]).xyz; let middle = lampMarched(w, from, at, ${n}); let wide = sqrt(wide2) * 0.5774; if (wide > ${BROAD / 2}) { lit = lampSoft(middle, w, from, at, ${n}, wide); } else { lit = middle; } lit = mix(1.0, lit, far${F(" * lampFaced_(from, stands, at, normal)")}); }
   lit = select(lit, mix(lit, drawn, f32(near) / 63.0), drawn >= 0.0); }
   return lit;
 }`;
@@ -632,21 +641,24 @@ const glows = (mirror, each, rest, normal = "normal") => `if (fxLamps_said) { le
     let i = glowOf(g, k); if (i == 0u) { break; } let f = glowFalls(i - 1u, glowEnds(i), at, ${normal}, ${mirror}, g); ${each}
   }
   ${rest}
-  } }`;;$run.rule=3;
+  } }`;
+
+const illuminate = (rgb, range, id, local = "lampLocal(-way, more.z)") =>
+  `var rgb = ${rgb}; if (lamp_said) { rgb = lamp(Lamp(rgb, color, at, normal, way, ${local}, sqrt(far2), ${range}, ${id})); } rgb = max(rgb, vec3f(0.0));`;;$run.rule=3;
 export const shader = `
 var<storage, read> lampRows: array<vec4u>;
-var<private> lampAt: u32;
+fn lampBase_() -> u32 { return u32(lightRow(${OWN / 4 + RINGS}u).z); }
 var<uniform> glowRows: array<vec4u, ${GLOWN}>;
 fn flatLamp(row: i32) -> vec4f { return lightRow(${LAMPS / 4}u + u32(row)); }
-fn lampHead(c: u32) -> u32 { let four = lampRows[lampAt + (c >> 2u)]; let two = select(four.xy, four.zw, (c & 2u) != 0u); return select(two.x, two.y, (c & 1u) != 0u); }
+fn lampHead(c: u32) -> u32 { let four = lampRows[lampBase_() + (c >> 2u)]; let two = select(four.xy, four.zw, (c & 2u) != 0u); return select(two.x, two.y, (c & 1u) != 0u); }
 // lampElse: the pass's camera is in a place the eye is not: its lamps are one chain, shared by places whose numbers end alike. lampThere: a lamp is its own.
 fn lampElse() -> bool { return f32(camera.space) != lightRow(${OWN / 4 + RINGS}u).y; }
 fn lampThere(i: u32) -> bool { if (!isEye) { if (lampElse()) { return lampRows[3u * i + 2u].w == camera.space; } } return true; }
 // the first node of the chain of lamps that reach a place (0: none)
 fn lampFirst(at: vec3f) -> u32 {
-  lampAt = 3u * ((arrayLength(&lampRows) - ${(NODE + 4) / 4}u) / 5u); let flat = lightFlat(); var by = ${1 / CELL}; let last = select(vec3u(${GX - 1}u, ${GY - 1}u, ${GZ - 1}u), vec3u(${GX - 1}u, ${GZ - 1}u, 0u), flat);
   if (!isEye) { if (lampElse()) { return lampHead(${RINGS * CELLS}u + (camera.space & ${PLACES - 1}u)); } }
   if ((lightRow(${OWN / 4 + RINGS}u).x < 0.5) | any(at < lightRow(${LAMPS / 4 + SHADES}u).xyz) | any(at > lightRow(${LAMPS / 4 + SHADES + 1}u).xyz)) { return 0u; }
+  let flat = lightFlat(); var by = ${1 / CELL}; let last = select(vec3u(${GX - 1}u, ${GY - 1}u, ${GZ - 1}u), vec3u(${GX - 1}u, ${GZ - 1}u, 0u), flat);
   for (var k = 0u; k < ${RINGS}u; k++) {
     let o = lightRow(${OWN / 4}u + k).xyz; var q = at * by - o;
     if (flat) { q.z = 0.0; }
@@ -659,7 +671,7 @@ fn lampFirst(at: vec3f) -> u32 {
   }
   return 0u;
 }
-fn lampNode(node: u32) -> vec2u { let w = lampRows[lampAt + ${NODE / 4}u + (node >> 1u)]; return select(w.xy, w.zw, (node & 1u) != 0u); }
+fn lampNode(node: u32) -> vec2u { let w = lampRows[lampBase_() + ${NODE / 4}u + (node >> 1u)]; return select(w.xy, w.zw, (node & 1u) != 0u); }
 // a walk's first count, a turn a kept lamp: A LIST HOLDS EACH ONCE: none goes further whatever its words. THE COUNT ALONE HEADS THE WALK (a compiler counts a head that asks more): its end is asked behind
 fn lampsLeft() -> u32 { return ${MOST}u - u32(lightRow(${OWN / 4 + RINGS}u).x); }
 // A LAMP'S LIGHT ON A FACE IS A GAME'S OWN TO SAY, lamp(l): \`light\`, what it is by the lamp's range, its cone and how the face stands, no
@@ -703,7 +715,7 @@ fn lampFalls(i: u32, row: vec4u, at: vec3f, normal: vec3f) -> LampFalls {
   let lean = max(dot(normal, aim), dot(faced_(normal), aim));
   let behind = (lean * abs(lean) < -1.0e-10 * aim2) & (partTold <= 0.0) & !((dot(normal, normal) < 0.25) | flat); var unlit = behind; var more = vec4u(0u); var way = aim;
   if (!behind) { way *= inverseSqrt(max(aim2, 0.000001)); more = lampRows[b + 1u]; if (!flat) { cone = lampCone_(more, way); unlit = cone <= 0.0; } }
-  if (unlit) { if (behind) { way *= inverseSqrt(max(aim2, 0.000001)); more = lampRows[b + 1u]; } let l = max(lamp(Lamp(vec3f(0.0), vec3f(unpack2x16float(more.x), unpack2x16float(more.y).x), at, normal, way, lampLocal(-way, more.z), sqrt(far2), lampRange_(range), i)), vec3f(0.0)); on = l.r + l.g + l.b != 0.0; }
+  if (lamp_said) { if (unlit) { if (behind) { way *= inverseSqrt(max(aim2, 0.000001)); more = lampRows[b + 1u]; } let color = vec3f(unpack2x16float(more.x), unpack2x16float(more.y).x); ${illuminate("vec3f(0.0)", "lampRange_(range)", "i")} on = any(rgb != vec3f(0.0)); } } else { on = !unlit; }
   if (on) { f = LampFalls(to, vec3f(range, wide2, far2), head.xyz, more, cone, inverseSqrt(max(far2, 0.000001)), way); } }
   return f;
 }
@@ -720,7 +732,7 @@ fn lampLit_(i: u32, f: LampFalls, at: vec3f, normal: vec3f, soft: f32) -> LampLi
   // (WHAT TAKES LIGHT IN IS ONE BRANCH: a device runs both sides of a short one, keeps a longer)
   var fell = color * light; var facing = vec3f(max(lean, 0.0)); if (partTold > 0.0) { facing = softly_(lean); fell = softFill_(fell); }
   if (none) { facing = vec3f(0.25); } if (flat) { facing = vec3f(1.0); }
-  return LampLit_(max(lamp(Lamp(fell * facing, color, at, normal, way, lampLocal(-way, more.z), sqrt(far2), range, i)), vec3f(0.0)) * (left * left), facing);
+  ${illuminate("fell * facing", "range", "i")} return LampLit_(rgb * (left * left), facing);
 }
 // A LAMP'S OCTAHEDRAL PICTURE, ITS FOUR TEXELS ROUND THE WAY TO THE PLACE BY ONE GATHER. Each holds how far the first surface lies along
 // its own way, and is asked how far the face's own plane does: a face seen aslant shades itself at no texel's width.
@@ -763,6 +775,7 @@ fn lampSoft(middle: f32, w: u32, from: vec3f, at: vec3f, normal: vec3f, wide: f3
 // a flat face's depth runs straight across a picture, so none shades itself however low the light, and the place is read a texel
 // off its surface at any slope (further off under a lower light, a ceiling's place lay under what shades it).
 ${pageText("lamp", "lampDepth", NEARS * 6, false)}
+${traceText("lamp", "lampDepth")}
 ${drawn(true)}
 // (a lamp's picture says of a face what it saw of it: of one marched from behind or aslant that the lamp now faces, nothing. 1 while the lamp stands)
 fn lampFaced_(from: vec3f, now: vec3f, at: vec3f, normal: vec3f) -> f32 {
@@ -792,15 +805,30 @@ fn lampKept_(at: vec3f, normal: vec3f, mode: f32) -> bool {
 // Return the matte light and either its direction (puffs) or its glint (surfaces).
 fn lampsDirect_(at: vec3f, normal: vec3f, mirror: vec3f, rough: f32, ball: bool) -> mat2x4f {
   var sum = vec3f(0.0); var side = vec3f(0.0); var node = lampFirst(at); let flat = lightFlat(); let none = dot(normal, normal) < 0.25;
+  // Without probes or a roof map, use the lamp-lit ground hemisphere.
+  // Mean incidence over a sphere is 1/4. Assume 18% gray and weight by the
+  // projected ground fraction (1-y)/2. Rough metal sees more of the mean.
+  var room = 0.0;
+  if (irradiance_said && rough >= 0.0 && !flat) {
+    room = (0.25 * 0.18) * (0.5 - 0.5 * mirror.y * (1.0 - rough));
+  }
   ${walk(`let row = bitcast<vec4f>(lampRows[3u * n.x]); let to = row.xyz - at; let far2 = dot(to, to); let cut2 = far2 + lampLess_(to, flat, row.w); let range2 = row.w * row.w;
     let by = inverseSqrt(far2 + 0.000001); let lean = select(select(dot(normal, to) * by, 0.25, none), 1.0, flat);
-    if ((cut2 < range2) & (lean > 0.0)) { if (lampThere(n.x)) {
-      let more = lampRows[3u * n.x + 1u]; let window = 1.0 - cut2 / range2; var light = window * window * lean / (far2 + select(0.02, 0.35, flat)); if (!flat) { light *= lampCone_(more, to * by); }
+    let take = max(lean, room);
+    if ((cut2 < range2) & (take > 0.0)) { if (lampThere(n.x)) {
+      let more = lampRows[3u * n.x + 1u]; let window = 1.0 - cut2 / range2; var light = window * window / (far2 + select(0.02, 0.35, flat)); if (!flat) { light *= lampCone_(more, to * by); }
       let color = vec3f(unpack2x16float(more.x), unpack2x16float(more.y).x); let way = to * by;
-      let rgb = max(lamp(Lamp(color * light, color, at, normal, way, lampLocal(-way, more.z), sqrt(far2), lampRange_(row.w), n.x)), vec3f(0.0));
-      sum += rgb;
-      if (ball && !flat) { side += to * (by * (rgb.r + rgb.g + rgb.b)); }
-      if (rough >= 0.0 && !flat) { side += rgb * (lampSpread_(mirror, way, lean, rough, by) / max(lean, 0.000001)); }
+      if (lamp_said) { light *= take; }
+      ${illuminate("color * light", "lampRange_(row.w)", "n.x")}
+      if (lamp_said) { rgb /= max(take, 0.000001); }
+      let matte = rgb * max(0.0, lean);
+      sum += matte;
+      if (ball && !flat) { side += to * (by * (matte.r + matte.g + matte.b)); }
+      if (!flat) {
+        var reflectance = room;
+        if (rough >= 0.0 && rough < 0.99) { reflectance += lampSpread_(mirror, way, lean, rough, by); }
+        side += rgb * reflectance;
+      }
     } }`)}
   return mat2x4f(vec4f(sum, 0.0), vec4f(side, 0.0));
 }
@@ -814,6 +842,9 @@ fn lampsGlint_(at: vec3f, normal: vec3f, mirror: vec3f, rough: f32) -> vec3f {
   lampOf = s[0].rgb; lampHas = vec4f(at, -1.0); lampFaced = normal;
   return s[1].rgb;
 }
+// Share the visible face's direct lamp traversal when diffuse and glossy light both ask.
+fn lampsGlint__once(at: vec3f, normal: vec3f, mirror: vec3f, rough: f32) -> bool { return true; }
+fn lampsPlain__of_lampsGlint__once(at: vec3f, normal: vec3f) -> vec3f { return lampOf; }
 // A puff uses the same lamps as a solid. It needs their mean direction at the
 // vertex to light the curved face, without shadow maps or particle light cells.
 fn lampsRound_plainer(at: vec3f) -> mat2x4f {
@@ -886,7 +917,7 @@ fn glowFalls(i: u32, pair: mat2x4f, at: vec3f, normal: vec3f, mirror: vec3f, g: 
   // (a mirror's way meets the line where it passes nearest)
   var glints = to; if (l2 > 0.0001 && dot(mirror, mirror) > 0.5) { let m = dot(mirror, ab); let r0 = -from; let t = (dot(mirror, r0) * m - dot(r0, ab)) / max(l2 - m * m, 0.0001 * l2); glints = r0 + ab * clamp(t, 0.0, 1.0); }
   let g2 = dot(glints, glints); let shines = window / (g2 + soft);
-  return LampFalls(glints, max(lamp(Lamp(softFill_(color * light) * facing, color, at, normal, way, way, sqrt(far2), a.w, ${MOST}u)), vec3f(0.0)), vec3f(0.5 * sqrt(l2), shines / max(light * max(facing.r, max(facing.g, facing.b)), 0.05 * shines), b.w), vec4u(0u), 1.0, inverseSqrt(max(g2, 0.000001)), vec3f(1.0));
+  ${illuminate("softFill_(color * light) * facing", "a.w", MOST + "u", "way")} return LampFalls(glints, rgb, vec3f(0.5 * sqrt(l2), shines / max(light * max(facing.r, max(facing.g, facing.b)), 0.05 * shines), b.w), vec4u(0u), 1.0, inverseSqrt(max(g2, 0.000001)), vec3f(1.0));
 }
 // EVERY LAMP THAT REACHES A PLACE, through its shadow: what each sends a matte face (rough under 0) or, off a smooth one, the eye.
 // (lampOf: the matte face's sum, kept for a lamplight asked after specular: lampsMatte_, asking that alone, keeps none)
@@ -896,10 +927,12 @@ var<private> lampFaced: vec3f;
 fn lampsAt(at: vec3f, normal: vec3f, mirror: vec3f, rough: f32) -> vec3f {
   var sum = vec3f(0.0); var matte = sum;
   let flat = lightFlat();
+  // Read ahead of the walk: nothing in it moves this. Windows' older compiler, its optimizer skipped, ends itself on a loop whose condition reads a private word the loop writes.
+  let looks = lampSight_ <= 0;
   var node = lampFirst(at);
   ${walk(`if (lampThere(n.x)) { let g = lampFalls(n.x, row, at, normal); if (g.over > 0.0) {
     // (a flat place shades a lamp by its own picture and faces each)
-    var open = 1.0; if (flat) { if (g.more.w > 0u) { let flatTo = at.xy - g.from.xy; open = flatLit(i32(g.more.w) - 1, fract(atan2(flatTo.y, flatTo.x) / 6.2831853 + 1.0), length(flatTo)); } } else if (lampSight_ <= 0) { open = lampReach(g.more.w, n.x, g.from, g.light.g, at, faced_(normal)); if (open < 1.0) { lampSight_ = -1; } }
+    var open = 1.0; if (flat) { if (g.more.w > 0u) { let flatTo = at.xy - g.from.xy; open = flatLit(i32(g.more.w) - 1, fract(atan2(flatTo.y, flatTo.x) / 6.2831853 + 1.0), length(flatTo)); } } else if (looks) { open = lampReach(g.more.w, n.x, g.from, g.light.g, at, faced_(normal)); if (open < 1.0) { lampSight_ = -1; } }
     if (open > 0.0) { let f = lampLit_(n.x, g, at, normal, 0.0); let light = f.light * open; matte += light;
     if (rough >= 0.0 && rough < 0.99) { let way = g.to * g.over; var spread = 0.0; let low = dot(normal, way); if (low > 0.0) { spread = lampSpread_(mirror, way, low, rough, g.over); } sum += light * (spread / max(f.facing, vec3f(0.000001))); } }
     } }`, true)}

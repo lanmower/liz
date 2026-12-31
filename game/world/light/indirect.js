@@ -1,4 +1,4 @@
-import{detail,gpu}from"../../../spawn/draw/gpu.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,goneAt as $goneAt,intersectingAt as $intersectingAt,later as $later,module as $module,on,worldPosition}from"../../../spawn/core/world.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./indirect.js";$run.rule=3;const $s0=$site("light/indirect.js",435,0),$s1=$site("light/indirect.js",436,1),$s2=$site("light/indirect.js",437,2),$s3=$site("light/indirect.js",438,3),$s4=$site("light/indirect.js",439,4),$s5=$site("light/indirect.js",461,5),$s6=$site("light/indirect.js",511,6),$s7=$site("light/indirect.js",512,7);sdfSide_.wgsl=`fn sdfSide_(u: f32, v: f32) -> vec3f {
+import{detail,gpu}from"../../../spawn/draw/gpu.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,goneAt as $goneAt,intersectingAt as $intersectingAt,later as $later,module as $module,on,worldPosition}from"../../../spawn/core/world.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./indirect.js";$run.rule=3;const $s0=$site("light/indirect.js",436,0),$s1=$site("light/indirect.js",437,1),$s2=$site("light/indirect.js",438,2),$s3=$site("light/indirect.js",439,3),$s4=$site("light/indirect.js",440,4),$s5=$site("light/indirect.js",462,5),$s6=$site("light/indirect.js",512,6),$s7=$site("light/indirect.js",513,7);sdfSide_.wgsl=`fn sdfSide_(u: f32, v: f32) -> vec3f {
   let a: f32 = ((2.0 * u) - 1.0);
   let b: f32 = ((2.0 * v) - 1.0);
   let d: f32 = ((1.0 - abs(a)) - abs(b));
@@ -18,10 +18,11 @@ import { laid as painted } from "../sdf/paint.js";
 import { focusPlace } from "../lib/eye.mjs";
 import { lookOf } from "../lib/lens.mjs";
 import { shone, ringNow, BOXES, linear, affords } from "./now.js";
-import { lightNow } from "./light.js";
+import * as daylight from "./light.js";
 import { GATHER, skyWayOf } from "./skies.js";
 
 const N = 64, HOP = 16;
+const lightNow = daylight.lightNow, probeSun = daylight.fieldSun?.reach ?? "sunReach";
 
 const FAR = N / 2 - HOP / 2 - 2, NEAR = FAR - HOP / 4;
 
@@ -108,7 +109,7 @@ const lined = (to, n) => to + LEVELS - 1 - ((n >> (3 * BITS)) & (LEVELS - 1));
 
 
 const taken = new Uint8Array(ALL);
-let low = 0, wide = 64, told = false;
+let low = 0, wide = 1, told = false;
 function takes1(at) {
   while (taken[low]) low++;
   const s = low++; taken[s] = 1; sdfSlots[at] = s + 1; stale[at] = 1; told = true; while (wide <= s) wide += 64;
@@ -569,12 +570,19 @@ $run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
   const given = affords() === true;
   if (begun !== given) {
     begun = given;
+    wide = given ? 64 : 1;
     volume[0] = volume[1] = given ? LN : 1;
     volume[2] = given ? LN * LEVELS : 1;
     shine[0] = shine[1] = given ? N : 1;
     shine[2] = given ? N * LEVELS * 4 : 1;
     if (!given) {
-      roused = 0;
+      
+      
+      
+      low = roused = 0;
+      taken.fill(0);
+      sdfSlots.fill(0);
+      slotted();
       boxNow.fill(0);
       gpu.writeBuffer(ringNow, BOXES, 8 * LEVELS);
     }
@@ -870,7 +878,7 @@ fn sdfFaces(m: u32) {
   var asked = select(1.0, r1.w, part == 3u); if (part == 1u) { asked = s * sunDirection()[a] * f32(any(sunColor() > vec3f(0.0))); }
   var mid = vec3f(0.0); var far = 0.0; if (asked > 0.0) { let r0 = sdfThings[o + 1u]; mid = sdfThings[o].xyz; far = dot(abs(vec3f(r0[a], r1[a], r2[a])), h.xyz); }
   let p = mid + out * (far + 0.15); var w = 0u;
-  if (part == 1u && asked > 0.0) { w = sdfPack_(sunColor() * (asked * sunReach(p))); }
+  if (part == 1u && asked > 0.0) { w = sdfPack_(sunColor() * (asked * ${probeSun}(p))); }
   if (part == 2u) { w = sdfPack_(lampsLaid(p, out, 0.05)); }
   if (part == 0u) {
     let lit = sdfLitFrom_(p, 0); if (lit.known >= 0.05) { let t = sdfLeans_(lit); w = sdfPack_(sdfFalls_(lit.e0, t, s * vec3f(lit.r1[a], lit.g1[a], lit.b1[a]) / t.long)); }
@@ -1247,7 +1255,7 @@ fn sdfShapeCell_(at: vec3i, i: u32, lays: u32) -> SdfShape {
   }
   // (asked from one place: a device makes twice what is asked from two. The sun's by how a face is turned, whole on what is scattered; the lamps' spread in square meters)
   let on = select(foot, here, covers); let way = select(out, vec3f(0.0), covers); let faced = select(dot(out, sunDirection()), 1.0, covers);
-  var sun = vec3f(0.0); if (faced > 0.0) { sun = sunColor() * (faced * sunReach(on + way * (0.5 * cell))); } let lamps = lampsLaid(on, way, 0.25 * cell * cell);
+  var sun = vec3f(0.0); if (faced > 0.0) { sun = sunColor() * (faced * ${probeSun}(on + way * (0.5 * cell))); } let lamps = lampsLaid(on, way, 0.25 * cell * cell);
   if (covers) { let hue = sdfCover(here, max(u32(l), 1u)).rgb; return SdfShape(s, vec3f(0.0), vec4f(hue * (1.0 - 0.5 * hue) * (2.0 * falls + 0.5 * sun + 0.5 * lamps), 1.0)); }
   return SdfShape(s, out, vec4f(own + paint * (falls + (sun + lamps)), select(1.0, 2.0 + pastOff, (g & 0x02000000u) != 0u)));
 }

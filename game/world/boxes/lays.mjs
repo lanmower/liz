@@ -1,4 +1,4 @@
-import{adds as $adds,run as $run}from"../../../spawn/core/run.mjs";import{module as $module}from"../../../spawn/core/world.mjs";import*as $m from"./lays.mjs";$run.rule=3;const $z=(v)=>{$run.add=0;return v};
+import{cpu}from"../../../spawn/device/cpu.mjs";import{adds as $adds,run as $run}from"../../../spawn/core/run.mjs";import{module as $module}from"../../../spawn/core/world.mjs";import*as $m from"./lays.mjs";$run.rule=3;const $z=(v)=>{$run.add=0;return v};
 
 
 
@@ -67,7 +67,7 @@ function widths(dense) {
   BW[2] = c > 0 ? Math.max(Math.floor(c * dense + 0.001), 1) / dense : 0; BW[3] = d > 0 ? Math.max(Math.floor(d * dense + 0.001), 1) / dense : 0;
 }
 
-const RX = new Float64Array(4), RY = new Float64Array(4), RW = new Uint32Array(4), r16 = (v) => Math.min(65535, Math.max(0, Math.round(v * 32))), R0 = RADIUS[0], R1 = RADIUS[1], R2 = RADIUS[2], R3 = RADIUS[3], Y0 = RADIUS_Y[0], Y1 = RADIUS_Y[1], Y2 = RADIUS_Y[2], Y3 = RADIUS_Y[3];
+const RX = new Float64Array(4), RY = new Float64Array(4), RW = new Uint32Array(4), r16 = (v) => (Math.trunc(Math.min(131070, Math.max(0, v * 64))) + 1) >> 1, R0 = RADIUS[0], R1 = RADIUS[1], R2 = RADIUS[2], R3 = RADIUS[3], Y0 = RADIUS_Y[0], Y1 = RADIUS_Y[1], Y2 = RADIUS_Y[2], Y3 = RADIUS_Y[3];
 function radii(wide, high) {
   const r = NOW.row, x0 = Math.max(lengthOf(r + R0, wide), 0), x1 = Math.max(lengthOf(r + R1, wide), 0), x2 = Math.max(lengthOf(r + R2, wide), 0), x3 = Math.max(lengthOf(r + R3, wide), 0);
   const y0 = Math.max(lengthOf(r + Y0, high), 0), y1 = Math.max(lengthOf(r + Y1, high), 0), y2 = Math.max(lengthOf(r + Y2, high), 0), y3 = Math.max(lengthOf(r + Y3, high), 0);
@@ -513,7 +513,23 @@ function spares3(x0, y0, x1, y1) {
   }
   return false;
 }
-function cutTo(PF, PU, m, half, round, k) { const mx = (k.x0 + k.x1) * 0.5, my = (k.y0 + k.y1) * 0.5, h = k.deep ? WK : FLAT; PF[m] = k.a - mx * h.hx; PF[m + 1] = k.b - my * h.hx; PF[m + 2] = k.c - mx * h.hy; PF[m + 3] = k.d - my * h.hy; PF[m + 4] = k.vx - mx * h.hz; PF[m + 5] = k.vy - my * h.hz; const hx = (k.x1 - k.x0) * 0.5, hy = (k.y1 - k.y0) * 0.5; PF[half + 1] = hy; if (k.n === 3) { PF[half] = -hx; PU[round] = k.p; PU[round + 1] = ending ? 0 : (k.core ??= coreOf(k.p, hx, hy)); } else { if (hx >= 0) PF[half] = hx; else { PF[half] = 0; PF[half + 1] = Math.min(hy, hx); } if (k.n === 1 && WK.plain && !WK.slid && !ending) { PU[round] = PU[round + 1] = 65537; } else rounds(PU, round, k.r); } }
+
+
+const stamp = new Uint32Array(PIECE_WORDS), stampF = new Float32Array(stamp.buffer);
+let stamped = -1;
+function glyphRow(PU, at) {
+  if (stamped !== walked) { stamp.fill(0); mapBox(stampF, stamp, 0, CA1, CB1); stamped = walked; }
+  
+  if (at + PIECE_WORDS <= PU.length) PU.set(stamp, at);
+}
+function mapBox(PF, PU, at, ka, kb) {
+  PF[at + MAP] = WK.a; PF[at + MAP + 1] = WK.b; PF[at + MAP + 2] = WK.c; PF[at + MAP + 3] = WK.d; PF[at + MAP + 4] = WK.tx; PF[at + MAP + 5] = WK.ty;
+  if (WK.deep) { PF[at + EYE] = WK.hx; PF[at + EYE + 1] = WK.hy; PF[at + EYE + 2] = WK.hz; } else { if (ka.n !== 0) PU[at + EYE] = V_PLACE[PASS[ka.go]]; if (kb.n !== 0) PU[at + EYE + 1] = V_PLACE[PASS[kb.go]]; } PF[at + SEEN] = WK.seen;
+  
+  PF[at + CH] = PF[at + CH + 1] = PF[at + CH + 2] = PF[at + CH + 3] = FARTHER;
+  if (ka.n !== 0) mapCut(PF, PU, at + CUT_A, at + CH, at + CUTS, ka); if (kb.n !== 0) mapCut(PF, PU, at + CUT_B, at + CH + 2, at + CUTS + 2, kb);
+}
+function mapCut(PF, PU, m, half, round, k) { const mx = (k.x0 + k.x1) * 0.5, my = (k.y0 + k.y1) * 0.5, h = k.deep ? WK : FLAT; PF[m] = k.a - mx * h.hx; PF[m + 1] = k.b - my * h.hx; PF[m + 2] = k.c - mx * h.hy; PF[m + 3] = k.d - my * h.hy; PF[m + 4] = k.vx - mx * h.hz; PF[m + 5] = k.vy - my * h.hz; const hx = (k.x1 - k.x0) * 0.5, hy = (k.y1 - k.y0) * 0.5; PF[half + 1] = hy; if (k.n === 3) { PF[half] = -hx; PU[round] = k.p; PU[round + 1] = ending ? 0 : (k.core ??= coreOf(k.p, hx, hy)); } else { if (hx >= 0) PF[half] = hx; else { PF[half] = 0; PF[half + 1] = Math.min(hy, hx); } if (k.n === 1 && WK.plain && !WK.slid && !ending) { PU[round] = PU[round + 1] = 65537; } else rounds(PU, round, k.r); } }
 
 
 
@@ -626,7 +642,8 @@ function lay(slot, clock, at) {
   const e0 = LIST.u[slot * 2], e1 = LIST.u[slot * 2 + 1], kind = e0 >>> 28, which = (e0 >>> 24) & 15, b = e0 & 0xffffff;
   const none = kind === 0 || b === 0 || (kind === DRAWN.letter && e1 >= BOX.u[b * BOX_WORDS + WORDS_N]) || !boxed(b, kind === DRAWN.letter, clock);
   
-  let PF = PIECES.f, PU = PIECES.u; PU.fill(0, at, at + PIECE_WORDS); FROM[slot * 3 + 2] = 0; const frost = kind === DRAWN.panel && e1 === 8; if (at === slot * PIECE_WORDS) { if (frost && !none && (V_IS[BX.carrier] & V_DARK) === 0) { FROSTS.at.add(slot); FROSTS.owed = true; } else if (FROSTS.at.delete(slot)) FROSTS.owed = true; } if (none) return;
+  const letters = !none && kind === DRAWN.letter && CC1.n === 0 && BOX.u[b * BOX_WORDS + WORDS_N] > 1;
+  let PF = PIECES.f, PU = PIECES.u; if (!letters) PU.fill(0, at, at + PIECE_WORDS); FROM[slot * 3 + 2] = 0; const frost = kind === DRAWN.panel && e1 === 8; if (at === slot * PIECE_WORDS) { if (frost && !none && (V_IS[BX.carrier] & V_DARK) === 0) { FROSTS.at.add(slot); FROSTS.owed = true; } else if (FROSTS.at.delete(slot)) FROSTS.owed = true; } if (none) return;
   const U = STYLES.u, dense = BX.dense, bits = BX.bits, lx = BX.lx, ly = BX.ly, hx = BX.hx, hy = BX.hy, padx = BX.padx, pady = BX.pady;
   let strip = 0, mx0 = 0, my0 = 0, mx1 = 0, my1 = 0;
   let qx0 = lx, qy0 = ly, qx1 = hx, qy1 = hy, mx = (lx + hx) * 0.5, my = (ly + hy) * 0.5, halfx = (hx - lx) * 0.5, halfy = (hy - ly) * 0.5, sigma = 0, how = kind, rx = RX, ry = RY, inset = false;
@@ -694,7 +711,7 @@ function lay(slot, clock, at) {
       PF[o + 11] = groups === 0 ? 0 : s; LIED.push(o, 12 + groups * 8);
     }
   } else if (kind === DRAWN.shadow || kind === DRAWN.inside) {
-    shade(e1 === 5 && kind === DRAWN.shadow ? CASTS : SHADOWS, which, SHADOW_WORDS); if (e1 === 5 && kind === DRAWN.shadow) { const a = color(GROUND)[3]; for (let i = 0; i < 4; i++) SC[i] *= a; } sigma = SV[2] * 0.5; const grow = SV[3], ox = SV[0], oy = SV[1]; strip = e1; post(SC, PU, at + HOW + 3);
+    shade(e1 === 5 && kind === DRAWN.shadow ? CASTS : SHADOWS, which, SHADOW_WORDS); if (e1 === 5 && kind === DRAWN.shadow) { const a = color(GROUND)[3]; for (let i = 0; i < 4; i++) SC[i] *= a; } if (SC[3] <= 0) return; sigma = SV[2] * 0.5; const grow = SV[3], ox = SV[0], oy = SV[1]; strip = e1; post(SC, PU, at + HOW + 3);
     if (kind === DRAWN.shadow) {
       
       const sx0 = lx + ox - grow, sy0 = ly + oy - grow, sx1 = hx + ox + grow, sy1 = hy + oy + grow, grown = (r) => (r <= 0 ? 0 : grow < 0 ? Math.max(r + grow, 0) : Math.max(r + grow * (r < grow ? 1 + (r / Math.max(grow, 0.0001) - 1) ** 3 : 1), 0));
@@ -743,9 +760,9 @@ function lay(slot, clock, at) {
     PF[at + TEX] = U[e1 + C_SPOT] & 0xffff; PF[at + TEX + 1] = U[e1 + C_SPOT] >>> 16; PF[at + TEX + 2] = U[e1 + C_WIDE] & 0xffff; PF[at + TEX + 3] = U[e1 + C_WIDE] >>> 16; how = DRAWN.letter | ((U[e1 + C_HOW] & 2) << 5);
   } else if (kind === DRAWN.letter) {
     
-    const BU = BOX.u, o = b * BOX_WORDS, GU = GLYPH.u, GF = GLYPH.f; if (e1 >= BU[o + WORDS_N]) return;
+    const BU = BOX.u, o = b * BOX_WORDS, GU = GLYPH.u, GF = GLYPH.f;
     const row = BU[o + WORDS_AT] + e1, g = row * GLYPH_WORDS; let cell = GU[g + G_CELL];
-    if (cell === 0) return;
+    if (cell === 0) { PU.fill(0, at, at + PIECE_WORDS); return; }
     let penx = GF[g + G_X], peny = GF[g + G_Y]; const line = cell >>> 31 === 1;
     
     const lo = which > GROUPS ? which - GROUPS - 1 : which - 1; let hi = lo, gx0 = 0, gy0 = 0, gx1 = 0, gy1 = 0, list = 0;
@@ -759,14 +776,16 @@ function lay(slot, clock, at) {
       
       
       if (SV[2] !== 0) {
-        if (line) { if (SV[2] < 0) return; sigma = SV[2] * 0.5; }
+        if (line) { if (SV[2] < 0) { PU.fill(0, at, at + PIECE_WORDS); return; } sigma = SV[2] * 0.5; }
         else {
           const softs = GU[BU[o + WORDS_AT] * GLYPH_WORDS + G_LETTER], bit = 1 << lo; let below = softs & (bit - 1), n = 0; while (below !== 0) { n += below & 1; below >>>= 1; }
           const table = GU[(BU[o + WORDS_AT] + n) * GLYPH_WORDS + G_CELL], id = GU[g + G_LETTER]; cell = (softs & bit) !== 0 && table !== 0 && id < U[table + 1] ? U[U[table] + id] : 0;
-          if (cell === 0) return;
+          if (cell === 0) { PU.fill(0, at, at + PIECE_WORDS); return; }
         }
       }
     }
+    if (!line && lacks(b, cell)) { PU.fill(0, at, at + PIECE_WORDS); return; }
+    if (letters) glyphRow(PU, at);
     rx = ry = NONE4;
     if (line) {
       const wide = ((cell >>> 12) & 0x3ffff) / 16, high = (cell & 0xfff) / 16; qx0 = penx; qy0 = peny; qx1 = penx + wide; qy1 = peny + high;
@@ -775,7 +794,6 @@ function lay(slot, clock, at) {
       if (hi !== lo) { qx0 += gx0; qy0 += gy0; qx1 += gx1; qy1 += gy1; }
       how = DRAWN.letter | 32;
     } else {
-      if (lacks(b, cell)) return;
       
       if (WK.plain && ending >= 0) { peny = snapped(peny, WK.ty, dense); if (which === 0 || SV[2] === 0) { const px = GF[g + G_X]; cell = standsAt(b, GU[g + G_LETTER], cell, px, WK.tx, dense); penx += PENX - px; } }
       how = letterAt(PF, at, cell, penx, peny); qx0 = L4[0]; qy0 = L4[1]; qx1 = L4[2]; qy1 = L4[3];
@@ -817,11 +835,7 @@ function lay(slot, clock, at) {
   }
   ka = CA1; kb = CB1; if (CC1.n !== 0 && !spares3(qx0, qy0, qx1, qy1)) { stripped = b; BX.pass = -1; lay(slot, clock, at); stripped = 0; BX.pass = -1; return; }
   PF[at + Q] = qx0; PF[at + Q + 1] = qy0; PF[at + Q + 2] = qx1; PF[at + Q + 3] = qy1; PF[at + MID] = mx; PF[at + MID + 1] = my;
-  PF[at + MAP] = WK.a; PF[at + MAP + 1] = WK.b; PF[at + MAP + 2] = WK.c; PF[at + MAP + 3] = WK.d; PF[at + MAP + 4] = WK.tx; PF[at + MAP + 5] = WK.ty;
-  if (WK.deep) { PF[at + EYE] = WK.hx; PF[at + EYE + 1] = WK.hy; PF[at + EYE + 2] = WK.hz; } else { if (ka.n !== 0) PU[at + EYE] = V_PLACE[PASS[ka.go]]; if (kb.n !== 0) PU[at + EYE + 1] = V_PLACE[PASS[kb.go]]; } PF[at + SEEN] = WK.seen;
-  
-  PF[at + CH] = PF[at + CH + 1] = PF[at + CH + 2] = PF[at + CH + 3] = FARTHER;
-  if (ka.n !== 0) cutTo(PF, PU, at + CUT_A, at + CH, at + CUTS, ka); if (kb.n !== 0) cutTo(PF, PU, at + CUT_B, at + CH + 2, at + CUTS + 2, kb);
+  if (!letters) mapBox(PF, PU, at, ka, kb);
   
   
   if (WK.plain && !ending) how |= PLAIN;
@@ -856,17 +870,12 @@ function lay(slot, clock, at) {
   if (BX.carrier !== 0 && raw(at)) widened(BX.carrier, slot);
 }
 
+let arc;
 
+const equalRadii = (a, b) => a === b && (a & 0xffff) === a >>> 16;
+const circles = (PU, o) => PU[o] === PU[o + 2] && PU[o + 1] === PU[o + 3] && equalRadii(PU[o], PU[o + 1]);
 
-function arc(ax, ay) { return ax <= 0 || ay <= 0 ? 0 : chords(ax, ay, 0, ax, 0, 1, 0, ay, 0); }
-function chords(ax, ay, t0, x0, y0, t1, x1, y1, halved) {
-  const t = (t0 + t1) * 0.5, u = 1 - t, k = 1.41421356 * t * u, w = u * u + k + t * t, x = ax * (u * u + k) / w, y = ay * (k + t * t) / w;
-  if (halved < 8 && Math.max(Math.abs(x - (x0 + x1) * 0.5), Math.abs(y - (y0 + y1) * 0.5)) > 0.5) return chords(ax, ay, t0, x0, y0, t, x, y, halved + 1) + chords(ax, ay, t, x, y, t1, x1, y1, halved + 1);
-  return Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
-}
-
-const circles = (PU, o) => PU[o] === PU[o + 1] && PU[o] === PU[o + 2] && PU[o] === PU[o + 3] && (PU[o] & 0xffff) === PU[o] >>> 16;
-
+const same = (x, y, rx, ry) => x * y === 0 || (x === rx && y === ry);
 const dots = (lines) => (lines & 15) === 3 || (lines & 15) === 4;
 
 const FIT2 = new Float64Array(8);
@@ -884,30 +893,39 @@ const once = (PF, PU, how, lay, l, hid) => (how & (1 << 21)) !== 0 && (lay === L
 
 function insides(PF, PU, at, reach) {
   const r0 = PU[at + ROUND], r1 = PU[at + ROUND + 1], r2 = PU[at + ROUND + 2], r3 = PU[at + ROUND + 3], x0 = r0 & 0xffff, x1 = r0 >>> 16, x2 = r1 & 0xffff, x3 = r1 >>> 16, y0 = r2 & 0xffff, y1 = r2 >>> 16, y2 = r3 & 0xffff, y3 = r3 >>> 16;
-  const how = PU[at + HOW], own = (how >>> 4) & 15, per = 32 / PF[at + MORE + 2], n0 = PU[at + MORE] & 0xffff, n1 = PU[at + MORE] >>> 16, n2 = PU[at + MORE + 1] & 0xffff, n3 = PU[at + MORE + 1] >>> 16, lines = PU[at + MORE + 3], line = lines & 15;
+  const how = PU[at + HOW], own = (how >>> 4) & 15, n0 = PU[at + MORE] & 0xffff, n1 = PU[at + MORE] >>> 16, n2 = PU[at + MORE + 1] & 0xffff, n3 = PU[at + MORE + 1] >>> 16, lines = PU[at + MORE + 3], line = lines & 15;
   const even = (own & 2) !== 0 && PU[at + TINT] === PU[at + TINT + 1] && PU[at + TINT] === PU[at + TINT + 2] && PU[at + TINT] === PU[at + TINT + 3] && lines === line * 0x1111, one = even && (line === 2 || line === 5) && n0 > 0 && n1 > 0 && n2 > 0 && n3 > 0;
-  const top = n0 * per, right = n1 * per, low = n2 * per, left = n3 * per, ring = n0 === n1 && n0 === n2 && n0 === n3 && x0 === y0 && x1 === y1 && x2 === y2 && x3 === y3;
-  const filled = one && !ring && Math.max(x0, left) === Math.max(x3, left) && Math.max(x1, right) === Math.max(x2, right) && Math.max(y0, top) === Math.max(y1, top) && Math.max(y2, low) === Math.max(y3, low);
-  const circle = circles(PU, at + ROUND), lay = (how >>> 8) & 15, over = (own & 2) !== 0, rx = Math.max(x0, x1, x2, x3), ry = Math.max(y0, y1, y2, y3);
-  
-  const same = (x, y) => x * y === 0 || (x === rx && y === ry);
-  const alike = same(x0, y0) && same(x1, y1) && same(x2, y2) && same(x3, y3), four = !alike && lay === 0 && x0 === y0 && x1 === y1 && x2 === y2 && x3 === y3;
-  const rim = n0 === n1 && n0 === n2 && n0 === n3, sides = over && (how & (1 << 27)) !== 0, l = PU[at + HOW + 1] * 4;
-  const handed = (alike || four) && (how & ((1 << 26) | TONED | FROST | (1 << 30))) === 1 << 26 && ((how & PLAIN) !== 0 || (ending > 0 && !WK.hard && lay === 0)) && (over ? even && line === 2 && (sides || (one && rim)) : (own & 8) === 0 || rim) && (lay === 0 || once(PF, PU, how, lay, l, over ? PU[at + TINT] >>> 24 === 255 : (own & 8) !== 0 || (n0 | n1 | n2 | n3) === 0));
-  if (handed && sides) { const d = PF[at + MORE + 2]; PF[at + CUTS] = n0 / d; PF[at + CUTS + 1] = n1 / d; PF[at + CUTS + 2] = n2 / d; PF[at + CUTS + 3] = n3 / d; }
-  else if (handed && four) { PF[at + CUTS] = x0 / 32; PF[at + CUTS + 1] = x1 / 32; PF[at + CUTS + 2] = x2 / 32; PF[at + CUTS + 3] = x3 / 32; PF[at + TEX] = n0 / PF[at + MORE + 2]; }
-  else if (handed) { PF[at + CUTS] = rx / 32; PF[at + CUTS + 1] = ry / 32; PF[at + CUTS + 2] = n0 / PF[at + MORE + 2]; PF[at + CUTS + 3] = (x0 * y0 !== 0 ? 1 : 0) + (x1 * y1 !== 0 ? 2 : 0) + (x2 * y2 !== 0 ? 4 : 0) + (x3 * y3 !== 0 ? 8 : 0); }
+  const rim = n0 === n1 && n0 === n2 && n0 === n3, round = r0 === r2 && r1 === r3;
+  let filled = false;
+  if (one && !(rim && round)) {
+    const per = 32 / PF[at + MORE + 2], top = n0 * per, right = n1 * per, low = n2 * per, left = n3 * per;
+    filled = Math.max(x0, left) === Math.max(x3, left) && Math.max(x1, right) === Math.max(x2, right) && Math.max(y0, top) === Math.max(y1, top) && Math.max(y2, low) === Math.max(y3, low);
+  }
+  const circle = round && equalRadii(r0, r1), lay = (how >>> 8) & 15, over = (own & 2) !== 0;
+  const sides = over && (how & (1 << 27)) !== 0;
+  const rx = circle ? x0 : Math.max(x0, x1, x2, x3), ry = round ? rx : Math.max(y0, y1, y2, y3);
+  let handed = false, four = false;
+  if ((how & ((1 << 26) | TONED | FROST | (1 << 30))) === 1 << 26 && ((how & PLAIN) !== 0 || (ending > 0 && !WK.hard && lay === 0)) && (over ? even && line === 2 && (sides || (one && rim)) : (own & 8) === 0 || rim)) {
+    
+    const alike = circle || (same(x0, y0, rx, ry) && same(x1, y1, rx, ry) && same(x2, y2, rx, ry) && same(x3, y3, rx, ry));
+    four = !alike && lay === 0 && round;
+    handed = (alike || four) && (lay === 0 || once(PF, PU, how, lay, PU[at + HOW + 1] * 4, over ? PU[at + TINT] >>> 24 === 255 : (own & 8) !== 0 || (n0 | n1 | n2 | n3) === 0));
+    if (handed && sides) { const d = PF[at + MORE + 2]; PF[at + CUTS] = n0 / d; PF[at + CUTS + 1] = n1 / d; PF[at + CUTS + 2] = n2 / d; PF[at + CUTS + 3] = n3 / d; }
+    else if (handed && four) { PF[at + CUTS] = x0 / 32; PF[at + CUTS + 1] = x1 / 32; PF[at + CUTS + 2] = x2 / 32; PF[at + CUTS + 3] = x3 / 32; PF[at + TEX] = n0 / PF[at + MORE + 2]; }
+    else if (handed) { PF[at + CUTS] = rx / 32; PF[at + CUTS + 1] = ry / 32; PF[at + CUTS + 2] = n0 / PF[at + MORE + 2]; PF[at + CUTS + 3] = (x0 * y0 !== 0 ? 1 : 0) + (x1 * y1 !== 0 ? 2 : 0) + (x2 * y2 !== 0 ? 4 : 0) + (x3 * y3 !== 0 ? 8 : 0); }
+  }
   PU[at + HOW] = ((how & ~(SLOPE | ONE | FILLED | HANDED | (lay === 0 ? GROUPED : 0))) | (handed ? HANDED | (four ? GROUPED : 0) : 0) | (one ? ONE : 0) | (filled ? FILLED : 0) | (!circle && ((own & 5) !== 0 || filled) ? SLOPE : 0)) >>> 0;
   if ((own & 2) !== 0 && (r0 | r1 | r2 | r3) !== 0 && ((dots(lines) && n0 > 0) || (dots(lines >>> 4) && n1 > 0) || (dots(lines >>> 8) && n2 > 0) || (dots(lines >>> 12) && n3 > 0))) {
     const dense = PF[at + MORE + 2] / 32, t = Math.floor(n0 / 2 + 0.001), r = Math.floor(n1 / 2 + 0.001), b = Math.floor(n2 / 2 + 0.001), l = Math.floor(n3 / 2 + 0.001);
+    arc ??= cpu("./arc.c")().arc;
     PF[at + TEX] = arc(x0 * dense - l, y0 * dense - t); PF[at + TEX + 1] = arc(x1 * dense - r, y1 * dense - t); PF[at + TEX + 2] = arc(x2 * dense - r, y2 * dense - b); PF[at + TEX + 3] = arc(x3 * dense - l, y3 * dense - b);
   }
-  const none = (how & (1 << 27)) !== 0 && (own & 10) === 0; PF[at + HALF + 2] = none ? -1 : reach + Math.max(n0, n1, n2, n3) / PF[at + MORE + 2]; PF[at + HALF + 3] = none ? -1 : reach + Math.max(x0, x1, x2, x3, y0, y1, y2, y3) / 32;
+  const none = (how & (1 << 27)) !== 0 && (own & 10) === 0; PF[at + HALF + 2] = none ? -1 : reach + (rim ? n0 : Math.max(n0, n1, n2, n3)) / PF[at + MORE + 2]; PF[at + HALF + 3] = none ? -1 : reach + Math.max(rx, ry) / 32;
   if (turning && !WK.deep) PF[at + HALF + 2] = -2 - PF[at + HALF + 2];
 }
 
 
-export const laying = [lay, lies, insides, arc, chords, lengthOf];
+export const laying = [lay, lies, insides, lengthOf];
 
 
 
@@ -922,6 +940,27 @@ let FROM = new Uint32Array(3 * 1024), fromRound = 0;
 let GID = new Uint16Array(1024), MEM = new Uint32Array(256), BY = new Uint16Array(256), SCRATCH = new Uint32Array(PIECE_WORDS * 16), SCRATCH_F = new Float32Array(SCRATCH.buffer);
 const G_IS = [0], G_BOX = [0], G_ROW = [0], G_SIZE = [0], G_N = [0], G_CLOCK = [0], G_ASKED = [0], G_BY = [0], G_ARC = [0], G_SAID = [], blocks = [];
 const C_AT = [0], C_RATE = [0], C_E = [0, 0, 0, 0], C_N = [0], C_ASK = [0], C_ASKS = [0], C_AT2 = [0], C_RATE2 = [0], C_WAS = [0];
+let freeGlide = 1, freeClock = 1;
+
+
+const C_NEXT = [], clocks = indexClocks();
+function indexClocks() {
+  const index = new Map();
+  
+  
+  for (let c = C_N.length - 1; c > 0; c--) if (C_N[c]) clockLink(c, true, index);
+  return index;
+}
+function clockLink(c, keep, index = clocks) {
+  const key = C_AT[c] + C_RATE[c];
+  let prior = 0, at = index.get(key) ?? 0;
+  while (at && at < c) { prior = at; at = C_NEXT[at]; }
+  if (keep) { C_NEXT[c] = at; at = c; }
+  else at = C_NEXT[c];
+  if (prior) C_NEXT[prior] = at;
+  else if (at) index.set(key, at);
+  else index.delete(key);
+}
 let ending = 0, turning = false, ATS = 0, atRows = 0, nowWas = 0, turn = 1;
 export let broken = 0;
 export const BROKE = [];
@@ -998,15 +1037,17 @@ export function rode(b, k, s) { const g = glideOf(b); return k < G_N[g] && MEM[G
 export function loses(b) { G_IS[glideOf(b)] = 3; broken++; }
 
 export function glides(b, n, at, rate, e0, e1, e2, e3) {
-  let g = 1, c = 0, spare = 0;
-  stops(b); while (g < G_IS.length && G_IS[g] !== 0) g++;
+  stops(b);
+  let g = freeGlide, c = 0;
+  while (g < G_IS.length && G_IS[g] !== 0) g++;
+  freeGlide = g + 1;
   
   let row = 0, size = Math.max(16, n), best = -1; for (let i = 0; i < blocks.length; i += 2) if (blocks[i + 1] >= size && (best < 0 || blocks[i + 1] < blocks[best + 1])) best = i;
   if (best < 0) row = rowsFor(size); else { row = blocks[best]; const left = blocks[best + 1] - size; if (left >= 16) { blocks[best] += size; blocks[best + 1] = left; } else { size += left; blocks.splice(best, 2); } }
   if (b >= BY.length) BY = longer(BY, Math.max(b + 1, BY.length * 2));
   gliding++; G_BOX[g] = b; G_ROW[g] = row; G_SIZE[g] = size; G_N[g] = 0; G_SAID[g * 9] = Infinity; BY[b] = g;
-  for (let k = 1; k < C_N.length && c === 0; k++) { if (C_N[k] === 0) { if (spare === 0) spare = k; } else if (C_AT[k] === at && C_RATE[k] === rate && C_ASK[k] !== turn && C_E[k * 4] === e0 && C_E[k * 4 + 1] === e1 && C_E[k * 4 + 2] === e2 && C_E[k * 4 + 3] === e3) c = k; }
-  if (c === 0) { c = spare !== 0 ? spare : C_N.length; C_AT[c] = at; C_RATE[c] = rate; C_E[c * 4] = e0; C_E[c * 4 + 1] = e1; C_E[c * 4 + 2] = e2; C_E[c * 4 + 3] = e3; C_N[c] = 0; C_ASK[c] = 0; }
+  for (let k = clocks.get(at + rate); k && c === 0; k = C_NEXT[k]) { if (C_AT[k] === at && C_RATE[k] === rate && C_ASK[k] !== turn && C_E[k * 4] === e0 && C_E[k * 4 + 1] === e1 && C_E[k * 4 + 2] === e2 && C_E[k * 4 + 3] === e3) c = k; }
+  if (c === 0) { c = freeClock; while (C_N[c]) c++; freeClock = c + 1; C_AT[c] = at; C_RATE[c] = rate; C_E[c * 4] = e0; C_E[c * 4 + 1] = e1; C_E[c * 4 + 2] = e2; C_E[c * 4 + 3] = e3; C_N[c] = 0; C_ASK[c] = 0; clockLink(c, true); }
   C_N[c]++;
   G_IS[g] = 1; G_CLOCK[g] = c; G_ASKED[g] = 0;
   return g;
@@ -1043,7 +1084,15 @@ function ends(g) {
   blocks.splice(i, 0, row, G_SIZE[g]);
   if (i + 2 < blocks.length && row + G_SIZE[g] === blocks[i + 2]) { blocks[i + 1] += blocks[i + 3]; blocks.splice(i + 2, 2); }
   if (i > 0 && blocks[i - 2] + blocks[i - 1] === row) { blocks[i - 1] += blocks[i + 1]; blocks.splice(i, 2); }
-  BY[G_BOX[g]] = 0; G_IS[g] = G_ARC[g] = 0; gliding--; C_N[G_CLOCK[g]]--;
+  BY[G_BOX[g]] = 0; G_IS[g] = G_ARC[g] = 0; gliding--;
+  while (G_IS.length > 1 && !G_IS[G_IS.length - 1]) G_IS.pop();
+  const c = G_CLOCK[g];
+  if (--C_N[c] === 0) {
+    clockLink(c, false);
+    while (C_N.length > 1 && !C_N[C_N.length - 1]) C_N.pop();
+    freeClock = Math.min(c, freeClock, C_N.length);
+  }
+  freeGlide = Math.min(g, freeGlide, G_IS.length);
 }
 export function stops(b) { const g = glideOf(b); if (g === 0) return; if (G_IS[g] === 3) broken--; if (G_IS[g] >= 2) shows(g, PIECES.f[ATS * PIECE_WORDS + G_CLOCK[g]]); ends(g); }
 const RUN = new Uint32Array(4);
@@ -1320,15 +1369,15 @@ function straight(a, b, m, tol) {
 
 const farOf = (c, now) => boxes_ease(Math.min(1, Math.max(0, C_AT[c] + now * C_RATE[c])), C_E[c * 4], C_E[c * 4 + 1], C_E[c * 4 + 2], C_E[c * 4 + 3]);
 export function ticks(now, wrote) {
-  nowWas = now; let most = 0, split = false;
+  nowWas = now; let first = 0, most = 0, split = false;
   for (let c = 1; c < C_N.length; c++) if (C_N[c] !== 0) {
-    if (C_ASK[c] === turn) { if (C_ASKS[c] === C_N[c]) { C_AT[c] = C_AT2[c]; C_RATE[c] = C_RATE2[c]; } else split = true; }
-    if (ATS !== 0) { const o = ATS * PIECE_WORDS + c, f = Math.fround(farOf(c, now)); C_WAS[c] = PIECES.f[o]; if (C_WAS[c] !== f) { PIECES.f[o] = f; most = c; } }
+    if (C_ASK[c] === turn) { if (C_ASKS[c] === C_N[c]) { clockLink(c, false); C_AT[c] = C_AT2[c]; C_RATE[c] = C_RATE2[c]; clockLink(c, true); } else split = true; }
+    if (ATS !== 0) { const o = ATS * PIECE_WORDS + c, f = Math.fround(farOf(c, now)); C_WAS[c] = PIECES.f[o]; if (C_WAS[c] !== f) { PIECES.f[o] = f; first ||= c; most = c; } }
   }
   if (most !== 0 || broken !== 0) for (let g = 1; g < G_IS.length; g++) if (G_IS[g] >= 2) { const c = G_CLOCK[g], was = C_WAS[c], is = PIECES.f[ATS * PIECE_WORDS + c]; if (was !== is && G_ARC[g]) turns(g, is, wrote); else if (was !== is || G_IS[g] === 3) shows(g, was, is); }
   if (split) for (let g = 1; g < G_IS.length; g++) if (G_IS[g] === 2 && G_ASKED[g] === turn && C_ASKS[G_CLOCK[g]] !== C_N[G_CLOCK[g]]) { G_IS[g] = 3; broken++; }
   turn++;
-  if (most !== 0) wrote(ATS * PIECE_WORDS + 1, most);
+  if (most !== 0) wrote(ATS * PIECE_WORDS + first, most - first + 1);
 }
 
 function fits(c) {

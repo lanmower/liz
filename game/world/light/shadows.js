@@ -1,4 +1,4 @@
-import{detail,gpu}from"../../../spawn/draw/gpu.mjs";import{goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt,time}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./shadows.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("light/shadows.js",26,0),$s1=$site("light/shadows.js",53,1),$s2=$site("light/shadows.js",222,2);
+import{detail,gpu}from"../../../spawn/draw/gpu.mjs";import{goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt,time}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./shadows.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("light/shadows.js",26,0),$s1=$site("light/shadows.js",49,1),$s2=$site("light/shadows.js",218,2);
 import { eye, focusPlace, seconds } from "../lib/eye.mjs";
 import { GUARD, tiles as sizePages, tableOf, pool, directory, mark, allocate, imageOf, gridOf, column, line, publish } from "./pages.mjs";
 import { receivers } from "./receivers.js";
@@ -38,18 +38,14 @@ export function lampView(t, out) {
   out.blur = 4;
   
   
-  if (s.page) {
-    const n = gridOf(s.page), step = px / n, side = step + 2 * GUARD;
-    const cut = crops[s.slot - roots] ??= [0, 0, 0, 0];
-    cut[0] = Math.max(0, Math.min(px - side, column(s.page, n) * step - GUARD));
-    cut[1] = Math.max(0, Math.min(px - side, line(s.page, n) * step - GUARD));
-    cut[2] = cut[3] = side;
-    out.scissor = cut;
+  if (s.crop) {
+    out.scissor.x = s.cropX;
+    out.scissor.y = s.cropY;
+    out.scissor.width = out.scissor.height = s.crop;
   }
 }
 
 let roots = 0, pages, sampled = -1;
-const crops = [];
 const tiles = [], tile1 = (n) => $spawnAt($s1, { "light/shade": { slot: n, space: NOWHERE, fov: 1 } });
 
 
@@ -197,7 +193,7 @@ function stands(k, s) {
 function lies(t, s, f) {
   const c = t.light.shade, k = s.slot, o = ROW * s.i, m = 4 * s.i, n = facesOf(s), x = +rows[o], y = +rows[o + 1], z = +rows[o + 2], r = reach(s.i), was = fr[k], here = spaces[s.i], w = words[o + 6], side = SIDES[f], old = prior[k];
   const to = Math.fround(made[m + 3] - Math.hypot(x - made[m], y - made[m + 1], z - made[m + 2])), far = to > 0 ? f ? was : (fr[k] = c.x !== x || c.y !== y || c.z !== z ? r : r <= was ? was : to) : 0, space = far > 0 && f < n && f < s.shown ? here : NOWHERE, other = c.space !== space;
-  if (c.page) { c.page = 0; c.px = 0; }
+  if (c.crop) { c.crop = c.cropX = c.cropY = c.px = 0; }
   if (other) c.space = space;
   const down = (w >> 16) / 32767 * Math.PI, round = ((w << 16) >> 16) / 32767 * Math.PI, pitch = n === 1 ? down : +side[0], yaw = n === 1 ? round : +side[1], fov = field(s), px = +(f < n - left[k] ? s.px : old);
   if (f >= n || !(other || c.x !== x || c.y !== y || c.z !== z || c.pitch !== Math.fround(pitch) || c.yaw !== Math.fround(yaw) || c.fov !== Math.fround(fov) || c.far !== far || c.px !== px)) return other;
@@ -354,15 +350,26 @@ function refine(changed) {const $r=$run.rule,$t=$run.thing;try{
     const key = p.keys[i], slot = roots + i;
     if (!key) {
       const t = tiles[slot];
-      if (t && t.light.shade.px) { t.light.shade.page = t.light.shade.px = 0; t.light.shade.space = NOWHERE; }
+      if (t && t.light.shade.px) { const c = t.light.shade; c.crop = c.cropX = c.cropY = c.px = 0; c.space = NOWHERE; }
       publish(p, i, -1); continue;
     }
     while (tiles.length <= slot) tiles.push(tile1(tiles.length));
     const face = imageOf(key), src = tiles[face].light.shade, c = tiles[slot].light.shade;
-    const n = gridOf(key), x = column(key, n), y = line(key, n), step = p.px - 2 * GUARD;
-    if (c.page !== key) c.page = key;
-    c.space = src.space; c.x = src.x; c.y = src.y; c.z = src.z;
-    c.pitch = src.pitch; c.yaw = src.yaw; c.fov = src.fov; c.far = src.far; c.px = n * step;
+    const n = gridOf(key), x = column(key, n), y = line(key, n), step = p.px - 2 * GUARD, px = n * step, side = p.px;
+    const cropX = Math.max(0, Math.min(px - side, x * step - GUARD));
+    const cropY = Math.max(0, Math.min(px - side, y * step - GUARD));
+    if (c.space !== src.space) c.space = src.space;
+    if (c.x !== src.x) c.x = src.x;
+    if (c.y !== src.y) c.y = src.y;
+    if (c.z !== src.z) c.z = src.z;
+    if (c.pitch !== src.pitch) c.pitch = src.pitch;
+    if (c.yaw !== src.yaw) c.yaw = src.yaw;
+    if (c.fov !== src.fov) c.fov = src.fov;
+    if (c.far !== src.far) c.far = src.far;
+    if (c.px !== px) c.px = px;
+    if (c.cropX !== cropX) c.cropX = cropX;
+    if (c.cropY !== cropY) c.cropY = cropY;
+    if (c.crop !== side) c.crop = side;
     publish(p, i, slot, (x + 0.5) / n, (y + 0.5) / n);
   }
   const words = directory(p);

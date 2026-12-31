@@ -72,7 +72,7 @@ function of(t) {
   
   
   if (who.key !== undefined) {
-    const s = slots.find((s) => s.x?.who.key === who.key && s.x.who.body.rig === who.body.rig);
+    const s = slots.find((s) => s.x?.who.key === who.key && s.x.who.who.brim === who.who.brim && s.x.who.body.rig === who.body.rig);
     if (s) { theirs.set(who, s.x); return s.x; }
   }
   const P = who.P, w = bodyOf(P, who.who), style = styleOf(P);

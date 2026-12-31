@@ -2,7 +2,7 @@ import{canvas,files}from"../../../spawn/device/device.mjs";import{changedAt as $
 
 
 
-import { rig, clip, owes, unowes, offers, rigless, rigAt, lies, playsAs, anothers } from "./motion.js";
+import { rig, clip, owes, unowes, offers, rigless, rigAt, lies, playsAs, anothers, swelled } from "./motion.js";
 import { laid } from "../lib/rests.mjs";
 import { bodies } from "../lib/bodies.mjs";
 import { sentence } from "../lib/sentence.mjs";
@@ -103,7 +103,7 @@ async function loads(r) {const $r=$run.rule,$t=$run.thing;try{
   for (const to of sought.values()) lends(r, to);
   
   r.swells = said.clips.some((c) => c.morphs?.length);
-  offersAll(r, (r, low, once) => { const id = played(r, low, once); if (r.byName.get(low).morphs.length) (bodies.weighs ??= new Set()).add(id); return id; }, (...clip) => motionOf(...clip, null));
+  offersAll(r, (r, low, once) => { const id = played(r, low, once); if (r.byName.get(low).morphs.length) swelled.add(id); return id; }, (...clip) => motionOf(...clip, null));
 }finally{$run.rule=$r;$run.thing=$t}}
 
 

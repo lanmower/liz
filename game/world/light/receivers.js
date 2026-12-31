@@ -1,6 +1,7 @@
 import{module as $module,on}from"../../../spawn/core/world.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{detail,gpu}from"../../../spawn/draw/gpu.mjs";import{run as $run}from"../../../spawn/core/run.mjs";import*as $m from"./receivers.js";$run.rule=3;
 
 import "../frame/lens.js";
+import { FOLLOWED, plane, ringNow } from "./now.js";
 import { SAMPLES, budget } from "./pages.mjs";
 export const listed = [];
 const points = new Float32Array(4 * (SAMPLES * SAMPLES + 1));
@@ -35,6 +36,12 @@ on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
     
     samples = receivers.area < 256 ** 2 ? 64 : receivers.area < 1024 ** 2 ? 256 : SAMPLES ** 2;
     receivers.version++;
+  }
+  
+  
+  if (!plane.flat && ringNow[FOLLOWED + 1] !== receivers.strata) {
+    ringNow[FOLLOWED + 1] = receivers.strata;
+    gpu.writeBuffer(ringNow, FOLLOWED + 1, 1);
   }
   if (!reading && count() > 0) {
     reading = 4 * (samples + 1);

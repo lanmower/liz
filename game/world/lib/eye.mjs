@@ -1,4 +1,4 @@
-import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,worldPosition}from"../../../spawn/core/world.mjs";import{gpu,mainCamera}from"../../../spawn/draw/gpu.mjs";import{me}from"../../../spawn/net/players.mjs";import{canvas,page}from"../../../spawn/device/device.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./eye.mjs";$run.rule=3;const $s0=$site("lib/eye.mjs",26,0),$s1=$site("lib/eye.mjs",28,1),$s2=$site("lib/eye.mjs",29,2);
+import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,worldPosition}from"../../../spawn/core/world.mjs";import{gpu,mainCamera}from"../../../spawn/draw/gpu.mjs";import{me}from"../../../spawn/net/players.mjs";import{canvas,page}from"../../../spawn/device/device.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./eye.mjs";$run.rule=3;const $s0=$site("lib/eye.mjs",27,0),$s1=$site("lib/eye.mjs",29,1),$s2=$site("lib/eye.mjs",30,2);
 
 
 
@@ -10,8 +10,9 @@ export const eye = { space: 0, x: -0, y: -0, z: -0, turn: -0, tilt: -0, roll: -0
 
 export const seconds = [];
 
-const where = new Float64Array(7), was = new Float64Array(12), near = new Float64Array(8);
+const where = new Float64Array(7), was = new Float64Array(18), near = new Float64Array(8);
 let who = null, god = false, cam = null;
+was[14] = -1; was[17] = 1;
 $run.rule=2;on("draw", (now) => {const $r=$run.rule,$t=$run.thing;try{
   eye.space = 0;
   
@@ -27,7 +28,7 @@ $run.rule=2;on("draw", (now) => {const $r=$run.rule,$t=$run.thing;try{
   
   for (const t of $changedAt($s1, 0, "at", "player")) {$run.thing=t; if (t.player === me) { own.add(t); went = true; } else if (own.delete(t)) went = true; };$run.thing=$t;
   for (const t of $goneAt($s2, "at")) {$run.thing=t;if (own.delete(t)) went = true;;};$run.thing=$t;
-  const c = Math.cos(tilt), fy = Math.sin(tilt), far = look?.ahead ?? 0, fov = lensOf(), flat = fov === 0 ? boxOf() : undefined, shows = flat ? flat.x + flat.y : fov;
+  const far = look?.ahead ?? 0, fov = lensOf(), flat = fov === 0 ? boxOf() : undefined, shows = flat ? flat.x + flat.y : fov;
   
   
   const w = canvas.width, h = canvas.height, ratio = typeof devicePixelRatio === "number" ? devicePixelRatio : 1;
@@ -38,7 +39,11 @@ $run.rule=2;on("draw", (now) => {const $r=$run.rule,$t=$run.thing;try{
   if (bent.of !== null && bent.of(is, now, moved)) moved = true;
   
   if (bent.space !== 0) { if (bent.turn !== 0) { bends(bent.turn); turn += bent.turn; } eye.space = bent.space; eye.x += bent.x; eye.y += bent.y; eye.z += bent.z; }
-  eye.turn = turn; eye.tilt = tilt; eye.roll = roll; eye.fx = -c * Math.sin(turn); eye.fz = -c * Math.cos(turn);
+  
+  if (!Object.is(tilt,was[12])) { was[12]=tilt; was[13]=Math.sin(tilt); was[14]=-Math.cos(tilt); }
+  if (!Object.is(turn,was[15])) { was[15]=turn; was[16]=Math.sin(turn); was[17]=Math.cos(turn); }
+  const fy=was[13];
+  eye.turn = turn; eye.tilt = tilt; eye.roll = roll; eye.fx = was[14]*was[16]; eye.fz = was[14]*was[17];
   if (!moved) return stands();
   
   const off = eye.space !== near[4] || eye.x !== near[5] || eye.y !== near[6] || eye.z !== near[7]; if (off) eye.moves = (eye.moves | 0) + 1;
@@ -53,12 +58,22 @@ $run.rule=2;on("draw", (now) => {const $r=$run.rule,$t=$run.thing;try{
 }finally{$run.rule=$r;$run.thing=$t}});
 function bends(a, c = Math.cos(a), s = Math.sin(a), x = eye.x) { eye.x = x * c + eye.z * s; eye.z = eye.z * c - x * s; }
 function weighs(t) {
-  if (t.at === undefined) { own.delete(t); return; }
-  let x = t.at.x, y = t.at.y, z = t.at.z, space = t.at.space;
-  if (t.at.parent !== null) { if (!worldPosition(t, where)) return; space = where[0]; x = where[1]; y = where[2]; z = where[3]; }
-  x -= eye.x; y -= eye.y; z -= eye.z; const far = Math.hypot(x, y, z);
+  const p=t.at;
+  if (p === undefined) { own.delete(t); return; }
+  let x, y, z;
+  if (p.parent === null) {
+    if (p.space !== eye.space) return;
+    x=p.x; y=p.y; z=p.z;
+  } else {
+    if (!worldPosition(t,where) || where[0] !== eye.space) return;
+    x=where[1]; y=where[2]; z=where[3];
+  }
+  x -= eye.x; y -= eye.y; z -= eye.z;
   
-  if (space !== eye.space || far >= near[0] || far === 0) return;
+  if (Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) >= near[0]) return;
+  const far = Math.hypot(x, y, z);
+  
+  if (far >= near[0] || far === 0) return;
   near[0] = far; near[1] = x; near[2] = y; near[3] = z;
 }
 let second = null, asked = false, head = null;

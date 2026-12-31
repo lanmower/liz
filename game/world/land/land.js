@@ -1237,7 +1237,7 @@ const carved = (() => {
       
       if (RULED || !CUBIC) for (let e = 0; e < 8 && !near; e++) near = OWN[EO[e]] > -2;
     }
-    const under = near ? ownAt(qx, qy, qz) : 0, dig = laid === DUG ? Math.max(0.001, under) : under > h / 4 ? under : 0;
+    const under = near ? ownAt(qx, qy, qz) : 0, dig = under > h / 4 ? under : 0;
     if (WEARS) { const d = CUBIC ? F / 4 : 0; WN[0] = qx - nx * d; WN[1] = qy - ny * d; WN[2] = qz - nz * d; WN[3] = up; WN[4] = dig; }
     V[W + SURF] = laid !== 0 && laid !== DUG ? laid - 1 : !WEARS || (cubes && changes === 0) ? BARE : worn();
     

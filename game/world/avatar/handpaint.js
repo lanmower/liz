@@ -3,6 +3,7 @@ import{run as $run}from"../../../spawn/core/run.mjs";import{module as $module}fr
 import { MATTER as M } from "./person.js";
 import { BEDS } from "./fingers.js";
 import { FINGER, HANDS } from "./handmap.js";
+export { handMap, fingersOut } from "./handmap.js";
 import { FLUSHES, PALES } from "./flushes.js";
 
 export const HANDED = HANDS - 1;

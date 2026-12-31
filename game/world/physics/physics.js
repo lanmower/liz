@@ -1,4 +1,4 @@
-import{later as $later,module as $module,on,time}from"../../../spawn/core/world.mjs";import{withAuthority}from"../../../spawn/net/authority.mjs";import{adds as $adds,run as $run}from"../../../spawn/core/run.mjs";import*as $m from"./physics.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};
+import{later as $later,module as $module,on,time}from"../../../spawn/core/world.mjs";import{withAuthority}from"../../../spawn/net/authority.mjs";import{canvas}from"../../../spawn/device/device.mjs";import{adds as $adds,run as $run}from"../../../spawn/core/run.mjs";import*as $m from"./physics.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};
 
 
 
@@ -38,9 +38,10 @@ export function shatter(thing, where, pieces = 3) {
 
 
 
-export function applyImpulse(thing, impulse, at) {
+export function applyImpulse(thing, impulse, at) {const $r=$run.rule,$t=$run.thing;try{
   const b = thing?.physics?.body, P = own.pushes;
   if (b === undefined || b.fixed || b.kinematic || thing.passable) return false;
+  $run.rule=2;canvas.everyTick?.();;$run.rule=$r;
   if (own.rouse !== null) own.rouse(thing);
   if (P.n * 6 + 6 > P.f.length) { const f = new Float64Array(P.f.length * 2); f.set(P.f); P.f = f; }
   const o = P.n * 6, f = P.f;
@@ -49,7 +50,7 @@ export function applyImpulse(thing, impulse, at) {
   
   if (at === undefined || at === null) f[o + 3] = NaN; else { const a = thing.at; f[o + 3] = (at[0] ?? at.x) - a.x; f[o + 4] = (at[1] ?? at.y) - a.y; f[o + 5] = (at[2] ?? at.z) - a.z; }
   return true;
-}
+}finally{$run.rule=$r;$run.thing=$t}}
 
 
 
@@ -63,7 +64,8 @@ export function velocityAt(thing, at, out = [0, 0, 0]) {
 
 let glue = null;
 $later("physics/glue.js", () => import("./glue.js")).then((m) => { glue = m; }, () => {});
-export function step() { if (glue !== null) glue.step(); if (own.pushes.n !== 0) keeps(); }
+
+export function step() {const $r=$run.rule,$t=$run.thing;try{ $run.rule=2;canvas.everyTick?.();;$run.rule=$r; if (glue !== null) glue.step(); if (own.pushes.n !== 0) keeps(); }finally{$run.rule=$r;$run.thing=$t}}
 
 function keeps() {
   const P = own.pushes, L = P.last ??= new Map(), R = P.prev ??= []; let n = 0;

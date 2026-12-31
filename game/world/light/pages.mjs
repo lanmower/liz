@@ -1,9 +1,7 @@
 import{adds as $adds,run as $run}from"../../../spawn/core/run.mjs";import{module as $module}from"../../../spawn/core/world.mjs";import*as $m from"./pages.mjs";$run.rule=3;const $z=(v)=>{$run.add=0;return v};
 
 export const PAGES = 127, GRID = 64, GUARD = 8, SAMPLES = 32;
-export const DISC8 = Array.from({ length: 8 }, (_, i) => { const r = Math.sqrt((i + 0.5) / 8), a = i * 2.39996323; return `vec2f(${(r * Math.cos(a)).toFixed(5)}, ${(r * Math.sin(a)).toFixed(5)})`; });
-
-export const WEIGHTS = "vec4f(1.0 - f.x, f.x, f.x, 1.0 - f.x) * vec4f(f.y, f.y, 1.0 - f.y, 1.0 - f.y)";
+export { DISC8, WEIGHTS, traceText } from "./filter.js";
 const AREA = 2 * GRID * GRID;
 export function resolution(px, target, largest) {
   const bits = Math.log2(Math.min(largest, Math.max(64, target)));
@@ -17,6 +15,10 @@ export function resolution(px, target, largest) {
 export function budget(p, pixels, ms, detail, render = 1) {
   const part = Math.min(detail, render) ** 2;
   const rate = ms > 0 ? 1e9 / (60 * 64 * ms) : 0;
+  
+  
+  const work = 8 * rate * part / Math.max(1e6, pixels);
+  p.strata = work >= 16 ? 4 : work >= 4 ? 2 : 1;
   const area = Math.max(64 ** 2, Math.min(2 * pixels * part, Math.max(rate * part, (512 * detail) ** 2)));
   if (area >= p.area * 0.8 && area <= p.area * 1.25) return false;
   p.area = area;
@@ -50,26 +52,34 @@ export const line = (key, n) => (key / n) & (n - 1);
 
 
 export function mark(p, image, x, y, wanted, base) {
-  if (!(x >= 0 && x < 1 && y >= 0 && y < 1 && wanted > base)) return;
-  const by = p.by[image] ??= new Uint32Array(AREA);
+  if (!p.limit || !(x >= 0 && x < 1 && y >= 0 && y < 1 && wanted > base)) return;
+  const nodes = p.nodes, by = p.by[image] ??= new Uint32Array(AREA);
   const gain = Math.log2(wanted / base), inner = p.px - 2 * GUARD;
+  const col = x * GRID | 0, row = y * GRID | 0, offset = image * AREA;
   let parent = null;
-  for (let n = 2, step = Math.log2(2 * inner / base); n <= GRID; n *= 2, step++) {
+  for (let level = 1, shift = Math.log2(GRID) - 1, step = Math.log2(2 * inner / base); shift >= 0; level++, shift--, step++) {
     if (step <= 0) continue;
-    const address = n * n + Math.floor(y * n) * n + Math.floor(x * n);
+    const address = (((1 << level) + (row >>> shift)) << level) + (col >>> shift), key = offset + address;
     let i = by[address];
-    if (!i) {
+    
+    
+    let c = nodes[i];
+    if (i > p.used || !c || c.key !== key) {
       by[address] = i = ++p.used;
-      const c = p.nodes[i] ??= { value: 0, key: 0, parent: null, step: 0, count: 0, benefit: 0, held: false, taken: false };
-      c.key = image * AREA + address; c.parent = parent; c.step = step;
+      c = nodes[i] ??= { value: 0, key: 0, parent: null, step: 0, count: 0, benefit: 0, held: false, taken: false };
+      c.key = key; c.parent = parent; c.step = step;
       c.count = c.benefit = 0; c.held = c.taken = false;
       p.heap[i] = c;
     }
-    parent = p.nodes[i]; $z(parent.count += $adds(1)); parent.benefit += Math.min(gain, step);
+    parent = c; $z(parent.count += $adds(1)); parent.benefit += Math.min(gain, step);
     if (step >= gain) break;
   }
 }
-const nodeOf = (p, k) => k ? p.nodes[p.by[imageOf(k)][k % AREA]] : null;
+const nodeOf = (p, k) => {
+  if (!k) return null;
+  const i = p.by[imageOf(k)][k % AREA];
+  return i && i <= p.used && p.nodes[i].key === k ? p.nodes[i] : null;
+};
 function priority(c) {
   let covered = 0;
   for (let a = c.parent; a; a = a.parent) if (a.taken) { covered = a.step; break; }
@@ -90,6 +100,11 @@ function sift(h, i, end, top) {
 
 export function allocate(p) {
   const { heap, keys, limit, nodes } = p;
+  if (!p.used || !limit) {
+    if (p.last) keys.fill(0, 0, p.last);
+    p.used = p.last = 0;
+    return;
+  }
   for (let i = 0; i < p.last; i++) {
     const c = nodeOf(p, keys[i]);
     if (c) c.held = true;
@@ -97,7 +112,7 @@ export function allocate(p) {
   for (let i = p.used; i > 0; i--) {
     const c = nodes[i];
     c.value = c.benefit * (c.held ? 2 ** 0.25 : 1);
-    sift(heap, i, p.used, c);
+    if (2 * i <= p.used) sift(heap, i, p.used, c);
   }
   let end = p.used, n = 0;
   while (end && n < limit) {
@@ -127,7 +142,6 @@ export function allocate(p) {
   }
   for (let i = 1, next = 0; i <= p.used; i++) {
     const c = nodes[i], k = c.key;
-    p.by[imageOf(k)][k % AREA] = 0;
     if (!c.taken) continue;
     while (keys[next]) next++;
     keys[next++] = k;
