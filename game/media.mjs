@@ -578,7 +578,7 @@ export default {
  "cdn/lib.fc930c30715b61c5.bin": "media/fc930c30715b61c5b36787ad.bin",
  "cdn/lib.fdebfce15d00854d.bin": "media/fdebfce15d00854d77b749f6.bin",
  "cdn/lib.fedc3729d03bc3dd.bin": "media/fedc3729d03bc3ddb9083e42.bin",
- "cdn/model-bramble-rat-brown-p9lc4s7b.glb": "media/43bc4da7a034d9e4cd52d587.glb",
+ "cdn/model-bramble-rat-brown-p9lc4s7b.glb": "media/6b47411464a2228a4773af93.glb",
  "cdn/model-bramble-rat-grey-brown-ikuemofj.glb": "media/7c0fdebca8e6edf2ba72c7c4.glb",
  "cdn/model-crow-black-animated-n0lattyr.glb": "media/b86cd53c1963c7e603ad950d.glb",
  "cdn/music-dark-ambient-victorian-funeral-solo-harmonium-detuned-cello-distant-sombre-choir-drone-loop.mp3": "media/f0875dcdc4adaeca3be1e3d1.mp3",

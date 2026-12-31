@@ -8,7 +8,7 @@ Everything the game uses was carried over, but for what needs Spawn's own server
 
 ## Fetched when published
 
-143 files, 176.19 MB, are not part of this repository. The pages workflow fetches them once, checks them, stores them smaller, keeps them in the release "media" and lays them into the site. Until then this folder holds a stand-in, named on each line.
+143 files, 172.97 MB and those of unknown size, are not part of this repository. The pages workflow fetches them once, checks them, stores them smaller, keeps them in the release "media" and lays them into the site. Until then this folder holds a stand-in, named on each line.
 
 - `bellart.js:9` cdn/value.6f24de3ea093d30a7e50b03b1bf950460605da3a133d9b570a121964497828b5.png (1.97 MB, a picture that holds data: lossless, full size because the code reads its pixels by number). Here: a plain grey picture
 - `bellart.js:1` cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json roughness (0.33 MB, a picture that holds data: lossless, halved above 2048 pixels a side). Here: a plain grey picture
@@ -57,7 +57,6 @@ Everything the game uses was carried over, but for what needs Spawn's own server
 - `land/ground.js:1` cdn/texture-stone.png.pbr.json normal (0.76 MB, a picture that holds data: lossless, halved above 2048 pixels a side). Here: a plain picture of a flat normal
 - `land/ground.js:1` cdn/texture-stone.png.pbr.json roughness (0.18 MB, a picture that holds data: lossless, halved above 2048 pixels a side). Here: a plain grey picture
 - `bellcrow.js:6` cdn/model-crow-black-animated-n0lattyr.glb.rig (0.00 MB, kept as it is, if its source has it). Here: nothing
-- `bramble.js:4` cdn/model-bramble-rat-brown-p9lc4s7b.glb (3.22 MB, kept as it is). Here: an empty model
 - `coachway.js:5` cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json basecolor (2.19 MB, a colour picture: lossless or high-quality WebP, halved above 2048 pixels a side). Here: a plain grey picture
 - `bellart.js:13` cdn/value.7519271992722e4a63778b41c4860237a7378865a41d1f79dea900a2b97b6c1d.png (2.90 MB, a picture that holds data: lossless, full size because the code reads its pixels by number). Here: a plain grey picture
 - `bellart.js:1` cdn/value.1dbabd80b594b8746f21d405b4073cadbf855a2a10818ecd7b3d8b3d8f9ed0cd.png.pbr.json normal (1.46 MB, a picture that holds data: lossless, halved above 2048 pixels a side). Here: a plain picture of a flat normal
@@ -74,6 +73,7 @@ Everything the game uses was carried over, but for what needs Spawn's own server
 - `bellgrounds.js:4` cdn/texture-bark.png.pbr.json basecolor (0.64 MB, a colour picture: lossless or high-quality WebP, halved above 2048 pixels a side). Here: a plain grey picture
 - `bellart.js:1` cdn/value.eed4f19accf46d354dc083660d3dda4147fb871a13f88b4de619def2472eb8be.png.pbr.json metalness (0.01 MB, a picture that holds data: lossless, halved above 2048 pixels a side). Here: a plain grey picture
 - `bellart.js:5` cdn/texture-iron.png.pbr.json height (0.12 MB, a picture that holds data: lossless, halved above 2048 pixels a side). Here: a plain grey picture
+- `bramble.js:4` cdn/model-bramble-rat-brown-p9lc4s7b.glb (size unknown, kept as it is). Here: an empty model
 - `saloon.js:4` cdn/texture-leather.png.pbr.json normal (0.40 MB, a picture that holds data: lossless, halved above 2048 pixels a side). Here: a plain picture of a flat normal
 - `motion/stored.js:35` cdn/name.glb (2.32 MB, kept as it is). Here: the file itself, which git leaves out
 - `coachway.js:5` cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json normal (2.77 MB, a picture that holds data: lossless, halved above 2048 pixels a side). Here: a plain picture of a flat normal
@@ -202,5 +202,5 @@ These calls answer as they do on Spawn when its service is away.
 - files replaced for the engine: 7
 - files in the site: 2416
 - assets: 1118
-- build: 9d27f70c8a6f1512
+- build: fbf12c94a7f0b03a
 

@@ -7,7 +7,7 @@ export default {
  "page": 7508,
  "code": {
   "game/all.mjs": 4399,
-  "game/media.mjs": 33543,
+  "game/media.mjs": 33542,
   "game/previews.mjs": 2564,
   "game/site.mjs": 181,
   "game/world.mjs": 112238,

@@ -1120,7 +1120,6 @@
   "media/3eaee09a2299751d8cbd5e97.png",
   "media/3ee98a10342eabced7bd3bf0.png",
   "media/414b00c30451c5a918243ae2.png",
-  "media/43bc4da7a034d9e4cd52d587.glb",
   "media/4c4db10d3c80e9c010bd02b1.png",
   "media/55600ca64ee6ff6a572cf119.png",
   "media/558d54be267e9ffabf767c3c.png",
@@ -1136,6 +1135,7 @@
   "media/62d20bbb5c9c7b829974e40e.png",
   "media/64e6c0d0f16a86d1760298d2.png",
   "media/652d0b673395254cf3bc4eab.png",
+  "media/6b47411464a2228a4773af93.glb",
   "media/6b7c6b969060f4552801440a.png",
   "media/7146e66dfb3b4b640dbdb364.png",
   "media/7257591bd766d7e878ff8dac.png",
@@ -1735,17 +1735,6 @@
   },
   {
    "names": [
-    "cdn/model-bramble-rat-brown-p9lc4s7b.glb"
-   ],
-   "at": "media/43bc4da7a034d9e4cd52d587.glb",
-   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-brown-p9lc4s7b.glb",
-   "bytes": 3220060,
-   "kind": "file",
-   "halve": false,
-   "normal": false
-  },
-  {
-   "names": [
     "cdn/texture-weathered-dark-asphalt-fine-exposed-aggregate-hairline-cracks.png.pbr.json basecolor"
    ],
    "at": "media/4c4db10d3c80e9c010bd02b1.png",
@@ -1919,6 +1908,17 @@
    "bytes": 123397,
    "kind": "data",
    "halve": true,
+   "normal": false
+  },
+  {
+   "names": [
+    "cdn/model-bramble-rat-brown-p9lc4s7b.glb"
+   ],
+   "at": "media/6b47411464a2228a4773af93.glb",
+   "from": "https://www.spawn.co/core/_/cdn/model-bramble-rat-brown-p9lc4s7b.glb",
+   "bytes": null,
+   "kind": "file",
+   "halve": false,
    "normal": false
   },
   {
