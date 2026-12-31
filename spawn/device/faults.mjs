@@ -11,6 +11,8 @@ export function placeIn(stack, where = "") {
   return own === undefined ? where : own[1] + ":" + own[2] + where.slice(own[1].length);
 }
 
+export const reasonOf = (error, where = "") => [placeIn(error?.stack, where), String(error?.message ?? error)].filter((part) => part !== "").join(": ").slice(0, 400);
+
 export function fault(error, where = "") {
   const message = String(error?.message ?? error), from = placeIn(error?.stack, String(where)), said = from === "" ? message : from + ": " + message;
   if (told.has(said) || faults.length > MOST) return;

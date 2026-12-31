@@ -113,7 +113,9 @@ function run(p, fn, lod, of, f, level) {
   if (f) f.waits = false; const asks = f?.asks; let madeFrom = 0, asksAt = 0;
   const vertex = (p.vertexOf ??= shape.make(out)), stride = shape.layout.stride;
   vertex.places ??= (array, from = 0, count = array.length / 3) => { const n = count > array.length / 3 ? Math.floor(count / 3) : count; out.need(n * stride); for (let i = 0, k = from; i < n; i++) vertex(array[k++], array[k++], array[k++]); };
+  const own = desk.registry.files.get(p.file)?.exports;
   const m = {
+    lod, surfaces: p.e.surfaces ?? own?.surfaces, textures: p.e.textures ?? own?.textures,
     vertex, dye(r, g, b) { made.dye = [r, g, b]; }, within(meters) { made.within = meters; }, none() { made.none = true; }, drawn() { if (made.solid === Infinity) { made.solid = out.top / stride; for (const one of lists.values()) one.solid = one.copies.length / 10; made.drawnFrom = true; } },
     table: (name) => tableOf(p, name, f ?? made), waits: (name) => waitsFor(p, name, made),
     same(list, key, keysOfLevels) {
