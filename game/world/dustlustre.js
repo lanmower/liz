@@ -3,9 +3,9 @@ import{run as $run}from"../../spawn/core/run.mjs";import{module as $module}from"
 
 export function dustlustre(g,moving=false){
  const {L,S,R,r}=kitOf(g), tau=2*Math.PI
- const bronze='#76604b', oxide='#493e36', rub='#ab8861', ash='#a09581'
- const cast=()=>S('bi',.46,.37,.62)
- function glass(){S(null,1,.09,.47);g.flat().emissive( .64,.07,218,.018 )}
+ const bronze='#91683c', oxide='#493326', rub='#d7a452', ash='#e2ceaa'
+ const cast=()=>S('bi',.61,.32,.54)
+ function glass(){S(null,1,.09,.47);g.flat().emissive( .68,.049,218,.031 )}
  
  function drop(x,y,z,w,h){
   let A=[x,y,z],B=[x,y-h,z]
@@ -13,7 +13,7 @@ export function dustlustre(g,moving=false){
   for(let i=0;i<6;i++){
    let a=corner(i,false),b=corner(i+1,false),c=corner(i,true),d=corner(i+1,true)
    g.color(i%2?'#899396':'#bac0bb').tri(A,b,a)
-   g.color(i%3?'#70787e':'#ced0c1').tri(a,b,c)
+   g.color(i%3?'#3d596c':'#ebf5ef').tri(a,b,c)
    g.color(i%2?'#c4cac5':'#939fa5').tri(c,b,d)
    g.color(i%3?'#969995':'#666e74').tri(c,d,B)
   }
@@ -70,29 +70,52 @@ export function dustlustre(g,moving=false){
     g.color(oxide).torus([0,.119,0],[0,1,0],d,.034,48)
    }
    for(let i=0;i<n;i++)L(0,0,0,i*pitch,()=>{
-    cast();g.color(bronze).box([.555,.128,-.028],[1.146,.18,.028],.009)
+    cast();g.color(bronze).box([.533,.126,-.022],[1.21,.165,.022],.009)
     g.color(rub).sphere([.564,.182,0],[.039,.014,.039],8)
    })
   }
   for(let i=0;i<n;i++)L(0,0,0,i*pitch,()=>{
    cast()
-   let curve=[[.13,-.098],[.24,-.083],[.29,-.01],[.332,.103],[.401,.163],[.478,.164],[.54,.11],[.6,-.044],[.66,-.146],[.745,-.213],[.84,-.239],[.92,-.221],[.986,-.157],[1.021,-.063],[1.023,.012],[1,.079],[1,.126]]
-   g.color(i===3?'#5c5544':bronze).tube(curve.map(([x,h])=>[x*w,h,0]),[.057,.053,.042,.035,.04,.039,.033,.027,.025,.024,.024,.026,.03,.03,.033,.038,.041],6)
-   if(i%2===0)swag([.168,.608,0],[.478*w,.164,0],.06,6)
    
-   let x=.84*w
-   swag([x,-.239,0],[x*Math.cos(pitch),-.239,-x*Math.sin(pitch)],.089+.056*r(),8)
-   cast();g.color(rub).torus([x,-.276,0],[0,0,1],.025,.005,8)
-   g.save();glass();drop(x,-.285,0,.054,.19+r()*.065)
-   if(i%2===0){drop(x-.074,-.24,0,.027,.119);drop(x+.074,-.24,0,.027,.119)}g.restore()
+   
+   const shoulderStay=i%(tall?3:2)===0
+   if(shoulderStay){
+    const seat=tall?1.086:w
+    const rib=[[.117,.612],[.204,.591],[.244,.525],[.28,.426],[.38,.343],[.58,.313],[.78,.302],[.928,.256],[1,.167]]
+    g.color('#9c733d').tube(rib.map(([d,h])=>[d*seat,h,0]),[.039,.034,.026,.02,.018,.017,.016,.02,.026],7)
+    swag([.14,.598,0],[seat,.177,0],.234,13)
+   }
+   
+   
+   let curve=[[.17,-.114],[.236,-.11],[.28,-.134],[.359,-.214],[.48,-.298],[.601,-.324],[.694,-.319],[.794,-.28],[.875,-.208],[.922,-.11],[.934,.003],[.96,.066],[1,.109]]
+   g.color(i===3?'#746043':bronze).tube(curve.map(([x,h])=>[x*w,h,0]),[.049,.04,.036,.027,.021,.018,.019,.021,.024,.026,.024,.028,.035],7)
+   let x=.794*w
+   swag([x,-.28,0],[x*Math.cos(pitch),-.28,-x*Math.sin(pitch)],i%2?.115:.157,9)
+   cast();g.color(rub).torus([x,-.307,0],[0,0,1],.029,.006,10)
+   g.save();glass();drop(x,-.33,0,.042,i%3===0?.293:.193+r()*.05)
+   if(i%2===0)drop(.601*w,-.324,0,.032,.137);g.restore()
    L(w,0,0,0,()=>{
     cast()
-    g.color(bronze).lathe([[.031,.077],[.054,.104],[.045,.12],[.103,.147],[.119,.171],[.118,.183],[.05,.168],[.049,.219],[.032,.222]],8)
-    let h=.26+r()*.189
-    S('bp',.27,.81);g.color(i%3?ash:'#807766').lathe([[.031,.208],[.034,h-.032],[.032,h],[.018,h-.012]],7)
-    if(h>.337)R([.026,h-.022,0],[.032,h-.097,0],'#b7a990',.011,.007,4)
-    S(null,1,.94);g.color('#423933').lathe([[.02,h-.01],[0,h-.019]],7)
-    R([0,h-.02,0],[.009,h+.018,.003],'#1c1918',.005,.003,4)
+    g.color(bronze).lathe([[.03,.073],[.056,.098],[.049,.123],[.093,.146],[.107,.166],[.106,.183],[.051,.17],[.048,.228],[.032,.234]],12)
+    g.color(rub).lathe([[.103,.162],[.111,.166],[.111,.18],[.105,.185]],12)
+    
+    
+    let h=.31+.149*r()+.124*(i%2),phase=4.6*i
+    const waxLip=(j,k)=>{
+     let a=j*tau/9,b=.012*Math.sin(2*a+phase)+.007*Math.cos(3*a-phase)
+     let [radius,y]=[[.031,.22],[.032,h-.045],[.032,h+b],[.021,h+b-.004],[.013,h-.022],[0,h-.025]][k]
+     return [radius*Math.cos(a),y,radius*Math.sin(a)]
+    }
+    S(null,1,.56);g.color(i%3?ash:'#c4ad85')
+    for(let j=0;j<9;j++)for(let k=0;k<5;k++){
+     if(k===4)g.tri(waxLip(j,4),waxLip(j+1,4),waxLip(j,5))
+     else g.quad(waxLip(j,k),waxLip(j+1,k),waxLip(j+1,k+1),waxLip(j,k+1))
+    }
+    if(h>.364)for(let a of [phase,phase+2]){
+     let u=.03*Math.cos(a),v=.03*Math.sin(a)
+     R([u,h-.013,v],[u,h-.052-r()*.077,v],'#ead5ad',.01,.005,5)
+    }
+    R([0,h-.027,0],[.009,h+.014,.003],'#201913',.005,.003,5)
    })
   })
  })}

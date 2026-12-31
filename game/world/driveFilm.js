@@ -1,6 +1,6 @@
-import{me,room}from"../../spawn/net/players.mjs";import{destroy,havingAt as $havingAt,module as $module,spawnAt as $spawnAt,time}from"../../spawn/core/world.mjs";import{gpu}from"../../spawn/draw/gpu.mjs";import{canvas,page,pointer}from"../../spawn/device/device.mjs";import{adds as $adds,run as $run,site as $site}from"../../spawn/core/run.mjs";import{runs as $runs}from"../../spawn/net/authority.mjs";import*as $m from"./driveFilm.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("driveFilm.js",21,0),$s1=$site("driveFilm.js",22,1),$s2=$site("driveFilm.js",24,2),$s3=$site("driveFilm.js",53,3),$s4=$site("driveFilm.js",56,4),$s5=$site("driveFilm.js",57,5),$s6=$site("driveFilm.js",57,6),$s7=$site("driveFilm.js",57,7),$s8=$site("driveFilm.js",57,8),$s9=$site("driveFilm.js",60,9),$s10=$site("driveFilm.js",68,10),$s11=$site("driveFilm.js",69,11),$s12=$site("driveFilm.js",75,12),$s13=$site("driveFilm.js",83,13),$s14=$site("driveFilm.js",83,14);import {resetHooks} from "./looseHook.js"
+import{me,room}from"../../spawn/net/players.mjs";import{destroy,havingAt as $havingAt,module as $module,spawnAt as $spawnAt,time}from"../../spawn/core/world.mjs";import{gpu}from"../../spawn/draw/gpu.mjs";import{canvas,page,pointer}from"../../spawn/device/device.mjs";import{adds as $adds,run as $run,site as $site}from"../../spawn/core/run.mjs";import{runs as $runs}from"../../spawn/net/authority.mjs";import*as $m from"./driveFilm.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("driveFilm.js",20,0),$s1=$site("driveFilm.js",29,1),$s2=$site("driveFilm.js",30,2),$s3=$site("driveFilm.js",32,3),$s4=$site("driveFilm.js",71,4),$s5=$site("driveFilm.js",74,5),$s6=$site("driveFilm.js",75,6),$s7=$site("driveFilm.js",75,7),$s8=$site("driveFilm.js",75,8),$s9=$site("driveFilm.js",75,9),$s10=$site("driveFilm.js",78,10),$s11=$site("driveFilm.js",86,11),$s12=$site("driveFilm.js",89,12),$s13=$site("driveFilm.js",97,13),$s14=$site("driveFilm.js",97,14);import {resetHooks} from "./looseHook.js"
 import {rewindClock} from "./missingBeat.js"
-import {introLocks} from "./invitation.js"
+import {introLocks,catchGate} from "./invitation.js"
 import {readFile,closeFile} from "./dossier.js"
 import {rush as fastLane,strength} from "./rush.js"
 import {captions} from "./signal.js"
@@ -14,14 +14,22 @@ function pullFree(i){
  scrape?.stop(.12)
  scrape=sound(i===0?'cdn/sfx-seatbelt-unbuckles-click.mp3':i===3?'cdn/sfx-broken-glass-tinkles-falls.mp3':'cdn/sfx-body-dragging-across-broken-glass-gravel.mp3',null,{gain:[.43,.32,.24,.19,.14][i],rate:[1,.84,1.08,.76,.92][i]})
 }
+
+
+function parkPassenger(){const $r=$run.rule,$t=$run.thing;try{
+ for(const r of $havingAt($s0, 'maraSeat')){let $g0=$run.rule=$runs($run.thing=r);
+  if(r.parkedInSaloon||!car?.at)continue
+  r.at=[car,.407,.147,.065];r.rotation=[-.19,.24,.15];r.size=[.364,1.115,.364];r.parkedInSaloon=true
+ };$run.rule=$r;$run.thing=$t;
+}finally{$run.rule=$r;$run.thing=$t}}
 let crawl=0,tap,hull,notice,stamp=0
 import {resetEntry} from "./threshold.js"
 function seatFriends(){const $r=$run.rule,$t=$run.thing;try{
  passenger(car,t)
- let seats=[];for(let other of $havingAt($s0, 'player','hand'))if(other.player&&other.player!==me&&seats.length<3)seats.push(other.player)
- let taken=new Set();for(let r of $havingAt($s1, 'riderSeat')){let $g0=$run.rule=$runs($run.thing=r);$run.rule=2;if(!seats.includes(r.who)||taken.has(r.who)){destroy(r);continue}taken.add(r.who);if(!r.sat){r.sat=true}let i=seats.indexOf(r.who),a=car.rotation.y,x=i===1?-.4:i===2?0:.4,z=1.016;r.at=[1,car.at.x+(x*Math.cos(car.rotation.z)+.38*Math.sin(car.rotation.z))*Math.cos(a)+z*Math.sin(a),car.at.y-.38*Math.cos(car.rotation.z)+x*Math.sin(car.rotation.z),car.at.z-(x*Math.cos(car.rotation.z)+.38*Math.sin(car.rotation.z))*Math.sin(a)+z*Math.cos(a)];r.rotation=[0,a,car.rotation.z];;$run.rule=$g0;};$run.rule=$r;$run.thing=$t;
+ let seats=[];for(let other of $havingAt($s1, 'player','hand'))if(other.player&&other.player!==me&&seats.length<3)seats.push(other.player)
+ let taken=new Set();for(let r of $havingAt($s2, 'riderSeat')){let $g1=$run.rule=$runs($run.thing=r);$run.rule=2;if(!seats.includes(r.who)||taken.has(r.who)){destroy(r);continue}taken.add(r.who);if(!r.sat){r.sat=true}let i=seats.indexOf(r.who),a=car.rotation.y,x=i===1?-.4:i===2?0:.4,z=1.016;r.at=[1,car.at.x+(x*Math.cos(car.rotation.z)+.38*Math.sin(car.rotation.z))*Math.cos(a)+z*Math.sin(a),car.at.y-.38*Math.cos(car.rotation.z)+x*Math.sin(car.rotation.z),car.at.z-(x*Math.cos(car.rotation.z)+.38*Math.sin(car.rotation.z))*Math.sin(a)+z*Math.cos(a)];r.rotation=[0,a,car.rotation.z];;$run.rule=$g1;};$run.rule=$r;$run.thing=$t;
  $run.rule=2;for(let [i,p] of seats.entries())if(!taken.has(p)){
- let r=$spawnAt($s2, {riderSeat:true,passable:true,avatar:{double:p,person:p.person||'',sheltered:true,grounded:true},at:[1,car.at.x,car.at.y,car.at.z],size:[.47,1.53,.47],rotation:[0,0,0]});r.who=p};$run.rule=$r;
+ let r=$spawnAt($s3, {riderSeat:true,passable:true,avatar:{double:p,person:p.person||'',sheltered:true,grounded:true},at:[1,car.at.x,car.at.y,car.at.z],size:[.47,1.53,.47],rotation:[0,0,0]});r.who=p};$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
 export function avoidWreck(p,x,z){if(!done||p.at.space!==1)return;let a=p.at;if(a.x> -2.17&&a.x<.32&&a.z>4.65&&a.z<9.32){if(z>=9.32||z<=4.65)a.z=z;else a.x=x< -1?-2.18:.33}}
 import {lane} from "./coachway.js"
@@ -30,6 +38,15 @@ export const film=new Float32Array(8)
 let car,glass,liz
 let t=-1,sub,skip,done=false
 function smooth(u){u=Math.min(1,Math.max(0,u));return u*u*(3-2*u)}
+
+
+function station(t,pace){
+ const edge=Math.min(1,Math.max(0,(t*.13-1.09)/.52))
+ const drift=t*.13>=1.61?1.35:t*.13-.26*edge*edge
+ const u=fastLane(t)+(1-pace)*drift*(1-smooth((t-10)/8))
+ const d=u-11,w=Math.max(0,1-Math.abs(d)/1.4)
+ return u+Math.abs(d)*.12095*w*w*w
+}
 export function rolling(body,h,eye,dt){const $r=$run.rule,$t=$run.thing;try{
  
  $run.rule=2;if(h.intro.pressed && !me.god && (room.build || me.builds)){
@@ -42,35 +59,32 @@ export function rolling(body,h,eye,dt){const $r=$run.rule,$t=$run.thing;try{
   effort?.stop(.12);scrape?.stop(.12);resetHooks(true);rewindClock();resetEntry();closeFile();film.fill(0);gpu.writeBuffer(film);t=-1;done=false
  }
  if(done){
+  parkPassenger()
   const a=body.at,d=Math.hypot(a.x+.9,a.z-7.32)
-  if(a.z>38&&notice?.text){destroy(notice);notice=null}
+  if(a.z>15.2&&notice?.text){destroy(notice);notice=null}
   t+=dt;film[0]=.25;film[1]=t;film[7]=1;gpu.writeBuffer(film)
   return false
  }
  if(t>=0&&!sub?.show){if(sub)destroy(sub);sub=captions()}
  if(t>=0&&(!car?.at||!glass?.at)){mixRoad(0,0,true);if(sub)sub.clear();if(skip)destroy(skip);if(tap)destroy(tap);t=-1}
  if(t<0){if(me.god){closeFile();return false}
- if(!sub&&car){for(let name of ['saloon','windscreen','gateVision','riderSeat','maraSeat','undercar']){for(let v of $havingAt($s3, name)){$run.thing=v;destroy(v);;};$run.thing=$t;}car=glass=liz=hull=null}
+ if(!sub&&car){for(let name of ['saloon','windscreen','gateVision','riderSeat','maraSeat','undercar']){for(let v of $havingAt($s4, name)){$run.thing=v;destroy(v);;};$run.thing=$t;}car=glass=liz=hull=null}
  if(readFile(dt,h.jump.pressed||h.skipFilm.pressed))return true
  introLocks()
- for(let name of ['saloon','windscreen','gateVision','riderSeat','maraSeat','undercar']){for(let v of $havingAt($s4, name)){$run.thing=v;destroy(v);};$run.thing=$t;}
- const part={at:[1,0,1,0],rotation:[0,0,0],passable:true};car=$spawnAt($s5, {...part,saloon:true});glass=$spawnAt($s6, {...part,windscreen:true});liz=$spawnAt($s7, {gateVision:true,passable:true,at:[1,0,-55,9.82],size:[1.02,1.53,1]});hull=$spawnAt($s8, {undercar:true,passable:true,at:[car,0,0,0]});crawl=0;stamp=0;tap=null
+ for(let name of ['saloon','windscreen','gateVision','riderSeat','maraSeat','undercar']){for(let v of $havingAt($s5, name)){$run.thing=v;destroy(v);};$run.thing=$t;}
+ const part={at:[1,0,1,0],rotation:[0,0,0],passable:true};car=$spawnAt($s6, {...part,saloon:true});glass=$spawnAt($s7, {...part,windscreen:true});liz=$spawnAt($s8, {gateVision:true,passable:true,at:[1,0,-55,9.82],size:[1.02,1.53,1]});hull=$spawnAt($s9, {undercar:true,passable:true,at:[car,0,0,0]});crawl=0;stamp=0;tap=null
  h.look.turn=0;h.look.tilt=0
  sub=captions()
- skip=$spawnAt($s9, {press:{},text:pointer.touch||canvas.width<580?'Skip':'Space   ·   Skip',style:'position:absolute;right:5%;bottom:6%;padding:10px;color:#fff9;font:14px Georgia;text-shadow:0 1px 2px black'})}
+ skip=$spawnAt($s10, {press:{},text:pointer.touch||canvas.width<580?'Skip':'Space   ·   Skip',style:'position:absolute;right:5%;bottom:6%;padding:10px;color:#fff9;font:14px Georgia;text-shadow:0 1px 2px black'})}
  let last=t;t=t<0?0:t+Math.min(.11,dt)
- const pace=strength(),u=fastLane(t)+(1-pace)*Math.min(1.35,t*.13)*(1-smooth((t-10)/8))
+ const jumpCut=last>=0&&t<43.4&&(skip?.press.pressed||h.skipFilm.pressed||h.jump.pressed||me.god)
+ if(jumpCut)t=43.4
+ const pace=strength(),u=station(t,pace)
  const speed=t<29?Math.max(0,(fastLane(t)-fastLane(t+.02))*50):0
  const load=(.75+.25*pace)*smooth(speed/5),force=load*(me.reduceMotion?.18:1)
- let jumpCut=last>=0&&t<43.4&&(skip?.press.pressed||h.skipFilm.pressed||h.jump.pressed||me.god)
- if(jumpCut){t=43.4;mixRoad(last,t,true)}else if(t<43.4)mixRoad(last,t,false,load)
- 
- if(t>=31&&last<31)for(let kind of ['riderSeat']){for(let r of $havingAt($s10, kind)){$run.thing=r;destroy(r);};$run.thing=$t;}
- if(t>=29&&last<29){for(let l of $havingAt($s11, 'woodlatch')){$run.thing=l;
-  let b=l.woodlatch;b.open=true;b.fromOpen=false;b.blocked=true;b.swing=l.at.x<0?.336:.68;b.moving=false;b.hitAt=0
- };$run.thing=$t;}
-
- 
+ if(jumpCut)mixRoad(last,t,true);else if(t<43.4)mixRoad(last,t,false,load)
+ if(t>=31&&last<31)for(let kind of ['riderSeat']){for(let r of $havingAt($s11, kind)){$run.thing=r;destroy(r);};$run.thing=$t;}
+ if(t>=29&&last<29)catchGate()
  if(t>=43.4){
  if(!tap){resetEntry();destroy(skip);skip=null;tap=$spawnAt($s12, {press:{},style:'position:absolute'});h.look.turn=0;h.look.tilt=0;mixRoad(0,0,2)}
  const mobile=pointer.touch||canvas.width<580
@@ -80,13 +94,14 @@ export function rolling(body,h,eye,dt){const $r=$run.rule,$t=$run.thing;try{
  if(tap.style!==cue)tap.style=cue
  if(tap.text!==prompt)tap.text=prompt
  if(me.god)crawl=1; if(tap.press.held||h.crawlOut.held||h.move.forward>.15||h.use.held||me.god){crawl+=dt/3.8;if(!me.god&&crawl>[0,.16,.45,.63,.79][stamp])pullFree(stamp++)}
- if(crawl>=1){resetHooks(false);bruised();done=true;sub.clear();destroy(tap);tap=null;film.set([.25,t,0,0,0,0,0,1]);gpu.writeBuffer(film);eye.rotation.z=0;body.at=[1,.67,.97,8.46];body.velocity=[0,0,0];body.motion.move.vy=0;h.look.turn=Math.PI;h.look.tilt=-.04;if(!liz?.at)liz=$spawnAt($s13, {gateVision:true,passable:true,at:[1,0,2,38],size:[1.02,1.53,1]});liz.at=[1,0,.94,38.16];liz.ends=time.now+2.4;sound('cdn/sfx-distant-heavy-wooden-door-slamming-with-echo.mp3',[1,0,2,39],{gain:.96});notice=$spawnAt($s14, {text:'Make your way to the house',ends:time.now+17,style:'position:absolute;bottom:max(12%,52px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff2dc;text-shadow:0 1px 4px black,0 1px 9px black;font:clamp(16px,2.6vh,23px) Georgia;letter-spacing:.035em;padding:9px 25px;background:linear-gradient(90deg,transparent,#080604a8,transparent);animation:directHouse .8s ease-out;@keyframes directHouse{from{opacity:0}to{opacity:1}}'});page.moment('I crawled out of the wreck',9,6);return false}}
+ if(crawl>=1){parkPassenger();resetHooks(false);bruised();done=true;sub.clear();destroy(tap);tap=null;film.set([.25,t,0,0,0,0,0,1]);gpu.writeBuffer(film);eye.rotation.z=0;body.at=[1,.67,.97,8.46];body.velocity=[0,0,0];body.motion.move.vy=0;h.look.turn=Math.PI;h.look.tilt=-.04;if(!liz?.at)liz=$spawnAt($s13, {gateVision:true,passable:true,at:[1,0,2,38],size:[1.02,1.53,1]});liz.at=[1,0,.94,38.16];liz.ends=time.now+2.4;sound('cdn/sfx-distant-heavy-wooden-door-slamming-with-echo.mp3',[1,0,2,39],{gain:.96});notice=$spawnAt($s14, {text:'Make your way to the house',ends:time.now+17,style:'position:absolute;bottom:30%;@media(orientation:portrait){bottom:auto;top:32%}pointer-events:none;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff2dc;text-shadow:0 1px 4px black,0 1px 9px black;font:clamp(16px,2.6vh,23px) Georgia;letter-spacing:.035em;padding:9px 25px;background:linear-gradient(90deg,transparent,#080604a8,transparent);animation:directHouse .8s ease-out;@keyframes directHouse{from{opacity:0}to{opacity:1}}'});page.moment('I crawled out of the wreck',9,6);return false}}
  if(t>=24.8&&(t<30.56||t>34.75))pulse(t<26?.4:t<29?1.56:t<36?1:.79,t<26?92:t<29?120+12*(t-26):t<36?158:139)
  if(!jumpCut&&last<29&&t>=29)page.moment('She flipped the whole car',10,9)
  if(liz?.at){liz.at=[1,.16,t>=25.85&&t<29.18?.847:-55,9.78];liz.size=[1.02,1.53,1]}
  sub.show(t)
  const j=Math.max(0,t-29),hit=t>=29?Math.exp(-j*4):0,skid=smooth((t-27)/2),out=smooth(crawl)
  let [x,z,k]=lane(u)
+
  const heave=force*(.011*Math.sin(u*2.9)+.006*Math.sin(u*6.1+.9)),swerve=pace*smooth((t-26.9)/1.3)*(1-smooth((t-28.7)/.75))
  const drift=.045*swerve*Math.sin((t-27)*2.73),side=drift/Math.hypot(k,1)
  x+=side;z+=k*side

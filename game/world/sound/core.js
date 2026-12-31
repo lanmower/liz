@@ -1,4 +1,4 @@
-import{Date,changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,nearAt as $nearAt,on,time,worldPosition}from"../../../spawn/core/world.mjs";import{Audio,files,page}from"../../../spawn/device/device.mjs";import{WeakMap,WeakRef,WeakSet}from"../../../spawn/core/weak.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./core.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("sound/core.js",922,0),$s1=$site("sound/core.js",967,1),$s2=$site("sound/core.js",970,2),$s3=$site("sound/core.js",1000,3),$s4=$site("sound/core.js",1048,4),$s5=$site("sound/core.js",1075,5),$s6=$site("sound/core.js",1077,6),$s7=$site("sound/core.js",1103,7),$s8=$site("sound/core.js",1146,8),$s9=$site("sound/core.js",1147,9),$s10=$site("sound/core.js",1151,10),$s11=$site("sound/core.js",1152,11),$s12=$site("sound/core.js",1153,12),$s13=$site("sound/core.js",1154,13),$s14=$site("sound/core.js",1155,14),$s15=$site("sound/core.js",1158,15),$s16=$site("sound/core.js",1160,16),$s17=$site("sound/core.js",1161,17),$s18=$site("sound/core.js",1162,18),$s19=$site("sound/core.js",1164,19),$s20=$site("sound/core.js",1165,20),$s21=$site("sound/core.js",1165,21),$s22=$site("sound/core.js",1166,22),$s23=$site("sound/core.js",1167,23),$s24=$site("sound/core.js",1169,24),$s25=$site("sound/core.js",1170,25),$s26=$site("sound/core.js",1172,26);
+import{Date,changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,nearAt as $nearAt,on,time,worldPosition}from"../../../spawn/core/world.mjs";import{Audio,files,page}from"../../../spawn/device/device.mjs";import{WeakMap,WeakRef,WeakSet}from"../../../spawn/core/weak.mjs";import{adds as $adds,caught as $caught,held as $held,run as $run,site as $site,woke as $woke}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./core.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("sound/core.js",922,0),$s1=$site("sound/core.js",967,1),$s2=$site("sound/core.js",970,2),$s3=$site("sound/core.js",1000,3),$s4=$site("sound/core.js",1048,4),$s5=$site("sound/core.js",1075,5),$s6=$site("sound/core.js",1077,6),$s7=$site("sound/core.js",1103,7),$s8=$site("sound/core.js",1146,8),$s9=$site("sound/core.js",1147,9),$s10=$site("sound/core.js",1151,10),$s11=$site("sound/core.js",1152,11),$s12=$site("sound/core.js",1153,12),$s13=$site("sound/core.js",1154,13),$s14=$site("sound/core.js",1155,14),$s15=$site("sound/core.js",1158,15),$s16=$site("sound/core.js",1160,16),$s17=$site("sound/core.js",1161,17),$s18=$site("sound/core.js",1162,18),$s19=$site("sound/core.js",1164,19),$s20=$site("sound/core.js",1165,20),$s21=$site("sound/core.js",1165,21),$s22=$site("sound/core.js",1166,22),$s23=$site("sound/core.js",1167,23),$s24=$site("sound/core.js",1169,24),$s25=$site("sound/core.js",1170,25),$s26=$site("sound/core.js",1172,26);
 import * as game from "./mix.js";
 import * as START from "./start.js";
 import { flat } from "./flat.js";
@@ -206,32 +206,32 @@ const named_ = (name) => cache.get(name) ?? sound(name, 0, false);
 const LATER = 1024, PIECE = 2 ** 17, SPAN = 2 * PIECE, SLOTS = 4, CUT = /^cdn\/[^?]*\.mp3$/, farOf = (e) => (e.first >= 2 ? 0 : e.first > 0 ? LATER : Infinity);
 const nearOf = (e, far) => { if (e.asks !== null) for (const a of e.asks) files.nears(a, far); };
 const asksOf = (e, path, saved) => { const list = (e.asks ??= []); list.push(path); return files.bytes(path, saved, undefined, farOf(e)).finally(() => { const i = list.indexOf(path); if (i >= 0) list.splice(i, 1); }); };
-async function brought(e) {
+async function brought(e) {const $r=$run.rule,$t=$run.thing;try{
   if (e.first === 0 || e.first >= 2 || !CUT.test(e.file)) return asksOf(e, e.file, (e.saved ??= (bytes) => anew(e, bytes)));
-  const b0 = await asksOf(e, `${e.file}.0_${PIECE - 1}`);
+  const b0 = $woke($held(),await $caught( asksOf(e, `${e.file}.0_${PIECE - 1}`),$r,$t));
   if (!(b0?.length > 0)) return null;
   const total = b0.total;
   if (Number.isSafeInteger(total) && total > 0) {
     if (b0.length >= total) return b0;
     const is = new Uint8Array(total); is.set(b0, 0);
     let next = b0.length, ok = true;
-    const go = async () => {
+    const go = async () => {const $r=$run.rule,$t=$run.thing;try{
       while (ok && next < total) {
         const lo = next, hi = Math.min(total, lo + SPAN) - 1; next = hi + 1;
-        const b = await asksOf(e, `${e.file}.${lo}_${hi}`);
+        const b = $woke($held(),await $caught( asksOf(e, `${e.file}.${lo}_${hi}`),$r,$t));
         if (b?.length !== hi - lo + 1) { ok = false; return; }
         is.set(b, lo);
       }
-    };
+    }finally{$run.rule=$r;$run.thing=$t}};
     const jobs = []; for (let k = Math.min(SLOTS, Math.ceil((total - b0.length) / SPAN)); k-- > 0; ) jobs.push(go());
-    await Promise.all(jobs);
+    $woke($held(),await $caught( Promise.all(jobs),$r,$t));
     return ok ? is : null;
   }
   const all = [b0]; let n = b0.length - 1;
-  for (let b = b0; b.length === PIECE; n += b.length - 1) { b = await asksOf(e, `${e.file}.${n}_${n + PIECE - 1}`); if (!(b?.length > 0)) return null; all.push(b); }
+  for (let b = b0; b.length === PIECE; n += b.length - 1) { b = $woke($held(),await $caught( asksOf(e, `${e.file}.${n}_${n + PIECE - 1}`),$r,$t)); if (!(b?.length > 0)) return null; all.push(b); }
   if (all.length === 1) return b0;
   const is = new Uint8Array(n + 1); n = 0; for (const b of all) { is.set(b, n); n += b.length - 1; } return is;
-};$run.rule=3;
+}finally{$run.rule=$r;$run.thing=$t}}
 
 const EARLY = 4, wanted = [], came = [];
 let ranked = 0, turn = false, coming = 0, taken = 0, resident = 0;

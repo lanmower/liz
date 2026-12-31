@@ -19,7 +19,7 @@ export const shader=houseCoat(textures,`
  }else{
   let fibre=bellNoise(dl*vec2f(167.,4.)+rub*.7);
   s.color*=vec3f(.83+.39*fibre,.8+.36*fibre,.75+.35*fibre);
-  s.roughness+=.064+.08*fibre;
+  s.roughness=mix(s.roughness+.092,.25+.12*fibre,(1.-smoothstep(.45,.74,gouge))*(.54+.46*thumb));
   let toe=(1.-smoothstep(.0,.48,dl.y+.17*(rub-.5)))*(.27+.63*smoothstep(.5,.85,dl.x));
   let scar=smoothstep(.71,.84,gouge*.78+.22*rub)*(toe+.58*thumb);
   s.color*=vec3f(.95,.90,.87)*(.81+.23*rub+.24*thumb-.51*toe);
@@ -28,6 +28,7 @@ export const shader=houseCoat(textures,`
  }
 `)
 
+export const bounds=[3.1,6.2,.54]
 export const schema={open:'bool',a:'f32',side:'i8',base:'f32',pair:'i8',gnawed:'bool'}
 export function mesh(m,lod,t){build(m,g=>{
  let pair=t.belldoor.pair,s=pair||1,w=pair?1.22:1.43,h=pair?2.96:2.56
@@ -84,17 +85,39 @@ export function mesh(m,lod,t){build(m,g=>{
    S('bw',1.4,.38);frame(0,2.096,.067,.213,1.38,.017,.033,'#744933',.005)
    for(let side of [-1,1])B(.078*side,2.096,.062,.012,1.293,.021,'#a7774a',.005)
    S('bi',.36,.31,.62)
-   R([0,2.07,.049],[0,2.07,.093],'#563921',.133,.124,24)
-   g.color(brass).torus([0,2.07,.095],[0,0,1],.119,.009,24)
-   for(let v=0;v<12;v++){
-    g.save().translate(0,2.07,.099).rotate(0,0,v*Math.PI/6).color(v%2?gold:brass).sphere([0,.072,0],[.017,.04,.014],8).restore()
+   const patina='#53402b',rim='#b88a48', recess='#37291d'
+   const plate=(x,y,z,p,d,c,b=.002)=>g.save().translate(x,y,z).color(c).extrude(p,d,b).restore()
+   const shield=[[0,.175],[-.048,.13],[-.094,.121],[-.124,.057],[-.108,-.033],[-.046,-.083],[0,-.15],[.046,-.083],[.108,-.033],[.124,.057],[.094,.121],[.048,.13]]
+   plate(0,2.11,.073,shield,.052,patina,.005)
+   plate(0,2.11,.103,shield.map(([x,y])=>[x*.93,y*.94]),.012,rim)
+   plate(0,2.11,.11,shield.map(([x,y])=>[x*.82,y*.84]),.007,recess)
+   const trunnion=2.11
+   for(let k of [-1,1]){
+    B(.064*k,trunnion,.139,.025,.073,.064,patina,.008)
+    R([.05*k,trunnion,.166],[.079*k,trunnion,.166],brass,.037,.031,12)
+    R([.078*k,trunnion,.166],[.089*k,trunnion,.166],rim,.021,.015,10)
+    for(let n=0;n<3;n++){
+     const a=.19+n*.45
+     R([k*.024,2.142,.114],[k*.092*Math.sin(a),2.136+.089*Math.cos(a),.118],rim,.011,.002,6)
+    }
    }
-   R([0,2.07,.09],[0,2.07,.146],brass,.058,.039,16)
-   R([0,1.781,.05],[0,1.781,.128],'#805430',.059,.04,16)
-   g.color(gold).torus([0,1.925,.156],[0,0,1],.145,.019,32)
-   R([-.055,2.07,.155],[.055,2.07,.155],gold,.032,.032,14)
-   for(let sign of [-1,1])R([.046*sign,2.07,.155],[.058*sign,2.07,.155],silver,.036,.032,12)
-   g.color(brass).sphere([0,1.78,.156],[.051,.029,.03],12)
+   R([-.08,trunnion,.166],[.08,trunnion,.166],lead,.017,.017,12)
+   R([-.048,trunnion,.166],[.048,trunnion,.166],rim,.029,.029,16)
+   
+   const strikingBow=[[.013,.006],[.041,.009],[.102,-.085],[.123,-.155],[.121,-.213],[.095,-.284],[.032,-.346],[0,-.344],[.012,-.312],[.063,-.249],[.075,-.189],[.06,-.121],[.022,-.055]]
+   for(let k of [-1,1]){
+    plate(0,trunnion,.166,strikingBow.map(([x,y])=>[x*k,y]),.035,'#976531',.005)
+    g.color(rim).tube([[.028,0],[.081,-.09],[.105,-.164],[.097,-.223],[.079,-.268],[.023,-.329]].map(([x,y])=>[x*k,trunnion+y,.184]),.006,6)
+    for(let i=0;i<5;i++){
+     const y=1.996-.031*i,x=.098-.004*(i-2)**2
+     R([k*(x-.018),y+.021,.183],[k*(x+.016),y-.017,.184],patina,.005,.0025,6)
+    }
+   }
+   R([0,1.78,.048],[0,1.78,.115],patina,.065,.051,16)
+   R([0,1.78,.114],[0,1.78,.14],brass,.045,.036,16)
+   R([0,1.78,.14],[0,1.78,.194],rim,.046,.054,16)
+   R([0,1.78,.194],[0,1.78,.201],recess,.044,.04,16)
+   R([0,1.78,.2],[0,1.78,.22],brass,.034,.014,8)
  }
  })})
 })}

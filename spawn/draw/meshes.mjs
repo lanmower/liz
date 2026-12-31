@@ -6,6 +6,7 @@ import { modelOf, onModel, MODEL } from "./models.mjs";
 import * as memory from "../core/memory.mjs";
 import * as world from "../core/world.mjs";
 import { files } from "../device/device.mjs";
+import { lacks } from "../device/faults.mjs";
 
 export const MARK_MESH = 32;
 const USE = 4 | 8 | 32 | 128, EMPTY = 6, LONE = 7, MIB = 1048576, KEEP_BYTES = 96 * MIB, RINGS = 9, CHUNK = 32, NEAR = 2, SPARE_FORMS = 128, SPARE_BYTES = 32 * MIB, REST_MS = 1000, TRIM_FRAMES = 30, ASKED_FRAMES = 600, MANY = 4, FRESH_FRAMES = 16, READ_FRAMES = 600, TABLE_MS = 2000, PROOF_MS = 3000;
@@ -83,7 +84,11 @@ function shareName(p, lod, list, key, everyLevel) {
 }
 
 function childOf(p, mesh) {
-  if (typeof mesh === "function") { const to = byMesh.get(mesh); if (to) return { to }; throw new Error("m.instance: that mesh is exported by no file: export it as mesh or <name>_mesh"); }
+  if (typeof mesh === "function") {
+    const to = byMesh.get(mesh); if (to) return { to };
+    const made = desk.registry.unnamed(p, mesh); if (made) return { to: addPart(made, {}) };
+    throw new Error("m.instance: the file of this mesh is gone");
+  }
   if (typeof mesh !== "string") throw new Error("m.instance takes a mesh, its local name, or the path of a .js or .glb file");
   if (/\.glb(\?|$)/.test(mesh)) return { to: looseModels(), model: joinPath(p.file, mesh) };
   const at = joinPath(p.file, mesh), lib = p.file.startsWith("lib/"), to = parts.get(p.file + "#" + mesh) ?? parts.get(at) ?? (lib ? parts.get("lib/" + at) : undefined) ?? parts.get(at + ".js");
@@ -134,7 +139,7 @@ function run(p, fn, lod, of, f, level) {
     },
   };
   const before = making; making = made; made.asks = [];
-  try { fn(m, lod, of); } catch (error) { if (error !== HOLDS) { made.fault = error; if (!made.isHeld) tell(error, p.path); } } finally { making = before; }
+  try { fn(m, lod, of); } catch (error) { if (error !== HOLDS) { made.fault = error; if (!made.isHeld) { tell(error, p.path); lacks(error, p.path); } } } finally { making = before; }
   if (made.isHeld) { made.waits = true; f.keys[level] = undefined; return made; }
   made.bytes = made.kept ? null : out.taken(); made.instances = [...lists.values()]; if (out.room > 1 << 25) out.lay(new ArrayBuffer(65536));
   if (made.kin) { const { bytes, reads, ms, ...its } = made.kin; Object.assign(made, its); made.bytes = bytes.slice(); }

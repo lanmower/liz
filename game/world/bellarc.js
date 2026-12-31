@@ -15,7 +15,15 @@ pen.strokeStyle='#503e28';pen.lineWidth=2;for(let d of [7,12])pen.strokeRect(d,d
 pen.textAlign='center';pen.fillStyle='#38261d';pen.font='44px Georgia,serif';pen.fillText('E L I Z A B E T H',384,67)
 pen.font='italic 31px Georgia,serif';pen.fillText('Our little light',384,114)
 for(let j=0;j<3800;j++){pen.fillStyle=j%3?'#321e1620':'#fff1be26';pen.fillRect(j*193.3%768,75+75*Math.sin(j*6.93),1+j%8,1)}
-export const textures={...sharedArt,coldBlood:{source:coldPrint},bloodCast:{source:makeStain()},remembrance:{source:brassPlate,surface:'bi',meters:.58}}
+const names=new OffscreenCanvas(1024,312),cut=names.getContext('2d')
+cut.fillStyle='#ae8959';cut.fillRect(0,0,1024,312);cut.textAlign='center'
+;['A G N E S','A R T H U R','E V E L Y N','H E N R Y'].forEach((name,i)=>{
+ let x=i%2*512+256,y=(i>>1)*156
+ cut.strokeStyle='#46301c';cut.strokeRect(x-245,y+9,490,138)
+ cut.fillStyle='#33261b';cut.font='49px Georgia,serif';cut.fillText(name,x,y+70);cut.font='34px Georgia,serif';cut.fillText(['1792 — 1845','1804 — 1867','1830 — 1891','1856 — 1902'][i],x,y+119)
+})
+for(let i=1;i<2100;i++){cut.fillStyle=i%2?'#3b240e32':'#fae5bc33';cut.fillRect(i*219.71%1024,156+155*Math.sin(i*53),i%12+1,1)}
+export const textures={epitaph:{source:names,surface:'bi',meters:.6},...sharedArt,coldBlood:{source:coldPrint},bloodCast:{source:makeStain()},remembrance:{source:brassPlate,surface:'bi',meters:.58}}
 export const schema='bool'
 export const shader=scenePaint(surfaces,textures,0,{recolor:Object.keys(surfaces),wear:.32,fragment:`
  let p=c.at;
@@ -51,7 +59,21 @@ export const shader=scenePaint(surfaces,textures,0,{recolor:Object.keys(surfaces
  }
  }
  ${stains}
- ${landingPrint}`})
+ ${landingPrint}
+ if(p.z>55. && p.z<62. && abs(p.x)<2.1){
+ let lampAt=select(vec3f(1.708,-3.21,56.89),vec3f(-1.708,-3.21,60.18),p.z>58.52);
+ let off=p-lampAt;let q2=dot(off,off);
+ let burn=.93+.042*sin(5.*camera.time+p.z)+.028*sin(11.*camera.time-p.z);
+ if(s.emissive.r>.8 && q2<.021){
+ let glass=1.-smoothstep(.012,.101,abs(off.y+.015));
+ let flame=pow(max(0.,dot(normalize(camera.at-p),s.normal)),5.)*glass;
+ s.emissive=burn*(vec3f(.48,.053,.006)+glass*vec3f(1.4,.32,.024)+flame*vec3f(4.,2.1,.54));
+ }else{
+ let pool=max(0.,dot(s.normal,-off*inverseSqrt(q2+.001)));
+ let spill=(1.-smoothstep(.25,3.2,q2))*(.22+.78*pool)/(.15+q2);
+ s.emissive+=burn*vec3f(1.,.39,.09)*spill*(s.color+.016)*.49;
+ }
+ }`})
 export function mesh(m){build(m,g=>{
  const {B,L,R,S,frame,pic,line,r}=kitOf(g),sides=[-1,1]
  
@@ -114,24 +136,51 @@ export function mesh(m){build(m,g=>{
  for(let [h,w,d,t] of [[.12,.46,.75,.24],[.26,.404,.68,.081],[1.93,.43,.735,.125],[2.01,.46,.76,.051]])B(s*1.73,h,z,w,t,d,stone(),.013)
  }
  
- for(let z of [1.5,4.74])L(s*1.896,0,z,-s*Math.PI/2,()=>{
- S('bs',1.4,.71);B(0,1.16,0,1.55,1.73,.09,black);B(0,.29,.02,1.94,.56,.14,stone(),.017)
- B(0,.58,.062,2.06,.101,.219,pale,.015)
+ for(let z of [1.5,4.74])votiveBay(s,z)
+ function votiveBay(side,z){L(side*1.911,0,z,-side*Math.PI/2,()=>{
+ const far=z<3,lit=far?side>0:side<0,ox='#4c6259',rim='#ad8250'
+ S('bs',1.31,.79);B(0,1.12,0,1.88,2.22,.09,'#27251f')
+ for(let [y,h,w,d] of [[.097,.19,2.08,.36],[.308,.227,1.94,.27],[.454,.062,2,.32],[.53,.094,2.11,.385]])B(0,y,.091,w,h,d,stone(),.012)
  for(let k of sides){
- B(.78*k,1.323,.066,.132,1.434,.174,stone(),.01)
+ for(let j=0;j<4;j++)B(k*.846,.69+j*.223,.097,.222,.217,.241,stone(),.008)
+ B(k*.85,1.466,.102,.292,.096,.296,pale,.009)
+ R([k*.764,.576,.218],[k*.764,1.416,.218],chalk,.052,.052,8)
  }
- B(0,2.018,.067,1.743,.115,.187,chalk,.012)
- B(0,2.088,.031,1.856,.048,.192,pale,.009)
- S('bi',.67,.41,.49)
- for(let i=-5;i<=5;i++)R([i*.124,.62,.065],[i*.124,1.984,.065],lead,.016,.016,6)
- for(let y of [.73,1.919])B(0,y,.076,1.47,.065,.051,'#594833',.005)
- for(let k of sides){
- g.color(bronze).tube([[0,.94,.117],[k*.156,.96,.117],[k*.236,1.01,.117],[k*.355,1.114,.117],[k*.406,1.218,.117],[k*.388,1.4,.117],[k*.29,1.56,.117],[k*.257,1.66,.117],[k*.25,1.79,.117],[k*.295,1.888,.117],[k*.424,1.925,.117],[k*.526,1.874,.117],[k*.476,1.79,.117]],.042,8)
- R([k*.474,1.815,.11],[k*.474,1.815,.17],bronze,.049)
+ const curve=(a,d)=>[(.733+d)*Math.cos(a),1.512+(.554+d)*Math.sin(a)]
+ for(let j=0;j<13;j++){
+ let a=(j+.01)*Math.PI/13,b=(j+.99)*Math.PI/13,d=j===6?.265:.206
+ L(0,0,-.043,0,()=>g.color(stone()).extrude([curve(a,0),curve(a,d),curve(b,d),curve(b,0)],j===6?.337:.27,.009))
  }
- for(let i=-3;i<=3;i++)B(i*.064,1.406,.12,.011,.797,.014,'#e3c88f')
- for(let y of [.908,1.04,1.787])B(0,y,.12,.61,.056,.068,bronze,.009)
- })
+ S('bi',.56,.47,.5)
+ g.color(rim).tube(Array.from({length:21},(_,i)=>[...curve(i*Math.PI/20,.025),.23]),.018,6)
+ B(0,1.02,.076,1.406,.89,.054,far?'#464542':'#374543',.014)
+ frame(0,1.023,.111,1.32,.794,.032,.046,ox,.006)
+ for(let k of sides){for(let y of [.72,1.31])R([k*.568,y,.108],[k*.568,y,.15],rim,.024,.016,8)
+ R([k*.482,1.071,.1],[k*.482,1.071,.17],rim,.043,.028,9)
+ g.color('#84633e').torus([k*.482,.99,.169],[0,0,1],.083,.014,14)}
+ B(0,1.045,.115,.658,.222,.028,'#795d38',.009)
+ const idx=(far?0:2)+(side>0?1:0),u=idx%2*.5,v=Math.floor(idx/2)*.5
+ g.save().texture('epitaph').color('#fff').quad([-.31,.95,.131,u,v+.5],[.31,.95,.131,u+.5,v+.5],[.31,1.14,.131,u+.5,v],[ -.31,1.14,.131,u,v]);g.restore()
+ for(let j=-4;j<=4;j++){
+ const x=j*.146,h=1.509+.55*Math.sqrt(1-x*x/.537)
+ R([x,1.461,.119],[x,h,.119],ox,.015,.015,6)}
+ for(let k of sides)g.color(rim).tube([[0,1.49,.163],[.126*k,1.52,.163],[.194*k,1.63,.163],[.17*k,1.72,.163],[.117*k,1.843,.163],[.151*k,1.91,.163],[.23*k,1.894,.163],[.212*k,1.84,.163]],.019,7)
+ for(let j=-2;j<=2;j++)R([j*.04,1.53,.16],[j*.04,1.845,.16],bronze,.005,.005,5)
+ B(0,1.84,.165,.274,.022,.025,bronze)
+ if(lit){
+ const x=far?-.39:.44
+ L(x,.576,.203,0,()=>{
+ g.color('#815938').lathe([[0,0],[.08,0],[.083,.016],[.046,.035],[.034,.067],[.079,.085],[.078,.107],[0,.107]],14)
+ g.save().surface(null).color('#ab481b').emissive('#ff6b17',1.8).cylinder([0,.106,0],[0,.288,0],.064,.076,12).restore()
+ R([0,.288,0],[0,.302,0],rim,.084,.084,12);R([0,.302,0],[0,.361,0],lead,.088,.027,12)
+ g.color(rim).torus([0,.39,0],[0,0,1],.034,.007,12)
+ for(let k of sides)for(let j of sides)R([k*.05,.101,j*.05],[k*.056,.292,j*.056],lead,.006,.006,5)
+ })}
+ for(let j=0;j<3;j++){
+ let x=(far?1:-1)*(.03+j*.132),h=.045+.161*r(),z=.207+r()*.026
+ S(null,1,.59);R([x,.575,z],[x,.575+h,z],'#cdbb90',.045,.041,10);R([x,.575+h,z],[x+.005,.595+h,z],lead,.004,.003,5)
+ }
+ })}
  S('bs',1.41);B(s*1.836,2.055,3.25,.26,.174,6.49,'#665a4d');for(let h of [.13,.51,1.98])B(s*1.88,h,3.25,.115,.105,6.49,stone(),.012)
  }
  

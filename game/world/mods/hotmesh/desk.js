@@ -1,4 +1,4 @@
-import{canvas,files,navigator,pointer,storage}from"../../../../spawn/device/device.mjs";import{me,room}from"../../../../spawn/net/players.mjs";import{destroy,drop as $drop,havingAt as $havingAt,module as $module,random as $random,spawnAt as $spawnAt,time}from"../../../../spawn/core/world.mjs";import{mainCamera}from"../../../../spawn/draw/gpu.mjs";import{adds as $adds,run as $run,site as $site}from"../../../../spawn/core/run.mjs";import{runs as $runs}from"../../../../spawn/net/authority.mjs";import*as $m from"./desk.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("mods/hotmesh/desk.js",69,0),$s1=$site("mods/hotmesh/desk.js",111,1),$s2=$site("mods/hotmesh/desk.js",113,2),$s3=$site("mods/hotmesh/desk.js",114,3),$s4=$site("mods/hotmesh/desk.js",118,4),$s5=$site("mods/hotmesh/desk.js",119,5),$s6=$site("mods/hotmesh/desk.js",128,6),$s7=$site("mods/hotmesh/desk.js",144,7),$s8=$site("mods/hotmesh/desk.js",145,8),$s9=$site("mods/hotmesh/desk.js",146,9),$s10=$site("mods/hotmesh/desk.js",147,10),$s11=$site("mods/hotmesh/desk.js",156,11),$s12=$site("mods/hotmesh/desk.js",189,12),$s13=$site("mods/hotmesh/desk.js",205,13),$s14=$site("mods/hotmesh/desk.js",207,14),$s15=$site("mods/hotmesh/desk.js",253,15),$s16=$site("mods/hotmesh/desk.js",323,16),$s17=$site("mods/hotmesh/desk.js",337,17),$s18=$site("mods/hotmesh/desk.js",337,18),$s19=$site("mods/hotmesh/desk.js",342,19),$s20=$site("mods/hotmesh/desk.js",401,20),$s21=$site("mods/hotmesh/desk.js",437,21),$s22=$site("mods/hotmesh/desk.js",442,22),$s23=$site("mods/hotmesh/desk.js",504,23),$s24=$site("mods/hotmesh/desk.js",571,24),$s25=$site("mods/hotmesh/desk.js",583,25),$s26=$site("mods/hotmesh/desk.js",586,26),$s27=$site("mods/hotmesh/desk.js",613,27),$s28=$site("mods/hotmesh/desk.js",636,28),$s29=$site("mods/hotmesh/desk.js",655,29),$s30=$site("mods/hotmesh/desk.js",657,30),$s31=$site("mods/hotmesh/desk.js",683,31),$s32=$site("mods/hotmesh/desk.js",709,32),$s33=$site("mods/hotmesh/desk.js",710,33),$s34=$site("mods/hotmesh/desk.js",714,34),$s35=$site("mods/hotmesh/desk.js",773,35),$s36=$site("mods/hotmesh/desk.js",785,36),$s37=$site("mods/hotmesh/desk.js",903,37),$s38=$site("mods/hotmesh/desk.js",933,38),$s39=$site("mods/hotmesh/desk.js",953,39),$s40=$site("mods/hotmesh/desk.js",970,40),$s41=$site("mods/hotmesh/desk.js",971,41),$s42=$site("mods/hotmesh/desk.js",972,42),$s43=$site("mods/hotmesh/desk.js",972,43),$s44=$site("mods/hotmesh/desk.js",982,44),$s45=$site("mods/hotmesh/desk.js",998,45),$s46=$site("mods/hotmesh/desk.js",1070,46),$s47=$site("mods/hotmesh/desk.js",1163,47),$s48=$site("mods/hotmesh/desk.js",1163,48),$s49=$site("mods/hotmesh/desk.js",1167,49);import * as inspector from "./inspector.js"
+import{canvas,files,navigator,pointer,storage}from"../../../../spawn/device/device.mjs";import{me}from"../../../../spawn/net/players.mjs";import{destroy,drop as $drop,havingAt as $havingAt,module as $module,random as $random,spawnAt as $spawnAt,time}from"../../../../spawn/core/world.mjs";import{mainCamera}from"../../../../spawn/draw/gpu.mjs";import{adds as $adds,run as $run,site as $site}from"../../../../spawn/core/run.mjs";import*as $m from"./desk.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("mods/hotmesh/desk.js",68,0),$s1=$site("mods/hotmesh/desk.js",110,1),$s2=$site("mods/hotmesh/desk.js",112,2),$s3=$site("mods/hotmesh/desk.js",113,3),$s4=$site("mods/hotmesh/desk.js",117,4),$s5=$site("mods/hotmesh/desk.js",118,5),$s6=$site("mods/hotmesh/desk.js",127,6),$s7=$site("mods/hotmesh/desk.js",143,7),$s8=$site("mods/hotmesh/desk.js",144,8),$s9=$site("mods/hotmesh/desk.js",145,9),$s10=$site("mods/hotmesh/desk.js",146,10),$s11=$site("mods/hotmesh/desk.js",155,11),$s12=$site("mods/hotmesh/desk.js",225,12),$s13=$site("mods/hotmesh/desk.js",295,13),$s14=$site("mods/hotmesh/desk.js",309,14),$s15=$site("mods/hotmesh/desk.js",309,15),$s16=$site("mods/hotmesh/desk.js",314,16),$s17=$site("mods/hotmesh/desk.js",373,17),$s18=$site("mods/hotmesh/desk.js",409,18),$s19=$site("mods/hotmesh/desk.js",414,19),$s20=$site("mods/hotmesh/desk.js",476,20),$s21=$site("mods/hotmesh/desk.js",543,21),$s22=$site("mods/hotmesh/desk.js",555,22),$s23=$site("mods/hotmesh/desk.js",558,23),$s24=$site("mods/hotmesh/desk.js",585,24),$s25=$site("mods/hotmesh/desk.js",608,25),$s26=$site("mods/hotmesh/desk.js",627,26),$s27=$site("mods/hotmesh/desk.js",629,27),$s28=$site("mods/hotmesh/desk.js",679,28),$s29=$site("mods/hotmesh/desk.js",680,29),$s30=$site("mods/hotmesh/desk.js",684,30),$s31=$site("mods/hotmesh/desk.js",743,31),$s32=$site("mods/hotmesh/desk.js",755,32),$s33=$site("mods/hotmesh/desk.js",873,33),$s34=$site("mods/hotmesh/desk.js",903,34),$s35=$site("mods/hotmesh/desk.js",923,35),$s36=$site("mods/hotmesh/desk.js",940,36),$s37=$site("mods/hotmesh/desk.js",941,37),$s38=$site("mods/hotmesh/desk.js",942,38),$s39=$site("mods/hotmesh/desk.js",942,39),$s40=$site("mods/hotmesh/desk.js",952,40),$s41=$site("mods/hotmesh/desk.js",968,41),$s42=$site("mods/hotmesh/desk.js",1040,42),$s43=$site("mods/hotmesh/desk.js",1132,43),$s44=$site("mods/hotmesh/desk.js",1132,44),$s45=$site("mods/hotmesh/desk.js",1136,45);import * as inspector from "./inspector.js"
 let viewer=null,showPreview=false
 import * as split from "./compare.js"
 import {jump,hasReturn,returnTrip} from "./jump.js"
@@ -9,7 +9,6 @@ export const local=true
 export const schema={active:'bool'}
 const state={tab:'scene',selection:new Set(),list:[],page:0,advanced:false,filter:'All',sort:false,hidden:new Set(),note:'',dirty:true}
 const s=state
-
 let rebuildBrowser=55
 let siblings=false,folderInfo='',gridAnchor='',colHandles=[],dragColumn=null,guideSeen=false,prevTab='',intro=false,routeShelf=null,showFactsAt='',flashHint=true,drawerOptions=false,previewExpanded=false
 const hintKey='hotmesh-intro1'
@@ -185,43 +184,16 @@ function handleWidths(){const $r=$run.rule,$t=$run.thing;try{if(!s.active)return
 }finally{$run.rule=$r;$run.thing=$t}}
 
 
-function span(){return compact()?Math.min(400,canvas.safeArea[2]-14):canvas.safeArea[2]};$run.rule=3;
-const updateBtn=$spawnAt($s12, {press:{},text:'Update',style:'display:none'})
-updateBtn.hm='updateHotmesh'
-let installed='',latest='',checking=null,nextCheck=0,requested=null
-function newer(v,old){
- const sem=/^\d+\.\d+\.\d+$/
- if(!sem.test(v)||!sem.test(old))return false
- const a=v.split('.'),b=old.split('.')
- for(let i=0;i<3;i++)if(+a[i]!==+b[i])return +a[i]>+b[i]
- return false
-}
-function updateTitle(a,b,tiny){const $r=$run.rule,$t=$run.thing;try{
- $run.rule=2;updateBtn.style='display:none'
- if(tiny||!room.build||!me.builds)return
- if(time.now>=nextCheck){
-  nextCheck=time.now+180
-  files.bytes('mods/hotmesh/mod.json').then(data=>{const $r=$run.rule,$t=$run.thing;try{installed=JSON.parse(new TextDecoder().decode(data)).version||'';if(installed){$run.rule=2;storage.read('hm-update-target').then(goal=>{const $r=$run.rule,$t=$run.thing;try{if(goal&&(goal===installed||newer(installed,goal))){s.note='Updated · Hotmesh '+installed;s.dirty=true;$run.rule=2;storage.write('hm-update-target','').catch(()=>{});$run.rule=$r;}}finally{$run.rule=$r;$run.thing=$t}}).catch(()=>{});$run.rule=$r;}}finally{$run.rule=$r;$run.thing=$t}}).catch(()=>{installed=''})
-  for(const t of $havingAt($s13, 'mods/hotmesh/channel')){$run.thing=t;$z(t['mods/hotmesh/channel'].refresh+=$adds(1));};$run.thing=$t;
- }
- for(const t of $havingAt($s14, 'mods/hotmesh/channel')){checking=t['mods/hotmesh/channel'].check;requested=t['mods/hotmesh/channel'].job}
- const result=checking?.['mods/hotmesh/release']
- if(result?.version)latest=result.version
- if(!newer(latest,installed))return
- const busy=tasks.active||requested&&!requested['mods/hotmesh/upgrade']?.done
- updateBtn.text=busy?(tasks.active?'Job active':'Requested'):'↑ Update'
- updateBtn.style=base+`position:absolute;left:${a+5}px;top:${b+4}px;width:87px;height:30px;border:1px solid #528674;background:#1c4038;color:#acffdc;z-index:63;font-size:12px;`
- if(!busy&&updateBtn.press.pressed){s.updatePrompt=true;s.dirty=true};$run.rule=$r;
-}finally{$run.rule=$r;$run.thing=$t}}
-function placePanel(){const $r=$run.rule,$t=$run.thing;try{curtain.style=wide()?'position:absolute;left:0;top:0;width:100vw;height:100vh;background:#131820;z-index:58;':'display:none';$run.rule=2;tabLog.style='display:none';;$run.rule=$r;if(!s.active){$run.rule=2;updateBtn.style=grip.style='display:none';return}
+function span(){return compact()?Math.min(400,canvas.safeArea[2]-14):canvas.safeArea[2]}
+function placePanel(){const $r=$run.rule,$t=$run.thing;try{curtain.style=wide()?'position:absolute;left:0;top:0;width:100vw;height:100vh;background:#131820;z-index:58;':'display:none';$run.rule=2;tabLog.style='display:none';;$run.rule=$r;if(!s.active){$run.rule=2;grip.style='display:none';return}
  const [l,t,W,H]=canvas.safeArea,w=span(),big=wide(),tiny=compact()
  $run.rule=2;const [a,b]=big?[l,t]:anchor('panel',grip,w,Math.min(415,H-10),l+(W-w)/2,t+7)
- s.left=a;s.top=b;updateTitle(a,b,tiny)
+ s.left=a;s.top=b
  grip.text=w<440?titleFor(s.tab).toUpperCase():(big?'':'⠿   ')+'HOTMESH   /   '+(split.compare.open?'COMPARE':titleFor(s.tab).toUpperCase());$run.rule=$r;
  if(term.runs.length&&!tiny){
   const busy=term.runs.some(r=>!r.ended)
   tabLog.text=term.show?'‹ Files':busy?'● Terminal':'›_ Terminal'
-  $run.rule=2;tabLog.style=base+`position:absolute;left:${a+(updateBtn.style==='display:none'?6:102)}px;top:${b+4}px;height:30px;width:94px;z-index:65;background:#143b38;color:#92efce;`
+  $run.rule=2;tabLog.style=base+`position:absolute;left:${a+6}px;top:${b+4}px;height:30px;width:94px;z-index:65;background:#143b38;color:#92efce;`
   grip.text=w<570?'':term.show?'HOTMESH   /   TERMINAL':'HOTMESH   /   FILES';$run.rule=$r;
  }
  $run.rule=2;grip.style=`position:absolute;left:${a}px;top:${b}px;width:min(${w}px,calc(100vw - ${a+(big?0:7)}px - env(safe-area-inset-right)));height:38px;display:flex;align-items:center;justify-content:center;border-radius:${big?'0':'15px 15px 0 0'};background:#242e3c;color:#e9eef9;font:700 11px sans-serif;letter-spacing:2px;cursor:${big?'default':'move'};z-index:61;`
@@ -249,11 +221,11 @@ function placePanel(){const $r=$run.rule,$t=$run.thing;try{curtain.style=wide()?
 
  root.style=panel+`left:${a}px;top:${b+38}px;width:min(${w}px,calc(100vw - ${a+(big?0:7)}px - env(safe-area-inset-right)));${big||listBox||s.sheet?'height':'max-height'}:${room}px;${s.sheet?'overflow:hidden;':listBox?'overflow-y:auto;padding-bottom:10px;padding-right:9px;'  :'overflow-y:auto;& > * {flex-shrink:0;}'}${big?'border:none;border-radius:0;box-shadow:none;':'border-radius:0 0 16px 16px;'}z-index:59;${w<400?'padding:6px;':''}`;$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
-shortcuts.forEach((b,i)=>b.hm='shortcut'+i)
-const bar=$spawnAt($s15, {style:'display:none',children:[handle,...shortcuts,fold]})
+shortcuts.forEach((b,i)=>b.hm='shortcut'+i);$run.rule=3;
+const bar=$spawnAt($s12, {style:'display:none',children:[handle,...shortcuts,fold]})
 let expanded=false,x=18,y=58,drag=null
 $run.rule=2;storage.read('hotmesh-position').then(v=>{if(v&&!drag)[x,y]=JSON.parse(v)}).catch(()=>{})
-function close(){const $r=$run.rule,$t=$run.thing;try{s.updatePrompt=false;rememberSpot();cancelPlace();factsPath='';nickInput=null;mapView=null;watchOutputs=[];help=false;selectionSheet=false;split.dispose();s.commands=false;$run.rule=2;rollback();s.inbox=false;s.review=null;s.active=false;s.special='';s.dirty=true;$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}}
+function close(){const $r=$run.rule,$t=$run.thing;try{rememberSpot();cancelPlace();factsPath='';nickInput=null;mapView=null;watchOutputs=[];help=false;selectionSheet=false;split.dispose();s.commands=false;$run.rule=2;rollback();s.inbox=false;s.review=null;s.active=false;s.special='';s.dirty=true;$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}}
 function open(){prefs();s.active=true;refresh();s.scope='here';go('scene');s.requests=proposals()}
 function changeFilter(v){const $r=$run.rule,$t=$run.thing;try{cursor=-1;s.commands=false;if(v==='Unused'){if(dir){past.push(dir);future=[];dir=''}s.query='';s.closed.clear();$run.rule=2;s.list=gather();$run.rule=$r;}s.note='';s.confirm='';s.filter=v;s.page=0;s.family=''}finally{$run.rule=$r;$run.thing=$t}}
 function usedCounts(){
@@ -320,7 +292,7 @@ function explorer(narrow){const $r=$run.rule,$t=$run.thing;try{
  s.siblings=null
  if(siblings&&dir){const parent=steps.slice(0,-1).join('/'),adj=Array.from(dirs.get(parent)||[]).sort(find.compareNames)
   const items=[label(dir,GOLD,12,'white-space:normal;overflow-wrap:anywhere;flex:none;'),...adj.slice(0,120).map(k=>button('sibling:'+k,'',()=>visit(k),dir===k?'on':'',compact+'flex:none;',[label(k.split('/').pop(),INK,12,flex+'text-align:left;')]))]
-  s.siblings=$spawnAt($s16, {style:'display:flex;flex-direction:column;gap:3px;padding:5px;max-height:126px;flex:none;overflow-y:auto;background:#1c2634;',scroll:{},children:items})
+  s.siblings=$spawnAt($s13, {style:'display:flex;flex-direction:column;gap:3px;padding:5px;max-height:126px;flex:none;overflow-y:auto;background:#1c2634;',scroll:{},children:items})
  }
  const mode=v=>{const $r=$run.rule,$t=$run.thing;try{allFiles=v;railY=0;$run.rule=2;if(rail)rail.scroll.y=0;;$run.rule=$r;changeFilter('All');s.query='';s.family='';dir='';branches=new Set(['']);s.closed.clear();if(narrow)drawer=true}finally{$run.rule=$r;$run.thing=$t}}
  if(!shop){
@@ -334,12 +306,12 @@ function explorer(narrow){const $r=$run.rule,$t=$run.thing;try{
  if(dir&&dirs.get(dir)?.size){$run.rule=2;kids.push(label(dirs.get(dir).size+' children · '+shown.length+' models below',MINT,11,'height:21px;padding:4px;flex:none;'));$run.rule=$r;}
  function branch(path,d){const $r=$run.rule,$t=$run.thing;try{const nested=dirs.get(path),on=path===dir,expanded=branches.has(path),name=path?path.split('/').pop():scene?'Scene':shop?'Workshop':'Game repo'
  const lit=treeMode&&treeIndex===treeKeys.length;treeKeys.push({path,nested:!!nested.size})
- const icon=!nested.size?label('▤',on?GOLD:'#99b6cc',14,'flex-shrink:0;'):$spawnAt($s17, {style:`position:relative;width:14px;height:10px;flex-shrink:0;background:${on?'#ffd491':'#d49e55'};border-radius:2px;`,children:[$spawnAt($s18, {style:'position:absolute;top:-2px;width:7px;height:3px;border-radius:1px;background:#ffd491;'})]})
+ const icon=!nested.size?label('▤',on?GOLD:'#99b6cc',14,'flex-shrink:0;'):$spawnAt($s14, {style:`position:relative;width:14px;height:10px;flex-shrink:0;background:${on?'#ffd491':'#d49e55'};border-radius:2px;`,children:[$spawnAt($s15, {style:'position:absolute;top:-2px;width:7px;height:3px;border-radius:1px;background:#ffd491;'})]})
  $run.rule=2;kids.push(group([button('branch:'+path,nested.size?(expanded?'▾':'▸'):'·',()=>{if(!nested.size)visit(path);else if(expanded)branches.delete(path);else branches.add(path)},'',compact+'flex:0 0 19px;background:transparent;border:none;'),button('dir:'+path,'',()=>{visit(path);branches.add(path)},on?'on':'',compact+flex+'gap:6px;text-align:left;'+(lit?'background:#304867;border:1px solid #8ecbff;':on?'':'background:transparent;border:none;'),[icon,label(name,on?GOLD:INK,12,flex),label(constrained&&totals.get(path)?(counts.get(path)||0)+' / '+totals.get(path):nested.size?(path?String(counts.get(path)||''):String(shop?totalModels:shownFiles.size)):shop?String(counts.get(path)||''):sizeText(catalog.sizes?.get(path)),DIM,11,'flex-shrink:0;')])],`gap:0;margin-left:${Math.min(5,d)*10}px;border-left:1px solid #ffffff18;`));$run.rule=$r;
  if(expanded)for(const child of [...nested].sort((a,b)=>Number(!!dirs.get(b).size)-Number(!!dirs.get(a).size)||find.compareNames(a,b)))branch(child,d+1)
  }finally{$run.rule=$r;$run.thing=$t}}
  branch('',0)
- $run.rule=2;rail=$spawnAt($s19, {scroll:{y:railY},style:`display:flex;flex-direction:column;gap:1px;background:#1c232e;border:1px solid #ffffff13;border-radius:10px;padding:4px;overflow-y:auto;min-height:0;flex:${narrow?'1 1 0':'0 0 '+treeWidth+'px'};`,children:kids})
+ $run.rule=2;rail=$spawnAt($s16, {scroll:{y:railY},style:`display:flex;flex-direction:column;gap:1px;background:#1c232e;border:1px solid #ffffff13;border-radius:10px;padding:4px;overflow-y:auto;min-height:0;flex:${narrow?'1 1 0':'0 0 '+treeWidth+'px'};`,children:kids})
  return address
 }finally{$run.rule=$r;$run.thing=$t}}
 function filtered(across=false){const $r=$run.rule,$t=$run.thing;try{
@@ -398,7 +370,7 @@ function cyclePick(){const $r=$run.rule,$t=$run.thing;try{const a=cycleHits[++cy
 function pick(){cycleHits=[];lastPick=null;if(s.tab!=='scene'||s.scope!=='here')scope('here');s.query='';s.page=0;s.special='pick';s.down=pointer.down;s.origin=null;s.confirm='';s.note=''}
 function scan(){const $r=$run.rule,$t=$run.thing;try{if(!me.builds)return
  if(s.lastScan!==undefined&&time.now-s.lastScan<45){s.note='Scan requested. Give it a moment.';return}
- $run.rule=2;for(const t of $havingAt($s20, 'mods/hotmesh/request')){$run.thing=t;const r=t['mods/hotmesh/request'];if(r.asked!==r.sent)return;r.scanned=true;s.lastScan=time.now;t['mods/hotmesh/request'].mode='scan';t['mods/hotmesh/request'].batch='';$z(t['mods/hotmesh/request'].asked += $adds(1))};$run.thing=$t;;s.note='Scanning this game · meshes + imports';$run.rule=$r;
+ $run.rule=2;for(const t of $havingAt($s17, 'mods/hotmesh/request')){$run.thing=t;const r=t['mods/hotmesh/request'];if(r.asked!==r.sent)return;r.scanned=true;s.lastScan=time.now;t['mods/hotmesh/request'].mode='scan';t['mods/hotmesh/request'].batch='';$z(t['mods/hotmesh/request'].asked += $adds(1))};$run.thing=$t;;s.note='Scanning this game · meshes + imports';$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
 function configure(mode){const $r=$run.rule,$t=$run.thing;try{
  s.facing=0
@@ -434,12 +406,12 @@ function jobMenu(rows,xx){const $r=$run.rule,$t=$run.thing;try{
   if(!n){rows.push(label('No eligible models selected',MINT,15),label('Select original models or use Remesh.',DIM,12),button('cancel','‹ Back',()=>s.review=null,'','flex:0 0 40px;'));return}
  }
  if(regen){const e=entries.get(j.sources[0]);if(e){
-   const pic=$spawnAt($s21, {style:`height:100px;width:100px;border-radius:14px;background:#35302c${e.pic?' url("'+e.pic+'") center / cover no-repeat':''};flex-shrink:0;`})
+   const pic=$spawnAt($s18, {style:`height:100px;width:100px;border-radius:14px;background:#35302c${e.pic?' url("'+e.pic+'") center / cover no-repeat':''};flex-shrink:0;`})
    rows.push(group([pic,col([label('01    REFERENCE',GOLD,11),label(e.name,INK,14),label(e.tag,MINT,12),label(metrics(e),DIM,12),label(e.pic?'Fresh render on run':'Render on run',DIM,12)],flex)],'gap:12px;'))}
    if(me.builds)rows.push(label('Isolated render · file axes, not scene camera',DIM,12),group(['¾','Front','Side','Back'].map((v,i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return button('facing'+i,(i===(s.facing||0)?'✓ ':'')+v,()=>s.facing=i,i===(s.facing||0)?'on':'','padding:0 3px;font-size:12px;');}finally{$run.rule=$r;$run.thing=$t}})))
    rows.push(label('02    EDIT THE PICTURE',GOLD,11,'margin-top:6px;'))
    rows.push(group(['Faithful','Painted','Aged','Glazed'].map((v,i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return button('style'+i,v,()=>{s.styleChoice=i;s.textEdit=''},s.styleChoice===i?'on':'','padding:0 4px;font-size:12px;');}finally{$run.rule=$r;$run.thing=$t}})))
-   if(me.builds){s.counter=label((480-new TextEncoder().encode(s.textEdit||'').length)+' bytes left',DIM,12);changeInput=$spawnAt($s22, {textInput:{},text:s.textEdit,style:'height:66px;padding:10px;background:#0d0d0f;color:#fff3d8;border:1px solid #605245;border-radius:10px;font:14px sans-serif;overflow:hidden;'});rows.push(label('Or describe a change, like “jade scarf”',DIM,12),changeInput,s.counter)}
+   if(me.builds){s.counter=label((480-new TextEncoder().encode(s.textEdit||'').length)+' bytes left',DIM,12);changeInput=$spawnAt($s19, {textInput:{},text:s.textEdit,style:'height:66px;padding:10px;background:#0d0d0f;color:#fff3d8;border:1px solid #605245;border-radius:10px;font:14px sans-serif;overflow:hidden;'});rows.push(label('Or describe a change, like “jade scarf”',DIM,12),changeInput,s.counter)}
    rows.push(label('03    FOUR VIEWS  →  NEW MODEL',GOLD,11))
  }else{
    if(auto){
@@ -501,7 +473,7 @@ function tuning(rows){const $r=$run.rule,$t=$run.thing;try{
  $run.rule=2;const panes=[label('Small · fewer triangles   /   Balanced · preserve shapes   /   Hero · more texture detail',DIM,12,'white-space:normal;'),group([['Small',4000,2000100000],['Balanced',9000,0],['Hero',20000,1100022110]].map(([title,n,v],i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return button('profile'+i,title,()=>{target(n);tune=v},v===tune&&s.budget===n?'on':'',css);}finally{$run.rule=$r;$run.thing=$t}})),group([label('Triangle target',DIM,12,'width:105px;'),...[4000,9000,20000].map((n,i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return button('limit'+i,n/1000+'k',()=>target(n),s.budget===n?'on':'',css);}finally{$run.rule=$r;$run.thing=$t}})])]
  knobs.forEach(([name,...opts],i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return panes.push(group([button('resetKnob'+i,'',()=>pick(i,0),'',css+'width:105px;flex:none;justify-content:flex-start;background:transparent;border:none;padding:0;',[label((setting(i)?'↺ ':'')+name,setting(i)?GOLD:DIM,12,'overflow:hidden;')]),...opts.map((x,j)=>button('tune'+i+j,x,()=>pick(i,j),setting(i)===j?'on':'',css+'flex:1 1 0;'))]));}finally{$run.rule=$r;$run.thing=$t}})
  panes.push(label('Tap a gold label to reset one setting. Auto preserves shapes below target. Rigs skip atlas. Complex models keep geometry. Trim flattens unused UV space past 12 px. Larger or unsafe outputs stay out.',MINT,12,'white-space:normal;flex:none;'))
- rows.push($spawnAt($s23, {style:'display:flex;flex-direction:column;gap:7px;overflow-y:auto;min-height:0;max-height:64vh;padding:6px;',scroll:{},children:panes}));$run.rule=$r;
+ rows.push($spawnAt($s20, {style:'display:flex;flex-direction:column;gap:7px;overflow-y:auto;min-height:0;max-height:64vh;padding:6px;',scroll:{},children:panes}));$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
 
 function composer(rows,narrow){const $r=$run.rule,$t=$run.thing;try{
@@ -568,7 +540,7 @@ function composer(rows,narrow){const $r=$run.rule,$t=$run.thing;try{
   if(creative){if(preset)s.styleChoice=Math.max(0,style);else s.textEdit=words};$run.rule=$r;
  }finally{$run.rule=$r;$run.thing=$t}}
  const actionName=title.replace(/…$/,'')
- const arrow=$spawnAt($s24, {style:`width:8px;height:8px;flex:none;border-right:2px solid ${GOLD};border-bottom:2px solid ${GOLD};transform:translateY(${s.commands?2:-2}px) rotate(${s.commands?225:45}deg);`})
+ const arrow=$spawnAt($s21, {style:`width:8px;height:8px;flex:none;border-right:2px solid ${GOLD};border-bottom:2px solid ${GOLD};transform:translateY(${s.commands?2:-2}px) rotate(${s.commands?225:45}deg);`})
  const menu=button('actions','',()=>{s.commands=!s.commands;warning=''},'on',mini+(narrow?'flex:1 1 auto;max-width:50%;':'flex:0 0 132px;')+'gap:6px;padding:0 10px;overflow:hidden;',[label(actionName,GOLD,12,flex+'text-align:left;'),arrow])
  const head=group([menu,button('picks',narrow?String(n):n+' picked',()=>selectionSheet=true,'mint',mini+(narrow?'flex:0 0 26px;padding:0;':'flex:0 0 60px;padding:0;')),button('deselect','Clear',clearPicked,'',mini+'flex:0 0 46px;')])
  const chosen=[...new Set(selected().map(r=>r.path))].map(p=>entries.get(p))
@@ -580,10 +552,10 @@ function composer(rows,narrow){const $r=$run.rule,$t=$run.thing;try{
  if(s.commands){
   if(reasons.length)parts.push(label(reasons.join('  ·  '),DIM,12,'white-space:normal;line-height:15px;'))
   const items=options.map(o=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return button(o.id,o.title,()=>{const changed=choice!==o.id&&drafts[choice]?.trim();choice=o.id;s.commands=false;warning=changed?'Previous draft saved separately':''},o.id===choice?'on':o.tone,mini+'flex:0 0 33px;justify-content:flex-start;');}finally{$run.rule=$r;$run.thing=$t}})
-  parts.push($spawnAt($s25, {style:'display:flex;flex-direction:column;gap:3px;overflow-y:auto;height:'+Math.min(190,Math.max(85,canvas.safeArea[3]*.23))+'px;',scroll:{},children:items}))
+  parts.push($spawnAt($s22, {style:'display:flex;flex-direction:column;gap:3px;overflow-y:auto;height:'+Math.min(190,Math.max(85,canvas.safeArea[3]*.23))+'px;',scroll:{},children:items}))
  }else{
   const controls=[]
-  if(editable){draftBox=$spawnAt($s26, {textInput:{},text:drafts[id]||'',style:flex+'height:'+(longEdit?86:42)+'px;padding:10px;background:#111820;color:#ffefd8;border:1px solid #806344;border-radius:9px;font:14px sans-serif;white-space:'+(longEdit?'pre-wrap':'nowrap')+';overflow:hidden;'})
+  if(editable){draftBox=$spawnAt($s23, {textInput:{},text:drafts[id]||'',style:flex+'height:'+(longEdit?86:42)+'px;padding:10px;background:#111820;color:#ffefd8;border:1px solid #806344;border-radius:9px;font:14px sans-serif;white-space:'+(longEdit?'pre-wrap':'nowrap')+';overflow:hidden;'})
    draftBox.hmDraft=true;ghost=label(prompt,DIM,12,'position:absolute;left:10px;right:7px;pointer-events:none;');ghost.base=ghost.style
    controls.push(group([draftBox,ghost],flex+'position:relative;'))
   }else controls.push(label(detail,DIM,12,flex+'white-space:normal;line-height:15px;'))
@@ -610,7 +582,7 @@ function composer(rows,narrow){const $r=$run.rule,$t=$run.thing;try{
  if(canvas.safeArea[3]<460||s.commands||inspectorTools&&viewer?.viewWidth){rows.push(col(parts,'padding:4px;background:#202b3b;border-radius:7px;'));return}
  if(chosen.length===1&&maps.length){
   const chips=maps.map((m,i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return label(m?(m[3]||'Map '+(i+1))+'   '+m[0]+'×'+m[1]+'   '+percent(m[2],sumBytes):'Map '+(i+1)+' unknown',MINT,11,'background:#14232b;border-radius:4px;padding:3px 7px;flex:none;');}finally{$run.rule=$r;$run.thing=$t}})
-  parts.unshift($spawnAt($s27, {scroll:{},style:'display:flex;flex-wrap:wrap;gap:4px;max-height:62px;overflow-y:auto;',children:chips}))
+  parts.unshift($spawnAt($s24, {scroll:{},style:'display:flex;flex-wrap:wrap;gap:4px;max-height:62px;overflow-y:auto;',children:chips}))
  }
  const stats=label(summary,'#bbd6f6',12,flex+'white-space:normal;line-height:15px;max-height:60px;')
  parts.unshift(lib?group([stats,button('delete','Delete',()=>s.confirm='hide','danger','flex:0 0 60px;height:26px;')]):stats)
@@ -633,7 +605,7 @@ function sendDesign(){const $r=$run.rule,$t=$run.thing;try{
  }
  if(p.method!=='Batch'&&p.path&&!entries.get(p.path)?.procedural){s.note='Design changed · select it again';return}
  let sent=false
- $run.rule=2;for(const t of $havingAt($s28, 'mods/hotmesh/request')){$run.thing=t;
+ $run.rule=2;for(const t of $havingAt($s25, 'mods/hotmesh/request')){$run.thing=t;
   const a=t['mods/hotmesh/request'];if(a.asked!==a.sent)break
   a.serial=1+Math.floor($random()*4294967293);track('create'+a.serial,p.method,p.method==='Batch'?'batch':'create');a.mode='create';a.batch=p.path||'new';a.ticket=p.preview?'Preview':p.method;a.edit=design;$z(a.asked += $adds(1));sent=true;break
  };$run.thing=$t;
@@ -652,9 +624,9 @@ function promptPanel(rows,xx){const $r=$run.rule,$t=$run.thing;try{
  }
  if(p.method==='Batch'){
   rows.push(label('Shared by all. Add a line like @2: blue scarf to replace the brief for #2.',GOLD,12,'white-space:normal;'))
-  rows.push($spawnAt($s29, {scroll:{},style:'display:flex;flex-direction:column;gap:3px;max-height:104px;overflow-y:auto;',children:p.path.split(',').map((key,i)=>{const e=entries.get(key);return button('exception'+i,'@'+(i+1)+'  '+(e?shortName(e)+' · '+e.tag:'Missing')+(e?.procedural?' · needs capture':e?.pic?'':' · render on run'),()=>{const v='@'+(i+1)+':';if(!s.textEdit.split('\n').some(line=>line.startsWith(v)))s.textEdit+='\n'+v+' '},'','height:30px;flex:none;font-size:12px;justify-content:flex-start;')})}))
+  rows.push($spawnAt($s26, {scroll:{},style:'display:flex;flex-direction:column;gap:3px;max-height:104px;overflow-y:auto;',children:p.path.split(',').map((key,i)=>{const e=entries.get(key);return button('exception'+i,'@'+(i+1)+'  '+(e?shortName(e)+' · '+e.tag:'Missing')+(e?.procedural?' · needs capture':e?.pic?'':' · render on run'),()=>{const v='@'+(i+1)+':';if(!s.textEdit.split('\n').some(line=>line.startsWith(v)))s.textEdit+='\n'+v+' '},'','height:30px;flex:none;font-size:12px;justify-content:flex-start;')})}))
  }
- changeInput=$spawnAt($s30, {textInput:{},text:s.textEdit,style:'height:84px;flex-shrink:0;padding:10px;background:#0e0d10;color:#fff3d8;border:1px solid #816843;border-radius:10px;font:15px sans-serif;white-space:pre-wrap;overflow:hidden;'})
+ changeInput=$spawnAt($s27, {textInput:{},text:s.textEdit,style:'height:84px;flex-shrink:0;padding:10px;background:#0e0d10;color:#fff3d8;border:1px solid #816843;border-radius:10px;font:15px sans-serif;white-space:pre-wrap;overflow:hidden;'})
  s.counter=label((480-new TextEncoder().encode(s.textEdit||'').length)+' bytes left',DIM,12);rows.push(changeInput,s.counter,label(s.note||'Savi builds from your prompt',DIM,12,'white-space:normal;'),group([button('cancel','Back',()=>{s.prompt=null;s.note=''}),button('generate',p.preview?'Preview design':p.path?'Send remix':'Generate',sendDesign,'gold')]));$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
 let listBox=null,listKey='',meter=null,progress=null,total=0,nextChunk=null,restoreY=null,delay=0,results=0
@@ -679,9 +651,7 @@ function draw(){const $r=$run.rule,$t=$run.thing;try{
  const xx=button('close','×',close,'',sm+'font-size:22px;')
  term.box=null
  s.pairMounted=split.compare.open&&!term.show&&!factsPath&&!selectionSheet&&!help
- if(s.updatePrompt){
-  rows.push(group([label('Update Hotmesh',GOLD,16,flex),xx]),label('Installed '+installed+'   →   Available '+latest,MINT,14),label('Newer browsers can preview static designs, recover filtered results and restore recycled folders. The update replaces the mod’s browser and processing files. Changes made directly to those files may conflict. Savi will check for local edits before updating. Game models and personal picks are separate.',INK,13,'white-space:normal;line-height:20px;'),group([button('updateLater','Not now',()=>s.updatePrompt=false),button('updateNow','Check & update',()=>{const $r=$run.rule,$t=$run.thing;try{for(const t of $havingAt($s31, 'mods/hotmesh/channel')){let $g3=$run.rule=$runs($run.thing=t);$z(t['mods/hotmesh/channel'].apply+=$adds(1));;};$run.rule=$r;$run.thing=$t;$run.rule=2;storage.write('hm-update-target',latest).catch(()=>{});nextCheck=time.now+10;s.updatePrompt=false;s.note='Requested Hotmesh '+latest+' · local changes checked first';$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}},'gold')]))
- }else if(factsPath){drawFacts(rows,xx,W)}
+ if(factsPath){drawFacts(rows,xx,W)}
  else if(help||selectionSheet){
   const picks=selectionSheet,done=()=>{selectionSheet=false;help=false}
   rows.push(group([label(picks?s.selection.size+' selected · '+new Set(selected().map(r=>r.path)).size+' files':'Hotmesh   /   Quick guide',GOLD,16,flex),button('guideDone','‹ Files',done,'mint','flex:none;'),xx]))
@@ -694,7 +664,7 @@ function draw(){const $r=$run.rule,$t=$run.thing;try{
    const line=(k,v)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return rows.push(group([label(k,MINT,13,'flex:0 0 90px;'),label(v,INK,13,flex+'white-space:normal;line-height:18px;')],'padding:9px;border-bottom:1px solid #ffffff16;'));}finally{$run.rule=$r;$run.thing=$t}}
    line('Preview','Only you see the turntable. Place adds a copy after confirmation.');line('First pick','Open Game repo and tap a model. The last gold edge is in focus. Check circles to batch without jumping.');line('Scene','Live copies. Replace compares before applying. Shared edits end on room reset.');line('Workshop','Originals, versions and generated models. Designs are procedural scripts, not GLBs.');line('Workspace','Your picks collect automatically. Clearing this list never deletes source files.');line('Prompt','Choose the action below your picks. Remesh accepts 4k, 9k or 20k. Redraw describes a visual change.');line('Undo','Restore a room change here. Your bin hides files only for you.');line('Permissions',me.builds?'Room swaps are shared. Creating or editing designs writes to this game.':'Model jobs need builder approval. Your personal view changes only for you.')
    if(!pointer.touch){line('[    ]','Previous or next browser action. Enter activates it.');line('/','Search. Use quotes for a phrase or -word to exclude.');line('↑ ↓   Enter','Move through results, then select. Hold Shift to extend.');line('T   ← →','Toggle folder focus, then fold or expand with arrows.');line('Backspace','Up one folder. Mouse side buttons: history.');line('Flight','Drag to look, WASD to fly, Shift for precision, Q / E turn, Space / Ctrl rise and fall. Esc exits flight.')}
-   line('Files & logs','Switch from the title bar during a job. Stopping swaps does not stop processing.');line('Version',installed||'Author workshop')
+   line('Files & logs','Switch from the title bar during a job. Stopping swaps does not stop processing.')
   }
  }else if(s.pairMounted){s.sheet=true;controls.pop();release(xx);split.render(rows,{label,button,group,col},W,H,pairBack,watchOutputs.length?applyReady:apply)}
  else if(term.show&&term.runs.length){
@@ -706,12 +676,12 @@ function draw(){const $r=$run.rule,$t=$run.thing;try{
   const copy=()=>{const $r=$run.rule,$t=$run.thing;try{const summary=r.summary||r.title+' · '+r.stage;if(typeof navigator!=='undefined'&&navigator.clipboard?.writeText){$run.rule=2;navigator.clipboard.writeText(summary).then(()=>{issue='Summary copied';s.dirty=true}).catch(()=>{issue='Copy unavailable';s.dirty=true});;$run.rule=$r;}else issue='Copy unavailable'}finally{$run.rule=$r;$run.thing=$t}}
   term.head=label('',r.ended?GOLD:MINT,13,flex)
   term.tail=button('follow','Following',()=>term.follow=!term.follow,'mint','flex:0 0 84px;')
-  term.body=$spawnAt($s32, {text:'',style:'white-space:pre-wrap;overflow-wrap:anywhere;color:#b9eada;font:13px/21px monospace;'})
-  term.box=$spawnAt($s33, {scroll:{},style:'flex:1 1 0;min-height:0;overflow-y:auto;background:#0c121a;padding:14px;border-radius:7px;',children:[term.body]});term.y=0
+  term.body=$spawnAt($s28, {text:'',style:'white-space:pre-wrap;overflow-wrap:anywhere;color:#b9eada;font:13px/21px monospace;'})
+  term.box=$spawnAt($s29, {scroll:{},style:'flex:1 1 0;min-height:0;overflow-y:auto;background:#0c121a;padding:14px;border-radius:7px;',children:[term.body]});term.y=0
   rows.push(group([term.head,term.tail,xx]))
   if(name)rows.push(label(name,GOLD,12))
   rows.push(group([button('runsList',logList?'Hide':term.runs.length+(term.runs.length===1?' run':' runs'),()=>logList=!logList,logList?'on':'',chip),button('firstError','First issue',()=>term.jumpError=true,'',chip),button('logErrors',term.errorsOnly?'All lines':'Errors',()=>{term.errorsOnly=!term.errorsOnly;term.follow=true},term.errorsOnly?'on':'',chip),button('copySummary',issue||'Copy',copy,'',chip)]))
-  if(logList)rows.push($spawnAt($s34, {style:'display:flex;flex-direction:column;gap:4px;max-height:105px;overflow-y:auto;',scroll:{},children:term.runs.map((run,i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return button('run:'+i,'',()=>{term.runs.splice(i,1);term.runs.unshift(run);logList=false;term.follow=true;term.errorsOnly=false;issue=''},i?'':'on',chip+'flex:none;',[label((run.ended?'■  ':'●  ')+run.title+'   /   '+run.stage,run.ended?INK:MINT,12,flex)]);}finally{$run.rule=$r;$run.thing=$t}})}))
+  if(logList)rows.push($spawnAt($s30, {style:'display:flex;flex-direction:column;gap:4px;max-height:105px;overflow-y:auto;',scroll:{},children:term.runs.map((run,i)=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return button('run:'+i,'',()=>{term.runs.splice(i,1);term.runs.unshift(run);logList=false;term.follow=true;term.errorsOnly=false;issue=''},i?'':'on',chip+'flex:none;',[label((run.ended?'■  ':'●  ')+run.title+'   /   '+run.stage,run.ended?INK:MINT,12,flex)]);}finally{$run.rule=$r;$run.thing=$t}})}))
   const completed=tasks.recent?.find(o=>o.job.id===r.id)
   if(completed&&completed===tasks.last&&r.ended&&completed.failed.length&&!tasks.active)rows.push(button('logRetry','Review failed items · '+completed.failed.length,()=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;term.show=false;retry();$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}},'mint','height:30px;'))
   if(completed&&r.ended&&completed.job.results?.size)resultMenu(rows,completed)
@@ -770,7 +740,7 @@ function draw(){const $r=$run.rule,$t=$run.thing;try{
    if(shop||graph)opts('VIEW',[button('gallery','Browse files',()=>go('workshop'),shop?'on':''),button('graph','Version tree',()=>go('graph'),graph?'on':'')])
    if(work){const mini=style+'height:30px;';if(s.confirm==='empty')fixed.push(group([label('Clear list only?',INK,12,flex),button('cancelEmpty','Cancel',()=>s.confirm='','',mini),button('empty','Clear list',clearWork,'danger',mini)]));else if(s.previous||s.workspace.size)opts('MANAGE',[...(s.previous?[button('restoreWork','Undo clear',restoreWork,'',mini)]:[]),...(s.workspace.size?[button('clearWork','Clear workspace',()=>s.confirm='empty','danger',mini)]:[])])}
    if(s.siblings&&(browsing||shop||!lib))fixed.push(s.siblings)
-   if(!narrow){if(browsing||shop||!lib)rail.children=[...sections,...rail.children];else rail=$spawnAt($s35, {scroll:{},children:sections,style:'display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:0 0 182px;min-height:0;background:#1c232e;border-radius:8px;padding:5px;'})}
+   if(!narrow){if(browsing||shop||!lib)rail.children=[...sections,...rail.children];else rail=$spawnAt($s31, {scroll:{},children:sections,style:'display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:0 0 182px;min-height:0;background:#1c232e;border-radius:8px;padding:5px;'})}
    if(shop){const mini='height:32px;padding:0 4px;font-size:12px;';if(me.builds&&s.newMenu)fixed.push(group([button('design','+ Design',()=>compose(''),'mint',mini),button('generate','+ 3D model',()=>{compose('');s.prompt.method='Tripo'},'gold',mini),button('importModel','Import GLB',()=>files.upload('model').then(p=>{if(valid(p)){register(p).session=true;remember([p]);dir='';reset();s.selection.add(p);s.seek=p;s.note='Imported for this session'}else s.note='Import cancelled';s.dirty=true}).catch(()=>{s.note='Import failed';s.dirty=true}),'',mini)]));rows.push(group(['All','Originals','Versions','Designs'].map(v=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return button('shop'+v,v==='All'?'Models':v,()=>{visit('');changeFilter(v)},s.filter===v?'on':'',mini);}finally{$run.rule=$r;$run.thing=$t}})))}
   }
   let status=0
@@ -782,7 +752,7 @@ function draw(){const $r=$run.rule,$t=$run.thing;try{
   if(!guideSeen&&!s.swap&&!s.commands&&!n&&list.length&&!s.advanced&&canvas.safeArea[3]>540){const e=entries.get(list[0].path),msg=lib?'Pick '+shortName(e)+' to see actions below.':'Tap a name to jump. Check circles to batch.'
     rows.push(group([label(msg,MINT,12,flex),button('teach','Show me',()=>{const $r=$run.rule,$t=$run.thing;try{const a=list[0];s.closed.clear();$run.rule=2;chooseCard(keyOf(a),a.path,lib,true);s.keySeek=keyOf(a);s.firstPick=true;s.note='Choose an action below · the number opens your picks';;$run.rule=$r;dismissIntro()}finally{$run.rule=$r;$run.thing=$t}},'mint','height:24px;flex:none;font-size:11px;'),button('skipGuide','×',dismissIntro,'','height:24px;flex:none;')]))}
   const top=button('advanced',s.advanced?'Less':'•••',()=>s.advanced=!s.advanced,s.advanced?'on':'','flex:0 0 auto;')
-  input=$spawnAt($s36, {textInput:{},text:s.query||'',style:flex+'height:31px;background:#0e131b;color:#fff4eb;font:13px sans-serif;border-radius:6px;padding:8px;white-space:nowrap;overflow:hidden;'})
+  input=$spawnAt($s32, {textInput:{},text:s.query||'',style:flex+'height:31px;background:#0e131b;color:#fff4eb;font:13px sans-serif;border-radius:6px;padding:8px;white-space:nowrap;overflow:hidden;'})
   const ph=label(narrow?'Search '+(dir?dir.split('/').pop():lib?titleFor(s.tab):s.scope==='game'?'all scenes':s.scope==='work'?'workspace':'here'):'Search '+(dir||titleFor(s.tab)),DIM,13,'position:absolute;left:10px;pointer-events:none;')
   s.ph=ph;s.phStyle=ph.style;if(s.query)ph.style='display:none'
   const toolbar=group([group([input,ph],flex+'position:relative;'),...(!graph&&(lib||!s.outline)?[button('tree',s.tree?'▦ Grid':'▸ Tree',()=>{s.keySeek=gridAnchor;s.tree=!s.tree;s.page=0;s.closed.clear()},s.tree?'on':'','flex:0 0 auto;')]:[]),top])
@@ -900,7 +870,7 @@ const selectAll=s.swap?null:button('all',all?'Clear':'Select all',()=>{const $r=
      return group([head,button('folderPick'+i,marked===0?'□':marked===keys.length?'✓':'−',()=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return pickSet(keys,marked!==keys.length);}finally{$run.rule=$r;$run.thing=$t}},marked?'mint':'','height:24px;flex:0 0 30px;font-size:15px;background:transparent;')],'gap:3px;min-width:0;')}
 
     const a=entries.get(row.path),k=id(row),yes=s.selection.has(k)
-    const pic=$spawnAt($s37, {style:`${tile?'width:100%;height:110px;':'width:23px;height:23px;'}flex-shrink:0;border-radius:5px;background:#232e3d${a.pic?' url("'+a.pic+'") center / contain no-repeat':''};color:${GOLD};display:flex;align-items:center;justify-content:center;font:20px sans-serif`,text:a.stalePic?'⚠':a.pic?'':'◇'})
+    const pic=$spawnAt($s33, {style:`${tile?'width:100%;height:110px;':'width:23px;height:23px;'}flex-shrink:0;border-radius:5px;background:#232e3d${a.pic?' url("'+a.pic+'") center / contain no-repeat':''};color:${GOLD};display:flex;align-items:center;justify-content:center;font:20px sans-serif`,text:a.stalePic?'⚠':a.pic?'':'◇'})
     const tag=(a.stats?.stale?'Stale · ':'')+(s.hidden.has(a.path)?'In bin · ':'')+(lib?'':(s.scope==='game'?spaceName(row.space)+(row.remote?' · View only':' · Here')+' · ':'')+'#'+row.id+' · ')+a.tag+(graph&&a.depth>1?' ← '+(entries.get(a.raw)?.tag||''):'')
     const info=detail?null:tree&&W>=840?group([label(shortName(a),INK,13,flex+'text-align:left;'),label(lib?tag:a.tag,a.raw?MINT:GOLD,12,'flex:0 0 30%;text-align:left;'),...(!lib?[label((row.remote?'Remote ':'')+'#'+row.id,MINT,12,'flex:0 0 102px;text-align:right;')]:[])],flex):col([label((tree||graph&&a.raw?'↳  ':'')+shortName(a),INK,14),label(tag,a.raw?MINT:GOLD,12)],(tile?'width:100%;':flex)+'gap:1px;')
     const parts=metrics(a).split(' · ')
@@ -930,7 +900,7 @@ const selectAll=s.swap?null:button('all',all?'Clear':'Select all',()=>{const $r=
   if(total){
    const starts=[0],count=Math.ceil(total/cols)
    for(let r=0;r<count;r++)starts.push(starts[r]+(branching?(display[r].head?43:58):display[r*cols].folder?29:tile?209:detail?34:69))
-   const grid=$spawnAt($s38, {style:`position:relative;height:${starts[count]-4}px;flex-shrink:0;`,children:[]}),live=new Map()
+   const grid=$spawnAt($s34, {style:`position:relative;height:${starts[count]-4}px;flex-shrink:0;`,children:[]}),live=new Map()
    const header=Math.max(0,rows.length-(!narrow&&s.pin&&s.tree&&!s.advanced?1:0))*35
    const families=[];let family=''
    if(tree&&!flatView&&!narrow)for(const node of display){if(node.folder)family=node.title||entries.get(node.kids[0]?.path)?.name||'';families.push(family)}
@@ -950,7 +920,7 @@ const selectAll=s.swap?null:button('all',all?'Clear':'Select all',()=>{const $r=
     const line=[]
     for(let r=a;r<end;r++){
      if(!live.has(r)){const kids=[];for(let k=r*cols;k<Math.min(total,(r+1)*cols);k++)kids.push(makeCard(display[k],k))
-      live.set(r,$spawnAt($s39, {style:`position:absolute;left:0;right:0;top:${starts[r]}px;height:${starts[r+1]-starts[r]-(tree?4:8)}px;display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:8px;`,children:kids}))}
+      live.set(r,$spawnAt($s35, {style:`position:absolute;left:0;right:0;top:${starts[r]}px;height:${starts[r+1]-starts[r]-(tree?4:8)}px;display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:8px;`,children:kids}))}
      line.push(live.get(r))
     }
     grid.children=line;for(const node of discard)release(node);$run.rule=$r;
@@ -967,9 +937,9 @@ const selectAll=s.swap?null:button('all',all?'Clear':'Select all',()=>{const $r=
   const pinned=!narrow&&s.pin&&s.tree&&!s.advanced?s.pin:null;if(pinned)body.splice(body.indexOf(pinned),1)
   meter=label('',DIM,12,pickedBar?'display:none':flex)
   const statusLine=group([meter,...(pickedBar?[pickedBar]:[]),button('scrollTop','↑ Top',()=>{},'','height:24px;flex:0 0 49px;padding:0;'),button('scrollEnd','↓ End',()=>{},'','height:24px;flex:0 0 52px;padding:0;')],(narrow&&n&&!s.swap||s.full?'padding:0 4px;':'padding:0 38px 0 4px;'))
-  progress=$spawnAt($s40, {style:'height:2px;background:#6488a8;width:0%;'})
-  rows.push($spawnAt($s41, {style:'height:2px;flex-shrink:0;background:#263242;',children:[progress]}))
-  listBox=$spawnAt($s42, {style:'display:flex;flex-direction:column;gap:5px;min-height:0;min-width:0;flex:1 1 0;overflow-y:auto;& > * {flex-shrink:0;}',scroll:{},children:body});const listPane=pinned?col([pinned,listBox],flex+'min-height:0;gap:3px;'):listBox;if(browsing||shop||!lib||!s.swap&&!narrow){if(narrow){if(drawer){listBox.style='display:none';rows.push(rail,listBox)}else{rail.style='display:none';rows.push(rail,listBox)}}else {const hideRail=collapsedRail&&!s.swap;if(hideRail)rail.style='display:none';else folderGrip=$spawnAt($s43, {press:{},style:'display:flex;align-items:center;justify-content:center;flex:0 0 9px;font:14px sans-serif;cursor:ew-resize;color:#60748a;&:hover{background:#39516d;border-radius:4px;}',text:'⋮'});rows.push(group([rail,...(folderGrip?[folderGrip]:[]),listPane],'flex:1 1 0;align-items:stretch;min-height:0;gap:0;'))}}else rows.push(listPane);restoreY=wanted;delay=2;results=list.length
+  progress=$spawnAt($s36, {style:'height:2px;background:#6488a8;width:0%;'})
+  rows.push($spawnAt($s37, {style:'height:2px;flex-shrink:0;background:#263242;',children:[progress]}))
+  listBox=$spawnAt($s38, {style:'display:flex;flex-direction:column;gap:5px;min-height:0;min-width:0;flex:1 1 0;overflow-y:auto;& > * {flex-shrink:0;}',scroll:{},children:body});const listPane=pinned?col([pinned,listBox],flex+'min-height:0;gap:3px;'):listBox;if(browsing||shop||!lib||!s.swap&&!narrow){if(narrow){if(drawer){listBox.style='display:none';rows.push(rail,listBox)}else{rail.style='display:none';rows.push(rail,listBox)}}else {const hideRail=collapsedRail&&!s.swap;if(hideRail)rail.style='display:none';else folderGrip=$spawnAt($s39, {press:{},style:'display:flex;align-items:center;justify-content:center;flex:0 0 9px;font:14px sans-serif;cursor:ew-resize;color:#60748a;&:hover{background:#39516d;border-radius:4px;}',text:'⋮'});rows.push(group([rail,...(folderGrip?[folderGrip]:[]),listPane],'flex:1 1 0;align-items:stretch;min-height:0;gap:0;'))}}else rows.push(listPane);restoreY=wanted;delay=2;results=list.length
   if(focus&&!s.swap){
    const picked=[...new Set(selected().map(r=>r.path))],alt=picked.length===2&&picked.every(valid)?picked:picked.length===1&&valid(entries.get(focus.path)?.raw)?[entries.get(focus.path).raw,focus.path]:null
    if(alt)statusLine.children=[button('compareNow','Compare',()=>{const $r=$run.rule,$t=$run.thing;try{$run.rule=2;return compareSelected(...alt);}finally{$run.rule=$r;$run.thing=$t}},'mint','height:26px;flex:0 0 auto;'),...statusLine.children]
@@ -979,7 +949,7 @@ const selectAll=s.swap?null:button('all',all?'Clear':'Select all',()=>{const $r=
    if(side)statusLine.children=[button('bigView','Expand',()=>{previewExpanded=true;showPreview=true},'','height:26px;flex:0 0 auto;'),...statusLine.children]
    if(!side)statusLine.children=[button('view3d',showPreview?'‹ Files':'Preview',()=>showPreview=!showPreview,'mint','height:26px;flex:0 0 auto;'),...statusLine.children]
    if(side||showPreview){
-    const a=entries.get(focus.path),pad=$spawnAt($s44, {press:{},style:'flex:1 1 0;min-height:0;cursor:grab;background:#283546;border-radius:7px;'}),pause=button('turnPause','Pause',inspector.rotate,'mint')
+    const a=entries.get(focus.path),pad=$spawnAt($s40, {press:{},style:'flex:1 1 0;min-height:0;cursor:grab;background:#283546;border-radius:7px;'}),pause=button('turnPause','Pause',inspector.rotate,'mint')
     const keys=label('',MINT,11,flex),pane=col([group([keys,button('inspectTools',inspectorTools?'Done':'•••',()=>inspectorTools=!inspectorTools,inspectorTools?'on':'','height:24px;flex:0 0 44px;padding:0;')] ,'height:24px;'),pad,group([pause,button('turnOut','−',()=>inspector.zoom(.83)),button('turnFit','Fit',()=>inspector.zoom(0)),button('turnIn','+',()=>inspector.zoom(1.2))])],(side?'flex:0 0 '+viewWidth+'px;':'flex:1 1 0;')+'padding:7px;background:#1c2532;border-radius:8px;min-height:0;min-width:0;')
     const bodyBox=rows[rows.length-1];if(!side)bodyBox.style='display:none';
     if(side)bodyBox.style+=';margin-right:'+(viewWidth+8)+'px;'
@@ -995,7 +965,7 @@ const selectAll=s.swap?null:button('all',all?'Clear':'Select all',()=>{const $r=
       bar.push(group([viewer.clipNext,button('clipBack','−',()=>inspector.clipChange(-.025),'',mini+'flex:0 0 28px;'),viewer.clipPlay,button('clipStep','+',()=>inspector.clipChange(.025),'',mini+'flex:0 0 28px;')]))}
      pane.children=[...pane.children,...bar];viewer.extra=bar.length*34
     }
-    if(side)previewGrip=$spawnAt($s45, {press:{},text:'⋮',style:'display:none'})
+    if(side)previewGrip=$spawnAt($s41, {press:{},text:'⋮',style:'display:none'})
    }
   }
   if(latestPick&&!focus&&latestPick.path.startsWith('mesh:'))rows.push(label('Design · '+latestPick.path.slice(5)+' · needs its live scene · no standalone 3D view',MINT,12,'flex:none;height:18px;'))
@@ -1033,7 +1003,7 @@ export function step(t,dt=$run.dt){const $r=$run.rule,$t=$run.thing;try{
  tick(!!s.op)
  poll(t.hmStudioLog)
  if(term.dirty){term.dirty=false;s.dirty=true}
- if(s.active&&tabLog.press.pressed){s.updatePrompt=false;help=false;selectionSheet=false;factsPath='';nickInput=null;mapView=null;if(split.compare.open)pairBack();term.show=!term.show;term.follow=true;s.dirty=true}
+ if(s.active&&tabLog.press.pressed){help=false;selectionSheet=false;factsPath='';nickInput=null;mapView=null;if(split.compare.open)pairBack();term.show=!term.show;term.follow=true;s.dirty=true}
  if(s.note?.startsWith('Scanning this game')&&catalog.ready){s.note='Model list refreshed';s.dirty=true}
  if(s.taskRev!==tasks.revision){issue='';term.errorsOnly=false;if(s.active&&!s.review&&!s.op){refresh();s.list=gather();if(!tasks.active){s.confirm=''}s.note=''}s.dirty=true}
  if(me.builds&&(!s.reviewAt||time.now>s.reviewAt)){s.reviewAt=time.now+(s.active?1:3);const next=proposals();if(next.length!==s.requests.length||next.some((v,i)=>v!==s.requests[i])){s.requests=next;s.dirty=true}}
@@ -1067,7 +1037,7 @@ export function step(t,dt=$run.dt){const $r=$run.rule,$t=$run.thing;try{
     }
   }
   for(const c of controls)if(c.b.press.pressed){s.returnFocus='';if(c.b.hm==='scrollTop'){listBox.scroll.y=0;break}if(c.b.hm==='scrollEnd'){restoreY=9999999;delay=2;break}c.fn();s.dirty=true;break}
-  if(!navKey||!navKey.shift){keyRig=$spawnAt($s46, {player:me,'mods/hotmesh/keys':{}});navKey=keyRig['mods/hotmesh/keys']}
+  if(!navKey||!navKey.shift){keyRig=$spawnAt($s42, {player:me,'mods/hotmesh/keys':{}});navKey=keyRig['mods/hotmesh/keys']}
   const typing=input?.textInput?.focused||draftBox?.textInput?.focused||changeInput?.textInput?.focused||nickInput?.textInput?.focused
   if(navKey&&!typing){
    const hit=k=>navKey[k].pressed;if(hit('down')||hit('up')||hit('focus'))s.returnFocus='' 
@@ -1079,8 +1049,7 @@ export function step(t,dt=$run.dt){const $r=$run.rule,$t=$run.thing;try{
     if(seq.length){s.returnFocus=seq[(index<0?(delta>0?0:seq.length-1):(index+delta+seq.length)%seq.length)];s.dirty=true}
    }else if(hit('enter')&&s.returnFocus){const c=controls.find(c=>c.b.hm===s.returnFocus);s.returnFocus='';if(c){c.fn();s.dirty=true}}
    else if(hit('esc')){s.returnFocus='';
-    if(s.updatePrompt)s.updatePrompt=false
-    else if(factsPath){factsPath='';nickInput=null;mapView=null}
+    if(factsPath){factsPath='';nickInput=null;mapView=null}
     else if(help||selectionSheet){help=false;selectionSheet=false}
     else if(split.compare.open)pairBack()
     else if(term.show)term.show=false
@@ -1160,11 +1129,11 @@ function drawFacts(rows,xx,W){const $r=$run.rule,$t=$run.thing;try{movement=[]
   rows.push(group(['all','rgb','r','g','b','a'].map(k=>button('channel'+k,k==='a'?'Alpha':k.toUpperCase(),()=>filterMap(k),(mapView.key||'all')===k?'on':'','height:27px;font-size:12px;padding:0 6px;'))))
   if(mapView.error)rows.push(label('Channel not readable here · original shown',GOLD,12))
   const ratio=mapView.real?1:Math.min((W-76)/m[0],(canvas.safeArea[3]-240)/m[1],1),w=Math.max(1,Math.round(m[0]*ratio)),h=Math.max(1,Math.round(m[1]*ratio))
-  $run.rule=2;rows.push($spawnAt($s47, {scroll:{},style:`height:${Math.max(120,canvas.safeArea[3]-245)}px;overflow:auto;background:${mapView.dark?'#171e29':'#c1cbd0'};`,children:[$spawnAt($s48, {style:`width:${w}px;height:${h}px;background:url('${mapView.filter||mapView.url}') center/contain no-repeat;margin:auto;`})]}));return
+  $run.rule=2;rows.push($spawnAt($s43, {scroll:{},style:`height:${Math.max(120,canvas.safeArea[3]-245)}px;overflow:auto;background:${mapView.dark?'#171e29':'#c1cbd0'};`,children:[$spawnAt($s44, {style:`width:${w}px;height:${h}px;background:url('${mapView.filter||mapView.url}') center/contain no-repeat;margin:auto;`})]}));return
  }
  const top=label(e.name,INK,16,flex+'white-space:normal;')
  rows.push(group([top,button('copyRef','Copy ref',()=>{navigator.clipboard.writeText(e.path).catch(()=>{})},'',css)]))
- nickInput=$spawnAt($s49, {textInput:{},text:nicks[e.path]||'',style:flex+'height:32px;background:#0e121b;color:white;padding:7px;font:13px sans-serif;border-radius:4px;'})
+ nickInput=$spawnAt($s45, {textInput:{},text:nicks[e.path]||'',style:flex+'height:32px;background:#0e121b;color:white;padding:7px;font:13px sans-serif;border-radius:4px;'})
  rows.push(group([label('My label',DIM,12,'flex:0 0 66px;'),nickInput,button('nick','Save',()=>{const $r=$run.rule,$t=$run.thing;try{const a=nickInput.text.trim().replace(/[\r\n]+/g,' ').slice(0,80);if(a)nicks[e.path]=a;else $drop(nicks, e.path);$run.rule=2;storage.write(nickKey,JSON.stringify(nicks)).catch(()=>{});done();$run.rule=$r;}finally{$run.rule=$r;$run.thing=$t}},'mint',css)]))
  if(e.stalePic)rows.push(label('Thumbnail out of date · inspect the live model',GOLD,12))
  if(e.sourceChanged||d?.stale)rows.push(label('Source or measurements changed · refresh before comparing',GOLD,12,'white-space:normal;'))

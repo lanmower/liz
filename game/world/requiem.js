@@ -1,4 +1,4 @@
-import{me,room}from"../../spawn/net/players.mjs";import{destroy,havingAt as $havingAt,module as $module,random as $random,spawnAt as $spawnAt,time}from"../../spawn/core/world.mjs";import{page,pointer}from"../../spawn/device/device.mjs";import{adds as $adds,run as $run,site as $site}from"../../spawn/core/run.mjs";import{runs as $runs}from"../../spawn/net/authority.mjs";import*as $m from"./requiem.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("requiem.js",8,0),$s1=$site("requiem.js",24,1),$s2=$site("requiem.js",30,2),$s3=$site("requiem.js",30,3),$s4=$site("requiem.js",32,4),$s5=$site("requiem.js",41,5),$s6=$site("requiem.js",50,6),$s7=$site("requiem.js",64,7),$s8=$site("requiem.js",75,8),$s9=$site("requiem.js",82,9),$s10=$site("requiem.js",84,10),$s11=$site("requiem.js",85,11),$s12=$site("requiem.js",89,12),$s13=$site("requiem.js",99,13),$s14=$site("requiem.js",104,14),$s15=$site("requiem.js",104,15),$s16=$site("requiem.js",110,16),$s17=$site("requiem.js",111,17),$s18=$site("requiem.js",118,18),$s19=$site("requiem.js",118,19);import {barred, washDoor, washInside, keyReach, lockReach, washHint, laundry} from "./wards.js"
+import{me,room}from"../../spawn/net/players.mjs";import{destroy,havingAt as $havingAt,module as $module,random as $random,spawnAt as $spawnAt,time}from"../../spawn/core/world.mjs";import{page,pointer}from"../../spawn/device/device.mjs";import{adds as $adds,run as $run,site as $site}from"../../spawn/core/run.mjs";import{runs as $runs}from"../../spawn/net/authority.mjs";import*as $m from"./requiem.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("requiem.js",8,0),$s1=$site("requiem.js",24,1),$s2=$site("requiem.js",30,2),$s3=$site("requiem.js",30,3),$s4=$site("requiem.js",32,4),$s5=$site("requiem.js",41,5),$s6=$site("requiem.js",50,6),$s7=$site("requiem.js",64,7),$s8=$site("requiem.js",75,8),$s9=$site("requiem.js",82,9),$s10=$site("requiem.js",84,10),$s11=$site("requiem.js",85,11),$s12=$site("requiem.js",89,12),$s13=$site("requiem.js",100,13),$s14=$site("requiem.js",105,14),$s15=$site("requiem.js",105,15),$s16=$site("requiem.js",111,16),$s17=$site("requiem.js",112,17),$s18=$site("requiem.js",121,18),$s19=$site("requiem.js",121,19);import {barred, washDoor, washInside, keyReach, lockReach, washHint, laundry} from "./wards.js"
 import {overhead} from "./peep.js"
 import {passage} from "./afterimage.js"
 import {sound} from "./sound/sound.js"
@@ -47,7 +47,7 @@ export function step(t,dt=$run.dt){const $r=$run.rule,$t=$run.thing;try{let q=t.
  if(!team.length){q.win=N;return}
  if(N-q.final>75){q.lost=true;q.win=N;return}
  }
- for(let h of $havingAt($s6, 'petition','player')){const $h3=h;let $g3=$run.rule=$runs($run.thing=h);let a=h.petition;if(a.seq===h.answered||!a.seq||a.round!==q.round)continue;h.answered=a.seq
+ for(let h of $havingAt($s6, 'petition','player')){const $h3=h;let $g3=$run.rule=$runs($run.thing=h);let a=h.petition;if(!a.seq||a.round!==q.round||a.seq===h.answered&&a.round===h.replyRound)continue;h.answered=a.seq;h.replyRound=a.round
  let b=team.find(b=>b.player===h.player);if(!b||down(q,b.player)>=0)continue
  let p=b.at,i=a.act,j=bells.indexOf(i)
  
@@ -65,7 +65,7 @@ export function step(t,dt=$run.dt){const $r=$run.rule,$t=$run.thing;try{let q=t.
    d.belldoor.side=(p.x-d.at.x)*Math.sin(d.belldoor.base)+(p.z-d.at.z)*Math.cos(d.belldoor.base)>=0?1:-1;d.belldoor.open=true
   };};$run.thing=$h3;
  }continue}
- if(i===23){let r=team.find(v=>v.player===a.target),k=down(q,a.target);if(r&&k>=0&&Math.hypot(p.x-r.at.x,p.y-r.at.y,p.z-r.at.z)<2.3){q['down'+k]=null;$z(q.rescues += $adds(1));q.until=N+3}continue}
+ if(i===23&&a.target){let r=team.find(v=>v.player===a.target),k=down(q,a.target);if(r&&k>=0&&Math.hypot(p.x-r.at.x,p.y-r.at.y,p.z-r.at.z)<2.3){q['down'+k]=null;$z(q.rescues += $adds(1));q.until=N+3}continue}
  if(i===20&&q.spent&&N>=q.until){$z(q.spent -= $adds(1));q.until=N+9;continue}
  if(i===21||i===22){let k=i-20;if(q.taken&k)q.wards|=k;continue}
  if(i>15||!close(p,q,i))continue
@@ -78,8 +78,8 @@ export function step(t,dt=$run.dt){const $r=$run.rule,$t=$run.thing;try{let q=t.
  q.taken|=1<<i;if(i>=6&&i<=8)$z(q.spent += $adds(1))
  };$run.rule=$r;$run.thing=$t;
 }finally{$run.rule=$r;$run.thing=$t}}
-let objects=[],lights=[],hud,key='',prompt,book,salt,previous={},opened=false,held=0,tab,toast,dot
-function ask(i,q,target=null){const $r=$run.rule,$t=$run.thing;try{for(let t of $havingAt($s9, 'player','petition')){let $g6=$run.rule=$runs($run.thing=t);{$run.rule=2;if(t.player===me){t.petition.act=i;t.petition.target=target;t.petition.round=q.round;$z(t.petition.seq += $adds(1))};$run.rule=$g6;};};$run.rule=$r;$run.thing=$t;}finally{$run.rule=$r;$run.thing=$t}}
+let objects=[],lights=[],hud,key='',prompt,book,salt,previous={},opened=false,held=0,holdSubject=-1,holdPlayer,holdRound=-1,tab,toast,dot
+function ask(i,q,target=null){const $r=$run.rule,$t=$run.thing;try{for(let t of $havingAt($s9, 'player','petition')){let $g6=$run.rule=$runs($run.thing=t);{$run.rule=2;if(t.player===me){t.petition.act=i;t.petition.target=target;t.petition.round=q.round;t.petition.seq=t.petition.seq%4294967295+1};$run.rule=$g6;};};$run.rule=$r;$run.thing=$t;}finally{$run.rule=$r;$run.thing=$t}}
 const css='position:absolute;color:#e7e6e3;font:14px Georgia,serif;text-shadow:0 1px 4px black;'
 function notice(text){if(toast?.style)destroy(toast);toast=$spawnAt($s10, {text,ends:time.now+5,style:css+'top:31%;left:12%;width:76%;text-align:center;pointer-events:none;animation:pass 5s both;@keyframes pass{70%{opacity:1}100%{opacity:0}}'})}
 function button(text,at){return $spawnAt($s11, {text,press:{},style:css+'padding:11px;background:#08090ac9;border:1px solid #ffffff36;white-space:nowrap;'+at})}
@@ -89,6 +89,7 @@ export function rites(p,h,dt){const $r=$run.rule,$t=$run.thing;try{let q=ledger(
  for(let t of $havingAt($s12, 'petition','player'))if(t.player===me)hand=t.petition
  if(!hand)return false
  overhead(p,q,hand,!room.build&&!me.god&&q.briefed&&!q.final&&!q.win&&!fallen,ask,h)
+ if(room.build&&!tab&&!book&&!hud&&!prompt&&!salt&&!objects.some(Boolean))return false
  let goal=!q.briefed?'Hold E at the foyer ledger to begin':!q.seal?'Gather everyone inside':q.final?'Run for the front doors':n===8?'Banish the keeper at the censer':bag.length?'Carry the bells down the servants’ stairs':!(q.taken&16384)?'Read the family ledger in the foyer':'Search the wings and attic'
  if(q.final&&!q.win&&inside(a)&&Math.floor(N-q.final)!==previous.sec){let left=75-Math.floor(N-q.final);if(left%10===0||left<=5){notice('Escape   ·   '+left+' seconds');sound('cdn/sfx-deep-church-bell-resonant-single-strike.mp3',null,{gain:.6})}}
  if(show&&previous.round===q.round){if(q.seal&&!previous.seal){sound('cdn/sfx-heavy-wooden-door-slam-and-key-lock.mp3');notice('The doors are sealed.  ·  '+goal)}
@@ -110,15 +111,18 @@ export function rites(p,h,dt){const $r=$run.rule,$t=$run.thing;try{let q=ledger(
  for(let b of $havingAt($s16, 'player','motion/move')){$run.thing=b;if(b!==p&&down(q,b.player)>=0&&Math.hypot(a.x-b.at.x,a.y-b.at.y,a.z-b.at.z)<2.2&&view(b.at.x,b.at.y,b.at.z)>.8){near=23;target=b.player;txt='Hold to rescue '+target.name};};$run.thing=$t;
  if(show&&!tab){tab=button(pointer.touch?'Journal':'J  ·  Journal','right:calc(env(safe-area-inset-right) + 72px);top:14px;');dot=$spawnAt($s17, {style:css+'left:50%;top:50%;transform:translate(-50%,-50%);background:#fffd;width:3px;height:3px;border-radius:50%;box-shadow:0 0 3px black;pointer-events:none'})}
  if(!show&&tab){destroy(tab);destroy(dot);tab=null;opened=false}
+ if(q.win||previous.round!==q.round){opened=false;held=0}
  if(show&&(hand.journal.pressed||tab.press.pressed||book?.press.pressed))opened=!opened
  if(book&&!opened){destroy(book);book=null}
- if(opened&&book&&book.washState!==washHint(q)){destroy(book);book=null}
+ const journalState=opened?goal+'|'+washHint(q)+'|'+q.round+'|'+(q.taken&16384):''
+ if(opened&&book&&book.journalState!==journalState){destroy(book);book=null}
  if(opened&&!book)book=button('FIELD NOTES   /   08\n\n'+goal+(washHint(q)?'\n\nWEST CELLAR  /  '+washHint(q):'')+'\n\n'+(q.taken&16384?'1891. The family bound Elizabeth here to keep death outside. Every bell takes another visitor in their place.\n\nBrass in the hall, silver on the landing. Four bells below the bedrooms, two upstairs, one under the rafters, one in the vault. Follow the crows.':'Three missing. Look for a leather book near the front steps.')+'\n\nBehind the main stairs: cellar below, attic above. Push the panel with the brass ring. Cleanse one at a time, then hold the censer.\n\nTap to close','z-index:110;left:50%;top:50%;transform:translate(-50%,-50%);width:min(370px,89vw);max-height:90vh;overflow:auto;line-height:1.45;white-space:pre-line;background:#0c0d10fa;')
- if(book)book.washState=washHint(q)
+ if(book)book.journalState=journalState
  let data=[`Relics cleansed    ${n} / 8`,...[0,1].filter(i=>q.taken&1<<i&&!(q.wards&1<<i)).map(i=>names[i]+'   × 1'),q.iron&&!(q.wards&4)?'Daisy key   × 1':'',...bag.map(i=>names[i]+'   × 1'),q.spent?'Salt   × '+q.spent:'',q.until>N?'Protected   '+Math.ceil(q.until-N)+'s':'',fallen?'Taken  ·  await rescue':''].filter(Boolean),next=show+data.join('|');if(key!==next){key=next;if(hud)destroy(hud);hud=null;if(show)hud=$spawnAt($s18, {style:css+'left:14px;top:14px;font-size:13px;background:linear-gradient(90deg,#07080abb,transparent);padding:5px 18px 5px 7px;pointer-events:none',children:data.map((text,i)=>$spawnAt($s19, {text,style:'line-height:21px;'+(i&&text.includes('×')?`padding-left:23px;background:url(${text.includes('key')?'brass':text.includes('Salt')?'vial':'toll'}.svg) left center/18px no-repeat`:'')}))})}
  if(q.spent&&q.until<=N&&show&&!fallen&&!q.win){if(!salt)salt=button(pointer.touch?'Cast salt':'Q  ·  Salt','right:24%;bottom:14%;');if(hand.salt.pressed||salt.press.pressed)ask(20,q)}else if(salt){destroy(salt);salt=null}
  if(near<0||fallen||!show||q.win||opened){if(prompt)destroy(prompt);prompt=null;held=0;return fallen||opened}
- if(!prompt)prompt=button('','left:50%;transform:translateX(-50%);bottom:23%;');let hold=near===14||near===23||near===9&&n===8,pressed=h.use.held||prompt.press.held
+ if(holdSubject!==near||holdPlayer!==target||holdRound!==q.round){held=0;holdSubject=near;holdPlayer=target;holdRound=q.round}
+ if(!prompt)prompt=button('','left:calc(50% - env(safe-area-inset-right) / 2);transform:translateX(-50%);bottom:23%;white-space:normal;max-width:calc(100vw - env(safe-area-inset-right) - 28px);width:max-content;overflow-wrap:anywhere;text-align:center;');let hold=near===14||near===23||near===9&&n===8,pressed=h.use.held||prompt.press.held
  held=hold&&pressed?held+dt:0;prompt.text=(pointer.touch?'':'E  ·  ')+txt+(held?'   '+Math.min(100,Math.round(held*50))+'%':'');if(hold?held>=2:h.use.pressed||prompt.press.pressed){ask(near,q,target);held=0}return true
 }finally{$run.rule=$r;$run.thing=$t}}
 

@@ -109,7 +109,10 @@ fn cellarGlow(s:Lit)->vec3f{
   let deltaB=ray.xz/ray.y;
   let streak=driftB.xz-deltaB*driftB.y;
   let glow=rays.xz-deltaB*rays.y;
-  let reflected=hue*west*.33/(.4+dot(streak,streak))+vec3f(1.,.27,.05)*(.07+heat*1.2)/(1.+dot(glow,glow))*step(p.z,49.);
+  let wick=select(vec2f(1.708,56.89),vec2f(-1.708,60.18),p.z>58.52);
+  let footprint=(wick-p.xz-deltaB*.77)*vec2f(3.4,1.44);
+  let amber=vec3f(.49,.163,.036)*(1.-smoothstep(1.25,2.,abs(p.x)))*smoothstep(54.8,55.5,p.z)*(1.-smoothstep(61.5,62.5,p.z))/(1.+dot(footprint,footprint));
+  let reflected=amber+hue*west*.33/(.4+dot(streak,streak))+vec3f(1.,.27,.05)*(.07+heat*1.2)/(1.+dot(glow,glow))*step(p.z,49.);
   let dampB=ground*(.3+.7*smoothstep(.25,.78,bellNoise(p.xz*1.63)))*(1.-smoothstep(5.,9.,d));
   litB+=vec3f(.006,.012,.021)*dampB*(1.-face)*(1.-r*.55);
   litB+=reflected*mix(shineB,max(shineB,.19),dampB)*ground*(.09+pow(1.-face,3.));

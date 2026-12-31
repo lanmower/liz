@@ -5,7 +5,59 @@ import {surfaces,textures,kitOf,wood,edge,trim,gold,lead,claret,ash,cream} from 
 import {damp} from "./ageing.js"
 export {attributes} from "./mesh/mesh.js"
 export {surfaces,textures}
-export const shader=scenePaint(surfaces,textures,0,{recolor:Object.keys(surfaces),wear:.052,fragment:damp})
+import {runoff} from "./rainFinish.js"
+
+
+const bayFinish=`
+ if(folio(c.thing)==0. && c.local.z<0.){
+   let row=c.local.xy;
+   if(s.metalness>.36 && c.local.z< -.19){
+    // Crown glass: each of the four lights tilts slightly in its lead bed.
+    let paneUV=row-vec2f(0.,1.841);
+    let eyeRay=normalize(c.at-camera.at);
+    let across=rotate(vec3f(1.,0.,0.),c.thing);
+    let outward=rotate(vec3f(0.,0.,-1.),c.thing);
+    let flow=vec2f(row.x*36.,row.y*3.1)+floor(c.at.xz*.25);
+    let phase=bellHash(vec2f(floor(flow.x),4.7));
+    let wav=bellNoise(flow*vec2f(.48,.62));
+    let bead=fract(flow.y+phase*11.+camera.time*(.09+.24*phase))-.5;
+    let line=fract(flow.x)-.5+.082*sin(row.y*16.+phase*9.);
+    let water=smoothstep(.51,.92,phase)*((1.-smoothstep(.03,.16,length(vec2f(line,bead*5.))))+.27*(1.-smoothstep(.02,.09,abs(line)))*smoothstep(-.13,.09,bead));
+    let tilt=bellHash(floor(paneUV*vec2f(1.19,.94))+floor(c.at.xz)*.71)-.5;
+    let n=normalize(outward+across*(.027*tilt+.03*(wav-.5)) + vec3f(0.,.035*tilt+.034*(wav-.5)+.09*water,0.));
+    let ray=reflect(eyeRay,n);
+    let dist=length(ray-normalize(lunarAxis));
+    let high=smoothstep(.25,.68,ray.y+.12*(wav-.5));
+    let lip=min(.84-abs(paneUV.x),1.06-abs(paneUV.y));
+    let fade=.46+.54*smoothstep(.016,.18,lip+.026*wav);
+    let glint=.25*exp(-dist*dist*27.);
+    let grove=bellVista(vec2f(fract(.5+atan2(ray.x,ray.z)*.15915),.55-.41*ray.y)).rgb;
+    let sheen=vec3f(.47,.68,.95)*(.008+.032*high+.041*water+glint+.057*bellFlash.w);
+    let driveSky=smoothstep(.2,.88,-outward.z);
+    let returnLight=mix(.22,.72,driveSky)*(.46+.54*smoothstep(.14,.52,ray.y));
+    s.emissive+=(sheen+.055*grove)*returnLight*fade*(.84+.26*tilt+.26*wav);
+    s.normal=n;s.roughness=.21+.13*wav;s.metalness=.17;
+    s.color=vec3f(.011,.021,.033);
+   }else{
+    // The wall shares the limestone tint and the very same world-space runoff
+    // as the weather face below. Limewashed reveals, not varnished room oak.
+    if(c.local.z> -.124){s.color*=vec3f(1.67,1.78,1.72);}
+    if(c.local.z< -.264 || (abs(row.x)<.74 && row.y>1. && row.y<2.83)){
+      let chalk=bellNoise(row*vec2f(7.,3.));
+      s.color=mix(s.color,vec3f(.25,.218,.176),.42+.26*chalk);
+    }
+    s.roughness=max(.68,s.roughness);
+    ${runoff}
+    let dampEdge=smoothstep(.11,.46,abs(c.normal.y));
+    let skyCut=max(0.,dot(s.normal,normalize(lunarAxis)));
+    s.emissive+=s.color*vec3f(.025,.046,.079)*(.22+.84*skyCut+.31*dampEdge)*(.51+.71*wash);
+   }
+ }else{
+   ${damp}
+ }
+`
+export const shader=scenePaint(surfaces,textures,0,{recolor:Object.keys(surfaces),wear:.052,fragment:bayFinish})
+export const bounds=[25,8,6]
 export const schema='u8'
 export function mesh(m,l,t){build(m,g=>{
  const {S,B,L,R,pic,frame,line,r}=kitOf(g),k=t.folio,{cos,sin,PI}=Math,sides=[-1,1],teal='#23403e',oak=()=>S('bw',1.56,.46),cloth=()=>S('bv',1.1,.78),brass=()=>S('bi',.48,.32,.68),book=()=>[teal,claret,'#572b21','#a88b56','#302428'][Math.floor(r()*5)]
@@ -32,9 +84,21 @@ export function mesh(m,l,t){build(m,g=>{
  if(k===6){pic(0,1.92,0,1.36,1.921,2);return}
  if(k===10){oak();B(0,1.69,0,4.03,3.61,.19,edge);for(let i=-6;i<=6;i++)B(i*.295,1.646,-.104,.287,3.29,.037,i%3?wood:trim);L(0,0,-.144,PI,()=>pic(0,1.54,0,1.34,1.86,3));return}
  
+ function galleryLamp(x){L(x,0,0,0,()=>{
+  brass();R([0,-.106,0],[0,-.421,0],lead,.015);for(let y of [-.127,-.35,-.41])R([0,y,0],[0,y-.038,0],gold,.061,.039,12)
+  g.save().surface(null).color('#ffce89').metalness(0).roughness(.31).emissive('#ff9d42',1.8).lathe([[0,-.91],[.081,-.887],[.146,-.771],[.13,-.495],[.085,-.461],[0,-.461]],10);g.restore()
+  g.color(lead).lathe([[0,-.398],[.046,-.398],[.184,-.481],[.177,-.507],[0,-.507]],10)
+  for(let i=0;i<10;i++)L(0,0,0,i*PI/5,()=>g.color(trim).tube([[.155,-.49,0],[.159,-.776,0],[.081,-.9,0],[0,-.919,0]],.009,5))
+  for(let [y,w] of [[-.497,.172],[-.77,.156],[-.889,.094]])g.color(gold).torus([0,y,0],[0,1,0],w,.012,16)
+  g.color(gold).sphere([0,-.93,0],[.04,.071,.04],9)
+ })}
  if(k===11){
   function stairHeader(a,b){oak();B((a+b)/2,0,0,b-a,.23,.181,edge,.01)}
   stairHeader(-11.865,.083);stairHeader(1.83,11.865)
+  for(let s of sides){let x=.956+s*1.643;galleryLamp(x);oak()
+   B(x,-.123,0,1.341,.067,.237,wood,.014);B(x,-.16,0,1.197,.031,.251,trim,.009)
+   for(let j of sides){brass();B(x+j*.485,-.053,0,.071,.268,.254,lead,.006);for(let v of sides)g.color(gold).sphere([x+j*.485,-.063,.131*v],.021,7)}
+  }
   for(let x of [-8.12,-4.06,.077,1.84,4.06,8.12]){brass();B(x,-.02,0,.195,.244,.197,lead);g.color(gold).sphere([x,-.137,0],.042,8)}return
  }
  if(k===7){oak();B(0,0,0,23.73,.23,.181,edge,.01);for(let s of [-2,-1,0,1,2]){brass();B(4.06*s,-.02,0,.262,.244,.197,lead);g.color(gold).sphere([4.06*s,-.137,0],.049,8)}return}

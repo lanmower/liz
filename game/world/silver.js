@@ -132,7 +132,7 @@ fn lunarAir(p:vec3f)->vec3f{
  if(eye.z<39. && (p.z<=39.14 || side>5.5 || eye.y>3.45)){return vec3f(0.);}
  let d=distance(eye,p);
  let flash=bellFlash.w;
- let power=.081*(.085+.005*sin(camera.time*.47)+1.45*flash);
+ let power=.081*(.085+.005*sin(camera.time*.47)+.13*flash);
  var fog=0.;
  if(eye.y>8.21){
   let o=vec3f(0.,10.,39.);

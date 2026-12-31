@@ -1,4 +1,4 @@
-import{canvas,files}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,havingAt as $havingAt,later as $later,module as $module,on,time}from"../../../spawn/core/world.mjs";import{parts}from"../../../spawn/draw/gpu.mjs";import{hasAuthority}from"../../../spawn/net/authority.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./stored.js";$run.rule=3;const $s0=$site("motion/stored.js",79,0),$s1=$site("motion/stored.js",247,1);
+import{canvas,files}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,havingAt as $havingAt,later as $later,module as $module,on,time}from"../../../spawn/core/world.mjs";import{parts}from"../../../spawn/draw/gpu.mjs";import{hasAuthority}from"../../../spawn/net/authority.mjs";import{caught as $caught,held as $held,run as $run,site as $site,woke as $woke}from"../../../spawn/core/run.mjs";import*as $m from"./stored.js";$run.rule=3;const $s0=$site("motion/stored.js",79,0),$s1=$site("motion/stored.js",247,1);
 
 
 
@@ -73,9 +73,9 @@ function legsOf(bones) {
   const own = all.filter((l) => !all.some((m) => m !== l && m.some((b) => l.includes(b)))), lies = sides(own.map(([thigh, , n]) => [bones[thigh].at, bones[n].at])), legs = own.filter((_, i) => Math.abs(lies[i].off) >= MIDDLE);
   return legs.length > 1 && legs.length < 9 && !legs.every((l) => l.some((n) => ARM.test(n))) ? legs : [];
 }
-async function loads(r) {
+async function loads(r) {const $r=$run.rule,$t=$run.thing;try{
   
-  const bytes = await comes(r, ".rig", () => rigless(r.id)); if (!bytes) return rigless(r.id, true);
+  const bytes = $woke($held(),await $caught( comes(r, ".rig", () => rigless(r.id)),$r,$t)); if (!bytes) return rigless(r.id, true);
   const said = JSON.parse(new TextDecoder().decode(bytes)); r.keys = new Map((said.morphs ?? []).map((m, i) => [m.name, [i, m.rest]])); $havingAt($s0, "motion/morphs").forEach(turnsTo); retells();
   if (!said.bones.length) return fails(r, `${r.path} has no bones: nothing poses it and it plays no clip. spawn tripo rig ${r.path} stores it with bones (an animal: --rig_type quadruped)`, "motion-boneless");
   const { high, mid, names, bones, frame, uneven } = laid(said); if (uneven !== undefined) return fails(r, `${r.path}: its bone "${uneven}" rests at another size along each axis: it plays no clip`);
@@ -104,13 +104,13 @@ async function loads(r) {
   
   r.swells = said.clips.some((c) => c.morphs?.length);
   offersAll(r, (r, low, once) => { const id = played(r, low, once); if (r.byName.get(low).morphs.length) (bodies.weighs ??= new Set()).add(id); return id; }, (...clip) => motionOf(...clip, null));
-};$run.rule=3;
+}finally{$run.rule=$r;$run.thing=$t}}
 
 
 const LEAST = 1 / 1024;
-async function keyed(r, name, c) {
+async function keyed(r, name, c) {const $r=$run.rule,$t=$run.thing;try{
   const root = c.moves.indexOf(0), n = r.order.length, m = c.moves.length, from = c.keys * (n * 8 + m * 12), floats = c.keys * (3 * c.grows.length + c.morphs.length);
-  const bytes = await comes(r, `.clip.${c.index}`, undefined, from + floats * 4); if (!bytes) { for (const once of [false, true]) unowes(played(r, name, once)); return faults(new Error(), `${r.path}: the keys of its clip "${c.name}" did not come`); }
+  const bytes = $woke($held(),await $caught( comes(r, `.clip.${c.index}`, undefined, from + floats * 4),$r,$t)); if (!bytes) { for (const once of [false, true]) unowes(played(r, name, once)); return faults(new Error(), `${r.path}: the keys of its clip "${c.name}" did not come`); }
   const sizes = new Float32Array(bytes.slice(from).buffer);
   if (sizes.length < c.keys * c.grows.length * 3) c.grows = [];
   const g = c.grows.length, own = new Uint8Array(from + c.keys * g * 8), P = new Float32Array(own.buffer, c.keys * n * 8, c.keys * m * 3), Z = new Float32Array(own.buffer, from); own.set(bytes.subarray(0, from));
@@ -126,7 +126,7 @@ async function keyed(r, name, c) {
   c.bytes = own; forms(r, name, c, false); forms(r, name, c, true);
   if (c.still && c.at !== null) stills(r, c);
   for (const id of r.tales.keys()) tells(r, id);
-};$run.rule=3;
+}finally{$run.rule=$r;$run.thing=$t}}
 
 
 

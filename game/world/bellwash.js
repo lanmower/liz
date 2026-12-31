@@ -81,7 +81,7 @@ fn nocturne(p:vec3f,n:vec3f,col:vec3f,hue:vec3f,d:f32)->vec3f{
  }
  let pulse=(.97+.075*sin(camera.time*.32)+flash*1.21);
  let glazing=select(1.,.13+.22*flash,side && deck<1.);
- let grid=direct*(.76+.99*cloud)*pulse*glazing;
+ let grid=direct*(.76+.99*cloud)*(pulse-flash*1.21)*glazing;
  // Ambient visibility only. Ignore the plane carrying the sample: the skirting
  // occludes the floor and the floor occludes the skirting, never itself.
  let recess=max(a-2.2,max(40.9-p.z,p.z-51.5));

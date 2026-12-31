@@ -53,10 +53,12 @@ export function mixRoad(last,t,stop=false,load=0){if(stop){for(let [a,n] of trac
   if(t>25.8)a.gain*=.42
  }
  
- if(t>=16.8&&t<28.99){
+ if(t>=16.8&&t<29){
   let hush=Math.max(0,Math.min(1,(t-16.8)/1.36,(26.6-t)/1.25));
-  if(tracks[0]?.[1]===0)tracks[0][0].gain=.25-.184*hush
-  if(tracks[2]?.[1]===0)tracks[2][0].gain=(.15-.15*hush)+.025*Math.min(1,Math.max(0,(t-26)*2.2))
+  
+  const tail=Math.max(0,Math.min(1,(25.35-t)/1.25))
+  if(tracks[0]?.[1]===0)tracks[0][0].gain=.25-.14*tail-(.184-.14*tail)*hush
+  if(tracks[2]?.[1]===0)tracks[2][0].gain=(.15-.085*tail)*(1-hush)+.025*Math.min(1,Math.max(0,(t-26)*2.2))
  }
  if(last<29&&t>=29)for(let [a,n] of tracks)if(n<29&&n!==0)a.stop(.04)
  if(last<29&&t>=29){tracks[0]?.[0].stop(.04);tracks[2]?.[0].stop(.05)}

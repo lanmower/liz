@@ -1,18 +1,23 @@
-import{havingAt as $havingAt,module as $module,on}from"../../spawn/core/world.mjs";import{pointer}from"../../spawn/device/device.mjs";import{gpu}from"../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../spawn/core/run.mjs";import*as $m from"./look.js";$run.rule=3;const $s0=$site("look.js",12,0),$s1=$site("look.js",15,1);import {film} from "./driveFilm.js"
+import{havingAt as $havingAt,module as $module,on}from"../../spawn/core/world.mjs";import{gpu}from"../../spawn/draw/gpu.mjs";import{pointer}from"../../spawn/device/device.mjs";import{run as $run,site as $site}from"../../spawn/core/run.mjs";import*as $m from"./look.js";$run.rule=3;const $s0=$site("look.js",13,0),$s1=$site("look.js",17,1),$s2=$site("look.js",20,2);import {projectedRain} from "./stormProjection.js"
+import {film} from "./driveFilm.js"
 import {glassFilm} from "./glassFilm.js"
 import {spill} from "./invitation.js"
-export const textures={estateFilth:{source:'cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png'},estateLime:{source:'cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png'}}
+export const textures={rainPrint:{source:'cdn/value.bbb3a9645ce598d6bf05dc0ac403a3f0a0ebd9d7468a3eb283e254627f09b733.png'},estateFilth:{source:'cdn/value.02dddd97708e2be8c83250fad1b265261f720d45a757f044066d778d926e08f5.png'},estateLime:{source:'cdn/value.032482795603c4f548c4985d266bea0d407edaa62174b044771f61a2cd3e60e6.png'}}
 import {axis} from "./optics.js"
 import {underlight,buffers as cellarBuffers} from "./underlight.js"
+const lanternHem=new Float32Array(4)
 const handset=new Float32Array(4)
-export const buffers={roadFilm:film,doorGold:spill,...cellarBuffers,bellLens:axis,phonePath:handset}
+export const buffers={lanternHem,roadFilm:film,doorGold:spill,...cellarBuffers,bellLens:axis,phonePath:handset}
 on('frame',()=>{
+ let shade=0
+ for(const t of $havingAt($s0, 'gateVision','at'))if(Math.abs(t.at.z-38.16)<.15&&Math.abs(t.at.x)<.3){shade=1;break}
+ if(lanternHem[0]!==shade){lanternHem[0]=shade;gpu.writeBuffer(lanternHem)}
  const want=pointer.touch||gpu.benchmark>3?1:0
  let night=.91
- for(const t of $havingAt($s0, 'stormTune')){night=t.stormTune.moonlight.value||.91;break}
+ for(const t of $havingAt($s1, 'stormTune')){night=t.stormTune.moonlight.value||.91;break}
  night=Math.fround(night)
  let glow=1,sight=8.3
- for(const t of $havingAt($s1, 'torchTune')){glow=Math.fround(1.09*(t.torchTune.glow.value||1));sight=t.torchTune.sight.value||8.3;break}
+ for(const t of $havingAt($s2, 'torchTune')){glow=Math.fround(1.09*(t.torchTune.glow.value||1));sight=t.torchTune.sight.value||8.3;break}
  sight=Math.fround(sight)
  if(handset[3]!==glow||handset[0]!==want||handset[1]!==sight||handset[2]!==night){handset[3]=glow;handset[0]=want;handset[1]=sight;handset[2]=night;gpu.writeBuffer(handset)}
 })
@@ -21,10 +26,13 @@ export const shader=`${glassFilm}
 fn honeyBeam(core:f32)->vec3f{
  return mix(vec3f(1.64,.665,.172),vec3f(1.62,.94,.32),core)*max(.4,phonePath.w);
 }
+var<uniform> lanternHem:vec4f;
 var<uniform> bellLens:array<vec4f,2>;
 // Filter the hand lamp itself, after its shadow test. Dim the outer reflector,
 // retain a slight amber lip and a feathered warm ivory hot spot.
 fn lamp(l:Lamp)->vec3f{
+ // Outdoors use the moving key; inside its direct term comes through the sashes only.
+ if(bellFlash.w>0. && abs(l.range-54.)<.01 && abs(l.at.x)<12. && abs(l.at.z-47.)<8. && l.at.y<8.32 && distance(l.at+l.to*l.distance,boltWorld.xyz)<.12){return vec3f(0.);}
  if(abs(l.at.x)<12.1 && l.at.z>35.5 && l.at.z<64.4 && l.at.y>0. && abs(l.range-13.)<.01 && bellLens[0].w>.1 && distance(l.at,bellLens[0].xyz)<3.){
   let feather=1.-smoothstep(.91,.998,dot(-l.to,bellLens[1].xyz));
   return l.light*mix(vec3f(.048,.032,.017),vec3f(1.),smoothstep(.45,2.8,l.distance))*(1.-.74*feather);
@@ -54,7 +62,7 @@ fn quickSky(d:vec3f)->vec3f{
  let st=p*154.;let star=smoothstep(.987,1.,bellHash(floor(st)))*(1.-smoothstep(.04,.24,length(fract(st)-.5)));
  let light=.002/(.015+r)+.46*(1.-smoothstep(.0014,.00185,r))+star*.33;
  let zenith=vec3f(.002,.005,.014)+vec3f(.58,.78,1.)*(light*(1.-cloud*.74)+.014*cloud);
- return mix(vec3f(.017,.028,.043),zenith,a)+bellFlash.w*vec3f(.08,.13,.21)*(.42+cloud);
+ return mix(vec3f(.017,.028,.043),zenith,a)+bellFlash.w*vec3f(.08,.13,.21)*(.42+cloud)+boltChannel(d,cloud)+stormMist(d);
 }
 fn sky(d:vec3f)->vec3f{if(gpuBenchmark>3.||phonePath.x>.5){return quickSky(d);}return bellSky(d);} fn wardInterior(d:vec3f)->vec3f{return mix(vec3f(.02,.028,.033),vec3f(.01,.017,.02),smoothstep(0.,.78,d.y));}
 struct Lit {color:vec3f, at:vec3f, normal:vec3f, roughness:f32, metalness:f32, emissive:vec3f}
@@ -62,7 +70,7 @@ fn exposure(l:f32)->f32{return clamp(.092/max(.001,l),.97,1.43);}
 fn eyeSeconds(brighter:bool)->f32{return select(1.32,.39,brighter);}
 fn bloom(c:vec3f)->vec3f{return max(c-vec3f(1.),vec3f(0.))*.071;}
 fn tonemap(c:vec3f)->vec3f{
- let grounds=smoothstep(8.,12.,camera.at.z)*(1.-smoothstep(35.,43.,camera.at.z))*(1.-smoothstep(16.,26.,camera.at.y));let surge=bellFlash.w;let a=max(c,vec3f(0.))*(1.+surge*(.91+grounds*.35)*smoothstep(-1.5,.18,camera.at.y)-grounds*.10);let v=a/(.91+.91*a);let peak=max(a.x,max(a.y,a.z));return mix(v,vec3f(dot(v,vec3f(.2126,.7152,.0722))),.15*smoothstep(.65,5.,peak));}
+ let grounds=smoothstep(8.,12.,camera.at.z)*(1.-smoothstep(35.,43.,camera.at.z))*(1.-smoothstep(16.,26.,camera.at.y));let surge=bellFlash.w;let a=max(c,vec3f(0.))*(1.+surge*(.91+grounds*.35)*smoothstep(-1.5,.18,camera.at.y)-grounds*.10);let v=a/(.91+.982*a);let peak=max(a.x,max(a.y,a.z));return mix(v,vec3f(dot(v,vec3f(.2126,.7152,.0722))),.15*smoothstep(.65,5.,peak));}
 fn wardFinish(s:Lit)->vec3f{
  let p=s.at;let d=distance(p,camera.at);let n=s.normal;let r=max(s.roughness,.16+.19*smoothstep(3.,10.,d));let col=s.color;
  // The ward is gone. No tile seams or ceiling-strip reflections on the forest floor.
@@ -86,36 +94,105 @@ fn farPair(c:vec3f,uv:vec2f)->vec3f{
  }
  return mix(c,sum/w,.83*smoothstep(8.,28.,d));
 }
-// A raking burst through the sash. Project Elizabeth's existing gate matte
-// onto the nearest real surfaces; freeze the light's origin through the decay.
-var<uniform> shadowCast:array<vec4f,2>;
+// A rainlit silhouette behind a single physical opening, not a screen ghost.
+${projectedRain}
 fn emptySash(image:vec3f,uv:vec2f)->vec3f{
- let d=depth(uv);
- if(d>8. || d<.55){return image;}
+ let eye=camera.at;
  let xy=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*(2.*tan(camera.fov*.5));
- let dir=normalize(camera.forward+camera.right*xy.x+camera.up*xy.y);
- let p=camera.at+dir*d-shadowCast[0].xyz;
- let f=shadowCast[1].xy;
- let z=dot(p.xz,f);
- let x=dot(p.xz,vec2f(-f.y,f.x))-.21+.115*(z-3.);
- let h=(p.y+(z-2.32)*.84)/2.76;
- let wide=max(1.42,1.92+.36*(z-2.3));
- let u=x/wide;
- let edge=max(abs(u)*1.24,abs(h-.47)*1.18);
- if(edge>1. || z<=0.){return image;}
- let pane=(1.-smoothstep(.68,1.,edge))*smoothstep(.25,1.22,z);
- let bars=1.-.65*(1.-smoothstep(.008,.039,min(abs(abs(u+.034)-.438),abs(h-.723))));
- let pool=pane*(.23+.77*bars)*(.48+.52*exp(-2.*(u*u+(h-.59)*(h-.59))));
- let st=vec2f(.5+u,1.-h);
- var shade=0.;
- if(all(st>vec2f(-.018))&&all(st<vec2f(1.018))){
-  let a=textureSampleLevel(gateWraith,linearSampler,clamp(st,vec2f(0.),vec2f(1.)),3.75).a;
-  shade=smoothstep(.04,.95,a)*smoothstep(-.012,.012,min(h,1.-h));
- }
+ let ray=normalize(camera.forward+camera.right*xy.x+camera.up*xy.y);
+ let d=depth(uv);
+ let p=eye+ray*d;
  let power=bellFlash.w;
- let blue=vec3f(.085,.16,.276);
- let leak=blue*(.45+2.45*sqrt(max(vec3f(0.),image)));
- return image*(1.-.90*shade*power)+leak*pool*power*(1.-.997*shade);
+ let gap=shadowCast[1].w;
+ var result=image;
+ // A short, cold bounce on the reveals, frames and the immediate surroundings.
+ // Distance to the nearest real pane on each facade; no light below the slab.
+ if(abs(p.x)<13.6 && abs(p.z-47.)<9.6 && p.y>.06 && p.y<8.3){
+  let ax=abs(p.x);let az=abs(p.z-47.);
+  let high=p.y>4.19;
+  let off=abs(p.y-select(2.19,6.29,high));
+  let rise=max(0.,off-1.13);
+  let side=abs(abs(az-4.)-2.);
+  var face=min(abs(ax-6.5),abs(ax-10.));
+  if(high && p.z<47.){face=min(face,abs(ax-1.565));}
+  let wing=vec2f(ax-12.,max(0.,side-.71));
+  let endWall=vec2f(az-8.,max(0.,face-.71));
+  var rr=min(dot(wing,wing),dot(endWall,endWall))+rise*rise;
+  if(gap>.08 && p.z<43. && !high){
+   let jamb=vec3f(max(0.,ax-gap),max(0.,abs(p.y-1.61)-1.46),p.z-39.);
+   rr=min(rr,dot(jamb,jamb)/max(.1,gap));
+  }
+  let spill=(1.-smoothstep(2.,9.,rr))/(1.+2.4*rr);
+  let toBolt=normalize(boltWorld.xyz-p);
+  let incidence=max(0.,select(sign(p.x)*toBolt.x,sign(p.z-47.)*toBolt.z,dot(endWall,endWall)<dot(wing,wing)));
+  result+=power*spill*vec3f(.067,.125,.215)*(.28+.87*incidence)*(.43+2.6*sqrt(max(image,vec3f(0.))));
+  if(ax<11.97 && az<7.97){result+=power*stormPool(p,image,gap,uv,ray);}
+ }
+ let o=shadowCast[0].xyz;let n=shadowCast[1].xy;
+ let door=shadowCast[1].z>.5;
+ let denom=dot(ray.xz,n);
+ if(abs(shadowCast[0].w)<.5 || abs(denom)<.08){return result;}
+ let dist=dot(o.xz-eye.xz,n)/denom;
+ if(dist<.05 || dist>d+.022/abs(denom)){return result;}
+ let hit=eye+ray*dist-o;
+ let tangent=vec2f(-n.y,n.x);let x=dot(hit.xz,tangent);
+ let halfW=select(.72,min(1.15,gap),door);let halfH=select(1.16,1.45,door);
+ if(abs(x)>halfW || abs(hit.y)>halfH){return result;}
+ let bar=min(abs(x),abs(hit.y));
+ let open=smoothstep(0.,.055,min(halfW-abs(x),halfH-abs(hit.y)))*select(smoothstep(.029,.048,bar),1.,door);
+ let h=(hit.y+halfH)/(2.*halfH);
+ // Rain stays at the surface while the shape is held behind it.
+ let paneUV=vec2f(x,hit.y)/halfH;
+ let wet=select(1.,0.,door);
+ let wav=bellNoise(paneUV*vec2f(27.,5.));
+ let filmGrain=bellNoise(paneUV*vec2f(97.,34.));
+ // Old panes break the channel into uneven vertical runnels. Anchor
+ // these in pane metres and retire fine glints at grazing angles.
+ let footprint=dist*2.*tan(.5*camera.fov)*448./(halfH*camera.resolution.y*max(.31,abs(denom)));
+ let detailWet=wet*(1.-smoothstep(3.,8.,footprint))*smoothstep(.22,.68,camera.detail);
+ let rill=bellNoise(paneUV*vec2f(88.,3.7)+wav*.69);
+ let trail=smoothstep(.73,.91,rill)*detailWet;
+ let beadGrid=paneUV*vec2f(54.,36.);
+ let cell=floor(beadGrid);
+ let seed=bellHash(cell);
+ let dr=fract(beadGrid)-.25-.5*vec2f(seed,bellHash(cell.yx+.27));
+ let bead=detailWet*smoothstep(.53,.91,seed)*(1.-smoothstep(.036,.168,length(dr*vec2f(1.,1.18))));
+ let bend=wet*(vec2f(wav,filmGrain)-.5)*vec2f(.013,.005)+dr*bead*.115+vec2f(.009*trail,0.);
+ let key=boltWorld.xyz-eye-ray*dist;
+ let slope=vec2f(dot(key.xz,tangent),key.y)/max(.1,-dot(n,key.xz));
+ let glimpse=glimpseWeight();
+ var shade=0.;
+ if(glimpse>0.){shade=glimpse*lizUmbra(vec2f(x,hit.y)+bend*halfH,halfH,slope,footprint,0.);}
+ let scatter=wet*(.002+.009*filmGrain+.005*wav+.109*bead+.028*trail);
+ // Colour burns towards silver in the channel and cools back down as
+ // the flash fades. Attenuate the sight beyond, not the front rain film.
+ let channel=1./(1.+2.4*dot(ray-normalize(key),ray-normalize(key)));
+ let hot=power*channel;
+ let bright=clamp(.54+.33*h+.28*slope.x*paneUV.x+.18*bellNoise(paneUV*5.)+.07*wav,.46,1.19);
+ let glass=mix(vec3f(.193,.326,.527),vec3f(.65,.8,.96),hot*hot)*bright;
+ let pass=power*open;
+ let rain=vec3f(.55,.76,.96)*scatter*(.44+.56*channel);
+ // Obscure distant branches separately from the intensity of lightning.
+ // A weaker bolt should not turn her into transparent blue smoke.
+ let cover=shade*(1.61-.61*shade)*open*smoothstep(0.,.39,power);
+ let back=result*(1.-pass*.165)*(1.-cover);
+ let bloom=vec3f(.006,.012,.019)*shade*wet*(.32+.51*wav+.4*(1.-h));
+ let veil=glass*(1.-shade)*mix(1.,1.-.24*shade,wet);
+ return back+pass*(veil+rain+bloom);
+}
+// Rain print: subtract the yellow-brown cast of the overcast verge. Keep
+// the filament and torch whites neutral and the reds in their own range.
+fn negativeStock(rgb:vec3f,range:f32,woods:f32)->vec3f{
+ let Y=dot(rgb,vec3f(.2126,.7152,.0722));
+ let flame=smoothstep(.043,.27,rgb.r-rgb.b);
+ let mid=smoothstep(.005,.21,Y);
+ let silver=mix(vec3f(.57,.82,.99),vec3f(.82,.957,1.06),mid);
+ let rain=mix(vec3f(Y),rgb,.63+.21*mid)*silver;
+ let ink=mix(.61,1.07,smoothstep(.003,.145,Y));
+ let stock=rain*ink/(1.+.23*Y)+vec3f(.00024,.00056,.00092);
+ let gold=rgb*vec3f(.97,.893,.81)/(1.+.16*Y);
+ let print=mix(stock,gold,flame);
+ return mix(rgb,print,woods*(1.-.72*bellFlash.w)*(.93-.12*range));
 }
 fn post(c:vec3f,uv:vec2f)->vec3f{
  if(roadFilm[0].x>.5 && roadFilm[0].y<31.45){return cabinImage(c,uv);}
@@ -148,6 +225,9 @@ fn post(c:vec3f,uv:vec2f)->vec3f{
   let rangeD=depth(uv);
   let opacity=smoothstep(stop*.46,stop,rangeD);
   through=(1.-weight*(1.-driveView)*opacity*(1.34-.34*opacity))*(1.-.24*unlit*weight*(1.-driveView));
+  let nearIndoor=weight*(1.-driveView)*(1.-smoothstep(4.2,7.5,rangeD));
+  let closeExposure=1.-.39*nearIndoor;
+  through*=closeExposure;
   if(through<=.0001){return vec3f(0.);}
  }
  var image=farPair(c,uv);
@@ -189,11 +269,8 @@ fn post(c:vec3f,uv:vec2f)->vec3f{
   let fade=smoothstep(6.,26.,metres);
   let cold=vec3f(.808,.961,1.087);
   // Soft shoulder on the woods, preserving lanterns and flash of lightning
-  let woods=(1.-smoothstep(6.,15.,eye.z))*outside;
-  let lumaW=dot(image,vec3f(.2126,.7152,.0722));
-  let amberW=smoothstep(.13,.43,image.r-image.b);
-  let silverW=mix(vec3f(.79,.92,1.05),vec3f(.59,.76,.927),smoothstep(.024,.3,lumaW));
-  image=mix(image,(image*silverW+vec3f(.001,.002,.003))/(1.+.38*lumaW),woods*(1.-.78*amberW)*(1.-.64*bellFlash.w));
+  let woods=(1.-smoothstep(9.,24.,eye.z))*outside*smoothstep(31.5,35.,roadFilm[0].y);
+  image=negativeStock(image,fade,woods);
   let warm=smoothstep(.027,.23,image.r-image.b);
   image*=mix(vec3f(1.),max(.6,phonePath.z)*mix(vec3f(.981,1.,1.012),cold,fade),outside*(1.-.68*warm));
   if(fade>.001){
@@ -206,15 +283,15 @@ fn post(c:vec3f,uv:vec2f)->vec3f{
    var veil=bank;
    if(camera.detail>.48 && phonePath.x<.5){veil=.69*bank+.31*bellNoise(hollow*3.1+vec2f(at.y*1.43,at.y*.63)+camera.time*.022);}
    let layer=low*(.39+.61*smoothstep(.19,.8,veil));
-   let haze=outside*fade*(.112+.57*layer+woods*.14*low)*(1.-.82*warm)*(1.-smoothstep(.16,.42,ray.y));
-   let mist=vec3f(.033,.049,.062)*(.68+.59*veil+bellFlash.w*1.8);
+   let haze=outside*fade*(.112+.57*layer+woods*.29*low)*(1.-.82*warm)*(1.-smoothstep(.16,.42,ray.y));
+   let mist=mix(vec3f(.033,.049,.062),vec3f(.014,.031,.047),woods)*(.68+.59*veil+bellFlash.w*1.8);
    image=mix(image,mist,haze);
   }
   let court=(1.-smoothstep(10.,18.,abs(eye.x)))*smoothstep(6.,13.,eye.z)*(1.-smoothstep(35.,39.2,eye.z));
   image*=mix(vec3f(1.),vec3f(.64,.68,.73),court*outside*(1.-.72*warm));
  }
  let wake=select(1.,smoothstep(33.91,36.42,roadFilm[0].y)*(1.-.78*smoothstep(34.74,35.03,roadFilm[0].y)*(1.-smoothstep(35.15,35.75,roadFilm[0].y))),roadFilm[0].x>.5);
- if(bellFlash.w>0. && shadowCast[0].w>.5 && camera.space==1u){image=emptySash(image,uv);}
+ if(bellFlash.w>0. && camera.space==1u && abs(eye.x)<26. && abs(eye.z-47.)<24.){image=emptySash(image,uv);}
  return wake*signalOver(image,uv)*mix(1.04-.89*dot(q,q),1.,interior)*through;
 }
 // A camera-coaxial reflector contribution on the visible surface. Unlike a hand shadow
@@ -367,7 +444,7 @@ fn blackHall(s:Lit,base:vec3f)->vec3f{
   let strike=bellFlash.w;
   let incidence=max(0.,dot(s.normal,normalize(vec3f(-1.,.462,-.29))));
   let cold=vec3f(.42,.72,1.15);
-  let frost=(s.color+.006)*cold*(.07+.93*incidence)*pattern*(.105+4.6*strike)/(1.+reach*.17);
+  let frost=(s.color+.006)*cold*(.07+.93*incidence)*pattern*(.105+.31*strike)/(1.+reach*.17);
   let reflected=cold*(s.color+.013)*strike*.28*(.58+.42*s.normal.y);
   let quiet=ambient*mix(vec3f(.46,.53,.65),vec3f(.96,.92,.9),max(focus,rim));
   return quiet+frost+reflected;
@@ -451,6 +528,7 @@ fn panelReturn(s:Lit,v:vec3f,d:f32)->vec3f{
  return ((s.color+vec3f(.005))* (cold+oak)+glint)*crevice*reach*(1.-smoothstep(.08,.4,length(s.emissive)));
 }
 fn housePools(s:Lit,v:vec3f,d:f32)->vec3f{
+ if(d>=14.){return vec3f(0.);}
  let p=s.at;let n=s.normal;let side=abs(p.x);let att=1.-smoothstep(8.19,8.8,p.y);
  let storey=select(0.,4.1,p.y>4.2);
  let reach=max(.0,11.87-side);
@@ -464,7 +542,7 @@ fn housePools(s:Lit,v:vec3f,d:f32)->vec3f{
  let fall=smoothstep(5.1,7.6,side)*att*(1.-smoothstep(4.6,6.8,reach));
  // The lower sashes transmit a trace of blue and a muted storm flash.
  // Do not attenuate the pendant, the stove or the player's torch.
- let moonB=vec3f(.30,.55,.9)*mix(.017+.48*bellFlash.w,.106+1.37*bellFlash.w,smoothstep(4.12,4.32,p.y));
+ let moonB=vec3f(.30,.55,.9)*mix(.017+.08*bellFlash.w,.106+.19*bellFlash.w,smoothstep(4.12,4.32,p.y));
  let rim=1.-max(0.,dot(n,v));let grainB=1.-s.roughness;
  let sheenB=grainB*grainB*(.08+.53*rim*rim);
  let cool=moonB*fall*(pane*crossB+.065)*(.21+.79*max(dot(n,lightVec),0.))*(s.color+sheenB*.13);
@@ -545,19 +623,23 @@ fn lit(surfaceIn:Lit)->vec4f{
  }
  let beam=(1.-smoothstep(.17,.52,abs(abs(x)-.68)/max(1.,z)))*(1.-smoothstep(.03,.26,(v.y+.54)/max(1.,z)))*smoothstep(0.,2.,z);
  let strength=select(1.,.23,ft>=29.)*(1.-.985*lostBeams(ft));
- var lamp=vec3f(1.,.79,.51)*strength*beam*5./(1.+.034*d*d)*(.39+.61*abs(dot(surfaceIn.normal,normalize(v))));
  let air=vec3f(.023,.042,.068)*(1.+bellFlash.w)*(1.-.81*lostBeams(ft));
- if(ft>=34.){let delta=surfaceIn.at-vec3f(-.9,.53,9.13);lamp+=vec3f(8.5,.135,.056)*relayGlow()/(1.+dot(delta,delta));}
- if(glint>0.){
-  let r=surfaceIn.at-falseSource(ft);let s=dot(r,r);
-  let pool=glint/(1.+.41*s);
-  lamp+=vec3f(.48,.74,1.)*pool*(2.+7.*abs(dot(surfaceIn.normal,normalize(r))));
- }
  // Rain-polished edges, broken moonlight above a shallow pool of road mist.
  let loc=surfaceIn.at;let n=surfaceIn.normal;let view=-v/max(.01,d);
  let low=1.-smoothstep(.13,2.75,loc.y);
  let scatter=bellNoise(loc.xz*.27+vec2f(.025*ft,0.));
  let moon=normalize(vec3f(.36,.47,-.74));let mask=.2+.8*smoothstep(.27,.71,scatter);
+ let fineMist=low*smoothstep(3.,14.,d)*(.19+.67*scatter);
+ let fogDrive=air*(.52+.32*mask+.73*fineMist)+vec3f(.035,.024,.013)*beam*fineMist*strength;
+ // Past the fog boundary the direct and specular terms have exactly zero weight.
+ let mistWeight=min(1.,smoothstep(6.,34.,d)+.39*fineMist);
+ if(mistWeight>=1.){return vec4f(fogDrive,1.);}
+ var lamp=vec3f(1.,.79,.51)*strength*beam*5./(1.+.034*d*d)*(.39+.61*abs(dot(surfaceIn.normal,normalize(v))));
+ if(glint>0.){
+  let r=surfaceIn.at-falseSource(ft);let s=dot(r,r);
+  let pool=glint/(1.+.41*s);
+  lamp+=vec3f(.48,.74,1.)*pool*(2.+7.*abs(dot(surfaceIn.normal,normalize(r))));
+ }
  let rim=pow(1.-clamp(abs(dot(n,view)),0.,1.),3.);
  let rainWet=1.-smoothstep(.21,.86,surfaceIn.roughness);
  let silver=vec3f(.13,.26,.41)*mask*(.11+.89*max(0.,dot(n,moon)))*(1.-.68*low);
@@ -567,17 +649,25 @@ fn lit(surfaceIn:Lit)->vec4f{
  let edge=vec3f(.94,.72,.43)*spill*(.6*abs(dot(n,view))+.25);
  let cloth=surfaceIn.color+.001;
  let colorDrive=cloth*(air*1.34+silver+lamp+edge)+sheen+surfaceIn.emissive*(.61+.39*beam);
- let fineMist=low*smoothstep(3.,14.,d)*(.19+.67*scatter);
- let fogDrive=air*(.52+.32*mask+.73*fineMist)+vec3f(.035,.024,.013)*beam*fineMist*strength;
- return vec4f(mix(colorDrive,fogDrive,min(1.,smoothstep(6.,34.,d)+.39*fineMist)),1.);}
+ return vec4f(mix(colorDrive,fogDrive,mistWeight),1.);}
+ let shade=litCourtyard(surfaceIn);
  if(roadFilm[0].x>.1){
   let delta=surfaceIn.at-vec3f(-.9,.53,9.13);
   let falloff=1.-smoothstep(1.5,6.,length(delta));
   if(falloff>0.){
    let rear=delta+vec3f(0.,0.,3.52);
    let reveal=smoothstep(35.4,37.,roadFilm[0].y)*(1.-smoothstep(42.,44.,roadFilm[0].y));
-   let red=vec3f(5.6,.131,.056)*mix(relayGlow(),.18+.15*relayGlow(),reveal)*falloff*(1./(1.+dot(delta,delta))+.65/(1.+dot(rear,rear)));
-   let shade=litCourtyard(surfaceIn);
+   // Pairs of actual corner lamps. Keep the eye adjustment and the
+   // brief view of Mara, but don't flood the whole lane when outside.
+   let frontLamp=surfaceIn.at-vec3f(-.981,.912,9.136);
+   let rearLamp=surfaceIn.at-vec3f(-.864,.752,5.113);
+   let frontD=vec3f(abs(frontLamp.x)-.71,frontLamp.y,frontLamp.z);
+   let rearD=vec3f(abs(rearLamp.x)-.705,rearLamp.y,rearLamp.z);
+   let flasherPair=1./(.27+dot(frontD,frontD)*1.85)+.8/(.28+dot(rearD,rearD)*2.13);
+   let direct=vec3f(2.47,.121,.024)*flasherPair*relayGlow();
+   let recovery=vec3f(5.6,.131,.056)*(.18+.15*relayGlow())*(1./(1.+dot(delta,delta))+.65/(1.+dot(rear,rear)));
+   let red=mix(direct,recovery,reveal)*falloff;
+
    let inside=reveal*(1.-smoothstep(1.04,1.44,distance(camera.at,surfaceIn.at)));
    let moonFace=max(0.,dot(surfaceIn.normal,vec3f(.24,-.59,-.77)));
    let tail=max(0.,dot(surfaceIn.normal,vec3f(.57,.18,.8)));
@@ -585,7 +675,7 @@ fn lit(surfaceIn:Lit)->vec4f{
    return vec4f(shade.rgb*(1.-.32*inside)+surfaceIn.color*wreckLight,shade.a);
   }
  }
- return litCourtyard(surfaceIn);
+ return shade;
 }
 fn litCourtyard(surfaceIn:Lit)->vec4f{
  var finishIn=surfaceIn;
@@ -615,6 +705,19 @@ fn litCourtyard(surfaceIn:Lit)->vec4f{
   shaded=vec4f(shaded.rgb*(1.-shadow*(1.-surfaceIn.metalness)),shaded.a);
  }
  let porch=surfaceIn.at;
+ if(porch.z>34. && porch.z<39.65 && abs(porch.x)<4.6 && porch.y<5.){
+  let shelter=smoothstep(34.,37.4,porch.z)*(1.-smoothstep(39.,39.65,porch.z))*(1.-smoothstep(3.,4.6,abs(porch.x)))*(1.-smoothstep(3.7,5.,porch.y));
+  let vigilContact=lanternHem.x*(1.-smoothstep(.16,.32,porch.y))*(1.-smoothstep(.05,1.,length((porch.xz-vec2f(0.,38.17))*vec2f(1.64,2.95))));
+  let shadeWall=(.19+.28*surfaceIn.roughness)*(1.-smoothstep(.01,.3,length(surfaceIn.emissive)));
+  shaded=vec4f(shaded.rgb*(1.-shelter*shadeWall)*(1.-.83*vigilContact),shaded.a);
+ }
+ if(surfaceIn.metalness>.26 && porch.z>37. && porch.z<64. && porch.y>.1){
+  let toEye=camera.at-porch;let dd=length(toEye);let view=toEye/max(.001,dd);
+  let facing=reflect(-view,surfaceIn.normal);
+  let band=abs(facing.y-.34);
+  let brassFlash=(1.-smoothstep(.024,.08+.36*surfaceIn.roughness,band))*max(0.,facing.z)*smoothstep(.86,.98,dot(-view,bellLens[1].xyz))*bellLens[0].w*(1.-smoothstep(2.,5.,dd));
+  shaded=vec4f(shaded.rgb*(1.-.24*surfaceIn.metalness)+vec3f(1.,.73,.32)*brassFlash*surfaceIn.metalness*.62,shaded.a);
+ }
  if(doorGold.x>0. && abs(porch.x)<1.7 && porch.z>32. && porch.z<40. && porch.y<3.4 && porch.y>-.1){
   let run=max(0.,39.-porch.z);
   let cross=abs(porch.x+.103*run);

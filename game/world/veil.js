@@ -1,4 +1,4 @@
-import{gpu,mainCamera}from"../../spawn/draw/gpu.mjs";import{me}from"../../spawn/net/players.mjs";import{destroy,drop as $drop,havingAt as $havingAt,later as $later,module as $module,random as $random,spawnAt as $spawnAt}from"../../spawn/core/world.mjs";import{adds as $adds,run as $run,site as $site}from"../../spawn/core/run.mjs";import*as $m from"./veil.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("veil.js",333,0),$s1=$site("veil.js",337,1),$s2=$site("veil.js",340,2);import {hush as entryHush} from "./threshold.js"
+import{gpu,mainCamera}from"../../spawn/draw/gpu.mjs";import{destroy,drop as $drop,havingAt as $havingAt,later as $later,module as $module,spawnAt as $spawnAt,time}from"../../spawn/core/world.mjs";import{me}from"../../spawn/net/players.mjs";import{canvas}from"../../spawn/device/device.mjs";import{run as $run,site as $site}from"../../spawn/core/run.mjs";import*as $m from"./veil.js";$run.rule=3;const $s0=$site("veil.js",339,0),$s1=$site("veil.js",343,1),$s2=$site("veil.js",346,2),$s3=$site("veil.js",358,3),$s4=$site("veil.js",381,4),$s5=$site("veil.js",387,5);import {hush as entryHush} from "./threshold.js"
 let balance,requesting=false
 function leanStart(){
  if(requesting||balance)return
@@ -326,9 +326,15 @@ function skin(t){
  soles(t,t.lane.footFrames);gpu.writeBuffer(mats)
 }
 import {lead} from "./guide.js"
+import {ledger} from "./requiem.js"
+import {film} from "./driveFilm.js"
+
+function witnessOnly(){return {at:{space:1,x:.78,y:.14,z:37.25},rotation:{y:0},guide:{active:true,speed:0,turn:0,rate:0,phase:0},gait:{active:true,speed:0,turn:0,rate:0,phase:0,reach:1,skew:0,drive:0},state:'waiting',awake:0,route:[]}}
+function absent(t){if(t.image?.at)destroy(t.image);t.image=null;if(t.lane)t.lane=null;if(t.at.y>-50)t.at=[1,0,-80,0];t.witness=null}
+
 import {sound} from "./sound/sound.js"
 export function step(t,dt=$run.dt){const $r=$run.rule,$t=$run.thing;try{
- if(!balance)leanStart()
+
  if(t["camera/inside"]!==undefined)$drop(t, "camera/inside")
  let b;for(const a of $havingAt($s0, 'player','motion/move'))if(a.player===me&&!a.physics?.body)b=a
  if(!b)return
@@ -338,20 +344,51 @@ export function step(t,dt=$run.dt){const $r=$run.rule,$t=$run.thing;try{
    t.checkedGuide=true;if(n?.guide)n.guide.owner=b
  }
  if(!n?.guide){t.veilDriver=$spawnAt($s2, {guide:{owner:b},at:[1,0,.015,-4.14],rotation:[0,Math.PI,0],passable:true});return}
- possession[0]=t.dread||0;gpu.writeBuffer(possession);n.fury=t.fury;lead(n,b,Math.min(dt,.035));let g=n.guide
- if(!g.active){if(t.lane){t.lane=null;t.at.y=n.at.y}return}
- if(n.stepSound){n.stepSound=false;if(!entryHush())sound('cdn/sfx-soft-barefoot-step-on-cold-stone.mp3',n,{gain:.24,rate:.95+.08*Math.sin(g.phase*.5)})}
- if(g.speed<.08)n.restart=true
- if(g.speed>.18&&(n.restart||!n.nextRun||g.phase>n.nextRun)){
- n.variant=((n.variant??0)+1+Math.floor($random()*2))%3;n.nextRun=g.phase+Math.PI*(5+Math.floor($random()*5));n.restart=false
+ const q=ledger(),a=b.at,ritual=q?.seal&&!q.win&&!q.final&&q.enemy.space===1
+ const outsideFilm=film[0]===.25
+ if(!outsideFilm||!ritual){if(t.shade?.at)destroy(t.shade);t.shade=null}
+ if(!outsideFilm){t.seenDoor=false;n.routeEpoch=0;absent(t);return}
+ n.waitForDoll=false;n.trailing=0;n.fury=t.fury;lead(n,b,Math.min(dt,.035))
+ 
+ if(n.stepSound){n.stepSound=false;if(!entryHush()&&n.guide.active)sound('cdn/sfx-soft-barefoot-step-on-cold-stone.mp3',n,{gain:.24,rate:.95+.08*Math.sin(n.guide.phase*.5)})}
+ if(ritual){
+  absent(t);t.seenDoor=true
+  
+  const e=q.enemy
+  if(!t.shade?.at)t.shade=$spawnAt($s3, {gateVision:true,at:[1,e.x,e.y+.83,e.z],size:[1.04,1.64,1],rotation:[0,0,0],passable:true})
+  t.shade.at=[1,e.x,e.y+.83,e.z];t.shade.rotation.y=Math.atan2(e.x-a.x,e.z-a.z);return
  }
- let gait=n.gait??={reach:0,skew:0,drive:0,phase:0}
- for(let [i,key] of ['reach','skew','drive'].entries())gait[key]+=((i===(n.variant??0)?1:0)-gait[key])*(1-Math.exp(-dt*5))
- gait.active=g.active;gait.speed=g.speed;gait.turn=g.turn;gait.rate=g.rate*(1-.13*gait.reach+.17*gait.skew);$z(gait.phase+=$adds(dt*gait.rate))
- if(!balance)return
- const q=balance(t,n,dt);if(!q)return
- t.mood=n.state||'dormant'
- skin(t);notice(t,dt);$run.rule=$r;
+ if(me.god||t.seenDoor||a.space!==1||a.z<19||a.z>34.8||Math.abs(a.x)>5||a.y>3){if(t.witness)t.seenDoor=true;absent(t);return}
+ if(!balance)leanStart()
+ if(!balance||(!t.witness&&(a.z<24.5||entryHush()&&a.z<26)))return
+ 
+ 
+ const c=mainCamera
+ if(!c?.at||c.at.space!==1||!c.camera)return
+ const w=t.witness||witnessOnly(),dx=w.at.x-c.at.x,dz=w.at.z-c.at.z,dy=w.at.y+.82-c.at.y
+ const yaw=c.rotation.y,pitch=c.rotation.x,flat=-dx*Math.sin(yaw)-dz*Math.cos(yaw)
+ const depth=flat*Math.cos(pitch)+dy*Math.sin(pitch)
+ const side=Math.abs(dx*Math.cos(yaw)-dz*Math.sin(yaw)),up=Math.abs(dy*Math.cos(pitch)-flat*Math.sin(pitch))
+ const halfH=Math.max(0,depth)*Math.tan(c.camera*.5),halfW=halfH*canvas.width/canvas.height
+ const inside=depth>0&&side<halfW&&up<halfH
+ const outside=depth<=0||side>halfW+.75||up>halfH+1.05
+ if(Math.hypot(w.at.x-a.x,w.at.z-a.z)<3.35||t.witness&&(outside||a.z<24.5||w.age+dt>9)){
+   t.seenDoor=true;absent(t);return
+ }
+ if(!t.witness){
+   if(!inside)return
+   
+   for(const flash of $havingAt($s4, 'gateVision','at'))if(flash.ends>time.now&&Math.abs(flash.at.z-38.16)<.15&&Math.abs(flash.at.x)<.3)return
+ }
+ t.witness=w;w.age=(w.age||0)+dt
+ if(!balance(t,w,dt))return
+ t.mood='waiting';skin(t);notice(t,dt)
+ 
+ if(!t.image?.at)t.image=$spawnAt($s5, {gateVision:true,at:[1,t.at.x,t.at.y+.82,t.at.z],rotation:[0,0,0],passable:true,size:[1.08,1.65,1]})
+ const R=t.lane.frames
+ t.image.at=[1,t.at.x+.45*R[7],t.at.y+.82,t.at.z-.45*R[1]]
+ t.image.rotation=[t.pitch,t.rotation.y,-Math.atan2(R[7],R[4])]
+ t.at.y=-80;$run.rule=$r;
 }finally{$run.rule=$r;$run.thing=$t}}
 
 ;$run.rule=2;$module("veil.js",$m,{"step":"each","game":true});

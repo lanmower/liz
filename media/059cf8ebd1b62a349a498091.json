@@ -1,0 +1,18 @@
+{
+  "name": "godmode",
+  "displayName": "Godmode",
+  "description": "Pull a tower apart, raise just the roof and see it back in place in Folio, the God mode editor for Spawn 7. Send /godmode after installing. Setup requires four separate mods.\n\nTRY THE COVER • In a 3D draft select a Tower → Assembly → Explode. Step to Roof (2 of 8). Under Scale, raise Height to 105%. Switch to Together, then Undo to compare. Explode is a temporary view. Part edits change the visible mesh, not the collider. The next shots show the actual inspector and assembled tower.\n\nSETUP • Start fresh or use a compatible existing game. /godmode checks for conflicts before setup and stops if it finds one. Setup installs or checks GM7, Builder, HotMesh and Beautify by @lanmower. None comes bundled. The cube opens Folio instead of standard flight in this project. Exit to play. Updating the catalog package won’t rewrite an installed studio. Use /godmode update to compare first.\n\nNEW • Both /godmode and /studio-brief include the complete GM7 1.19.0 instruction as their reference. /studio-brief is read-only: ask what a connected agent can use without running it.\n\nSCENE • Work in a separate draft, not on your game’s existing scenery. Shape parts, paint materials and connect rules. Test, then return to Edit. Opt into a shared room draft with Together. On desktop use WASD, Shift for speed and / to find a tool or object. On phones open Tree.\n\nFILES • This tab edits the actual project. Open JavaScript or Markdown → Edit → Review. Compare red and green before Save file changes the shared build immediately, not the published game. One file at a time. Session drafts survive switching files. Binary bytes are read-only. Clone-managed root guides are excluded. New text assets may need a reference refresh.\n\nASSETS • Preview a live design, find scene copies or compare metadata. Select two designs → Builder remix → write one brief → review before sending. Remix makes separate drafts. AI jobs use Savi. Beautify adjusts light, sky, film and surfaces. Its Audit and Verify requests are read-only.\n\n2D & PAGE • Switch workspaces at the top left. In 2D canvas → 2D game → Maze demo, Make maze replaces the canvas after confirmation. Hold to steer, collect gold and reach green. Play is local with axis-aligned collisions. In Page, stack art and text and compare phone and wide previews.",
+  "tags": [
+    "editor",
+    "building",
+    "tools"
+  ],
+  "visibility": "public",
+  "version": "1.35.0",
+  "pictures": [
+    "cdn/value.b715bd1e317a5d2ace9b63608aea94e36380df01525ba2934e432d25e329646e.jpeg",
+    "cdn/value.ac23c2718f18b7b46519383156432227093c79ee4dede30f3e9fbf6c3a47e23d.jpeg",
+    "cdn/value.4e44ee855451f837b0c1c7f852859fdd9ce1a36a7486c77c019c35c787a7af26.jpeg",
+    "cdn/value.cb72a00be96009cd2e3491e1e204d25e063a57643e970ce3e18b11d9982e436b.jpeg"
+  ]
+}

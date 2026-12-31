@@ -1,5 +1,5 @@
-import{gpu}from"../../spawn/draw/gpu.mjs";import{run as $run}from"../../spawn/core/run.mjs";import{module as $module}from"../../spawn/core/world.mjs";import*as $m from"./downpour.js";$run.rule=3;export const schema='bool',vertexCount=6,bounds=[4200,60,760],pointerEvents='none'
-export const instances=d=>Math.floor(2450+(gpu.benchmark>3?900:16150)*d*d*d)
+import{pointer}from"../../spawn/device/device.mjs";import{gpu}from"../../spawn/draw/gpu.mjs";import{run as $run}from"../../spawn/core/run.mjs";import{module as $module}from"../../spawn/core/world.mjs";import*as $m from"./downpour.js";$run.rule=3;export const schema='bool',vertexCount=6,bounds=[4200,60,760],pointerEvents='none'
+export const instances=d=>Math.floor((pointer.touch||gpu.benchmark>3?850+2500*d*d:2450+16150*d*d*d))
 export const pipeline={blend:true,depthWriteEnabled:false}
 export const shader=`
 struct VertexOutput {at:vec3f,uv:vec2f,strength:f32}

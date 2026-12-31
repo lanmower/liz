@@ -11,28 +11,75 @@ export const schema='bool'
 export function mesh(m){build(m,g=>{
  const {B,L,R,S,frame,pic,line,r}=kitOf(g)
  const deep='#32241c',honey='#6b4630',cap='#a87c44'
+ 
+ 
  function rail(X,Y,Z,common=false){
-   const ramp=!!Y,n=ramp?46:X?20:50
-   for(let i=0;i<=n;i++){
-     if(common&&(i===0||i===n))continue
-     const u=i/n
-     L(u*X,u*Y,u*Z,0,()=>{
-       S('bw',3,.35)
-       if(i===0||i===n||(!ramp&&i%16===0&&i<n-4)||(ramp&&i===23)){
-         B(0,.47,0,.151,1.07,.151,deep,.009)
-         B(0,.047,0,.21,.25,.21,wood,.008)
-         for(let [h,w,d,c] of [[.16,.218,.035,honey],[.195,.19,.035,wood],[.81,.19,.029,wood],[.858,.174,.07,deep],[1.012,.214,.044,honey],[1.05,.232,.037,wood],[1.079,.195,.023,deep]])B(0,h,0,w,d,w,c,.006)
-         for(let j=0;j<4;j++)L(0,0,0,j*1.570796,()=>{B(0,.498,.076,.101,.5,.009,edge,.003);B(0,.498,.082,.074,.475,.008,honey,.003)})
-         S('bi',.52,.28,.6);g.color(cap).lathe([[.067,1.085],[.068,1.099],[.052,1.116],[.046,1.137],[.069,1.15],[.066,1.164]],16)
-         S('bw',1.72,.33);g.color(wood).lathe([[.06,1.155],[.075,1.179],[.076,1.204],[.066,1.225],[.048,1.248],[.017,1.276],[0,1.293]],18)
-       }else{
-         B(0,.131,0,.076,.25,.076,deep);B(0,.849,0,.077,.168,.077,deep)
-         g.color(wood).lathe([[.038,.245],[.048,.261],[.048,.277],[.034,.286],[.025,.316],[.024,.484],[.033,.521],[.045,.533],[.043,.55],[.032,.557],[.04,.6],[.052,.63],[.052,.657],[.042,.682],[.023,.718],[.03,.745],[.044,.754],[.044,.773]],10)
-       }
-     })
+  const reach=Math.hypot(X,Z),rake=Y/reach,ramp=!!Y,n=ramp?46:X?20:50
+  
+  const lift=ramp?1.047*Math.hypot(1,rake)-1.036:0
+  const gripSection=[[.061,.883],[.069,.894],[.069,.914],[.053,.923],[.048,.938],[.051,.954],[.067,.967],[.076,.982],[.075,1.002],[.065,1.02],[.041,1.032],[0,1.036]]
+  const socketFoot=[[.035,.23],[.046,.246],[.046,.264],[.031,.279],[.032,.297],[.046,.319],[.05,.354],[.049,.386],[.039,.423],[.026,.454],[.021,.5],[.019,.604],[.023,.657],[.032,.696],[.043,.704],[.043,.722],[.031,.733],[.034,.75]]
+  L(0,0,0,X?0:Math.PI/2,()=>{
+   function sweep(a,b,half,base){
+    const profile=half.concat(half.slice(0,half[half.length-1][0]===0?-1:half.length).reverse().map(([w,h])=>[-w,h]))
+    const grainRun=Math.hypot(1,rake)/1.69
+    const point=(d,[w,h])=>[d,h+rake*d+(base?0:lift),w,.31+w*1.62+(h-1)*.32,d*grainRun]
+    g.save().flat()
+    for(let j=0;j<profile.length;j++){
+     let u=profile[j],v=profile[(j+1)%profile.length],h=(u[1]+v[1])*.5
+     let touch=h>.962
+     S(null,1,touch?.32:.58);g.texture('rubbedPanel').color(base?h>.12?'#d5b497':'#9b856f':touch?h>1.02?'#fff5d5':'#e3c6a0':h>.916?'#987659':'#d6ab83')
+     g.quad(point(a,u),point(a,v),point(b,v),point(b,u))
+    }
+    g.restore()
    }
-   const length=Math.hypot(X,Y,Z)
-   L(X*.5,Y*.5,Z*.5,X?0:Math.PI*.5,()=>{S('bo',1.14,.36);for(let [y,w,h,c] of [[.061,.14,.103,deep],[.125,.16,.023,wood],[.914,.127,.05,deep],[.939,.154,.018,honey],[.973,.142,.057,wood]])B(0,y,0,length,h,w,c,.008);R([-length/2,.988,0],[length/2,.988,0],honey,.059,.059,16)},Math.atan2(Y,Math.hypot(X,Z)))
+   let prev=0
+   for(let i=0;i<=n;i++){
+    let x=reach*i/n,post=i===0||i===n||(!ramp&&!X&&(i===16||i===33))||(ramp&&i===23)
+    if(post&&i){
+     sweep(prev+.082,x-.082,gripSection,false)
+     sweep(prev+.076,x-.076,[[.073,.012],[.078,.028],[.078,.093],[.082,.1],[.083,.119],[.058,.14]],true)
+     prev=x
+    }
+    if(common&&(i===0||i===n))continue
+    L(x,x*rake,0,0,()=>{
+     S('bo',1.47,.43)
+     if(post){
+      const hopCap=ramp&&i===23
+      B(0,.476+lift*.5,0,.172,1.067+lift,.172,wood,.008)
+      for(let [h,w,d,c] of [[.05,.218,.202,deep],[.17,.236,.043,wood],[.205,.209,.036,honey],[.795,.19,.035,deep],[.828,.212,.035,wood],[.951,.204,.212,wood],[1.061,.226,.027,honey],[1.097,.246,.049,deep],[1.13,.203,.025,wood]])if(!hopCap||h<1)B(0,h+(h>.8?lift:0),0,w,d,w,c,.006)
+      for(let j=0;j<4;j++)L(0,0,0,j*Math.PI/2,()=>{
+       B(0,.502+lift/2,.086,.116,.516+lift,.008,deep,.003)
+       B(0,.502+lift/2,.09,.081,.476+lift,.014,'#75452a',.006)
+       for(let s of [-1,1])R([s*.051,.248,.091],[s*.051,.757+lift,.091],honey,.007,.007,5)
+       L(0,.95+lift,.103,0,()=>B(0,0,0,.102,.102,.018,deep,.005),.7854)
+       S('bi',.46,.31,.6);R([0,.95+lift,.11],[0,.95+lift,.123],cap,.024,.014,8);S('bo',1.35,.4)
+      })
+      if(hopCap){
+       
+       
+       S('bi',.51,.34,.58)
+       let rim=[]
+       for(let a of [-.108,.108])for(let b of [-.111,.111])rim.push([a,1.05+lift,b],[a,1.111+lift+rake*a,b])
+       g.color(cap).hull(rim)
+       return
+      }
+      if(ramp){
+       
+       S('bi',.51,.34,.58);B(0,1.148+lift,0,.169,.019,.169,cap,.006)
+       return
+      }
+      S('bi',.54,.32,.61);g.color(cap).lathe([[.073,1.139],[.074,1.154],[.047,1.17],[.042,1.193],[.065,1.201]],14)
+      S('bo',1.34,.3);g.color('#774b30').lathe([[.056,1.192],[.081,1.21],[.087,1.245],[.077,1.276],[.049,1.302],[.022,1.32],[0,1.347]],12)
+     }else{
+      
+      let stain=['#704932','#80563b','#65422c','#765039','#68452e'][(i*7+Math.round(x*7))%5]
+      B(0,.174,0,.078,.138,.078,stain,.004);B(0,.825+lift*.5,0,.078,.181+lift,.078,stain,.004)
+      g.color(stain).lathe(socketFoot,9)
+     }
+    })
+   }
+  })
  }
  for(let s of [-1,1]){L(1.81*s,.204,-5.64,0,()=>rail(0,4.016,-6.86));L(2.18*s,4.23,-1.92,0,()=>rail(0,0,-10.6));L(2.15*s,4.22,-7,0,()=>{S();for(let y of [-.11,-.22])B(0,y,0,.23,.088,11.07,y>-.2?trim:edge,.01);for(let z of [-3.11,1.22,4.75]){R([0,-4.1,z],[0,-.19,z],wood,.135,.117,10);for(let y of [-3.93,-3.33,-.6,-.31])B(0,y,z,.39,.18,.39,trim,.013)}})}
  L(-2.18,4.23,-1.92,0,()=>rail(4.36,0,0,true))

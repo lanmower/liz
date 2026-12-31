@@ -1,7 +1,7 @@
-import{run as $run}from"../../spawn/core/run.mjs";import{module as $module}from"../../spawn/core/world.mjs";import*as $m from"./gloaming.js";$run.rule=3;
+import{pointer}from"../../spawn/device/device.mjs";import{gpu}from"../../spawn/draw/gpu.mjs";import{run as $run}from"../../spawn/core/run.mjs";import{module as $module}from"../../spawn/core/world.mjs";import*as $m from"./gloaming.js";$run.rule=3;
 
 export const schema='bool',bounds=[98,12,90],vertexCount=6,pointerEvents='none'
-export const instances=d=>d<=.25?0:2+Math.round(66*d*d)
+export const instances=d=>d<=.25?0:pointer.touch||gpu.benchmark>3?4:2+Math.round(66*d*d)
 export const pipeline={blend:true,depthWriteEnabled:false}
 export const shader=`
 struct VertexOutput {at:vec3f, coords:vec2f, strength:f32, light:f32}

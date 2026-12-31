@@ -15,7 +15,8 @@ fn stormLight()->f32{
  return bellFlash.w;
 }
 fn stormMist(d:vec3f)->vec3f{
- let delta=d-normalize(vec3f(-.49,.35,-1.));
+ if(bellFlash.w<=0.){return vec3f(0.);}
+ let delta=d-normalize(boltWorld.xyz-camera.at);
  return vec3f(.048,.073,.112)*stormLight()*(.23+exp(-dot(delta,delta)*3.));
 }
 fn distantAir(at:vec3f)->vec3f{
@@ -65,23 +66,36 @@ fn bellSky(d:vec3f)->vec3f{
  let veil=1.-smoothstep(-.025,.27,d.y);
  col=col*(.129+.235*exp(-m*m*102.)+.089*exp(-m*m*13.))+stars*.25;
  col=mix(col,vec3f(.017,.028,.043),veil*.93);
+ return col+stormMist(d)+boltChannel(d,c);
+}
+// The trunk kinks through the same world point used to light the glass.
+fn boltChannel(d:vec3f,c:f32)->vec3f{
  let pulse=stormLight();
- if(pulse>.001){
-  // Signed angular channel, independent of the moon. Branches separate at their roots.
-  let v=d.y/max(.14,-d.z);let u=d.x/max(.14,-d.z);
-  let bend=(bellNoise(vec2f(v*12.,.21))-.5)*.089+(bellNoise(vec2f(v*66.,.16))-.5)*.031+(bellNoise(vec2f(v*269.,.3))-.5)*.012;
-  let x=u+.57-.16*v+bend;
-  let width=max(.0013,1.38/camera.resolution.y);
-  var line=exp(-abs(x)/width)*2.6+.19*exp(-abs(x)*51.);
-  for(var i=0;i<5;i++){
-   let j=f32(i);let h=.29+j*.145-v;let r=select(-1.,1.,i%2==0);
-   let fork=x+h*r*(.34+.11*j)+smoothstep(0.,.05,h)*.054*(bellNoise(vec2f(h*42.,j*9.))-.5);
-   line+=exp(-abs(fork)/(width*.72))*smoothstep(-.004,.006,h)*(1.-smoothstep(.06,.22+.04*j,h));
+ if(pulse<.001){return vec3f(0.);}
+ let source=boltWorld.xyz-camera.at;
+ let reach=max(.1,length(source.xz));let axis=source.xz/reach;
+ let face=dot(d.xz,axis);
+ if(face<.035){return vec3f(0.);}
+ let h=d.y/face*reach-source.y;
+ let u=dot(d.xz,vec2f(-axis.y,axis.x))/face;
+ let key=boltWorld.w;
+ let drift=(fract(key)-.5)*.51;
+ let warp=(bellNoise(vec2f(h*.49,key))-.5)*2.54+(bellNoise(vec2f(h*2.6,key))-.5)*.88+(bellNoise(vec2f(h*9.8,key))-.5)*.34;
+ let x=u+(drift*h+warp*smoothstep(0.,1.4,abs(h)))/reach;
+ let width=max(.00135,1.36/camera.resolution.y);
+ var line=exp(-abs(x)/width)*3.7+.29*exp(-abs(x)*51.);
+ let forks=select(2,5,camera.detail>.63 && phonePath.x<.5);
+ if(abs(x)<.42){
+  for(var i=0;i<forks;i++){
+   let j=f32(i);let branch=(j*5.8-8.-h)/reach;let r=select(-1.,1.,i%2==0);
+   let fork=x+branch*r*(.34+.11*j)+smoothstep(0.,.05,branch)*.064*(bellNoise(vec2f(branch*42.,j*9.+key))-.5);
+   line+=exp(-abs(fork)/(width*.72))*smoothstep(-.004,.006,branch)*(1.-smoothstep(.06,.22+.04*j,branch));
   }
-  let corona=exp(-length(vec2f(u+.43,v-.72))*3.3)*(.16+.57*c);
-  col+=vec3f(.56,.74,1.)*pulse*smoothstep(.15,.48,-d.z)*(corona+line*smoothstep(-.06,.13,v)*(1.-smoothstep(.82,1.22,v))*(1.-.72*low));
  }
- return col+stormMist(d);
+ let corona=exp(-length(vec2f(u,h/reach))*3.3)*(.26+.57*c);
+ let visible=smoothstep(-.8,1.6,h+boltWorld.y)*(1.-smoothstep(20.,38.,h));
+ return vec3f(.56,.74,1.)*pulse*smoothstep(.035,.22,face)*(corona+line*visible*(1.-.46*c));
+
 }
 ${nightWash}
 fn bellFinish(at:vec3f,n:vec3f,col:vec3f,hue:vec3f)->vec3f{

@@ -20,7 +20,7 @@ export function contact(light,p,q,on,fallen){const $r=$run.rule,$t=$run.thing;tr
   return [fade,kick]
  }
  if(!active||p.torchSpent||now<p.nextContact||q.until>now||q.provoked>now)return null
- for(const liz of $havingAt($s0, 'veil','at')){$run.thing=liz;
+ for(const body of $havingAt($s0, 'veil','at')){$run.thing=body;const liz=body.shade?.at?body.shade:body;
   const a=liz.at,b=p.at,d=Math.hypot(a.x-b.x,a.z-b.z,a.y+.88-b.y)
   if(a.space!==b.space||d>5.4){p.closeContact=false;continue}
   if(p.closeContact||d>2.65||Math.abs(a.y+.88-b.y)>1.45)continue

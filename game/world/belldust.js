@@ -1,8 +1,8 @@
-import{gpu}from"../../spawn/draw/gpu.mjs";import{run as $run}from"../../spawn/core/run.mjs";import{module as $module}from"../../spawn/core/world.mjs";import*as $m from"./belldust.js";$run.rule=3;import {shader as lighting} from "./look.js"
+import{pointer}from"../../spawn/device/device.mjs";import{gpu}from"../../spawn/draw/gpu.mjs";import{run as $run}from"../../spawn/core/run.mjs";import{module as $module}from"../../spawn/core/world.mjs";import*as $m from"./belldust.js";$run.rule=3;import {shader as lighting} from "./look.js"
 export const schema='bool', vertexCount=6, bounds=[51,18,32], pointerEvents='none'
 export const pipeline={blend:true,depthWriteEnabled:false}
 
-export const instances=d=>d<=.25?0:Math.floor((gpu.benchmark>3?480:9200)*d*d)
+export const instances=d=>d<=.25?0:Math.floor((pointer.touch||gpu.benchmark>3?480:9200)*d*d)
 export const shader=`
 struct VertexOutput {at:vec3f,uv:vec2f,glint:vec2f}
 fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{

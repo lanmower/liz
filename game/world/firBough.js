@@ -1,25 +1,35 @@
 import{run as $run}from"../../spawn/core/run.mjs";import{module as $module}from"../../spawn/core/world.mjs";import*as $m from"./firBough.js";$run.rule=3;
 function needle(seed,old){
  const c=new OffscreenCanvas(512,512),g=c.getContext('2d'),r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- const copper=['#9b5130','#bc703e','#d38f53','#f4b86d'],green=['#648769','#82ac89','#9dc493','#b7dba1','#dfedab']
- g.lineCap='round'
- function shoot(x,y,a,l,n,age){
-  const bow=(r()-.5)*.19,bend=t=>l*t*t*bow
-  g.save();g.translate(x,y);g.rotate(a)
-  g.lineWidth=n===2?9:n?5:3;g.strokeStyle='#a17a53';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(0,-l*.5,bend(1),-l);g.stroke()
-  if(n)for(let j=0;j<(n===2?19:6);j++){
-   const u=.064+(j+r()*.6)/(n===2?20:7.3),side=j%2?1:-1
-   shoot(bend(u),-u*l,side*(.74+.61*r()-.32*u)+2*bow*u,(n===2?206:68)*(.72+.34*r())*(1-.51*u),n-1,age+.28-.55*u+.36*(r()-.5))
-  }
-  const dry=age>r()*.74+.21
-  for(let i=0;i<l;i+=1.9){
-   const t=i/l,s=i%3.8<1.9?1:-1,dead=dry&&t<.45+age*.48||t<.2&&r()<age
-   const palette=dead?copper:green,b= Math.min(palette.length-1,Math.floor(2.95*r()+1.47*t)),w=(7+r()*12)*(1-.54*t*t)
-   g.strokeStyle=palette[b];g.lineWidth=2+r()*1.45;g.beginPath();g.moveTo(bend(t),-i);g.lineTo(bend(t)+s*w,-i-5-r()*14-t*6);g.stroke()
-  }
-  g.restore()
+ function lance(x,y,a,l,w,base,lit){
+  const dx=Math.sin(a),dy=-Math.cos(a),X=x+l*dx,Y=y+l*dy
+  g.fillStyle=base;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l*.3*dx-w*dy,y+l*.3*dy+w*dx,X,Y);g.quadraticCurveTo(x+l*.56*dx+w*dy,y+l*.56*dy-w*dx,x,y);g.fill()
+  g.strokeStyle=lit;g.lineWidth=.76;g.beginPath();g.moveTo(x+dx*l*.35,y+dy*l*.35);g.lineTo(X,Y);g.stroke()
  }
- shoot(256,514,r()*.08-.04,476,2,old?.56:.09);return c
+ function shoot(x,y,a,l,n,age){
+  const bow=(r()-.5)*.135,bend=t=>l*t*t*bow,w=[1.45,2.7,5][n]
+  g.save();g.translate(x,y);g.rotate(a)
+  for(let j=0;j<12;j++){
+   let u=j/12,v=(j+1)/12
+   for(let k=0;k<2;k++){g.lineWidth=w*(2-k*1.47)*(1-.66*u);g.strokeStyle=k?'#d49c65':'#71432e';g.beginPath();g.moveTo(bend(u)-k*w*.4,-l*u);g.lineTo(bend(v)-k*w*.4,-l*v);g.stroke()}
+  }
+  let count=n===2?13:n?Math.floor(l/40):0
+  for(let j=0;j<count;j++){
+   const t=.092+(j+.45*r())*.83/count,side=j%2?1:-1
+   shoot(bend(t),-t*l,side*(.81+.49*r()-.39*t)+2*bow*t,(n===2?211:51)*(.71+.32*r())*(1-.5*t),n-1,age+.15-.3*t+.21*r())
+  }
+  const dry=age>.62+r()*.34
+  for(let i=l*(n===2?.62:.14);i<l;i+=2.5+r()*1.7){
+   const t=i/l
+   for(let sign of [-1,1]){
+    if(r()<(n===2?.49:.09))continue
+    const faded=dry&&t<.76,shine=r()+t*.47
+    lance(bend(t),-i,2*bow*t+sign*(.6+r()*.87-.42*t),(.86+r()*.7)*(n===2?11:18)*(1-.4*t*t),1.7+r()*1.85,faded?'#ad703c':shine>.99?'#a5c5af':shine>.55?'#73988c':'#43645d',faded?'#ffbe73':shine>.89?'#e2efe0':'#a7c9be')
+   }
+  }
+  lance(bend(1),-l,2*bow,8,4,'#ab6334','#fcc38c');g.restore()
+ }
+ shoot(256,512,0,480,2,old?.58:.06);return c
 }
 export const firTips={source:[needle(38,true),needle(516,false)]}
 export function firBough(g,r,height,spread,near,wild=false){
@@ -51,12 +61,16 @@ export function firBough(g,r,height,spread,near,wild=false){
       function moveDown(d){return offset(fork,D,d*.55,-d)}
      }
     }
-    function v(f,s){const q=offset(o,D,S*f,sag*f-(f===.5?S*(lead?.085:.19):0));return [...offset(q,D+1.57,s*S*.49,s*tilt*(1.35-.83*f)-(wild?.24:.08)*S*Math.abs(s)),.5+s*.5,1-f]}
+    const camber=lead?.075:.13+.047*sin(k*73+a),twist=.13*cos(k*83+a)*S
+    function v(f,s){
+     const q=offset(o,D,S*f,sag*f-4*f*(1-f)*S*camber)
+     return [...offset(q,D+1.57,s*S*.395,s*(tilt*(1.13-.79*f)+twist*f)-(wild?.19:.085)*S*Math.abs(s)),.5+s*.5,1-f]
+    }
     const worn=r()<(.94-u)*(.52-.28*t),value=r(),hue=r()
-    g.save().surface(null).texture('firTips',worn?0:1).roughness(.82)
+    g.save().surface(null).texture('firTips',worn?0:1).roughness(.54+.13*hue)
     if(worn)g.color(.484+.088*value+.052*t,.048,88+41*hue)
-    else g.color(.405+.094*u+.061*t+.117*value,.043,145+24*hue)
-    if(wild){
+    else g.color(.405+.094*u+.061*t+.117*value,.024,137+32*hue)
+    if(wild||j<3){
      for(let f of [0,.5])for(let s of [-1,0])g.quad(v(f,s),v(f,s+1),v(f+.5,s+1),v(f+.5,s))
     }else for(let f of [0,.5])g.quad(v(f,-1),v(f,1),v(f+.5,1),v(f+.5,-1));g.restore()
    }

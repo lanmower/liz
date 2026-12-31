@@ -1,4 +1,5 @@
-import{havingAt as $havingAt,module as $module,spawnAt as $spawnAt}from"../../spawn/core/world.mjs";import{run as $run,site as $site}from"../../spawn/core/run.mjs";import*as $m from"./bramble.js";$run.rule=3;const $s0=$site("bramble.js",10,0),$s1=$site("bramble.js",11,1),$s2=$site("bramble.js",21,2);import {stored} from "./motion/stored.js"
+import{havingAt as $havingAt,module as $module,spawnAt as $spawnAt}from"../../spawn/core/world.mjs";import{run as $run,site as $site}from"../../spawn/core/run.mjs";import*as $m from"./bramble.js";$run.rule=3;const $s0=$site("bramble.js",11,0),$s1=$site("bramble.js",12,1),$s2=$site("bramble.js",53,2);import {fixedObstacles} from "./outerGrid.js"
+import {stored} from "./motion/stored.js"
 import {play,stop,pose} from "./motion/motion.js"
 import {ratSound} from "./ratrustle.js"
 export const model='cdn/model-bramble-rat-brown-p9lc4s7b.glb'
@@ -18,7 +19,7 @@ function travel(t,d){
  const a=t.at,b=t.collider,k=t.scaleRat,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y)
  const x=a.x-c*d,z=a.z+s*d, bx=x-.056*k*c,bz=z+.056*k*s
  const w=k*(.236*Math.abs(c)+.098*Math.abs(s)),l=k*(.098*Math.abs(c)+.236*Math.abs(s))
- for(const o of $havingAt($s2, 'bellblock'))if(o.at.space===a.space&&Math.abs(o.at.y-b.at.y)<(b.size.y+o.size.y)/2&&Math.abs(bx-o.at.x)<(w+o.size.x)/2&&Math.abs(bz-o.at.z)<(l+o.size.z)/2)return false
+ for(const o of allBoxes())if(o.at.space===a.space&&Math.abs(o.at.y-b.at.y)<(b.size.y+o.size.y)/2&&Math.abs(bx-o.at.x)<(w+o.size.x)/2&&Math.abs(bz-o.at.z)<(l+o.size.z)/2)return false
  b.at.x=bx;b.at.z=bz;b.size.x=w;b.size.z=l;a.x=x;a.z=z;return true
 }
 function idle(t,w){
@@ -48,5 +49,7 @@ export function step(t,dt=$run.dt){
  if(t.ageRat>=1)act(t,'idle')
  }
 }
+
+function* allBoxes(){yield* $havingAt($s2, 'bellblock');yield* fixedObstacles}
 
 ;$run.rule=2;$module("bramble.js",$m,{"step":"each","game":true});

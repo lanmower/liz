@@ -1,4 +1,5 @@
-import{me,room}from"../../spawn/net/players.mjs";import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,havingAt as $havingAt,module as $module,on,spawnAt as $spawnAt,time}from"../../spawn/core/world.mjs";import{canvas,pointer}from"../../spawn/device/device.mjs";import{adds as $adds,run as $run,site as $site}from"../../spawn/core/run.mjs";import*as $m from"./walk.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("walk.js",26,0),$s1=$site("walk.js",27,1),$s2=$site("walk.js",35,2),$s3=$site("walk.js",43,3),$s4=$site("walk.js",55,4),$s5=$site("walk.js",56,5),$s6=$site("walk.js",58,6),$s7=$site("walk.js",106,7),$s8=$site("walk.js",107,8),$s9=$site("walk.js",160,9),$s10=$site("walk.js",163,10),$s11=$site("walk.js",163,11);import {limp} from "./shock.js"
+import{me,room}from"../../spawn/net/players.mjs";import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,havingAt as $havingAt,module as $module,on,spawnAt as $spawnAt,time}from"../../spawn/core/world.mjs";import{canvas,pointer}from"../../spawn/device/device.mjs";import{adds as $adds,run as $run,site as $site}from"../../spawn/core/run.mjs";import*as $m from"./walk.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("walk.js",27,0),$s1=$site("walk.js",28,1),$s2=$site("walk.js",36,2),$s3=$site("walk.js",37,3),$s4=$site("walk.js",44,4),$s5=$site("walk.js",47,5),$s6=$site("walk.js",56,6),$s7=$site("walk.js",57,7),$s8=$site("walk.js",59,8),$s9=$site("walk.js",107,9),$s10=$site("walk.js",108,10),$s11=$site("walk.js",161,11),$s12=$site("walk.js",164,12),$s13=$site("walk.js",164,13);import {fixedObstacles} from "./outerGrid.js"
+import {limp} from "./shock.js"
 import {hideGates} from "./invitation.js"
 import {rolling,avoidWreck} from "./driveFilm.js"
 import {ledger as bookOf,down as captive} from "./requiem.js"
@@ -33,17 +34,17 @@ export function step(dt=$run.dt) {const $r=$run.rule,$t=$run.thing;try{
   if(!body.avatar) {body.avatar={};body.at=[1,0,.91,27];h.look.turn=Math.PI;h.look.tilt=0;}
   if(!body.received){body.received=true;if(Math.abs(body.at.x)<4&&Math.abs(body.at.z)<6.2||body.at.z===27){body.at=[1,0,.95,27];h.look.turn=Math.PI;h.look.tilt=.09}}
   if(!eye?.at){eye=$spawnAt($s2, {view:true,camera:1.02,at:[1,0,1,6],rotation:[0,0,0]})}
-  if(rolling(body,h,eye,dt)){if(!body.motorView){hideGates();body.motorView=true;showFeet(false);showTorch(false);showCrouch(false);if(phoneView){destroy(phoneView);phoneView=null}}target=null;goX=goZ=0;return}
+  if(rolling(body,h,eye,dt)){if(!body.motorView){if(padded){for(const padBtn of $havingAt($s3, "pad")){$run.thing=padBtn;destroy(padBtn);;};$run.thing=$t;padded=false}hideGates();body.motorView=true;showFeet(false);showTorch(false);showCrouch(false);if(phoneView){destroy(phoneView);phoneView=null}}target=null;goX=goZ=0;return}
   let volume=bookOf(),taken=!room.build&&volume?.briefed&&volume.seal&&!volume.win&&body.at.z>39.45&&body.at.z<64.65&&(Math.abs(body.at.x)<12||body.at.y< -1.2&&body.at.x> -18.8&&body.at.x< -4)&&captive(volume,me)>=0
   if(volume?.win&&volume.lost&&time.now-volume.win>6&&body.at.z>39&&body.at.z<64.65&&(Math.abs(body.at.x)<12||body.at.y< -1.2&&body.at.x> -18.8&&body.at.x< -4)){body.at=[1,0,.96,32];m.vy=0;h.look.turn=Math.PI;h.look.tilt=.04}
   if(volume?.seal&&!volume.final&&!volume.win&&body.at.z>38.6&&body.at.z<39.52&&Math.abs(body.at.x)<1.5)body.at.z=39.6
   outfit(body)
   if(body['camera/inside']!==(!portrait&&!me.god))body['camera/inside']=!portrait&&!me.god
   if(!body.clearedRear){body.clearedRear=true
-   for(const prop of ['fairdust','pallbearer','wakecloth','oracleDoll']){for(const o of $havingAt($s3, prop,'at')){$run.thing=o;if(o.at.z>55&&o.at.space===1)destroy(o);};$run.thing=$t;}
+   for(const prop of ['fairdust','pallbearer','wakecloth','oracleDoll']){for(const o of $havingAt($s4, prop,'at')){$run.thing=o;if(o.at.z>55&&o.at.space===1)destroy(o);};$run.thing=$t;}
   }
   const jumpedTo=meetBuilders(body,h);if(jumpedTo){goX=goZ=0;asked=stood=-9;target=null}
-  if(me.god){if(phoneView){destroy(phoneView);phoneView=null}if(!body.folioPause){showFeet(false);showCrouch(false);showTorch(false);body.folioPause=true}return}
+  if(me.god){if(padded){for(const padBtn of $havingAt($s5, "pad")){$run.thing=padBtn;destroy(padBtn);;};$run.thing=$t;padded=false}if(phoneView){destroy(phoneView);phoneView=null}if(!body.folioPause){showFeet(false);showCrouch(false);showTorch(false);body.folioPause=true}return}
   if(body.folioPause){body.folioPause=false;showFeet(true);showCrouch(true);showTorch(true)}
   if(body.motorView){body.motorView=false;showFeet(true);showCrouch(true);showTorch(true)}
   if(body.at.space===1 && (body.at.z>366.8 || body.at.x>29.76 || (body.at.x>=-40.52&&body.at.z<10.35&&!(Math.abs(body.at.x)<5&&body.at.z>2)&&(body.at.x< -29.5||body.at.x> -16||body.at.z< -7.6)) || (body.at.z<38.8&&body.at.y>6&&body.at.x> -30) || body.at.x< -4526 || (body.at.z<65&&body.at.x< -40.52&&Math.abs(body.at.z-route(-36-body.at.x))>7))){body.at=[1,0,.95,20];body.velocity=[0,0,0];m.vy=0;h.look.turn=Math.PI;h.look.tilt=.08;goX=goZ=0}
@@ -52,10 +53,10 @@ export function step(dt=$run.dt) {const $r=$run.rule,$t=$run.thing;try{
   if(body.at.space===2){body.at=[1,-body.at.x,body.at.y,39-body.at.z];h.look.turn=h.look.turn+Math.PI}
   if(body.at.space===1&&Math.abs(body.at.x+.43)<1.25&&body.at.z>54.65&&body.at.z<57.75&&body.at.y>-.65&&body.at.y<3.4){body.at.z=54.45;body.at.y=1.03;m.vy=0}
   const estate=true;
-  if (pointer.touch && !padded) { padded = true; $spawnAt($s4, { pad: true, text: "JUMP", at: [0, 0, 0, 0], size: [1, 1, 0], style: "position:absolute; right:calc(env(safe-area-inset-right) + 8vmin); bottom:calc(env(safe-area-inset-bottom) + 14vmin); width:22vmin; height:22vmin; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(255,255,255,.22); color:#fff; font:700 4vmin sans-serif", press: {} }); }
-  let jump = h.jump.pressed; for (const p of $havingAt($s5, "pad")) if (p.press && p.press.pressed) jump = 1;
+  if (pointer.touch && !padded) { padded = true; $spawnAt($s6, { pad: true, text: "JUMP", at: [0, 0, 0, 0], size: [1, 1, 0], style: "position:absolute; right:calc(env(safe-area-inset-right) + 8vmin); bottom:calc(env(safe-area-inset-bottom) + max(56px,15vmin)); width:clamp(62px,21vmin,90px); height:clamp(62px,21vmin,90px); display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(255,255,255,.22); color:#fff; font:700 4vmin sans-serif", press: {} }); }
+  let jump = h.jump.pressed; for (const p of $havingAt($s7, "pad")) if (p.press && p.press.pressed) jump = 1;
   if (h.look.tilt < -1.3) h.look.tilt = -1.3; else if (h.look.tilt > 1.2) h.look.tilt = 1.2;
-  let recoverySeconds=240,limpSpeed=.65,pace=3.534,sprint=8.9,response=30,snapJump=.95;for(const cfg of $havingAt($s6, "stride")){recoverySeconds=cfg.stride.recoverySeconds.value||240;limpSpeed=cfg.stride.limpSpeed.value*.01;snapJump=cfg.stride.jumpResponse.value*.01;glide=(cfg.stride.glide.value||22)*.001;pace=cfg.stride.speed.value||JOG;sprint=cfg.stride.sprint.value||6.75;response=cfg.stride.response.value||30;}
+  let recoverySeconds=240,limpSpeed=.65,pace=3.534,sprint=8.9,response=30,snapJump=.95;for(const cfg of $havingAt($s8, "stride")){recoverySeconds=cfg.stride.recoverySeconds.value||240;limpSpeed=cfg.stride.limpSpeed.value*.01;snapJump=cfg.stride.jumpResponse.value*.01;glide=(cfg.stride.glide.value||22)*.001;pace=cfg.stride.speed.value||JOG;sprint=cfg.stride.sprint.value||6.75;response=cfg.stride.response.value||30;}
   const gravel=body.at.y>-.5&&!(body.at.z>28.9&&body.at.z<39&&Math.abs(body.at.x)<10.2||body.at.y>8.8&&body.at.z>63&&body.at.z<91.2)&&(body.at.x< -15 || body.at.z>=12.55&&(body.at.z<39||body.at.z>55&&Math.abs(body.at.x)>4.6||Math.abs(body.at.x)>12)&&Math.abs(body.at.x)>=2.1); if(gravel){pace*=1.18;sprint*=1.1}
   const injury=limp(body,h,dt,limpSpeed,recoverySeconds);pace*=injury.pace;sprint=Math.max(pace,sprint*injury.pace*(.35+.65*injury.pace));eye.rotation.z=portrait?0:injury.roll;
   const crouched=low>.1||body.duck?.down;
@@ -102,9 +103,9 @@ export function step(dt=$run.dt) {const $r=$run.rule,$t=$run.thing;try{
   {
     board(body,dt,y0,wx,wz);
     const onSpan=crossing(body);
-    let rebuild=false
-    for(const o of $goneAt($s7, 'bellblock')){$run.thing=o;blocks.delete(o);rebuild=true};$run.thing=$t;
-    for(const o of $changedAt($s8, 'bellblock','at','size')){blocks.set(o,{at:{x:o.at.x,y:o.at.y,z:o.at.z},size:{x:o.size.x,y:o.size.y,z:o.size.z}});rebuild=true}
+    let rebuild=firstGrid;firstGrid=false
+    for(const o of $goneAt($s9, 'bellblock')){$run.thing=o;blocks.delete(o);rebuild=true};$run.thing=$t;
+    for(const o of $changedAt($s10, 'bellblock','at','size')){blocks.set(o,{at:{x:o.at.x,y:o.at.y,z:o.at.z},size:{x:o.size.x,y:o.size.y,z:o.size.z}});rebuild=true}
     if(rebuild){blockGrid.clear();for(const o of blocks.values()){
       const x=o.at.x,z=o.at.z,w=o.size.x*.5+1,d=o.size.z*.5+1
       for(let i=Math.floor((x-w)/5);i<=Math.floor((x+w)/5);i++)for(let j=Math.floor((z-d)/5);j<=Math.floor((z+d)/5);j++){
@@ -157,10 +158,10 @@ export function step(dt=$run.dt) {const $r=$run.rule,$t=$run.thing;try{
   let ex, ey, ez, up = tilt, yaw = turn;
   const ahead = .105; ex = body.at.x - sin * ahead; ez = body.at.z - cos * ahead;
   const at = body.at.y + EYE - injury.drop - body.duckDrop-(taken?1.1:0); if(!m.airborne&&m.vy<=0)quickEye=Math.max(0,quickEye-dt*8); eyeY += (at - eyeY) * (1 - Math.exp(-dt * (18+110*quickEye))); eyeY = Math.max(at - 0.18, Math.min(at + 0.18, eyeY)); ey = eyeY;
-  if(pointer.touch&&!phoneView)phoneView=$spawnAt($s9, {press:{},text:'View',style:'position:absolute;left:calc(env(safe-area-inset-left) + 12px);bottom:calc(env(safe-area-inset-bottom) + max(47vmin,174px));padding:13px 16px;border:1px solid #e6c99280;border-radius:24px;color:#efd5a0;background:#0b191ede;font:bold 14px Georgia'})
+  if(pointer.touch&&!phoneView)phoneView=$spawnAt($s11, {press:{},text:'View',style:'position:absolute;left:calc(env(safe-area-inset-left) + 124px);top:calc(env(safe-area-inset-top) + 16px);@media(orientation:portrait){left:calc(env(safe-area-inset-left) + 12px);top:calc(env(safe-area-inset-top) + 105px)}padding:11px 16px;border:1px solid #e6c99280;border-radius:24px;color:#efd5a0;background:#0b191ede;font:bold 14px Georgia'})
   if(h.inspect.pressed||phoneView?.press.pressed) portrait=!portrait;
   if(portrait){ex=body.at.x-2.4*sin; ez=body.at.z-2.4*cos; ey=body.at.y+0.25-.25*low; yaw=turn+Math.PI; up=-0.1;}
-  if (!eye?.at) { eye=null;for (const t of $havingAt($s10, "view", "at")) eye = t; if (eye === null) eye = $spawnAt($s11, { view: true, camera: fov, at: [1, ex, ey, ez], rotation: [up, yaw, 0] }); }
+  if (!eye?.at) { eye=null;for (const t of $havingAt($s12, "view", "at")) eye = t; if (eye === null) eye = $spawnAt($s13, { view: true, camera: fov, at: [1, ex, ey, ez], rotation: [up, yaw, 0] }); }
   if (eye.camera !== fov) eye.camera = fov;
   if(eye.at.space!==body.at.space)eye.at=[body.at.space,ex,ey,ez];
   manor(dt,gallery);
@@ -176,7 +177,8 @@ export function step(dt=$run.dt) {const $r=$run.rule,$t=$run.thing;try{
 }finally{$run.rule=$r;$run.thing=$t}}
 
 let quickEye=0,arcRate=1;
-const blocks=new Map(),blockGrid=new Map();
+const blocks=new Map(fixedObstacles.map(o=>[o,o])),blockGrid=new Map();
+let firstGrid=true
 let target=null,trail=[],trackTime=0,glideTime=0,glide=.022
 $run.rule=2;on('frame',(_,dt)=>{const $r=$run.rule,$t=$run.thing;try{
  if(!eye?.at||!target||me?.god)return;

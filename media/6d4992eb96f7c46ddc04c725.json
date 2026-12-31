@@ -1,0 +1,16 @@
+{
+  "name": "gm7",
+  "displayName": "gm (Spawn 7)",
+  "description": "One instruction file for building, modelling, lighting, model versions and review in Spawn 7. /gm, /superagent, /builder, /beautify, /hotmesh, /create, /optimize, /remix and /remix-procedural all run it.",
+  "tags": [
+    "workflow",
+    "agent",
+    "build"
+  ],
+  "visibility": "public",
+  "version": "2.0.0",
+  "pictures": [
+    "cdn/value.51dbcafece0b3455a61eb3391250acf0b2942140d456057efd53bee2fa9350c5.webp",
+    "cdn/value.f05860d141c8a04583bc1a2e953115b6136b8064c30566e205c3355ebc3bcfdb.webp"
+  ]
+}
