@@ -1,15 +1,15 @@
 export default {
  "engine": {
   "at": "spawn/engine/spawn_bg.wasm",
-  "packed": 2051494,
-  "whole": 8717182
+  "packed": 2053998,
+  "whole": 8719553
  },
  "page": 3280,
  "code": {
   "game/all.mjs": 4494,
   "game/media.mjs": 33783,
   "game/previews.mjs": 39,
-  "game/site.mjs": 188,
+  "game/site.mjs": 189,
   "game/worker/avatar/angles.js": 196,
   "game/worker/avatar/armhole.js": 105,
   "game/worker/avatar/aside.js": 428,
@@ -1046,7 +1046,7 @@ export default {
   "spawn/draw/cameras.mjs": 3612,
   "spawn/draw/ceiling.mjs": 845,
   "spawn/draw/desk.mjs": 1230,
-  "spawn/draw/frame.mjs": 16985,
+  "spawn/draw/frame.mjs": 16981,
   "spawn/draw/gpu.mjs": 2157,
   "spawn/draw/index.mjs": 1625,
   "spawn/draw/keep.mjs": 3439,
@@ -1067,7 +1067,7 @@ export default {
   "spawn/draw/text.mjs": 4896,
   "spawn/draw/textures.mjs": 12355,
   "spawn/draw/track.mjs": 1793,
-  "spawn/draw/units.mjs": 5813,
+  "spawn/draw/units.mjs": 5832,
   "spawn/draw/unmixed.mjs": 761,
   "spawn/draw/unpack.mjs": 1872,
   "spawn/draw/unpacking.mjs": 1254,
@@ -1252,15 +1252,15 @@ export default {
   "media/fe2601a86cb22f06cd264228.png": 204014
  },
  "pack": {
-  "id": "7d10dd54cea5674f",
+  "id": "acfd3c286b407ec8",
   "parts": [
    {
-    "at": "spawn-pack/engine-0b80bf4b5838.br",
-    "packed": 1250249
+    "at": "spawn-pack/engine-0d9fd351b95f.br",
+    "packed": 1250550
    },
    {
-    "at": "spawn-pack/code-cd2d92ebeeaa.br",
-    "packed": 2815793
+    "at": "spawn-pack/code-908b15790c54.br",
+    "packed": 2816193
    }
   ]
  }
