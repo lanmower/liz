@@ -20,6 +20,9 @@ function hashVal(v) {
   if (t === "boolean") return v ? 3 : 4;
   if (t === "number") { if (v !== v) return 5; H_F64[0] = v + 0; return hMix(hMix(0x811c9dc5, H_I32[0]), H_I32[1]); }
   if (t === "string") { let h = 0x811c9dc5; for (let i = 0; i < v.length; i++) h = Math.imul(h ^ v.charCodeAt(i), 0x01000193); return h >>> 0; }
+  return hashTree(v);
+}
+function hashTree(v) {
   if (Array.isArray(v)) { let h = hMix(0x5a5a5a5a, v.length); for (let i = 0; i < v.length; i++) h = hMix(h, hashVal(v[i])); return h; }
   let acc = 0, n = 0;
   for (const k in v) { const x = v[k]; if (x === undefined) continue; acc = (acc + hMix(hashVal(k), hashVal(x))) | 0; n++; }
@@ -29,7 +32,7 @@ function eqVal(a, b) {
   if (a === b) return true;
   if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return a !== a && b !== b;
   const isA = Array.isArray(a); if (isA !== Array.isArray(b)) return false;
-  if (isA) { const n = a.length; if (n !== b.length) return false; for (let i = 0; i < n; i++) if (!eqVal(a[i], b[i])) return false; return true; }
+  if (isA) { const n = a.length; if (n !== b.length) return false; for (let i = 0; i < n; i++) { const x = a[i], y = b[i]; if (x !== y && !eqVal(x, y)) return false; } return true; }
   let na = 0, nb = 0;
   for (const k in a) { if (a[k] === undefined) continue; na++; if (!eqVal(a[k], b[k])) return false; }
   for (const k in b) if (b[k] !== undefined) nb++;

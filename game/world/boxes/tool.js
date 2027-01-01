@@ -1850,7 +1850,10 @@ function finishes(now) {const $r=$run.rule,$t=$run.thing;try{
   $run.rule=2;if (owed >= 3 * STAGE) { laidSo(); if (went.length !== 0) goesOn(); if (dueAt <= clock) for (let motion = movers.next; motion !== movers; motion = motion.next) { const b = motion.box; if (motion.gait !== 0 || motion.last > clock || LAYING[b] !== undefined || !shows(b)) continue; STRETCH[0] = Infinity; borne(motion, stretch(b, clock, STRETCH)); } }
   
   if (owed >= 2.5 * STAGE) for (const root of glassRoots) { if (roomOf(root) === undefined) { lists(root); repaint(glasses.get(root).deep); } if (!made(draw.ends)) { owed = 2.5 * STAGE; return false; } }
-  for (let i = 0, n = MARKED.n, was = owed - 2 * STAGE; i < n; i++) {
+  
+  const from = MARKED.from, through = MARKED.n;
+  MARKED.from = through;
+  for (let i = from, n = through, was = owed - 2 * STAGE; i < n; i++) {
     const b = MARKED.u[i], m = ROW.u[b * ROW_WORDS + MARKS]; if ((m & WALKED) !== 0) continue;
     if (listing === 0) {
       if (watched) linesUnder(b);
@@ -1861,13 +1864,13 @@ function finishes(now) {const $r=$run.rule,$t=$run.thing;try{
       if ((m & (INKED | PENNED | LETTERED | LAID | SHAPED | LISTED)) !== 0) { softens(b, fontOf); ready(b); }
       if (((m & LISTED) !== 0 || ((m & (INKED | PAINTED | HUED | SIZED)) !== 0 && casters.size !== 0 && recasts(b))) && holderOf(b) !== 0 && rooms.has(rootOf(b))) { listing = rootOf(b); changes(b); }
     }
-    if (listing !== 0) { if (!made(draw.ends)) { owed = 2 * STAGE + Math.min(n - i, was); return false; } roomed(listing); listing = 0; }
+    if (listing !== 0) { if (!made(draw.ends)) { if (MARKED.from) MARKED.from = i; owed = 2 * STAGE + Math.min(n - i, was); return false; } roomed(listing); listing = 0; }
     ROW.u[b * ROW_WORDS + MARKS] |= WALKED;
     if ((m & (INKED | SHOVED | LETTERED)) !== 0 && (FLAGS[b] & PLACED) !== 0) roomed(holderOf(b));
     
     if ((m & INKED) !== 0) owesUnder(b); else { if ((m & SHOVED) !== 0) { const again = shoved.has(b); shoved.set(b, clock); if (!slides(b, again, clock)) owesUnder(b); } if ((m & PAINTED) !== 0) owesOwn(b); if ((m & PENNED) !== 0) owesWords(b); if ((m & FADED) !== 0 && !fades(b, clock)) owesUnder(b); if ((m & HUED) !== 0) tinted[tintedN++] = b; if ((m & LETTERED) !== 0) reworded[rewordedN++] = b; if ((m & SIZED) !== 0) resized[resizedN++] = b; } if ((m & (INKED | SIZED)) !== 0 && carried(b)) { RESTING.add(b); const motion = motions[b]; if (motion !== undefined && motion.gait < 0) motion.last = dueAt = 0; } if ((m & (INKED | SIZED | SHOVED)) !== 0) { const is = turnsBy(b); if (is !== (scales[b] ?? 1)) { scales[b] = is; rescales(b); } else if (reshows(b)) goes(b); }
     ends(b); if (KIND[b] & TYPES) spaced(b);
-    if (--was > 0 && i + 1 < n && draw.ends()) { owed = 2 * STAGE + Math.min(n - i - 1, was); return false; }
+    if (--was > 0 && i + 1 < n && draw.ends()) { if (MARKED.from) MARKED.from = i + 1; owed = 2 * STAGE + Math.min(n - i - 1, was); return false; }
   }
   for (let i = 0; i < joinedN; i++) {
     const b = joined[i]; if (b === 0 || holderOf(b) === 0 || ROW.i[b * ROW_WORDS + SID] === 0) continue;

@@ -1,4 +1,4 @@
-import{WeakMap}from"../../../spawn/core/weak.mjs";import{changedAt as $changedAt,destroy,goneAt as $goneAt,groupOf,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt,time,watch,within as $within}from"../../../spawn/core/world.mjs";import{Worker,canvas,page}from"../../../spawn/device/device.mjs";import{hasAuthority,runs as $runs,withAuthority}from"../../../spawn/net/authority.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./acts.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("avatar/acts.js",171,0),$s1=$site("avatar/acts.js",180,1),$s2=$site("avatar/acts.js",215,2),$s3=$site("avatar/acts.js",216,3),$s4=$site("avatar/acts.js",246,4),$s5=$site("avatar/acts.js",294,5),$s6=$site("avatar/acts.js",302,6),$s7=$site("avatar/acts.js",303,7),$s8=$site("avatar/acts.js",304,8);
+import{WeakMap}from"../../../spawn/core/weak.mjs";import{changedAt as $changedAt,destroy,goneAt as $goneAt,groupOf,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt,time,watch,within as $within}from"../../../spawn/core/world.mjs";import{Worker,canvas,page}from"../../../spawn/device/device.mjs";import{hasAuthority,runs as $runs,withAuthority}from"../../../spawn/net/authority.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./acts.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("avatar/acts.js",199,0),$s1=$site("avatar/acts.js",208,1),$s2=$site("avatar/acts.js",243,2),$s3=$site("avatar/acts.js",244,3),$s4=$site("avatar/acts.js",274,4),$s5=$site("avatar/acts.js",322,5),$s6=$site("avatar/acts.js",330,6),$s7=$site("avatar/acts.js",331,7),$s8=$site("avatar/acts.js",332,8);
 
 
 
@@ -49,16 +49,42 @@ const BLOWS = {
 
 const LEGS = 1, TRUNK = 2, HEADS = 4, ARM = { left: 8, right: 16 }, ARMS = 24, WHOLE = 31, SHIFT = 32, OF = { nod: HEADS, turn: HEADS, tip: HEADS, bow: TRUNK, twist: TRUNK, side: TRUNK, shrug: TRUNK, hx: SHIFT, hz: SHIFT, hroll: SHIFT, hpitch: SHIFT, hyaw: SHIFT }, TO = { nod: HEADS, no: HEADS, headroll: HEADS };
 
-const keysOf = (beats) => {
-  let k = 0; const arms = (list) => list.reduce((is, s) => is | ARM[s], 0);
-  for (const b of beats) { k |= arms(Object.keys(b.hands)) | arms(Object.keys(b.grips)); for (const c of Object.keys(b.set)) k |= OF[c] ?? LEGS; for (const o of b.osc) k |= o.hands !== undefined ? arms(o.hands) : TO[o.kind] ?? LEGS; if (b.settle || b.sink) k |= SHIFT | TRUNK; if (b.leap || b.spin || b.flip || b.fall || b.go || Object.keys(b.feet.left).length + Object.keys(b.feet.right).length > 0) k |= LEGS; }
-  return (k === 0 && !beats.some((b) => b.sits)) || k & LEGS ? WHOLE : k;
-};
-const ACTS = new Map([...Object.entries(SETS).map(([name, lines]) => [name, { name, lines, s: [] }]), ["sit", { name: "sit", s: Infinity }],  ...Object.entries(BLOWS).map(([name, lines]) => [name, { name, lines, s: [], wields: true }])]), SIT = ACTS.get("sit"), WAS = [...ACTS.keys()], NAMES = [...WAS, "stand"];
+
+
+const plans = new WeakMap();
+function turnsOf(lines, beats) {
+  const plan = plans.get(lines);
+  if (plan) return plan;
+  const seats = [], arms = list => list.reduce((is, s) => is | ARM[s], 0);
+  let keys = 0, waves = 0, at = 0, seconds = ENDS;
+  for (const b of beats ?? read(lines).beats) {
+    keys |= arms(Object.keys(b.hands)) | arms(Object.keys(b.grips));
+    for (const c of Object.keys(b.set)) keys |= OF[c] ?? LEGS;
+    for (const o of b.osc) {
+      const turn = o.hands !== undefined ? arms(o.hands) : TO[o.kind] ?? LEGS;
+      keys |= turn;
+      if (o.kind === "wave" && o.hands) waves |= turn;
+    }
+    if (b.settle || b.sink) keys |= SHIFT | TRUNK;
+    if (b.leap || b.spin || b.flip || b.fall || b.go || Object.keys(b.feet.left).length + Object.keys(b.feet.right).length > 0) keys |= LEGS;
+    if (b.sits) {
+      if (seats.at(-1)?.[1] === at) seats.at(-1)[1] += b.s;
+      else seats.push([at, at + b.s]);
+    }
+    seconds += b.s;
+    at += b.s;
+  }
+  if (seats.at(-1)?.[1] === at) seats.at(-1)[1] += ENDS;
+  if ((!keys && !seats.length) || keys & LEGS) keys = WHOLE;
+  const value = { keys, waves, seconds, seats };
+  plans.set(lines, value);
+  return value;
+}
+const ACTS = new Map([...Object.entries(SETS).map(([name, lines]) => [name, { name, lines }]), ["sit", { name: "sit", s: Infinity }],  ...Object.entries(BLOWS).map(([name, lines]) => [name, { name, lines, wields: true }])]), SIT = ACTS.get("sit"), WAS = [...ACTS.keys()], NAMES = [...WAS, "stand"];
 
 
 const OWN = 64, own = new Map();
-function actOf(words) { const w = String(words ?? "").toLowerCase().trim(); let a = ACTS.get(w) ?? own.get(w); if (a !== undefined || w === "") return a; const lines = w.split("|"), said = read(lines); a = { name: w, lines: [lines, lines, lines], s: [], own: true, unread: said.unread ?? [], idle: said.beats.every((b) => !(Object.keys(b.hands).length + Object.keys(b.grips).length + Object.keys(b.set).length + Object.keys(b.feet.left).length + Object.keys(b.feet.right).length + b.osc.length) && !(b.leap || b.spin || b.flip || b.fall || b.go || b.sink || b.sits || b.rest || b.freeze)), told: false }; if (own.size >= OWN) own.delete(own.keys().next().value); own.set(w, a); return a; }
+function actOf(words) { const w = String(words ?? "").toLowerCase().trim(); let a = ACTS.get(w) ?? own.get(w); if (a !== undefined || w === "") return a; const lines = w.split("|"), said = read(lines); turnsOf(lines, said.beats); a = { name: w, lines: [lines, lines, lines], own: true, unread: said.unread ?? [], idle: said.beats.every((b) => !(Object.keys(b.hands).length + Object.keys(b.grips).length + Object.keys(b.set).length + Object.keys(b.feet.left).length + Object.keys(b.feet.right).length + b.osc.length) && !(b.leap || b.spin || b.flip || b.fall || b.go || b.sink || b.sits || b.rest || b.freeze)), told: false }; if (own.size >= OWN) own.delete(own.keys().next().value); own.set(w, a); return a; }
 
 const unread = (a) => sentence("act-unread", new Error(`act: ${a.unread.map((p) => JSON.stringify(String(p).trim())).join(", ")} ${a.unread.length > 1 ? "are no phrases" : "is no phrase"} lib/avatar/says.js reads${a.idle ? ", and these words say nothing it does: nobody acts" : ": the rest of the words are done"}. Its head lists the phrases`));
 
@@ -106,12 +132,14 @@ function slotOf(x, a, low) {
     s.id = motion(rigOf(x.plan), "sits " + s.n, 1, (p, _, b) => fours.sits(p, x.who.who.sk, 0.5 * b, eulerOf), { loop: true, keys: 1, blends: 2, lib: true });
     Object.assign(s, { x, a, low, baked: true, kept: false }); return s;
   }
-  const h = x.w.frees ? x.w.holds : [], big = x.w.big ?? []; let lines = a.own && x.held ? a.lines[nth(a, x)].map((l) => { const m = /^\s*\d*\.?\d+\s*s?\b[:,]?\s*/.exec(l), at = m ? m[0] : ""; return at + l.slice(at.length).split(/[,;+]| then | and /).filter((p) => /\bhands?\b/.test(p) || !BARE.test(p)).join(", "); }) : a.lines[nth(a, x)], k = keysOf(read(lines).beats);
+  const h = x.w.frees ? x.w.holds : [], big = x.w.big ?? []; let lines = a.own && x.held ? a.lines[nth(a, x)].map((l) => { const m = /^\s*\d*\.?\d+\s*s?\b[:,]?\s*/.exec(l), at = m ? m[0] : ""; return at + l.slice(at.length).split(/[,;+]| then | and /).filter((p) => /\bhands?\b/.test(p) || !BARE.test(p)).join(", "); }) : a.lines[nth(a, x)];
   
-  if (a.wields && (big[1] === 2 || (x.w.holds?.[0] && !x.w.holds[1]))) k = keysOf(read((lines = mirrored(lines))).beats);
+  if (a.wields && (big[1] === 2 || (x.w.holds?.[0] && !x.w.holds[1]))) lines = mirrored(lines);
   
-  const waves = read(lines).beats.flatMap((b) => b.osc.flatMap((o) => (o.kind === "wave" ? o.hands : []))).reduce((is, s) => is | ARM[s], 0) || (a.own || a.wields ? 0 : k & ARMS), one = waves === ARM.left ? 0 : 1;
-  if (!(waves & ARM.left) !== !(waves & ARM.right) && h[one] && !h[1 - one]) { k = keysOf(read((lines = mirrored(lines))).beats); if (k !== WHOLE) k &= one ? ~ARM.right : ~ARM.left; }
+  const plan = turnsOf(lines);
+  let k = plan.keys;
+  const waves = plan.waves || (a.own || a.wields ? 0 : k & ARMS), one = waves === ARM.left ? 0 : 1;
+  if (!(waves & ARM.left) !== !(waves & ARM.right) && h[one] && !h[1 - one]) { lines = mirrored(lines); k = turnsOf(lines).keys; if (k !== WHOLE) k &= one ? ~ARM.right : ~ARM.left; }
   const light = !(k & LEGS) && k & SHIFT ? !low : false; k = light ? k | LEGS : k;
   k = [ARM.left, ARM.right].reduce((is, arm, e) => ((big[e] === 2 ? (k & ARMS) === ARMS : h[e] && big[e] && !a.own && !a.wields) ? is & ~arm : is), k);
   const keys = x.plan ? WHOLE : k & (low ? WHOLE & ~LEGS : WHOLE), turns = turned(keys, x.w.holds); Object.assign(s, { x, a, low, light, keys, turns, baked: false, kept: false });
@@ -146,9 +174,9 @@ function begins(t, x, a, since, low = bodies.sits(t), slow = 0) {
   const s = slotOf(x, a, low), d = { t, s, a, since, on: 0, x: t.at.x, z: t.at.z, led, under: led ? base : undefined, seats: seatsOf(a, x), slow }; ends(t, slow || (led && !again ? way(d) + 0.2 : 0.2)); s.on.set(t, since); doing.set(t, d); all.push(d); feels(t, a, nth(a, x), since); bodies.lain?.wake?.(); if (s.keys & LEGS || d.seats.length) rouses(t); if (s.light) slotOf(x, a, true).kept = true; }
 function releases(t, s, fade) { s.on.delete(t); s.rest = Math.max(s.rest, time.now + fade); }
 function ends(t, fade) { const d = doing.get(t), i = all.indexOf(d); if (d === undefined) return; doing.delete(t); feels(t, null); if (i >= 0) all.splice(i, 1); releases(t, d.s, fade); if (t.motion?.body !== undefined && (d.on === 1 || (fade > 0 && d.on === 2 && !over(d)))) stop(t, d.s.id, d.on === 1 ? 0 : fade); }
-const lasts = (a, x) => { const n = nth(a, x); return (a.s[n] ??= read(a.lines[n]).beats.reduce((s, b) => s + b.s, ENDS)); };
+const lasts = (a, x) => turnsOf(a.lines[nth(a, x)]).seconds;
 
-const seatsOf = (a, x) => { const n = nth(a, x); return ((a.seats ??= [])[n] ??= read(a.lines[n]).beats.reduce(([l, at], b) => { if (b.sits) { if (l.at(-1)?.[1] === at) l.at(-1)[1] += b.s; else l.push([at, at + b.s]); } return [l, at + b.s]; }, [[], 0]).reduce((l, all) => { if (l.at(-1)?.[1] === all) l.at(-1)[1] += ENDS; return l; })); };
+const seatsOf = (a, x) => turnsOf(a.lines[nth(a, x)]).seats;
 
 
 
@@ -269,7 +297,7 @@ const said = new Map(), spoken = new Map(), hears = (o) => {
 const waits = new Map(), later = (t, a, since) => waits.set(t, { a, since, x: t.at?.x, z: t.at?.z });
 
 const blank = () => canvas.getContext === undefined;
-const unshown = (t) => {const $r=$run.rule,$t=$run.thing;try{ const w = blank() ? waits.get(t) : undefined; $run.rule=2;return w !== undefined && time.now - w.since <= lasts(w.a, null) && (!(keysOf(read(w.a.lines[0]).beats) & LEGS) || Math.abs(t.at?.x - w.x) + Math.abs(t.at?.z - w.z) <= 0.15) ? w : undefined; }finally{$run.rule=$r;$run.thing=$t}};
+const unshown = (t) => {const $r=$run.rule,$t=$run.thing;try{ const w = blank() ? waits.get(t) : undefined; $run.rule=2;return w !== undefined && time.now - w.since <= lasts(w.a, null) && (!(turnsOf(w.a.lines[0]).keys & LEGS) || Math.abs(t.at?.x - w.x) + Math.abs(t.at?.z - w.z) <= 0.15) ? w : undefined; }finally{$run.rule=$r;$run.thing=$t}};
 bodies.stood = (t) => {const $r=$run.rule,$t=$run.thing;try{
   if (sitting.size && personOf(t)?.P.body.plan) seat?.rouse(t, bodies.sat); 
   const w = waits.get(t), d = doing.get(t), x = w ?? d ? of(t) : null; waits.delete(t); if (x === null) return;

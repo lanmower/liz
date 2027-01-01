@@ -83,12 +83,13 @@ export const S_HAS = 1 << 12, S_OPEN = 1 << 13, S_FB = 1 << 14, S_KP = 1 << 15, 
 export const F_WRAP = 1 << 24;
 
 
-export const Q_FROM = 2048, Q_WANTS = 4096, Q_SLID = 8192, Q_WHOLE = 16384, Q_NEXT = 32768;
+export const Q_FROM = 2048, Q_WANTS = 4096, Q_SLID = 8192, Q_WHOLE = 16384;
 
 export const Q_KNEW = 1 << 28;
 
 
 export const MARKED = store(256);
+MARKED.from = 0;
 
 export const OWES = store(256);
 
@@ -103,10 +104,16 @@ export const SAID = [], OF = [null].slice(1);
 export const HERS = [];
 const free = [];
 export let most = 1;
+
+function retained(o, keep) {
+  const m = ROW.u[o + MARKS];
+  if (m & WALKED) MARKED.from = 0;
+  return m & keep;
+}
 export function makes() {
   const b = free.length ? free.pop() : most++;
   room(BOX, (b + 1) * BOX_WORDS); room(ROW, (b + 1) * ROW_WORDS);
-  const I = ROW.i, o = b * ROW_WORDS, wrote = I[o + MARKS] & WROTE;
+  const I = ROW.i, o = b * ROW_WORDS, wrote = retained(o, WROTE);
   BOX.u.fill(0, b * BOX_WORDS, (b + 1) * BOX_WORDS); ROW.u.fill(0, o, o + ROW_WORDS);
   I[o + ASKW] = I[o + PW] = NEVER; I[o + MINW] = I[o + MAXW] = -1;
   SAID[b] = OF[b] = undefined;
@@ -117,7 +124,8 @@ export function makes() {
 
 export function ends(b) {
   if (gone.softs !== null) gone.softs(b);
-  SAID[b] = OF[b] = undefined; ROW.u[b * ROW_WORDS + MARKS] &= WROTE | UNMARKED; ROW.u[b * ROW_WORDS + EM] = 0;
+  const o = b * ROW_WORDS;
+  SAID[b] = OF[b] = undefined; ROW.u[o + MARKS] = retained(o, WROTE | UNMARKED); ROW.u[o + EM] = 0;
   frees(BOX.u[b * BOX_WORDS + WORDS_AT], ROW.u[b * ROW_WORDS + ROOM], ROW.u[b * ROW_WORDS + ROOM]);
   free.push(b);
 }
@@ -188,7 +196,7 @@ export const writes = (b, deep = UNMARKED) => { const o = b * ROW_WORDS + MARKS,
 
 
 export function remarks(b) { const m = ROW.u[b * ROW_WORDS + MARKS]; marks(b, RULED); if ((m & OWED) !== 0 && (m & (RULED | VALUED)) === 0) enlists(MARKED, b); }
-export function clears() { const R = ROW.u; let all = 0; for (let i = 0, n = MARKED.n; i < n; i++) { const o = MARKED.u[i] * ROW_WORDS + MARKS; all |= R[o]; R[o] &= MOVED | WROTE | UNMARKED; } MARKED.n = 0; return all; }
+export function clears() { const R = ROW.u; let all = 0; for (let i = 0, n = MARKED.n; i < n; i++) { const o = MARKED.u[i] * ROW_WORDS + MARKS; all |= R[o]; R[o] &= MOVED | WROTE | UNMARKED; } MARKED.from = MARKED.n = 0; return all; }
 
 
 export const placed = { leaves: null };

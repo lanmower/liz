@@ -3,7 +3,7 @@ import{adds as $adds,run as $run}from"../../../spawn/core/run.mjs";import{module
 
 import { P, LAY_WORDS as LW, INK_WORDS as IW, INK_BITS, BOX_WORDS as BW, X, Y, W, H, UP, BITS, WORDS_AT, WORDS_N, EXPR, MIN_CONTENT, MAX_CONTENT, BIT_TURNS, BIT_CLIPS_X, BIT_CLIPS_Y, TURNS, TURN_WORDS, longer } from "./form.mjs";
 import { S, LAY, INKS, HELD, exprTo, lengthOf, late, store, grown } from "./styles.mjs";
-import { enlists, BOX, ROW, ROW_WORDS as RW, FIRST, LAST, NEXT, PREV, SID, MARKS, ASKW, ASKH, ASKFW, ASKFH, ASKM, FB, LB, T0, T1, B0, B1, MINW, MAXW, SCW, SCH, PW, PH, PFW, PFH, PM, PRW, PRH, PRB, KNOWS, STANDS, SY, SP, SQ, SB, SR, SL, SH, HC, CR, WH, WN, WU, PB, PN, PA, PX, PR, PD, EF, EN, EM, E_FIX, E_WALK, E_CUT, S_HAS, S_OPEN, S_FB, S_KP, S_ALL, LAID, SHAPED, INKED, SIZED, SHOVED, MOVED, SLID, GONE, CAME, CUT, OUTS, LAYS, Q_FROM, Q_WANTS, Q_SLID, Q_WHOLE, Q_NEXT, Q_KNEW, NEVER, OWES, WAS, WAS_WORDS, SAID, OUTL, most, placed, moves, marks, writes, ties, waits, unties, under, parts, draw } from "./rows.mjs";
+import { enlists, BOX, ROW, ROW_WORDS as RW, FIRST, LAST, NEXT, PREV, SID, MARKS, ASKW, ASKH, ASKFW, ASKFH, ASKM, FB, LB, T0, T1, B0, B1, MINW, MAXW, SCW, SCH, PW, PH, PFW, PFH, PM, PRW, PRH, PRB, KNOWS, STANDS, SY, SP, SQ, SB, SR, SL, SH, HC, CR, WH, WN, WU, PB, PN, PA, PX, PR, PD, EF, EN, EM, E_FIX, E_WALK, E_CUT, S_HAS, S_OPEN, S_FB, S_KP, S_ALL, LAID, SHAPED, INKED, SIZED, SHOVED, MOVED, SLID, GONE, CAME, CUT, OUTS, LAYS, Q_FROM, Q_WANTS, Q_SLID, Q_WHOLE, Q_KNEW, NEVER, OWES, WAS, WAS_WORDS, SAID, OUTL, most, placed, moves, marks, writes, ties, waits, unties, under, parts, draw } from "./rows.mjs";
 import { GLYPH, GLYPH_WORDS, GX, GY, GB } from "./letters.mjs";
 
 export const kinds = { lines: null, runWants: null, flexWants: null, flexLays: null, flexAcross: null, gridWants: null, gridLays: null };
@@ -919,11 +919,13 @@ function measured(a) {
 }
 
 
-function forgets(b) {
-  let top = 0;
-  if (LU[layOf(b) + DISPLAY] !== 0) for (let c = b, t = BU[b * BW + UP]; t !== 0; c = t, t = BU[t * BW + UP]) { if (LU[layOf(t) + DISPLAY] === 0) { top = t; break; } if (RI[t * RW + ASKW] === NEVER || (RU[c * RW + EM] & P_OWED) !== 0) top = t; }
+function forgets(b, hidden = 0) {
+  let top = hidden;
+  if (LU[layOf(b) + DISPLAY] === 0) top = 0;
+  else if (!top) for (let c = b, t = BU[b * BW + UP]; t !== 0; c = t, t = BU[t * BW + UP]) { if (LU[layOf(t) + DISPLAY] === 0) { top = t; break; } if (RI[t * RW + ASKW] === NEVER || (RU[c * RW + EM] & P_OWED) !== 0) top = t; }
   if (top !== 0) { for (let t = b; t !== top; t = BU[t * BW + UP]) { const r = t * RW; RI[r + ASKW] = RI[r + PW] = NEVER; RI[r + MINW] = RI[r + MAXW] = -1; } RI[top * RW + MINW] = RI[top * RW + MAXW] = -1; }
   RU[b * RW + MARKS] &= ~LAYS;
+  return top;
 }
 
 const held = (t, m) => { const u = BU[t * BW + UP]; return u !== 0 && (RU[u * RW + MARKS] & (LAID | SHAPED)) !== 0 && !isOut(layOf(t)) && ((m & OUTS) === 0 || (m & (LAID | SHAPED | CUT)) !== 0); };
@@ -936,14 +938,26 @@ function rounds() {
     if (ends()) return true;
     const n0 = OWES.n; let live = 0, one = 0, depth = -1;
     
+    
+    let parent = -1, known = 0, d = 0, hidden = 0;
+    
     for (let pass = n0 > 1 ? 0 : 1; pass < 2; pass++) for (let i = 0; i < n0; i++) {
       const b = OWES.u[i], m = RU[b * RW + MARKS], bits = m & LAYS;
       if (!bits || (n0 > 1 && (bits === OUTS) !== (pass === 0))) continue;
       const skip = n0 > 1 && held(b, m), u = BU[b * BW + UP];
-      let d = 0, seen = true;
-      if (!skip || (RU[u * RW + MARKS] & Q_KNEW)) for (let a = u; a !== 0; a = BU[a * BW + UP]) { if (!(m & Q_KNEW)) RU[a * RW + MARKS] &= ~Q_KNEW; if (LU[layOf(a) + DISPLAY] === 0) seen = false; d++; }
-      
-      if (!skip && !seen) { forgets(b); continue; }
+      if ((!skip || (RU[u * RW + MARKS] & Q_KNEW)) && (parent !== u || (known && !(m & Q_KNEW)))) {
+        parent = u; known = m & Q_KNEW; d = hidden = 0;
+        for (let a = u; a !== 0; a = BU[a * BW + UP]) {
+          if (!known) RU[a * RW + MARKS] &= ~Q_KNEW;
+          if (!hidden && LU[layOf(a) + DISPLAY] === 0) hidden = a;
+          d++;
+        }
+      }
+      if (!skip && hidden) {
+        
+        if (forgets(b, hidden)) hidden = u;
+        continue;
+      }
       if (++live === 1) one = b;
       else if (live === 2 && depth >= 0) queues(depth, one, 0);
       if (skip) continue;
@@ -971,23 +985,49 @@ function rounds() {
     
     waits_();
     
-    const n = OWES.n;
-    for (let i = n0; i < n; i++) RU[OWES.u[i] * RW + MARKS] |= Q_NEXT;
-    for (let i = 0; i < n0; i++) { const b = OWES.u[i], m = RU[b * RW + MARKS]; if ((m & LAYS) !== 0 && (m & Q_NEXT) === 0) forgets(b); }
-    for (let i = n0; i < n; i++) { const b = OWES.u[i]; RU[b * RW + MARKS] &= ~Q_NEXT; OWES.u[i - n0] = b; }
+    const n = OWES.n, u = OWES.u;
+    
+    
+    let indexed = false;
+    for (let i = 0; i < n0; i++) {
+      const b = u[i];
+      if (!(RU[b * RW + MARKS] & LAYS)) continue;
+      if (n0 !== n) {
+        if (!indexed) {
+          reserve();
+          for (let j = n0; j < n; j++) positions[u[j]] = j;
+          indexed = true;
+        }
+        const p = positions[b];
+        if (p >= n0 && p < n && u[p] === b) continue;
+      }
+      forgets(b);
+    }
+    for (let i = n0; i < n; i++) u[i - n0] = u[i];
     OWES.n = n - n0;
     if (OWES.n === 0) break;
   }
 }
 
+let positions = new Uint32Array(0);
+function reserve() { if (positions.length < most) positions = new Uint32Array(max(most, positions.length * 2)); }
 function halts() {
   for (let f = 0; f < sp; f += 8) if (ST[f + 4] !== 0) marks(ST[f + 4], LAID);
   if (ON < 0) owes(-ON); else if (ON !== 0) marks(ON, ONM | LAID | SLID);
   for (let d = qtop; d >= 0; d--) for (let e = QD[d]; e !== 0; e = QE[e + 1]) { const t = QE[e] >> 2, how = QE[e] & 3, o = t * RW + MARKS, m = RU[o]; RU[o] = m & ~(Q_FROM | Q_WANTS | Q_SLID | Q_WHOLE | Q_ALL); if (how !== 0) marks(t, how === 2 ? LAID | SLID : (m & Q_SLID) !== 0 ? SLID | GONE : SLID); }
   if (qtop >= 0) QD.fill(0, 0, qtop + 1); qn = 2; qtop = -1; sp = op = pp = forced = goFrom = goSlid = goAll = placeBox = 0; keepWants = false; for (const f of drops) f();
   waits_();
-  let n = 0; for (let i = 0; i < OWES.n; i++) { const b = OWES.u[i], o = b * RW + MARKS; if ((RU[o] & LAYS) !== 0 && (RU[o] & Q_NEXT) === 0) { RU[o] |= Q_NEXT; OWES.u[n++] = b; } }
-  for (let i = 0; i < n; i++) RU[OWES.u[i] * RW + MARKS] &= ~Q_NEXT;
+  
+  
+  const u = OWES.u;
+  reserve();
+  let n = 0;
+  for (let i = 0; i < OWES.n; i++) {
+    const b = u[i], p = positions[b];
+    if ((RU[b * RW + MARKS] & LAYS) && !(p < n && u[p] === b)) {
+      positions[b] = n; u[n++] = b;
+    }
+  }
   OWES.n = n;
 }
 

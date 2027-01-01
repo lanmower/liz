@@ -1,6 +1,6 @@
 import { newId, desk, detailOf, dropId, tell, Budget, numberOf, isView } from "./desk.mjs";
 import { buffers, bufferOf, settleBuffers, settleListed, sentAt, remakeBuffers } from "./buffers.mjs";
-import { textures, textureOf, ownTexture, settleTextures, addTextures, dropLoose, buildMips, blit, widen, pack, heightAsked, pendingPictures, isComing, comings, orderComings, pressTextures, remakeTextures } from "./textures.mjs";
+import { textures, textureOf, ownTexture, settleTextures, addTextures, dropLoose, buildMips, blit, widen, fitTiles, heightAsked, pendingPictures, isComing, comings, orderComings, pressTextures, remakeTextures } from "./textures.mjs";
 import { drawPass, drawList, drawCorners, wipe, makeGroup, settlePrograms, sweepPrograms, pendingPrograms, isStuck, shelve } from "./programs.mjs";
 import { Unit, units, work, isTold, settleUnit, unitKey, isCalm, entryOf, hasLiveCount, counterOf, formatsNow, depthOf, isBackdrop } from "./units.mjs";
 import { parts, settleMeshes, afterSee, partsOf, relieve } from "./meshes.mjs";
@@ -259,9 +259,11 @@ function viewsOf(p, s, main, into) {
   }
   const slots = [], isLayered = layered(into.first); let packed = null;
   const cutOf = (view) => { const [pw, ph] = view.pixels, sc = view.scissor ?? null; return sc ? [Math.round(sc[0] * pw), Math.round(sc[1] * ph), Math.max(1, Math.round(sc[2] * pw)), Math.max(1, Math.round(sc[3] * ph))] : [0, 0, pw, ph]; };
-  if (isTiled) { packed = pack(list.map((view) => { if (view.isShut) return [0, 0]; const c = cutOf(view); return [c[2], c[3]]; })); for (const t of [...into.colours, into.depth]) if (t?.said?.tiled) widen(t, packed.w, packed.h); into.w = into.first.w; into.h = into.first.h; }
+  if (isTiled) { packed = fitTiles(list.map((view) => ({ isShut: view.isShut, cut: cutOf(view) })), desk.limits.maxTextureDimension2D); for (const t of [...into.colours, into.depth]) if (t?.said?.tiled) widen(t, packed.w, packed.h); into.w = into.first.w; into.h = into.first.h; }
   list.forEach((view, i) => {
-    const [pw, ph] = view.pixels, sc = view.scissor ?? null, cut = cutOf(view), [left, top] = packed ? packed.at[i] : [0, 0];
+    const sc = view.scissor ?? null, cut = packed ? packed.cuts[i] : cutOf(view), [left, top] = packed ? packed.at[i] : [0, 0];
+    if (packed && packed.k < 1) view.pixels = view.pixels.map((n) => Math.max(1, Math.floor(n * packed.k)));
+    const [pw, ph] = view.pixels;
     if (sc) view.scissor = [cut[0] / pw, cut[1] / ph, cut[2] / pw, cut[3] / ph];
     const fits = left + cut[2] <= into.w && top + cut[3] <= into.h; if (!fits && !view.isShut) tell(new Error("its " + (i + 1) + " views do not fit in " + into.w + " x " + into.h), where);
     slots.push({ view, layer: isLayered ? i : 0, box: [left - cut[0], top - cut[1], pw, ph], cut: [left, top, cut[2], cut[3]], isShut: view.isShut || !fits, at: (p.cameras?.first ?? FIXED.first) + i });
@@ -304,7 +306,7 @@ function plan(p, main, eye, screen, storing, budget) {
         const isKept = step.held !== null, one = (ids, sorted, phase) => { if (ids.length === 0) return; const begin = drawsBegun, count = (view.see[9] = moving, engine.draw_see(view.see, ids, sorted, phase)); drawsBegun += count; if (count > 0) lists.push([begin, count]); if (isKept) said += " " + engine.draw_said(); return count; };
         let said = "";
         if (p.entry === "overlay") one(its.overs, true, -1); else if (isKept) {
-          one(its.resting, false, 0); const rests = lists.length, key = [its.restVersion, desk.detail, view.see.join(), view.wide, view.tall, view.deep, view.right.join(), view.up.join(), said, its.restKey].join(" "), laid = its.laid?.get(layer), { depth } = step.into;
+          one(its.resting, false, 0); const rests = lists.length, key = restingKey(view, its, said), laid = its.laid?.get(layer), { depth } = step.into;
           const isHeld = mayHold && (desk.frame + nth) % turnsOf(view, finest) !== 0 && laid?.key === key && laid.gen === depth.gen && keeps.get(depth.id + ":" + layer) === laid.kept;
           const stirs = !isHeld && one(its.restless, false, 0) > 0; step.held.push(isHeld); step.keys.push(stirs || isHeld ? null : key); step.rests.push(key); step.parts.push([lists.slice(rests), lists.slice(0, rests)]);
         } else { one(its.backs, false, -1); one(its.solids, false, 0); one(its.overs, true, 1); if (isEmptied) step.keys.push(lists.length === 0 ? "nothing" : null); } return lists;
@@ -329,6 +331,15 @@ function wiped(into) {
 const SHADE_TEXELS = 3, RAREST = 8;
 const isSeenFrom = (view, main) => view.at.space === main.at.space && view.at.x === main.at.x && view.at.y === main.at.y && view.at.z === main.at.z && view.forward.every((v, k) => v === main.forward[k]);
 const turnsOf = (view, finest) => (view.fov === 0 ? Math.min(RAREST, 2 ** (1 + Math.round(Math.log2(finest / view.scale)))) : 1);
+let sameInputs = true, inputAt = 0;
+function noteInput(inputs, value) { if (inputs[inputAt] !== value) { sameInputs = false; inputs[inputAt] = value; } inputAt++; }
+function noteInputs(inputs, list) { for (let k = 0; k < list.length; k++) noteInput(inputs, list[k]); }
+function restingKey(view, its, said) {
+  const had = (view.resting ??= { inputs: [], key: "" }), { inputs } = had; sameInputs = true; inputAt = 0;
+  noteInput(inputs, its.restVersion); noteInput(inputs, desk.detail); noteInput(inputs, view.see.length); noteInputs(inputs, view.see); noteInput(inputs, view.wide); noteInput(inputs, view.tall); noteInput(inputs, view.deep); noteInputs(inputs, view.right); noteInputs(inputs, view.up); noteInput(inputs, said); noteInput(inputs, its.restKey);
+  if (!sameInputs || inputs.length !== inputAt) { inputs.length = inputAt; had.key = [its.restVersion, desk.detail, view.see.join(), view.wide, view.tall, view.deep, view.right.join(), view.up.join(), said, its.restKey].join(" "); }
+  return had.key;
+}
 function twinOf(step, spots) {
   const { into, parts, p } = step, deep = into.depth; if (!parts || into.colours.length > 0 || !deep || deep.mips > 1 || !(parts.some(([moves]) => moves.length > 0) || step.held.some(Boolean))) return null;
   const layers = new Set(spots.map((spot) => spot.layer)); if (layers.size < deep.d) return null; for (const layer of layers) if (written.has(deep.id + ":" + layer)) return null;

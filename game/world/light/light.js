@@ -1,11 +1,10 @@
-import{canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{gpu}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./light.js";$run.rule=3;const $s0=$site("light/light.js",199,0),$s1=$site("light/light.js",200,1),$s2=$site("light/light.js",201,2),$s3=$site("light/light.js",234,3),$s4=$site("light/light.js",236,4),$s5=$site("light/light.js",236,5),$s6=$site("light/light.js",236,6),$s7=$site("light/light.js",236,7),$s8=$site("light/light.js",423,8),$s9=$site("light/light.js",425,9),$s10=$site("light/light.js",426,10),$s11=$site("light/light.js",429,11),$s12=$site("light/light.js",430,12),$s13=$site("light/light.js",431,13),$s14=$site("light/light.js",432,14),$s15=$site("light/light.js",433,15),$s16=$site("light/light.js",447,16);
+import{canvas}from"../../../spawn/device/device.mjs";import{changedAt as $changedAt,goneAt as $goneAt,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt}from"../../../spawn/core/world.mjs";import{gpu}from"../../../spawn/draw/gpu.mjs";import{run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./light.js";$run.rule=3;const $s0=$site("light/light.js",127,0),$s1=$site("light/light.js",128,1),$s2=$site("light/light.js",129,2),$s3=$site("light/light.js",162,3),$s4=$site("light/light.js",164,4),$s5=$site("light/light.js",164,5),$s6=$site("light/light.js",164,6),$s7=$site("light/light.js",164,7),$s8=$site("light/light.js",351,8),$s9=$site("light/light.js",353,9),$s10=$site("light/light.js",354,10),$s11=$site("light/light.js",357,11),$s12=$site("light/light.js",358,12),$s13=$site("light/light.js",359,13),$s14=$site("light/light.js",360,14),$s15=$site("light/light.js",361,15),$s16=$site("light/light.js",375,16);
 
 
 
 import { eye, focusPlace, seconds } from "../lib/eye.mjs";
 import { boxOf, lensOf } from "../lib/lens.mjs";
 import { sentence } from "../lib/sentence.mjs";
-import { shaped } from "../lib/shaped.mjs";
 import "../frame/surfaces.js";
 import "../fog/before.js";
 import { DISC8, WEIGHTS } from "./filter.js";
@@ -108,77 +107,6 @@ export const FLAT_SAMPLES = FLAT_PX * (SHADES + SKIES + 1);
 
 export const fieldSun = { beam: "sunBeam_", reach: "sunField_" };
 export const listed = ["castShadow", "openAt", "sunlight", "sunReach", fieldSun.beam, fieldSun.reach, "sunReaches", "ambient", "occlusion", "faceNormal", "facing_", "faced_", "soft_", "softly_", "softFill_", "opened_", "partTold", "skylight", "skyShare", "skyAbove", "lamplight", "reflection", "specular", "mirrorMet", "mirrorOver", "mirrorAir_", "lightAt", "lighted_", "specular_plainer", "lampSight_", "Lit", "lit", "pbr", "finish_", "sunDirection", "sunColor", "environment", "sky", "fogShadow", "cloudShadow", "skyPlain_", "lampsAt", "lampsLaid", "lampsGlint_", "lampsPlain_", "lampsRound", "flatLamp", "flatLit", "partOpen", "lightRow", "lightFlat", "lightBox", "eyeAt", "sunShade_", "keptOn_", "mirrorRound_", "lampsShow_", "partShut", "partFace", "partShade", "shadeNormal_", "Gathered_", "gathered_", "squaresAre_", "sunLifts_", "throughA", "throughB", "flatRow"];
-
-
-
-const roofGrid = new Uint32Array(64 * 64), corners = new Uint8Array(10 * 10);
-const roofDue = new Float64Array(64), roofAt = new Float32Array(4);
-let roofNews = 0, roofWork = false;
-$run.rule=2;on("draw", () => {const $r=$run.rule,$t=$run.thing;try{
-  const field = shaped.sdf;
-  if (!field?.news?.n || !lightNow[8] || !eye.space) return;
-  const { n, boxes, moved } = field.news;
-  const x = Math.round(focusPlace[1] / 16), z = Math.round(focusPlace[3] / 16);
-  
-  const y = Math.abs(focusPlace[2] - roofAt[1]) < 16 ? roofAt[1] : 16 * Math.round(focusPlace[2] / 16);
-  const dx = x - roofAt[0] / 16, dz = z - roofAt[2] / 16;
-  const reset = roofAt[3] !== eye.space || y !== roofAt[1] || Math.max(Math.abs(dx), Math.abs(dz)) >= 8;
-  if (reset || n - roofNews > moved.length || n < roofNews) {
-    if (reset) { roofGrid.fill(0); gpu.writeBuffer(roofGrid); }
-    roofNews = n;
-    
-    for (let i = 0; i < 64; i++) if (reset || !roofDue[i]) roofDue[i] = n + 1;
-    roofWork = true;
-  }
-  if (dx || dz || reset) {
-    roofAt[0] = 16 * x; roofAt[1] = y; roofAt[2] = 16 * z; roofAt[3] = eye.space;
-    gpu.writeBuffer(roofAt);
-  }
-  
-  while (roofNews < n) {
-    const q = roofNews++ % moved.length, o = 8 * q;
-    if (moved[q] || boxes[o] !== eye.space || boxes[o + 2] > y + 32 || boxes[o + 5] < y - 32) continue;
-    const u0 = Math.max(x - 4, Math.ceil((boxes[o + 1] - 17) / 16)), u1 = Math.min(x + 3, Math.floor((boxes[o + 4] + 1) / 16));
-    const v0 = Math.max(z - 4, Math.ceil((boxes[o + 3] - 17) / 16)), v1 = Math.min(z + 3, Math.floor((boxes[o + 6] + 1) / 16));
-    for (let v = v0; v <= v1; v++) for (let u = u0; u <= u1; u++) {
-      roofDue[(u & 7) + 8 * (v & 7)] ||= n + 1;
-      roofWork = true;
-    }
-  }
-  if (!dx && !dz && !roofWork) return;
-
-  
-  
-  let first = Infinity, tile, loX, loZ;
-  for (let v = -4; v < 4; v++) for (let u = -4; u < 4; u++) {
-    const i = ((x + u) & 7) + 8 * ((z + v) & 7);
-    if (!reset && (Math.abs(dx + u + 0.5) > 4 || Math.abs(dz + v + 0.5) > 4)) {
-      roofGrid.fill(0, i * 64, (i + 1) * 64);
-      gpu.writeBuffer(roofGrid, i * 64, 64);
-      roofDue[i] = n + 1;
-    }
-    if (!roofDue[i]) continue;
-    const rank = 64 * roofDue[i] + (u + 0.5) ** 2 + (v + 0.5) ** 2;
-    if (rank < first) { first = rank; tile = i; loX = (x + u) * 16; loZ = (z + v) * 16; }
-  }
-  roofWork = first < Infinity;
-  if (!roofWork) return;
-  roofDue[tile] = 0;
-  
-  
-  $run.rule=2;for (let v = 0, i = 0; v < 10; v++) for (let u = 0; u < 10; u++, i++) {
-    const t = field.raymarch(eye.space, loX + 2 * u - 1, y + 32, loZ + 2 * v - 1, 0, -1, 0, 64, 0, true);
-    corners[i] = Math.min(255, Math.round((64 - t) * 4));
-  }
-  for (let v = 0; v < 9; v++) for (let i = 10 * v; i < 10 * v + 9; i++)
-    corners[i] = Math.min(corners[i], corners[i + 1], corners[i + 10], corners[i + 11]);
-  let dirty = false;
-  for (let v = 0, i = tile * 64; v < 8; v++) for (let j = 10 * v; j < 10 * v + 8; j++, i++) {
-    const h = (corners[j] | corners[j + 1] << 8 | corners[j + 10] << 16 | corners[j + 11] << 24) >>> 0;
-    if (roofGrid[i] !== h) { roofGrid[i] = h; dirty = true; }
-  }
-  if (dirty) gpu.writeBuffer(roofGrid, tile * 64, 64);;$run.rule=$r;
-}finally{$run.rule=$r;$run.thing=$t}});
 export const textures = {
   sunDepth: { format: "depth16unorm", size: [PX, PX] },   
   sunMoving: { format: "depth16unorm", size: [PX, PX] },
@@ -208,7 +136,7 @@ export const lightNow = new Float32Array(12), eyesNow = ringNow.subarray(0, FOLL
 
 
 const HERS = 12 * (LEVELS + MOVES) + 20, EYES = ((8192 / PX2) ** 2 - (LEVELS + 1) * (PX / PX2) ** 2) / 2, eyesSuns = new Float32Array(48 * EYES), flatWoke = new Uint32Array(1);
-export const skyNow = new Float32Array(8), buffers = { sunPages: sunPool.table, roofAt, roofGrid, lightNow, skyNow, eyesSuns, flatWoke, flatDepth: () => 4 * FLAT_SAMPLES };
+export const skyNow = new Float32Array(8), buffers = { sunPages: sunPool.table, lightNow, skyNow, eyesSuns, flatWoke, flatDepth: () => 4 * FLAT_SAMPLES };
 const inRoom = () => +!plane.flat, inStill = () => +(lightNow[3] === 0 && followed[0] === 1);
 
 const casterLine = () => plane.flat ? Infinity : shortLine();
@@ -410,7 +338,7 @@ const metBy = new Float64Array(4).fill(NaN); let walked = 0;
 function roomy() { for (let k = 0; k < MOVES; k++) if (!(walked < rooms[k])) return false; return box[5] < box[4]; }
 
 
-const lit = new Float32Array(8); let pitch = -1, yaw = 0, stirs = false, woke, drawer;;$run.rule=3; eye.lit = () => {const $r=$run.rule,$t=$run.thing;try{ $run.rule=2;if (woke !== undefined) woke = drawer.wake();;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}};
+const lit = new Float32Array(8); let pitch = -1, yaw = 0, stirs = false, woke, drawer; eye.lit = () => {const $r=$run.rule,$t=$run.thing;try{ $run.rule=2;if (woke !== undefined) woke = drawer.wake();;$run.rule=$r; }finally{$run.rule=$r;$run.thing=$t}};
 
 
 plane.casters = [passes[0], { ran: false }];
@@ -1852,37 +1780,19 @@ fn specular_plainer(at: vec3f, normal: vec3f, roughness: f32, f0: vec3f) -> vec3
   // A shared call on a matte face uses -1 to skip glints.
   let shine = isEye && peak > 0.0;
   if (shine) { lamps = lampsGlint_(at, normal, way, select(-1.0, rough, shine)) * peak; }
-  return (lamps + (skyReflect_(way, rough) + sun) * roofShare_(at)) * partOpen(normal) * mirrorSent(f0, roughness, dot(normal, way), 0.0);
+  return (lamps + skyReflect_(way, rough) + sun) * partOpen(normal) * mirrorSent(f0, roughness, dot(normal, way), 0.0);
 }
 // The water shader fills a missed screen trace with its own sky and glint.
 fn mirrorOver_plainer(at: vec3f, normal: vec3f, way: vec3f, rough: f32, fine: f32, dots: f32, count: i32) -> vec4f { return vec4f(0.0); }
 fn reflection_plainer(at: vec3f, normal: vec3f, roughness: f32) -> vec3f { return specular_plainer(at, normal, roughness, vec3f(1.0)); }
 // Direct 3D light has no shadow maps. Flat lighting still uses its wall distances.
-var<uniform> roofAt: vec4f;
-var<uniform> roofGrid: array<vec4u, 1024>;
-fn roofShare_(at: vec3f) -> f32 {
-  if (sdf_said && lightNow.roofed > 0.5 && camera.space == u32(roofAt.w)) {
-    let uv = at.xz * 0.5;
-    let c = vec2u(vec2i(floor(uv))) & vec2u(63u);
-    let i = ((c.y & 56u) << 6u) | ((c.x & 56u) << 3u) | ((c.y & 7u) << 3u) | (c.x & 7u);
-    let h = unpack4x8unorm(roofGrid[i >> 2u][i & 3u]);
-    let w = fract(uv);
-    let d = at - roofAt.xyz;
-    let edge = 64.0 - max(max(abs(d.x), abs(d.z)), abs(d.y) * 2.0);
-    // Mix the four covered fractions. A cliff one sample away cannot put a roof over this place.
-    let shut = smoothstep(vec4f(0.25), vec4f(1.0), 63.75 * h - (32.0 + d.y));
-    let q = mix(shut.xz, shut.yw, w.x);
-    return 1.0 - mix(q.x, q.y, w.y) * saturate(edge / 8.0);
-  }
-  return 1.0;
-}
-fn skyShare_plainer(at: vec3f) -> f32 { return roofShare_(at); }
-fn sunlight_plainer(${FACE}) -> vec3f { if (lightFlat()) { return lightNow.sun * flatFrom(0, at.xy); } return lightNow.sun * max(0.0, dot(normal, lightNow.toSun)) * roofShare_(at); }
-fn ambient_plainer(${FACE}) -> vec3f { return skyOn(select(normal, vec3f(0.0, 1.0, 0.0), lightFlat())) * partOpen(normal) * roofShare_(at); }
+fn skyShare_plainer(at: vec3f) -> f32 { return 1.0; }
+fn sunlight_plainer(${FACE}) -> vec3f { if (lightFlat()) { return lightNow.sun * flatFrom(0, at.xy); } return lightNow.sun * max(0.0, dot(normal, lightNow.toSun)); }
+fn ambient_plainer(${FACE}) -> vec3f { return skyOn(select(normal, vec3f(0.0, 1.0, 0.0), lightFlat())) * partOpen(normal); }
 fn sunReaches_plainer(at: vec3f) -> f32 {
-  if (!sunIs_()) { return 0.0; } return roofShare_(at);
+  if (!sunIs_()) { return 0.0; } return 1.0;
 }
-fn lightAt_plainer(at: vec3f) -> vec4f { return vec4f(lamplight_plainer(at, vec3f(0.0)), roofShare_(at)); }
+fn lightAt_plainer(at: vec3f) -> vec4f { return vec4f(lamplight_plainer(at, vec3f(0.0)), 1.0); }
 fn lamplight_plainer(${FACE}) -> vec3f { return lampsPlain_(at, normal); }
 // WHAT A FACE SENDS THE EYE OF ITSELF, beside its matte light: every light's glint and the sky along the mirror's way, the picture apart
 // (\`reflection\` walks it, at a pass's cost). f0: what a face that looks at the eye sends, 0.04 of no metal, a metal's own color: more at a

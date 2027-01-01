@@ -541,24 +541,27 @@ function kept(text, reads, ends) {
   let is = SAID.get(text);
   if (is === undefined) {
     if (anew++ !== 0 && ends?.()) return null;
-    const was = owned; owned = false; is = { d: [], rules: [], keys: {}, lacks: [], owned }; reads(is); is.owned = owned; owned = was;
+    const was = owned; owned = false;
+    if (reads) { is = { d: [], rules: [], keys: {}, lacks: [], owned }; reads(is); }
+    else { const lacks = []; is = { d: read(text, lacks) ?? [], lacks, owned }; }
+    is.owned = owned; owned = was;
     if (SAID.size >= READ_MOST) SAID.clear(); SAID.set(text, is);
   }
   owned ||= is.owned; return is;
 }
 
-function read(d, out, lacks) {
+function read(d, lacks) {
   const at = d.indexOf(":"); if (at < 0) { if (d.trim()) lacks.push(d.trim()); return; }
   const key = d.slice(0, at).trim(), raw = d.slice(at + 1).trim(), said = /!\s*important$/i.test(raw) ? raw.replace(/!\s*important$/i, "").trim() : raw;
-  if (key.startsWith("--")) { out.push(key, said); return; }
+  if (key.startsWith("--")) return [key, said];
   const name = key.toLowerCase(); if (said !== raw) lacks.push("!important");
   if (!said || (!WAY[name] && !VALUE[name])) { lacks.push(name); return; }
   
-  if (/\bvar\(/i.test(said)) { out.push(name, { late: said }); return; }
+  if (/\bvar\(/i.test(said)) return [name, { late: said }];
   const got = value(name, said);
   
-  if (got === null && said.includes(HOLE)) { out.push(name, { late: said }); return; }
-  if (got === null) lacks.push(`${name}: ${said}`); else { if ((got[0] === "filter" || got[0] === "backdrop-filter") && got[1].rest?.length > 0) lacks.push(`${got[0]}: ${got[1].rest.join(" ")}`); for (let i = 0; i < got.length; i += 2) { if (LOOSE.test(got[i]) && (got[i] === name || !idle(got[i + 1]))) lacks.push(got[i]); if (got[i] === "background-clip" && got[i + 1].includes?.(3)) lacks.push("background-clip: text"); const most = MOST[got[i]]; if (most !== undefined && Array.isArray(got[i + 1])) got[i + 1] = rowful(name, said, got[i + 1], most, lacks); } out.push(...got); }
+  if (got === null && said.includes(HOLE)) return [name, { late: said }];
+  if (got === null) lacks.push(`${name}: ${said}`); else { if ((got[0] === "filter" || got[0] === "backdrop-filter") && got[1].rest?.length > 0) lacks.push(`${got[0]}: ${got[1].rest.join(" ")}`); for (let i = 0; i < got.length; i += 2) { if (LOOSE.test(got[i]) && (got[i] === name || !idle(got[i + 1]))) lacks.push(got[i]); if (got[i] === "background-clip" && got[i + 1].includes?.(3)) lacks.push("background-clip: text"); const most = MOST[got[i]]; if (most !== undefined && Array.isArray(got[i + 1])) got[i + 1] = rowful(name, said, got[i + 1], most, lacks); } return got; }
 }
 
 const MOST = { __proto__: null, "box-shadow": SHADOWS_MOST, "text-shadow": SHADOWS_MOST, "background-image": LAYERS_MOST };
@@ -570,10 +573,20 @@ function rowful(name, said, list, most, lacks) {
 }
 
 
+function longhand(k, text) {
+  const w = WIDE[text.toLowerCase()] ?? VALUE[k]?.(text) ?? null;
+  return w === w ? w : null;
+}
 export function value(name, said) {
-  const lw = said.toLowerCase(), o = {}, got = [];
-  if (WAY[name]) { if (WIDE[lw]) return covers(name).flatMap((k) => [k, WIDE[lw]]); if (WAY[name](o, said) === false) return null; } else o[name] = said;
-  for (const k in o) { const text = o[k], w = WIDE[text.toLowerCase()] ?? VALUE[k]?.(text) ?? null; if (w === null || w !== w) return null; got.push(k, w); }
+  if (!WAY[name]) {
+    const w = longhand(name, said);
+    return w === null ? null : [name, w];
+  }
+  const wide = WIDE[said.toLowerCase()];
+  if (wide) return covers(name).flatMap((k) => [k, wide]);
+  const o = {}, got = [];
+  if (WAY[name](o, said) === false) return null;
+  for (const k in o) { const w = longhand(k, o[k]); if (w === null) return null; got.push(k, w); }
   return got;
 }
 
@@ -635,8 +648,9 @@ export const parse = reads;
 
 function block(css, into, top, under, ends) {
   return cuts(css, (from, to) => {
-    const d = css.slice(from, to).trim(); if (!d) return false; const is = kept(d, (is) => read(d, is.d, is.lacks), ends); if (is === null) { leftAt = from; return true; }
-    into.d.push(...is.d); top.lacks.push(...is.lacks); return false;
+    const d = css.slice(from, to).trim(); if (!d) return false; const is = kept(d, null, ends); if (is === null) { leftAt = from; return true; }
+    if (is.d.length === 2) into.d.push(is.d[0], is.d[1]); else into.d.push(...is.d);
+    if (is.lacks.length) top.lacks.push(...is.lacks); return false;
   }, (from, open, close, end) => {
     const nests = (into, top) => nest(css.slice(from, open).trim(), css.slice(open + 1, close), into, top, under); if (under !== null) { nests(into, top); return false; }
     const is = kept(css.slice(from, end), (is) => nests(is, is), ends); if (is === null) { leftAt = from; return true; }
