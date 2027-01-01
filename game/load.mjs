@@ -1028,7 +1028,7 @@ export default {
   "spawn/device/moments.mjs": 1634,
   "spawn/device/natives.mjs": 1750,
   "spawn/device/page.mjs": 559,
-  "spawn/device/parcel.mjs": 1555,
+  "spawn/device/parcel.mjs": 1597,
   "spawn/device/progress.mjs": 2985,
   "spawn/device/reader.mjs": 1035,
   "spawn/device/shell.mjs": 5712,
@@ -1042,11 +1042,11 @@ export default {
   "spawn/device/vector.mjs": 730,
   "spawn/device/whole.mjs": 482,
   "spawn/device/worker.mjs": 1383,
-  "spawn/draw/buffers.mjs": 2605,
+  "spawn/draw/buffers.mjs": 2610,
   "spawn/draw/cameras.mjs": 3612,
   "spawn/draw/ceiling.mjs": 845,
-  "spawn/draw/desk.mjs": 1230,
-  "spawn/draw/frame.mjs": 16981,
+  "spawn/draw/desk.mjs": 1310,
+  "spawn/draw/frame.mjs": 16944,
   "spawn/draw/gpu.mjs": 2157,
   "spawn/draw/index.mjs": 1625,
   "spawn/draw/keep.mjs": 3439,
@@ -1054,10 +1054,10 @@ export default {
   "spawn/draw/link.mjs": 22742,
   "spawn/draw/loss.mjs": 636,
   "spawn/draw/mend.mjs": 5066,
-  "spawn/draw/meshes.mjs": 15690,
+  "spawn/draw/meshes.mjs": 15694,
   "spawn/draw/models.mjs": 5873,
-  "spawn/draw/once.mjs": 2736,
-  "spawn/draw/one-site.mjs": 2867,
+  "spawn/draw/once.mjs": 2808,
+  "spawn/draw/one-site.mjs": 3094,
   "spawn/draw/pace.mjs": 529,
   "spawn/draw/parts.mjs": 5950,
   "spawn/draw/prelude.mjs": 2453,
@@ -1065,9 +1065,9 @@ export default {
   "spawn/draw/short.mjs": 750,
   "spawn/draw/stand.mjs": 519,
   "spawn/draw/text.mjs": 4896,
-  "spawn/draw/textures.mjs": 12355,
+  "spawn/draw/textures.mjs": 12361,
   "spawn/draw/track.mjs": 1793,
-  "spawn/draw/units.mjs": 5832,
+  "spawn/draw/units.mjs": 5840,
   "spawn/draw/unmixed.mjs": 761,
   "spawn/draw/unpack.mjs": 1872,
   "spawn/draw/unpacking.mjs": 1254,
@@ -1252,15 +1252,15 @@ export default {
   "media/fe2601a86cb22f06cd264228.png": 204014
  },
  "pack": {
-  "id": "acfd3c286b407ec8",
+  "id": "49ded7f694739a6b",
   "parts": [
    {
     "at": "spawn-pack/engine-0d9fd351b95f.br",
     "packed": 1250550
    },
    {
-    "at": "spawn-pack/code-908b15790c54.br",
-    "packed": 2816193
+    "at": "spawn-pack/code-777bc850ca00.br",
+    "packed": 2815485
    }
   ]
  }
