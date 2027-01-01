@@ -9,7 +9,7 @@ export default {
   "game/all.mjs": 4494,
   "game/media.mjs": 33783,
   "game/previews.mjs": 39,
-  "game/site.mjs": 189,
+  "game/site.mjs": 188,
   "game/worker/avatar/angles.js": 196,
   "game/worker/avatar/armhole.js": 105,
   "game/worker/avatar/aside.js": 428,
@@ -81,7 +81,7 @@ export default {
   "game/worker/avatar/ownface.js": 1613,
   "game/worker/avatar/ownwear.js": 47,
   "game/worker/avatar/packs.js": 1786,
-  "game/worker/avatar/person.js": 60821,
+  "game/worker/avatar/person.js": 60839,
   "game/worker/avatar/pieces.js": 404,
   "game/worker/avatar/places.js": 3570,
   "game/worker/avatar/plait.js": 165,
@@ -135,7 +135,7 @@ export default {
   "game/worker/lib/vectors.mjs": 240,
   "game/worker/light/oklab.mjs": 663,
   "game/worker/matter/matter.js": 719,
-  "game/worker/mesh/axes.js": 1371,
+  "game/worker/mesh/axes.js": 1387,
   "game/worker/mesh/feet.js": 187,
   "game/worker/physics/break.js": 7702,
   "game/worker/physics/core.js": 27153,
@@ -200,7 +200,7 @@ export default {
   "game/world/avatar/drapes.js": 460,
   "game/world/avatar/drapeway.js": 670,
   "game/world/avatar/drawn.js": 14058,
-  "game/world/avatar/dressed.js": 309666,
+  "game/world/avatar/dressed.js": 309667,
   "game/world/avatar/eardeep.js": 817,
   "game/world/avatar/ears.js": 942,
   "game/world/avatar/earset.js": 972,
@@ -305,7 +305,7 @@ export default {
   "game/world/avatar/ownwear.js": 158,
   "game/world/avatar/packs.js": 1870,
   "game/world/avatar/person.js": 355,
-  "game/world/avatar/person.library.js": 60962,
+  "game/world/avatar/person.library.js": 60979,
   "game/world/avatar/pieced.js": 2256,
   "game/world/avatar/pieces.js": 492,
   "game/world/avatar/plain.js": 221,
@@ -695,7 +695,7 @@ export default {
   "game/world/matter/matter.js": 814,
   "game/world/meet.js": 1619,
   "game/world/meetReady.js": 166,
-  "game/world/mesh/axes.js": 1469,
+  "game/world/mesh/axes.js": 1486,
   "game/world/mesh/feet.js": 260,
   "game/world/mesh/mesh.js": 21703,
   "game/world/mileage.js": 627,
@@ -934,7 +934,7 @@ export default {
   "game/world/stuff.js": 1416,
   "game/world/sunshard.js": 434,
   "game/world/surface/leads.js": 190,
-  "game/world/surface/surface.js": 4398,
+  "game/world/surface/surface.js": 4421,
   "game/world/swingstep.js": 1645,
   "game/world/teastory.js": 1294,
   "game/world/terraces.js": 1757,
@@ -1046,8 +1046,8 @@ export default {
   "spawn/draw/cameras.mjs": 3900,
   "spawn/draw/ceiling.mjs": 845,
   "spawn/draw/desk.mjs": 1310,
-  "spawn/draw/frame.mjs": 17211,
-  "spawn/draw/gpu.mjs": 2157,
+  "spawn/draw/frame.mjs": 17625,
+  "spawn/draw/gpu.mjs": 2267,
   "spawn/draw/index.mjs": 1636,
   "spawn/draw/keep.mjs": 3636,
   "spawn/draw/lean.mjs": 1067,
@@ -1060,7 +1060,7 @@ export default {
   "spawn/draw/models.mjs": 6568,
   "spawn/draw/once.mjs": 2808,
   "spawn/draw/one-site.mjs": 3094,
-  "spawn/draw/pace.mjs": 529,
+  "spawn/draw/pace.mjs": 835,
   "spawn/draw/parts.mjs": 5954,
   "spawn/draw/prelude.mjs": 2453,
   "spawn/draw/programs.mjs": 4952,
@@ -1256,15 +1256,15 @@ export default {
   "media/fe2601a86cb22f06cd264228.png": 204014
  },
  "pack": {
-  "id": "0788894fd77610e2",
+  "id": "998f7b4473065404",
   "parts": [
    {
     "at": "spawn-pack/engine-0d9fd351b95f.br",
     "packed": 1250550
    },
    {
-    "at": "spawn-pack/code-365e6097bd4e.br",
-    "packed": 2821993
+    "at": "spawn-pack/code-e752fc9c2ae3.br",
+    "packed": 2823022
    }
   ]
  }

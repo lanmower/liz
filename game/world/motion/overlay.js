@@ -265,8 +265,8 @@ ${t("    if (aimed) { B.q = motionAims(e, R, G, n, b, B.at, B.q); }\n")}    moti
       for (var r = 0u; r < runs; r++) { motionCarry(${BONES}, motionData[under + 5u + r * 2u], motionData[under + 6u + r * 2u], D, T); }
     }
   }
-  // (motion.js, IT IS SHOWN)
-  skeletons[first].z = motion_body_seat(k);
+  // (motion.js, IT IS SHOWN, for the seat its pose was made for, which that pose wrote into x of the same row. NO FIELD OF THE BODY IS READ HERE: the seat stored from here, read here or at this function's head, an Adreno 840 stored as a word that was no seat, and a person under a whole loop had no body: the kernel's page)
+  skeletons[first].z = skeletons[first].x;
 `;
 }
 export const shader = `

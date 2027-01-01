@@ -94,7 +94,7 @@ fn surfaceFar_(s: Surface_, a: SurfaceAt_, meters: f32) -> Surface_ {
 fn surfaceApart_(name: i32, a: SurfaceAt_, at: vec3f, meters: f32) -> Surface_ { surfaceTaps_ = 4.0; let s = surfaceOne_(name, a, surfacePlane_(a.normal), at, meters, vec2f(), true); surfaceTaps_ = 1.0; return s; }
 // (the nearest plane, of no number where its block of four parts)
 fn surfaceNearest_(normal: vec3f) -> SurfacePlane_ { var is = surfacePlane_(normal); is.id *= f32(!surfaceParted_(is.id)); return is; }
-fn surfaceRead_(name: i32, a: SurfaceAt_, at: vec3f, meters: f32, laid: vec2f, fiber: vec3f) -> Surface_ {
+fn surfaceGrained_(name: i32, a: SurfaceAt_, at: vec3f, meters: f32, laid: vec2f, fiber: vec3f) -> Surface_ {
   var is = surfaceNearest_(a.normal);
   // Rotate the plane and tangent normals together. Leave the end face as-is.
   let along = vec2f(dot(is.x, fiber), dot(is.y, fiber));
@@ -104,11 +104,12 @@ fn surfaceRead_(name: i32, a: SurfaceAt_, at: vec3f, meters: f32, laid: vec2f, f
     is.y = v.x * is.x + v.y * is.y; is.x = u;
   }
   return surfaceFiltered_(surfaceOne_(name, a, is, at, meters, laid, is.id == 0.0)); }
-fn surfaceOn_(name: i32, a: SurfaceAt_, at: vec3f, meters: f32) -> Surface_ { return surfaceRead_(name, a, at, meters, vec2f(), vec3f()); }
-fn surfaceLaid_(name: i32, a: SurfaceAt_, meters: f32) -> Surface_ { return surfaceRead_(name, a, a.at, meters, surfaceWarp_(name, a, a.at, meters), vec3f()); }
+fn surfaceRead_(name: i32, a: SurfaceAt_, at: vec3f, meters: f32, laid: vec2f) -> Surface_ { return surfaceGrained_(name, a, at, meters, laid, vec3f()); }
+fn surfaceOn_(name: i32, a: SurfaceAt_, at: vec3f, meters: f32) -> Surface_ { return surfaceRead_(name, a, at, meters, vec2f()); }
+fn surfaceLaid_(name: i32, a: SurfaceAt_, meters: f32) -> Surface_ { return surfaceRead_(name, a, a.at, meters, surfaceWarp_(name, a, a.at, meters)); }
 // (a face lib/mesh writes, whose normal is its front's on both its sides, is read as the side the eye sees, its relief and the side its light is held by, and answered about its front's normal: material turns what is seen from behind)
 fn surfaceScaled_(name: i32, c: VertexOutput, meters: f32, strength: f32) -> Surface_ { return surfaceAligned_(name, c, meters, strength, vec3f()); }
-fn surfaceAligned_(name: i32, c: VertexOutput, meters: f32, strength: f32, fiber: vec3f) -> Surface_ { let side = select(-1.0, 1.0, c.frontFacing); var seen = c; seen.normal *= side; var a = surfaceAt(seen); a.normalScale *= strength; var s = surfaceRead_(name, a, a.at, meters, surfaceWarp_(name, a, a.at, meters), fiber); s.normal *= side; return s; }
+fn surfaceAligned_(name: i32, c: VertexOutput, meters: f32, strength: f32, fiber: vec3f) -> Surface_ { let side = select(-1.0, 1.0, c.frontFacing); var seen = c; seen.normal *= side; var a = surfaceAt(seen); a.normalScale *= strength; var s = surfaceGrained_(name, a, a.at, meters, surfaceWarp_(name, a, a.at, meters), fiber); s.normal *= side; return s; }
 fn surfaceOf_(name: i32, c: VertexOutput, meters: f32) -> Surface_ { return surfaceScaled_(name, c, meters, 1.0); }
 // (her words, beside the library's own names of what they do: a game's own surface or blend is no file of the library's)
 fn surface(name: i32, c: VertexOutput, meters: f32) -> Surface_ { return surfaceLaid_(name, surfaceAt(c), meters); }

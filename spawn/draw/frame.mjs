@@ -5,14 +5,14 @@ import { drawPass, drawList, drawCorners, wipe, makeGroup, settlePrograms, sweep
 import { Unit, units, work, isTold, settleUnit, unitKey, isCalm, entryOf, hasLiveCount, counterOf, formatsNow, depthOf, isBackdrop } from "./units.mjs";
 import { parts, settleMeshes, afterSee, partsOf, relieve } from "./meshes.mjs";
 import { settleShort } from "./short.mjs";
-import { isBehind, LONGEST_HOLD } from "./pace.mjs";
+import { isBehind, scaler, scaleBudget, LONGEST_HOLD } from "./pace.mjs";
 import { settleModels } from "./models.mjs";
 import { View, FIXED, words, sendCameras, cameraWords, readThing, askView, glassView, eyeRect } from "./cameras.mjs";
 import * as memory from "../core/memory.mjs";
 import * as world from "../core/world.mjs";
 import * as players from "../net/players.mjs";
 import { canvas, glass, picks } from "../device/device.mjs";
-import { own } from "../device/me.mjs";
+import { own, RENDER_SCALES } from "../device/me.mjs";
 
 const SLOTS = 512, SLOT_WORDS = 64, MOST_EYES = 4, FIRST_WAIT_MS = 20000, CLEAR = [0, 0, 0, 0];
 const slotBytes = new ArrayBuffer(SLOTS * SLOT_WORDS * 4), slotU = new Uint32Array(slotBytes), slotF = new Float32Array(slotBytes), slotAll = new Uint8Array(slotBytes);
@@ -92,7 +92,7 @@ export const live = { main: mains[0], mainCamera: null, cameras: [], covered: fa
 
 function lookOut(n, thing, css, rect) {
   const view = mains[n], size = heightAsked(), wide = desk.screenWide * rect[2], high = desk.screenHigh * rect[3];
-  if (size === null) { const scale = own.renderScale; desk.wide = Math.max(1, Math.round(wide * scale)); desk.high = Math.max(1, Math.round(high * scale)); desk.squares = false; desk.isScaled = scale < 1; }
+  if (size === null) { const scale = Math.min(own.renderScale, autoScale); desk.wide = Math.max(1, Math.round(wide * scale)); desk.high = Math.max(1, Math.round(high * scale)); desk.squares = false; desk.isScaled = scale < 1; }
   else { desk.isScaled = false; const [w, h] = size; desk.high = Math.max(1, Math.round(h)); desk.wide = Math.max(1, Math.round(w > 0 ? w : (h * wide) / high)); desk.squares = true; }
   desk.glassWide = css[0] * rect[2]; desk.glassHigh = css[1] * rect[3];
   if (thing) readThing(view, thing); else view.isShut = true;
@@ -193,6 +193,20 @@ function isDrawnBy(p, part, storing) {
   if (pass.plainer === "over") return !canStore; if (pass.plainer === true || pass.plainer === "lit") return canStore;
   if (canStore && storing.size > 0 && p.entry === "fragment") for (const q of storing) if (depthOf(q) !== null && depthOf(q) === depthOf(p)) return false;
   return true;
+}
+
+const PAINTS_ONCE = new URLSearchParams(globalThis.location?.search ?? "").get("once") === "1";
+const isStandIn = (pass) => pass.plainer === true || pass.plainer === "lit";
+const paintsOver = (q, p) => q.entry === "fragment" && q.pass.plainer === undefined && q.pass.surfaces === undefined && q.pass.times === undefined && q.pass.moving === undefined && q.pass.camera === p.pass.camera && depthOf(q) === depthOf(p) && q.targets.join() === p.targets.join();
+function unpaintedSolids(p, s) {
+  if (!PAINTS_ONCE || !isStandIn(p.pass) || depthOf(p) === null) return s.solids;
+  const painted = new Set();
+  for (const q of passOrder.slice(passOrder.indexOf(p) + 1)) {
+    const t = states.get(q.pass); if (!t?.isReady || !chosen(q) || !paintsOver(q, p)) continue;
+    const unready = new Set(); for (const e of t.entries) if (!e.unit.isReady || (e.alone && !e.alone.isReady)) unready.add(e.part.id);
+    for (const id of t.solids) if (!unready.has(id)) painted.add(id);
+  }
+  return painted.size === 0 ? s.solids : s.solids.filter((id) => !painted.has(id));
 }
 
 function drawingOf(p, storing, budget) {
@@ -309,7 +323,7 @@ function plan(p, main, eye, screen, storing, budget) {
           one(its.resting, false, 0); const rests = lists.length, key = restingKey(view, its, said), laid = its.laid?.get(layer), { depth } = step.into;
           const isHeld = mayHold && (desk.frame + nth) % turnsOf(view, finest) !== 0 && laid?.key === key && laid.gen === depth.gen && keeps.get(depth.id + ":" + layer) === laid.kept;
           const stirs = !isHeld && one(its.restless, false, 0) > 0; step.held.push(isHeld); step.keys.push(stirs || isHeld ? null : key); step.rests.push(key); step.parts.push([lists.slice(rests), lists.slice(0, rests)]);
-        } else { one(its.backs, false, -1); one(its.solids, false, 0); one(its.overs, true, 1); if (isEmptied) step.keys.push(lists.length === 0 ? "nothing" : null); } return lists;
+        } else { one(its.backs, false, -1); one(unpaintedSolids(p, its), false, 0); one(its.overs, true, 1); if (isEmptied) step.keys.push(lists.length === 0 ? "nothing" : null); } return lists;
       };
       step.lists = step.views ? step.views.map((v, i) => (v.isShut ? (step.keys?.push(null), step.held?.push(false), step.rests?.push(null), step.parts?.push([[], []]), []) : see(v.view, i, v.layer))) : [see(p.entry === "overlay" ? overGlass : main, 0, 0)];
     }
@@ -456,7 +470,11 @@ function pointed(screen) {
 
 const pace = { floor: 0, sum: 0, count: 0, lag: 0, calm: 0, hold: 480, busy: 0, held: 0, late: 0 };
 const SOON = 1.5, GPU_SHARE = 0.7, STEPS = [1, 0.75, 0.5, 0.25];
+const autoBudget = scaleBudget(new URLSearchParams(globalThis.location?.search ?? "").get("scale"));
+const autoStep = autoBudget > 0 ? scaler(autoBudget, RENDER_SCALES) : null;
+let autoScale = 1;
 function govern(dt) {
+  if (autoStep && glass.drawn && desk.isSteady && work.owed === 0 && desk.features.has("timestamp-query")) autoScale = autoStep(desk.engine.draw_lag());
   if (!glass.drawn || work.owed > 0 || document.visibilityState === "hidden" || !(dt > 0) || (dt > 0.24 && pace.held === 0)) return; if (!desk.isSteady) { pace.sum = pace.count = pace.lag = pace.late = 0; return; } if ((desk.owed ?? 0) === 0) pace.busy = 0; else if (++pace.busy < 900) { pace.sum = pace.count = pace.lag = pace.late = 0; return; } pace.sum += dt; pace.lag += pace.held > 0 ? dt : desk.engine.draw_lag() / 1000; pace.late += pace.held; pace.count++; if (pace.count < 90 && !(pace.late > SOON / 2 && pace.sum > SOON)) return;
   const mean = pace.sum / pace.count, isGpu = pace.lag > pace.sum * GPU_SHARE || (desk.features.has("timestamp-query") && pace.lag > pace.count / 38), at = STEPS.indexOf(desk.detail); pace.sum = pace.count = pace.lag = pace.late = 0;
   if (mean > 1 / 38 && isGpu && at < STEPS.length - 1) { desk.detail = STEPS[at + 1]; if (pace.calm > 0) pace.hold = Math.min(pace.hold * 2, 7200); pace.calm = 0; } else if (mean < 1 / 55 || (mean > 1 / 38 && !isGpu)) { pace.calm += 90; if (pace.calm >= pace.hold && at > pace.floor) { desk.detail = STEPS[at - 1]; pace.calm = 1; } } else pace.calm = Math.min(pace.calm, 1);

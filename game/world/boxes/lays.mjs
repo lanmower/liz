@@ -26,18 +26,29 @@ const astray = (x, y) => Math.max(Math.abs(x - whole(x)), Math.abs(y - whole(y))
 
 let own = 0;
 const C = new Float64Array(4), CA = new Float64Array(4), CB = new Float64Array(4);
-function pre(U, i, out) { const c = U[i], a = (c >>> 24) / 255; out[0] = ((c & 255) / 255) * a; out[1] = (((c >>> 8) & 255) / 255) * a; out[2] = (((c >>> 16) & 255) / 255) * a; out[3] = a; }
+function pre(U, i, out, at = 0) { const c = U[i], a = (c >>> 24) / 255; out[at] = ((c & 255) / 255) * a; out[at + 1] = (((c >>> 8) & 255) / 255) * a; out[at + 2] = (((c >>> 16) & 255) / 255) * a; out[at + 3] = a; }
 const byte = (v) => Math.floor(Math.min(1, Math.max(0, v)) * 255 + 0.5);
 
 const post = (c, PU, at) => { const k = Math.max(c[3], 0.000001); PU[at] = (byte(c[0] / k) | (byte(c[1] / k) << 8) | (byte(c[2] / k) << 16) | (byte(c[3]) << 24)) >>> 0; };
 
-function hue(i, PU, at) { if (NOW.n !== 0) post(color(i), PU, at); else { const c = STYLES.u[own + i]; PU[at] = c >>> 24 === 0 ? 0 : c; } }
 
-function color(i) {
-  const U = STYLES.u; pre(U, own + i, C); if (NOW.n === 0) return C;
-  const r = C[0], g = C[1], b = C[2], a = C[3];
-  for (let k = 0; k < NOW.n; k++) { pre(U, MP[k] + i, CA); pre(U, MQ[k] + i, CB); const f = MF[k]; C[0] += CA[0] + (CB[0] - CA[0]) * f - r; C[1] += CA[1] + (CB[1] - CA[1]) * f - g; C[2] += CA[2] + (CB[2] - CA[2]) * f - b; C[3] += CA[3] + (CB[3] - CA[3]) * f - a; }
-  return C;
+function hue(i, PU, at) {
+  const U = STYLES.u, word = U[own + i];
+  for (let k = 0; k < NOW.n; k++)
+    if (U[MP[k] + i] !== word || U[MQ[k] + i] !== word || !Number.isFinite(MF[k]))
+      return movingHue(i, k, PU, at);
+  const a = word >>> 24;
+  if (PU) PU[at] = a ? word : 0;
+  return a / 255;
+}
+
+function movingHue(i, k, PU, at) {
+  const U = STYLES.u;
+  pre(U, own + i, C);
+  const first = k, r = C[0], g = C[1], b = C[2], a = C[3];
+  for (; k < NOW.n; k++) { const x = k === first && MP[k] === own ? C : CA; if (x !== C) pre(U, MP[k] + i, x); pre(U, MQ[k] + i, CB); const f = MF[k]; C[0] += x[0] + (CB[0] - x[0]) * f - r; C[1] += x[1] + (CB[1] - x[1]) * f - g; C[2] += x[2] + (CB[2] - x[2]) * f - b; C[3] += x[3] + (CB[3] - x[3]) * f - a; }
+  if (PU) post(C, PU, at);
+  return C[3];
 }
 
 function word(i) { const U = STYLES.u, v = U[own + i]; let o = v; for (let k = 0; k < NOW.n; k++) { const x = U[MP[k] + i], y = U[MQ[k] + i]; if (x !== v || y !== v) o = MF[k] >= 0.5 ? y : x; } return o; }
@@ -48,20 +59,35 @@ function hidden() {
   return o;
 }
 
-const SV = new Float64Array(4), SC = new Float64Array(4), SPUN = new Float64Array(TURNS + 1), S1 = new Float64Array(8), S2 = new Float64Array(8), S3 = new Float64Array(8);
+const SH = new Float64Array(8), SV = SH.subarray(0, 4), SC = SH.subarray(4), SPUN = new Float64Array(TURNS + 1), S1 = new Float64Array(8), S2 = new Float64Array(8), S3 = new Float64Array(8);
 function shade1(list, k, wide, out) {
-  const U = STYLES.u, F = STYLES.f; if (list === 0 || k >= U[list]) { out.fill(0); return; }
+  const U = STYLES.u, F = STYLES.f; if (list === 0 || k >= U[list]) { out.fill(0); return 0; }
   const o = list + SHADOW_HEAD + k * wide, box = wide === SHADOW_WORDS;
-  out[0] = F[o]; out[1] = F[o + 1]; out[2] = F[o + 2]; out[3] = box ? F[o + 3] : 0; pre(U, o + (box ? 4 : 3), CA); out[4] = CA[0]; out[5] = CA[1]; out[6] = CA[2]; out[7] = CA[3];
+  out[0] = F[o]; out[1] = F[o + 1]; out[2] = F[o + 2]; out[3] = box ? F[o + 3] : 0; const at = o + (box ? 4 : 3);
+  
+  if (!box && NOW.n === 0) { const ink = U[at]; return ink >>> 24 ? ink : 0; }
+  pre(U, at, out, 4);
 }
 
 
 const runInk = new Int32Array(2), runBounds = new Float64Array(6);
 function shade(i, k, wide) {
   runInk[0] = 0;
-  const U = STYLES.u; shade1(U[own + i], k, wide, S1);
-  for (let j = 0; j < 4; j++) { SV[j] = S1[j]; SC[j] = S1[4 + j]; }
-  for (let m = 0; m < NOW.n; m++) { shade1(U[MP[m] + i], k, wide, S2); shade1(U[MQ[m] + i], k, wide, S3); for (let j = 0; j < 4; j++) { SV[j] += S2[j] + (S3[j] - S2[j]) * MF[m] - S1[j]; SC[j] += S2[4 + j] + (S3[4 + j] - S2[4 + j]) * MF[m] - S1[4 + j]; } }
+  const U = STYLES.u, base = U[own + i];
+  if (NOW.n === 0) return shade1(base, k, wide, SH);
+  shade1(base, k, wide, S1);
+  
+  
+  let next = S2, current = S3, last = -1;
+  for (let m = 0; m < NOW.n; m++) {
+    const x = U[MP[m] + i], y = U[MQ[m] + i], f = MF[m];
+    const a = x === base ? S1 : current, b = y === base ? S1 : y === x ? a : next;
+    if (a === current && x !== last) shade1(x, k, wide, a);
+    if (b === next) { shade1(y, k, wide, b); next = current; current = b; }
+    last = y;
+    const prev = m ? SH : S1;
+    for (let j = 0; j < 8; j++) SH[j] = prev[j] + (a[j] + (b[j] - a[j]) * f - S1[j]);
+  }
 }
 
 const BW = new Float64Array(4), W0 = WIDTH[0], W1 = WIDTH[1], W2 = WIDTH[2], W3 = WIDTH[3];
@@ -656,7 +682,7 @@ function lay(slot, clock, at) {
     widths(dense); how = kind | ((e1 & 7) << 4); qx0 = lx - padx; qy0 = ly - pady; qx1 = hx + padx; qy1 = hy + pady;
     
     if (frost) { how |= 16 | FROST; PU[at + HOW + 3] = 0xffffffff; }
-    if ((e1 & 1) !== 0) { if (NOW.n !== 0) post(color(GROUND), PU, at + HOW + 3); else { const c = U[own + GROUND]; if (c >>> 24 !== 0) PU[at + HOW + 3] = c; } }
+    if ((e1 & 1) !== 0) { if (NOW.n !== 0) hue(GROUND, PU, at + HOW + 3); else { const c = U[own + GROUND]; if (c >>> 24 !== 0) PU[at + HOW + 3] = c; } }
     
     
     const list = (e1 & 4) !== 0 ? word(LAYERS) : 0, layer = list === 0 || which >= U[list] ? 0 : KEPT.get(b)?.get(which) ?? list + LAYER_HEAD + which * LAYER_WORDS, boxed_ = layer === 0 ? 0 : U[layer + L_HOW] >>> 20, cut = (e1 & 4) === 0 ? (which < 4 ? which : 0) : (boxed_ >>> 2) & 3, wide0 = halfx, high0 = halfy;
@@ -664,13 +690,27 @@ function lay(slot, clock, at) {
     const round = cut === 0 && (bits & BIT_ROUND) !== 0 && (BW[0] > 0 || BW[1] > 0 || BW[2] > 0 || BW[3] > 0);
     if ((e1 & 2) !== 0 || round) for (let i = 0; i < 4; i++) LINES[i] = lined(word(LINE[i]), BW[i] * dense);
     
-    if ((e1 & 2) !== 0) { let s = 0, lines = 0; while (s < 3 && !(BW[s] > 0)) s++; for (let i = 0; i < 4; i++) { const j = BW[i] > 0 || LINES[s] !== 2 ? i : s; hue(TONE[j], PU, at + TINT + i); lines |= LINES[j] << (4 * i); } PU[at + MORE + 3] = lines; }
-    
-    
-    if (round) {
-      let hides = true, sixth = false;
-      for (let i = 0; i < 4; i++) { const st = LINES[i]; if (BW[i] <= 0 || color(TONE[i])[3] < 0.999 || st === 1 || st === 3 || st === 4) hides = false; if (st === 5) sixth = true; }
-      how |= (hides ? 128 : 1 << 24) | (sixth ? 1 << 25 : 0);
+    if ((e1 & 2) || round) {
+      const paint = e1 & 2;
+      let s = 0, lines = 0, hides = round, sixth = false;
+      if (paint) while (s < 3 && !(BW[s] > 0)) s++;
+      for (let i = 0; i < 4; i++) {
+        const st = LINES[i];
+        
+        
+        if (round) {
+          if (BW[i] <= 0 || st === 1 || st === 3 || st === 4) hides = false;
+          if (st === 5) sixth = true;
+        }
+        if (paint) {
+          const j = BW[i] > 0 || LINES[s] !== 2 ? i : s;
+          const a = hue(TONE[j], PU, at + TINT + i);
+          if (hides && a < 0.999) hides = false;
+          lines |= LINES[j] << (4 * i);
+        } else if (hides && hue(TONE[i]) < 0.999) hides = false;
+      }
+      if (paint) PU[at + MORE + 3] = lines;
+      if (round) how |= (hides ? 128 : 1 << 24) | (sixth ? 1 << 25 : 0);
     }
     const edge = cut === 0 ? dense : 0; let n0 = Math.floor(BW[0] * edge + 0.5), n1 = Math.floor(BW[1] * edge + 0.5), n2 = Math.floor(BW[2] * edge + 0.5), n3 = Math.floor(BW[3] * edge + 0.5);
     PU[at + MORE] = (n0 | (n1 << 16)) >>> 0; PU[at + MORE + 1] = (n2 | (n3 << 16)) >>> 0;
@@ -715,13 +755,13 @@ function lay(slot, clock, at) {
       PF[o + 11] = groups === 0 ? 0 : s; LIED.push(o, 12 + groups * 8);
     }
   } else if (kind === DRAWN.shadow || kind === DRAWN.inside) {
-    shade(e1 === 5 && kind === DRAWN.shadow ? CASTS : SHADOWS, which, SHADOW_WORDS); if (e1 === 5 && kind === DRAWN.shadow) { const a = color(GROUND)[3]; for (let i = 0; i < 4; i++) SC[i] *= a; } if (SC[3] <= 0) return; sigma = SV[2] * 0.5; const grow = SV[3], ox = SV[0], oy = SV[1]; strip = e1; post(SC, PU, at + HOW + 3);
+    shade(e1 === 5 && kind === DRAWN.shadow ? CASTS : SHADOWS, which, SHADOW_WORDS); if (e1 === 5 && kind === DRAWN.shadow) { const a = hue(GROUND); for (let i = 0; i < 4; i++) SC[i] *= a; } if (SC[3] <= 0) return; sigma = SV[2] * 0.5; const grow = SV[3], ox = SV[0], oy = SV[1]; strip = e1; post(SC, PU, at + HOW + 3);
     if (kind === DRAWN.shadow) {
       
       const sx0 = lx + ox - grow, sy0 = ly + oy - grow, sx1 = hx + ox + grow, sy1 = hy + oy + grow, grown = (r) => (r <= 0 ? 0 : grow < 0 ? Math.max(r + grow, 0) : Math.max(r + grow * (r < grow ? 1 + (r / Math.max(grow, 0.0001) - 1) ** 3 : 1), 0));
       rx = BX.wx; ry = BX.wy; for (let i = 0; i < 4; i++) { rx[i] = grown(RX[i]); ry[i] = grown(RY[i]); }
       
-      const under = color(GROUND)[3] >= 0.999 ? 1 : 0;
+      const under = hue(GROUND) >= 0.999 ? 1 : 0;
       
       PF[at + TINT] = e1 === 5 ? -FAR : Math.max(halfx - under, 0); PF[at + TINT + 1] = e1 === 5 ? -FAR : Math.max(halfy - under, 0); PF[at + TINT + 2] = mx - (sx0 + sx1) * 0.5; PF[at + TINT + 3] = my - (sy0 + sy1) * 0.5;
       for (let i = 0; i < 4; i++) { R4[i] = Math.max(RX[i] - under, 0); S1[i] = Math.max(RY[i] - under, 0); }
@@ -782,7 +822,10 @@ function lay(slot, clock, at) {
       }
     }
     if (which !== 0) {
-      if (runInk[0] !== which) shade(WORD_SHADOWS, lo, WORD_SHADOW_WORDS);
+      if (runInk[0] !== which) {
+        const ink = shade(WORD_SHADOWS, lo, WORD_SHADOW_WORDS);
+        if (!NOW.n) { runInk[0] = which; runInk[1] = ink; }
+      }
       if (SV[2] >= 0 && hi === lo) { penx += SV[0]; peny += SV[1]; }
       
       
@@ -821,7 +864,7 @@ function lay(slot, clock, at) {
       const tint = at + HOW + 3, key = which || (line ? -1 : -2);
       if (runInk[0] === key) PU[tint] = runInk[1];
       else {
-        post(which ? SC : color(line ? UNDERLINE : INKY), PU, tint);
+        if (which) post(SC, PU, tint); else hue(line ? UNDERLINE : INKY, PU, tint);
         if (letters) { runInk[0] = key; runInk[1] = PU[tint]; }
       }
     } else { const c = U[own + (line ? UNDERLINE : INKY)]; if (c >>> 24 !== 0) PU[at + HOW + 3] = c; }
@@ -903,7 +946,7 @@ function stretched(a, long, lo, hi, l, t, d) {
   FIT2[o] = Math.max(x0, lo); FIT2[o + 1] = Math.min(x0 + w1, hi); FIT2[o + 2] = x0 + (from - begins) * k; FIT2[o + 3] = size * k;
 }
 
-const veils = (i, dense) => lined(word(LINE[i]), BW[i] * dense) === 2 && color(TONE[i])[3] > 0.999;
+const veils = (i, dense) => lined(word(LINE[i]), BW[i] * dense) === 2 && hue(TONE[i]) > 0.999;
 
 const once = (PF, PU, how, lay, l, hid) => (how & (1 << 21)) !== 0 && (lay === LAYER.picture || ((PU[l + 10] === 1 || PU[l + 10] === 2) && (hid || (lay === LAYER.linear && (how & (96 << 8)) === 96 << 8 && PF[l + 4] === 0 && PF[l + 5] === 0))));
 

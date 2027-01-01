@@ -1,6 +1,7 @@
 import{run as $run}from"../../../spawn/core/run.mjs";import{module as $module}from"../../../spawn/core/world.mjs";import*as $m from"./axes.js";$run.rule=3;
 
-export const local = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
+export const identity = () => [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
+export const local = identity();
 export function angles(x, y, z, m = new Array(9)) {
   const a = x === 0 ? 1 : Math.cos(x), b = x === 0 ? 0 : Math.sin(x), c = Math.cos(y), d = Math.sin(y), e = z === 0 ? 1 : Math.cos(z), f = z === 0 ? 0 : Math.sin(z);
   m[0] = c * e + d * f * b; m[1] = a * f; m[2] = c * f * b - d * e;
