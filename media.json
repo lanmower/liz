@@ -1073,6 +1073,8 @@
    "spawn/draw/link.mjs",
    "spawn/draw/loss.mjs",
    "spawn/draw/mend.mjs",
+   "spawn/draw/mesh-worker.mjs",
+   "spawn/draw/mesher.mjs",
    "spawn/draw/meshes.mjs",
    "spawn/draw/models.mjs",
    "spawn/draw/once.mjs",
@@ -1274,15 +1276,15 @@
    "media/fe2601a86cb22f06cd264228.png"
   ],
   "pack": {
-   "id": "acfab17a6ffd1795",
+   "id": "0788894fd77610e2",
    "parts": [
     {
      "at": "spawn-pack/engine-0d9fd351b95f.br",
      "packed": 1250550
     },
     {
-     "at": "spawn-pack/code-e04ed2e8acb8.br",
-     "packed": 2821224
+     "at": "spawn-pack/code-365e6097bd4e.br",
+     "packed": 2821993
     }
    ]
   }

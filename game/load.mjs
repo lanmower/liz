@@ -121,8 +121,8 @@ export default {
   "game/worker/avatar/words.js": 14139,
   "game/worker/avatar/worn.js": 267,
   "game/worker/boxes/cell.js": 152,
-  "game/worker/boxes/cells.mjs": 3315,
-  "game/worker/boxes/pads.mjs": 993,
+  "game/worker/boxes/cells.mjs": 3360,
+  "game/worker/boxes/pads.mjs": 996,
   "game/worker/hands/arm.js": 965,
   "game/worker/hands/hand.js": 7402,
   "game/worker/hands/law.js": 313,
@@ -765,7 +765,7 @@ export default {
   "game/world/motion/travel.js": 1534,
   "game/world/motion/ways.js": 913,
   "game/world/motion/went.js": 178,
-  "game/world/motion/words.js": 1503,
+  "game/world/motion/words.js": 1553,
   "game/world/motorcourt.js": 2304,
   "game/world/mourning.js": 4861,
   "game/world/murder.js": 1635,
@@ -1009,7 +1009,7 @@ export default {
   "spawn/core/start.mjs": 3587,
   "spawn/core/weak.mjs": 715,
   "spawn/core/wgsl.mjs": 2311,
-  "spawn/core/world.mjs": 9927,
+  "spawn/core/world.mjs": 9940,
   "spawn/device/adapter.mjs": 788,
   "spawn/device/again.mjs": 432,
   "spawn/device/boards.mjs": 738,
@@ -1048,13 +1048,15 @@ export default {
   "spawn/draw/desk.mjs": 1310,
   "spawn/draw/frame.mjs": 17211,
   "spawn/draw/gpu.mjs": 2157,
-  "spawn/draw/index.mjs": 1625,
+  "spawn/draw/index.mjs": 1636,
   "spawn/draw/keep.mjs": 3636,
   "spawn/draw/lean.mjs": 1067,
-  "spawn/draw/link.mjs": 22885,
+  "spawn/draw/link.mjs": 22910,
   "spawn/draw/loss.mjs": 636,
   "spawn/draw/mend.mjs": 5066,
-  "spawn/draw/meshes.mjs": 15694,
+  "spawn/draw/mesh-worker.mjs": 1673,
+  "spawn/draw/mesher.mjs": 1386,
+  "spawn/draw/meshes.mjs": 18781,
   "spawn/draw/models.mjs": 6568,
   "spawn/draw/once.mjs": 2808,
   "spawn/draw/one-site.mjs": 3094,
@@ -1073,7 +1075,7 @@ export default {
   "spawn/draw/unmixed.mjs": 761,
   "spawn/draw/unpack.mjs": 1872,
   "spawn/draw/unpacking.mjs": 1254,
-  "spawn/draw/writer.mjs": 2488,
+  "spawn/draw/writer.mjs": 2599,
   "spawn/engine/spawn.js": 17566,
   "spawn/net/authority.mjs": 752,
   "spawn/net/bytes.mjs": 1142,
@@ -1254,15 +1256,15 @@ export default {
   "media/fe2601a86cb22f06cd264228.png": 204014
  },
  "pack": {
-  "id": "acfab17a6ffd1795",
+  "id": "0788894fd77610e2",
   "parts": [
    {
     "at": "spawn-pack/engine-0d9fd351b95f.br",
     "packed": 1250550
    },
    {
-    "at": "spawn-pack/code-e04ed2e8acb8.br",
-    "packed": 2821224
+    "at": "spawn-pack/code-365e6097bd4e.br",
+    "packed": 2821993
    }
   ]
  }

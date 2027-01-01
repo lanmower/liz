@@ -40,7 +40,7 @@ export function inks(owed, read, most) {
     if (!end) owed.last = null;
     for (let o = first; o !== end; o = o.next) o.takes(D, o.x, wide);
     
-    read(D, wide); d.buffer.transfer?.(0);
+    read(D, wide, d); d.buffer.transfer?.(0);
   }
 }
 

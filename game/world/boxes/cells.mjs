@@ -50,8 +50,8 @@ export const serves = (post, most = Infinity) => {
     
     if (!words.first) for (const [n, home] of left) { left.delete(n); ends(home, n); }
   }
-  function hands(D, W) {
-    const batch = covers(D, W, cells);
+  function hands(D, W, rgba) {
+    const batch = covers(D, W, cells, rgba);
     cells.length = 0;
     post([[], batch], [batch[0].buffer, batch[1].buffer, ...batch[2].map(a => a.buffer)]);
   }
@@ -95,7 +95,7 @@ function shadowed(p, x, wide, high, sigma, draws) { p.save(); p.setTransform(1, 
 
 
 
-function covers(D, W, cells) {
+function covers(D, W, cells, src) {
   const heads = new Int32Array(cells.length), own = [];
   let bytes = 0;
   for (let k = 0; k < cells.length; k += 6) {
@@ -122,13 +122,15 @@ function covers(D, W, cells) {
     let start = cells[k + 1] + heads[k + 1] + W * heads[k + 2];
     if (heads[k + 5]) own.push(colors(D, start, W, w, h));
     else for (let y = 0; y < h; y++, start += W) {
-      const end = start + w;
-      let i = start;
-      for (; i + 3 < end; i += 4, q += 4) {
-        ink[q] = D[i] >>> 24; ink[q + 1] = D[i + 1] >>> 24;
-        ink[q + 2] = D[i + 2] >>> 24; ink[q + 3] = D[i + 3] >>> 24;
+      const end = (start + w) * 4;
+      let i = start * 4 + 3;
+      for (; i + 28 < end; i += 32, q += 8) {
+        ink[q] = src[i]; ink[q + 1] = src[i + 4];
+        ink[q + 2] = src[i + 8]; ink[q + 3] = src[i + 12];
+        ink[q + 4] = src[i + 16]; ink[q + 5] = src[i + 20];
+        ink[q + 6] = src[i + 24]; ink[q + 7] = src[i + 28];
       }
-      for (; i < end; i++) ink[q++] = D[i] >>> 24;
+      for (; i < end; i += 4) ink[q++] = src[i];
     }
   }
   return [heads, ink, own];

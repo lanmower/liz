@@ -54,7 +54,11 @@ function shade1(list, k, wide, out) {
   const o = list + SHADOW_HEAD + k * wide, box = wide === SHADOW_WORDS;
   out[0] = F[o]; out[1] = F[o + 1]; out[2] = F[o + 2]; out[3] = box ? F[o + 3] : 0; pre(U, o + (box ? 4 : 3), CA); out[4] = CA[0]; out[5] = CA[1]; out[6] = CA[2]; out[7] = CA[3];
 }
+
+
+const runInk = new Int32Array(2), runBounds = new Float64Array(6);
 function shade(i, k, wide) {
+  runInk[0] = 0;
   const U = STYLES.u; shade1(U[own + i], k, wide, S1);
   for (let j = 0; j < 4; j++) { SV[j] = S1[j]; SC[j] = S1[4 + j]; }
   for (let m = 0; m < NOW.n; m++) { shade1(U[MP[m] + i], k, wide, S2); shade1(U[MQ[m] + i], k, wide, S3); for (let j = 0; j < 4; j++) { SV[j] += S2[j] + (S3[j] - S2[j]) * MF[m] - S1[j]; SC[j] += S2[4 + j] + (S3[4 + j] - S2[4 + j]) * MF[m] - S1[4 + j]; } }
@@ -401,7 +405,7 @@ function boxed(b, words, clock) {
     if (!clips || words) SL_WORDS[b] = 0; if (!clips || !words) SL_OWN[b] = 0;
     now(b, clock);
     own = NOW.own; if ((NOW.n === 0 ? U[own + VISIBILITY] !== 0 : hidden()) || (GLASS.lens !== null && GLASS.lens(b, words))) { if (!clips || words) SL_WORDS[b] = NIL; if (!clips || !words) SL_OWN[b] = NIL; break box; }
-    const wide = BF[o + W] + NOW.w, high = BF[o + H] + NOW.h; walked++;
+    const wide = BF[o + W] + NOW.w, high = BF[o + H] + NOW.h; walked++; runInk[0] = 0;
     let veil = 1, far = 0, down = 0, bare = stripped !== 0; const naked = stripped;
     walks: for (;; now(b, clock), own = NOW.own) {
       WK.a = WK.d = WK.hz = WK.seen = 1; WK.b = WK.c = WK.tx = WK.ty = WK.hx = WK.hy = WK.nx = WK.ny = 0; WK.turned = 0; WK.deep = WK.slid = WK.hard = false; WK.plain = WK.still = true; WK.out = 0; CA1.n = CB1.n = CC1.n = 0; passed = far = down = 0; veil = 1; stripped = bare ? b : 0;
@@ -767,11 +771,19 @@ function lay(slot, clock, at) {
     
     const lo = which > GROUPS ? which - GROUPS - 1 : which - 1; let hi = lo, gx0 = 0, gy0 = 0, gx1 = 0, gy1 = 0, list = 0;
     if (which > GROUPS) {
-      list = word(WORD_SHADOWS); hi = NOW.n !== 0 || list === 0 ? lo : groupEnd(list, lo); gx0 = gy0 = Infinity; gx1 = gy1 = -Infinity;
-      for (let k = lo; k <= hi; k++) { const s = list + SHADOW_HEAD + k * WORD_SHADOW_WORDS, x = STYLES.f[s], y = STYLES.f[s + 1]; if (x < gx0) gx0 = x; if (y < gy0) gy0 = y; if (x > gx1) gx1 = x; if (y > gy1) gy1 = y; }
+      if (runInk[0] === which) {
+        list = runBounds[0]; hi = runBounds[1];
+        gx0 = runBounds[2]; gy0 = runBounds[3]; gx1 = runBounds[4]; gy1 = runBounds[5];
+      } else {
+        list = word(WORD_SHADOWS); hi = NOW.n !== 0 || list === 0 ? lo : groupEnd(list, lo); gx0 = gy0 = Infinity; gx1 = gy1 = -Infinity;
+        for (let k = lo; k <= hi; k++) { const s = list + SHADOW_HEAD + k * WORD_SHADOW_WORDS, x = STYLES.f[s], y = STYLES.f[s + 1]; if (x < gx0) gx0 = x; if (y < gy0) gy0 = y; if (x > gx1) gx1 = x; if (y > gy1) gy1 = y; }
+        runBounds[0] = list; runBounds[1] = hi;
+        runBounds[2] = gx0; runBounds[3] = gy0; runBounds[4] = gx1; runBounds[5] = gy1;
+      }
     }
     if (which !== 0) {
-      shade(WORD_SHADOWS, lo, WORD_SHADOW_WORDS); if (SV[2] >= 0 && hi === lo) { penx += SV[0]; peny += SV[1]; }
+      if (runInk[0] !== which) shade(WORD_SHADOWS, lo, WORD_SHADOW_WORDS);
+      if (SV[2] >= 0 && hi === lo) { penx += SV[0]; peny += SV[1]; }
       
       
       
@@ -805,7 +817,14 @@ function lay(slot, clock, at) {
       }
     }
     FROM[slot * 3] = GU[g]; FROM[slot * 3 + 1] = GU[g + 1]; FROM[slot * 3 + 2] = GU[g + G_CELL];
-    if (which !== 0) post(SC, PU, at + HOW + 3); else if (NOW.n !== 0) post(color(line ? UNDERLINE : INKY), PU, at + HOW + 3); else { const c = U[own + (line ? UNDERLINE : INKY)]; if (c >>> 24 !== 0) PU[at + HOW + 3] = c; }
+    if (which || NOW.n) {
+      const tint = at + HOW + 3, key = which || (line ? -1 : -2);
+      if (runInk[0] === key) PU[tint] = runInk[1];
+      else {
+        post(which ? SC : color(line ? UNDERLINE : INKY), PU, tint);
+        if (letters) { runInk[0] = key; runInk[1] = PU[tint]; }
+      }
+    } else { const c = U[own + (line ? UNDERLINE : INKY)]; if (c >>> 24 !== 0) PU[at + HOW + 3] = c; }
   } else return;
   
   if ((how & 15) === DRAWN.letter) {
