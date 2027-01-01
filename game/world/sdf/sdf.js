@@ -1,4 +1,4 @@
-import{changedAt as $changedAt,crossedAt as $crossedAt,drop as $drop,goneAt as $goneAt,groupOf,havingAt as $havingAt,intersectingAt as $intersectingAt,later as $later,module as $module,on,time,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{Worker,canvas}from"../../../spawn/device/device.mjs";import{gpu,parts}from"../../../spawn/draw/gpu.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./sdf.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("sdf/sdf.js",754,0),$s1=$site("sdf/sdf.js",794,1),$s2=$site("sdf/sdf.js",943,2),$s3=$site("sdf/sdf.js",944,3),$s4=$site("sdf/sdf.js",947,4),$s5=$site("sdf/sdf.js",948,5),$s6=$site("sdf/sdf.js",951,6),$s7=$site("sdf/sdf.js",954,7),$s8=$site("sdf/sdf.js",955,8),$s9=$site("sdf/sdf.js",959,9),$s10=$site("sdf/sdf.js",960,10),$s11=$site("sdf/sdf.js",1119,11);sdfLong_.wgsl=`fn sdfLong_(own: f32, part: f32, reach: f32) -> f32 {
+import{changedAt as $changedAt,crossedAt as $crossedAt,drop as $drop,goneAt as $goneAt,groupOf,havingAt as $havingAt,intersectingAt as $intersectingAt,later as $later,module as $module,on,time,within as $within,worldPosition}from"../../../spawn/core/world.mjs";import{Worker,canvas}from"../../../spawn/device/device.mjs";import{gpu,parts}from"../../../spawn/draw/gpu.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import{runs as $runs}from"../../../spawn/net/authority.mjs";import*as $m from"./sdf.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("sdf/sdf.js",755,0),$s1=$site("sdf/sdf.js",795,1),$s2=$site("sdf/sdf.js",944,2),$s3=$site("sdf/sdf.js",945,3),$s4=$site("sdf/sdf.js",948,4),$s5=$site("sdf/sdf.js",949,5),$s6=$site("sdf/sdf.js",952,6),$s7=$site("sdf/sdf.js",955,7),$s8=$site("sdf/sdf.js",956,8),$s9=$site("sdf/sdf.js",960,9),$s10=$site("sdf/sdf.js",961,10),$s11=$site("sdf/sdf.js",1120,11);sdfLong_.wgsl=`fn sdfLong_(own: f32, part: f32, reach: f32) -> f32 {
   let e: f32 = min(1.0, max(0.0, ((part - 0.17) / 0.07)));
   return (own + (((((part * reach) - own) * e) * e) * (3.0 - (2.0 * e))));
 }`;sdfOn_.wgsl=`fn sdfOn_(d: f32, on: f32, ahead: f32, into: f32, cell: f32) -> f32 {
@@ -106,7 +106,8 @@ export const shut = { n: 0, boxes: new Float64Array(512) };
 
 const PLACE = new Float64Array(3), STEP = (REACH / 127) * CELL[0], fine = new Float64Array(LEVELS), fines = (l) => { for (let k = 0; k < LEVELS; k++) fine[k] = k > l ? (RC - B) * CELL[k - 1] : -Infinity; };
 fines(0);
-shaped.sdf = { looks, news, covers, shut, finer, fine, grounds: () => { $later("sdf/ground.js", () => import("./ground.js")); }, marches: () => $later("sdf/marched.js", () => import("./marched.js")), sdf, sdfAt, raymarch, matter: sdfMatter, at: PLACE, held: (space) => levelAt(space, +PLACE[0], +PLACE[1], +PLACE[2], 3) >= 0, met: (space) => matterAt(space, +PLACE[0], +PLACE[1], +PLACE[2]), owing, CELL, REACH, RC, STEP }; for (const f of shaped.asks.splice(0)) f();
+
+{ shaped.sdf = { looks, news, covers, shut, finer, fine, grounds: () => { $later("sdf/ground.js", () => import("./ground.js")); }, marches: () => $later("sdf/marched.js", () => import("./marched.js")), sdf, sdfAt, raymarch, matter: sdfMatter, at: PLACE, held: (space) => levelAt(space, +PLACE[0], +PLACE[1], +PLACE[2], 3) >= 0, met: (space) => matterAt(space, +PLACE[0], +PLACE[1], +PLACE[2]), owing, CELL, REACH, RC, STEP }; for (const f of shaped.asks.splice(0)) f(); }
 
 let thread = null, frame = 0, serial = 0, jobs = 0, landings = 0, stir = true, from = 0, gave = -2, drew = false, looked = -1;
 
@@ -1367,7 +1368,7 @@ function matterAt(space, x, y, z) {
 
 
 
-export function raymarch(space, x, y, z, dx, dy, dz, far, one = 0, stationary = false) {
+export function raymarch(space, x, y, z, dx, dy, dz, far, one = 0) {
   if (!pagedReady && !syncAtlas()) return one >= 2 ? ((MW = false), (PAGE = 0), -1) : +far;
   const w = B * CELL[0];
   if (one !== 0) { x = AT[0]; y = AT[1]; z = AT[2]; }
@@ -1382,7 +1383,7 @@ export function raymarch(space, x, y, z, dx, dy, dz, far, one = 0, stationary = 
       }
       bx = BX[0]; by = BX[1]; bz = BX[2]; PAGE = p;
       h = -1; mx = (Math.floor(px / w) + 0.5) * w; my = (Math.floor(py / w) + 0.5) * w; mz = (Math.floor(pz / w) + 0.5) * w; ox = px * ic - ux; oy = py * ic - uy; oz = pz * ic - uz;
-      if (!stationary && movers.length !== 0 && space === eyeWins[0].space) for (let k = l < LEVELS ? l : l - 1, o = 4 * (LEVELS + k); k < LEVELS; k++, o += 4, bx >>= 1, by >>= 1, bz >>= 1) if ((((bx - sdfEye[o]) | (by - sdfEye[o + 1]) | (bz - sdfEye[o + 2])) & -NEARBY) === 0) { const n = NEARBY - 1; h = 2 * HEAD + 8 * ((bx & n) + NEARBY * ((by & n) + NEARBY * ((bz & n) + NEARBY * k))); break; }
+      if (movers.length !== 0 && space === eyeWins[0].space) for (let k = l < LEVELS ? l : l - 1, o = 4 * (LEVELS + k); k < LEVELS; k++, o += 4, bx >>= 1, by >>= 1, bz >>= 1) if ((((bx - sdfEye[o]) | (by - sdfEye[o + 1]) | (bz - sdfEye[o + 2])) & -NEARBY) === 0) { const n = NEARBY - 1; h = 2 * HEAD + 8 * ((bx & n) + NEARBY * ((by & n) + NEARBY * ((bz & n) + NEARBY * k))); break; }
     }
     const near = h >= 0 && halves[h] !== 0;
     if (one === 3 && !near) { MW = false; return l < LEVELS ? l : -1; }

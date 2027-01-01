@@ -148,11 +148,11 @@ These calls answer as they do on Spawn when its service is away.
 
 ## Counts
 
-- library build: of0e48fd5d2fb6f3f00cf371586be45d5
+- library build: od3ac30889034f91e9a321d3f6c955a16
 - game files reached: 441
 - library files reached: 550
 - files replaced for the engine: 7
-- files in the site: 2467
+- files in the site: 2468
 - assets: 1132
-- build: ee9757563ebe9b79
+- build: 50abf6a72b71ef8b
 

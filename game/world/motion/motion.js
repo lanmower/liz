@@ -1,4 +1,4 @@
-import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,groupOf,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt,time,watch,worldPosition}from"../../../spawn/core/world.mjs";import{gpu,mainCamera,parts}from"../../../spawn/draw/gpu.mjs";import{WeakMap}from"../../../spawn/core/weak.mjs";import{hasAuthority,runs as $runs}from"../../../spawn/net/authority.mjs";import{files}from"../../../spawn/device/device.mjs";import{me}from"../../../spawn/net/players.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./motion.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("motion/motion.js",90,0),$s1=$site("motion/motion.js",119,1),$s2=$site("motion/motion.js",120,2),$s3=$site("motion/motion.js",184,3),$s4=$site("motion/motion.js",371,4),$s5=$site("motion/motion.js",378,5),$s6=$site("motion/motion.js",506,6),$s7=$site("motion/motion.js",835,7),$s8=$site("motion/motion.js",839,8),$s9=$site("motion/motion.js",841,9),$s10=$site("motion/motion.js",847,10),$s11=$site("motion/motion.js",850,11),$s12=$site("motion/motion.js",853,12),$s13=$site("motion/motion.js",857,13),$s14=$site("motion/motion.js",865,14),$s15=$site("motion/motion.js",867,15),$s16=$site("motion/motion.js",868,16),$s17=$site("motion/motion.js",876,17),$s18=$site("motion/motion.js",879,18),$s19=$site("motion/motion.js",1040,19),$s20=$site("motion/motion.js",1195,20),$s21=$site("motion/motion.js",1327,21),$s22=$site("motion/motion.js",1374,22),$s23=$site("motion/motion.js",1509,23),$s24=$site("motion/motion.js",1865,24),$s25=$site("motion/motion.js",1962,25),$s26=$site("motion/motion.js",2153,26),$s27=$site("motion/motion.js",2158,27),$s28=$site("motion/motion.js",2161,28),$s29=$site("motion/motion.js",2166,29),$s30=$site("motion/motion.js",2169,30),$s31=$site("motion/motion.js",2172,31),$s32=$site("motion/motion.js",2185,32),$s33=$site("motion/motion.js",2194,33),$s34=$site("motion/motion.js",2199,34),$s35=$site("motion/motion.js",2200,35),$s36=$site("motion/motion.js",2201,36),$s37=$site("motion/motion.js",2203,37),$s38=$site("motion/motion.js",2213,38),$s39=$site("motion/motion.js",2218,39),$s40=$site("motion/motion.js",2968,40),$s41=$site("motion/motion.js",2971,41),$s42=$site("motion/motion.js",2996,42),$s43=$site("motion/motion.js",3006,43),$s44=$site("motion/motion.js",3007,44),$s45=$site("motion/motion.js",3008,45),$s46=$site("motion/motion.js",3009,46);motionPhase.wgsl=`fn motionPhase(rate: f32, age: f32, lead: f32) -> f32 {
+import{changedAt as $changedAt,destroy,drop as $drop,goneAt as $goneAt,groupOf,havingAt as $havingAt,later as $later,module as $module,on,spawnAt as $spawnAt,time,watch,worldPosition}from"../../../spawn/core/world.mjs";import{gpu,mainCamera,parts}from"../../../spawn/draw/gpu.mjs";import{WeakMap}from"../../../spawn/core/weak.mjs";import{hasAuthority,runs as $runs}from"../../../spawn/net/authority.mjs";import{files}from"../../../spawn/device/device.mjs";import{me}from"../../../spawn/net/players.mjs";import{adds as $adds,run as $run,site as $site}from"../../../spawn/core/run.mjs";import*as $m from"./motion.js";$run.rule=3;const $z=(v)=>{$run.add=0;return v};const $s0=$site("motion/motion.js",91,0),$s1=$site("motion/motion.js",120,1),$s2=$site("motion/motion.js",121,2),$s3=$site("motion/motion.js",185,3),$s4=$site("motion/motion.js",372,4),$s5=$site("motion/motion.js",379,5),$s6=$site("motion/motion.js",507,6),$s7=$site("motion/motion.js",836,7),$s8=$site("motion/motion.js",840,8),$s9=$site("motion/motion.js",842,9),$s10=$site("motion/motion.js",848,10),$s11=$site("motion/motion.js",851,11),$s12=$site("motion/motion.js",854,12),$s13=$site("motion/motion.js",858,13),$s14=$site("motion/motion.js",866,14),$s15=$site("motion/motion.js",868,15),$s16=$site("motion/motion.js",869,16),$s17=$site("motion/motion.js",877,17),$s18=$site("motion/motion.js",880,18),$s19=$site("motion/motion.js",1041,19),$s20=$site("motion/motion.js",1196,20),$s21=$site("motion/motion.js",1328,21),$s22=$site("motion/motion.js",1375,22),$s23=$site("motion/motion.js",1510,23),$s24=$site("motion/motion.js",1898,24),$s25=$site("motion/motion.js",1995,25),$s26=$site("motion/motion.js",2186,26),$s27=$site("motion/motion.js",2191,27),$s28=$site("motion/motion.js",2194,28),$s29=$site("motion/motion.js",2199,29),$s30=$site("motion/motion.js",2202,30),$s31=$site("motion/motion.js",2205,31),$s32=$site("motion/motion.js",2218,32),$s33=$site("motion/motion.js",2227,33),$s34=$site("motion/motion.js",2232,34),$s35=$site("motion/motion.js",2233,35),$s36=$site("motion/motion.js",2234,36),$s37=$site("motion/motion.js",2236,37),$s38=$site("motion/motion.js",2246,38),$s39=$site("motion/motion.js",2251,39),$s40=$site("motion/motion.js",3001,40),$s41=$site("motion/motion.js",3004,41),$s42=$site("motion/motion.js",3029,42),$s43=$site("motion/motion.js",3039,43),$s44=$site("motion/motion.js",3040,44),$s45=$site("motion/motion.js",3041,45),$s46=$site("motion/motion.js",3042,46);motionPhase.wgsl=`fn motionPhase(rate: f32, age: f32, lead: f32) -> f32 {
   return ((rate * age) + lead);
 }`;motionFade.wgsl=`fn motionFade(age: f32, fade: f32) -> f32 {
   let x: f32 = min(1.0, max(0.0, (age / max(abs(fade), 1e-9))));
@@ -79,7 +79,8 @@ let data = tabled(), f32 = new Float32Array(data.buffer), i16 = new Int16Array(d
 
 const spans = tableWas?.spans ?? (data[9] === VIEWS ? [0, 2, 8, 2] : [0, 2]), raised = tableWas?.raised ?? [];
 function span(a, at, n) { const k = a.length; if (k && a[k - 2] + a[k - 1] === at) a[k - 1] += n; else a.push(at, n); }
-function wrote(at, n) { span(spans, at, n); rouses(); }
+let sampleRevision = 0;
+function wrote(at, n) { span(spans, at, n); sampleRevision++; rouses(); }
 function send(v, a) { for (let i = 0; i < a.length; i += 2) gpu.writeBuffer(v, a[i], a[i + 1]); a.length = 0; }
 
 const rouses = () => bodies.frame?.wake?.();
@@ -1633,31 +1634,47 @@ function traceLimbs(r, rows, rest, limbs, wide, tall) {
 }
 
 
-function bends(r, S, at, arms, m, key, row, part = 0, w = 1) {
+function bends(r, S, at, arms, m, key, row, part = 0, w = 1, stand) {
   const n = r.count, R = r.at + RIG, len = 8*n;
   if (at + len > home.length) throw past(at, r);
-  if (!poseRows || poseRows.length < len) {
-    poseRows = new Float32Array(len); poseChanged = new Uint8Array(n);
+  
+  
+  
+  const saved = stand && (stand.sample ??= { rows: new Float32Array(len) });
+  if (saved && saved.revision === sampleRevision && saved.rig === R &&
+      saved.track === m && saved.key === key && saved.row === row &&
+      saved.part === part && saved.weight === w) {
+    home.set(saved.rows, at);
+    return;
   }
-  const to = poseRows;
-  to.set(home.subarray(at, at + len));
+  if (saved) saved.revision = -1;
+  else if (!poseRows || poseRows.length < len) poseRows = new Float32Array(len);
+  if (!poseChanged || poseChanged.length < n) poseChanged = new Uint8Array(n);
+  const to = saved ? saved.rows : poseRows;
+  const from = stand ? stand.bones : home, first = stand ? 0 : at;
+  to.set(stand ? from : from.subarray(first, first + len));
+  let parent = -1, dx = 0, dy = 0, dz = 0, dw = 0;
   for (let i = 0; i < n; i++) {
-    const b = R + BONE*i, o = 8*i, j = at + o;
+    const b = R + BONE*i, o = 8*i, j = first + o;
     const joint = arms && arms[i], t = arms ? (joint ? 1 : 0) : data[m+HEAD+i] & 511;
     const up = data[b+3], root = up === NONE;
     if (!(poseChanged[i] = t !== 0 || (up < i && poseChanged[up]))) continue;
     if ((!root && up >= n) || t > n) throw new RangeError("invalid bone or track");
-    const p = root ? o : 8*up, prior = at + p;
+    const p = root ? o : 8*up, prior = first + p;
     const vx = S[0]*f32[b], vy = S[1]*f32[b+1], vz = S[2]*f32[b+2];
-    const x = home[j+4], y = home[j+5], z = home[j+6], s = home[j+7];
-    const ax = -home[prior+4], ay = -home[prior+5], az = -home[prior+6], aw = home[prior+7];
+    const x = from[j+4], y = from[j+5], z = from[j+6], s = from[j+7];
     const px = to[p+4], py = to[p+5], pz = to[p+6], pw = to[p+7];
     
-    const dx = timesX(px,py,pz,pw,ax,ay,az,aw), dy = timesY(px,py,pz,pw,ax,ay,az,aw);
-    const dz = timesZ(px,py,pz,pw,ax,ay,az,aw), dw = timesW(px,py,pz,pw,ax,ay,az,aw);
-    const sx = axis(x,y,z,s,vx,vy,vz) + (home[j]-home[prior]);
-    const sy = axis(y,z,x,s,vy,vz,vx) + (home[j+1]-home[prior+1]);
-    const sz = axis(z,x,y,s,vz,vx,vy) + (home[j+2]-home[prior+2]);
+    if (p !== parent) {
+      const ax = -from[prior+4], ay = -from[prior+5], az = -from[prior+6], aw = from[prior+7];
+      dx = timesX(px,py,pz,pw,ax,ay,az,aw); dy = timesY(px,py,pz,pw,ax,ay,az,aw);
+      dz = timesZ(px,py,pz,pw,ax,ay,az,aw); dw = timesW(px,py,pz,pw,ax,ay,az,aw);
+    }
+    
+    parent = p === o ? -1 : p;
+    const sx = axis(x,y,z,s,vx,vy,vz) + (from[j]-from[prior]);
+    const sy = axis(y,z,x,s,vy,vz,vx) + (from[j+1]-from[prior+1]);
+    const sz = axis(z,x,y,s,vz,vx,vy) + (from[j+2]-from[prior+2]);
     const hx = axis(dx,dy,dz,dw,sx,sy,sz), hy = axis(dy,dz,dx,dw,sy,sz,sx), hz = axis(dz,dx,dy,dw,sz,sx,sy);
     let rx = 0, ry = 0, rz = 0, rw = 0;
     if (!t || w < 1) {
@@ -1703,13 +1720,18 @@ function bends(r, S, at, arms, m, key, row, part = 0, w = 1) {
     to[o+2] = hz + to[p+2] - axis(rz,rx,ry,rw,vz,vx,vy);
     to[o+4] = rx; to[o+5] = ry; to[o+6] = rz; to[o+7] = rw;
   }
-  home.set(to.subarray(0,len), at);
+  home.set(to.length === len ? to : to.subarray(0,len), at);
+  if (saved) {
+    saved.rig = R; saved.track = m; saved.key = key; saved.row = row;
+    saved.part = part; saved.weight = w; saved.revision = sampleRevision;
+  }
 }
 
 const standing = new Map();
-function swings(r, S, at, o) {
+function swings(r, S, at, o, base) {
   const L = o.motion.over, m = L.keys, p = phaseOf(L), y = Math.min(Math.max(L.blend, 0), 1) * (data[m + 2] - 1), low = Math.floor(y), part = y - low, row = 2 * data[m + 1] * data[m + 4], key = m + 6 + 2 * (r.count + Math.round((data[m + 3] & 1 ? p - Math.floor(p) : Math.min(p, 1)) * (data[m + 1] - 1)) * data[m + 4]) + low * row, w = motionWeight(L.weight, L.fade, time.now - L.since, L.out / MS, (o.ends || Infinity) - time.now, L.gone && time.now - L.gone);
-  if (w > 0) bends(r, S, at, null, m, key, row, part, w);
+  if (w > 0) bends(r, S, at, null, m, key, row, part, w, base);
+  else if (base) home.set(base.bones, at);
 }
 
 const S3 = [0, 0, 0];
@@ -1727,7 +1749,7 @@ function hangs(t, r, first) {
   
   const pose = kept ?? (g ? null : basePose.get(r)), pS = pose?.S;
   let original;
-  if (pS !== undefined && pS[0] === S[0] && pS[1] === S[1] && pS[2] === S[2]) { if (rows + pose.bones.length > home.length) throw past(rows, r); home.set(pose.bones, rows); if (pose.bones.length === 8*r.count) original = pose; any = true; }
+  if (pS !== undefined && Object.is(pS[0], S[0]) && Object.is(pS[1], S[1]) && Object.is(pS[2], S[2])) { if (rows + pose.bones.length > home.length) throw past(rows, r); if (pose.bones.length === 8*r.count) original = pose; else home.set(pose.bones, rows); any = true; }
   const rests = () => { any = true; for (let i = 0; i < r.count; i++) { const w = rows + i * 8; home[w + 3] = home[w + 7] = 1; } };
   if (!any) {
     
@@ -1749,10 +1771,21 @@ function hangs(t, r, first) {
   let stand;
   
   if (laid.size !== 0) for (const o of lain(t)) if (o.motion.over?.keys > 1 && suits(motionOf(o), r)) {
-    if (!stand) { if (!any) rests(); standing.set(t, stand = original ?? { S: [S[0], S[1], S[2]], bones: home.slice(rows, rows + 8 * r.count) }); }
-    swings(r, S, rows, o);
+    const firstClip = !stand;
+    if (firstClip) {
+      if (!any) rests();
+      
+      if (original && original === kept) stand = kept;
+      else {
+        stand = original ? { S: original.S, bones: original.bones }
+          : { S: [S[0], S[1], S[2]], bones: home.slice(rows, rows + 8*r.count) };
+        standing.set(t, stand);
+      }
+    }
+    swings(r, S, rows, o, firstClip ? stand : undefined);
   }
   
+  if (!stand && original) home.set(original.bones, rows);
   bodies.limbed?.(t, traceLimbs, r, rows, stand?.bones);
   
   if (any) { home[rows - 1] = r.count; if (!r.alone) { const h = first * 4; home[h + 1] = r.count; home[h + 2] = turnsOf.get(first); } }
